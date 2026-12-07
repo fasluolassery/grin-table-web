@@ -22,7 +22,7 @@ jobs:
       DATABASE_URL: mongodb://127.0.0.1:27017/grin-table-ci
       PAYLOAD_SECRET: ci-only-not-a-secret
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
