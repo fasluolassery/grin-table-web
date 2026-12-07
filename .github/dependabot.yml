@@ -44,3 +44,7 @@ updates:
     labels: ['type:chore']
     commit-message:
       prefix: 'chore(deps)'
+    ignore:
+      # Stay on MongoDB 8 until hosting decides the production version (ADR-0029).
+      - dependency-name: 'mongo'
+        update-types: ['version-update:semver-major']
