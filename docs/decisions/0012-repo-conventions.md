@@ -1,6 +1,7 @@
 ---
-status: Proposed
+status: Accepted
 date: 2026-12-07
+issue: "#1"
 deciders: fasluolassery
 requirements: []
 ---
@@ -9,9 +10,11 @@ requirements: []
 
 ## Context and problem
 
-ADR-0003, 0008 and 0009 need small conventions to work. These are proposals, batched into one record so they can be reviewed together. Change any line before accepting.
+ADR-0003, 0008 and 0009 need small conventions to work. They were proposed in one batch so they could be reviewed together.
 
-## Proposed decision
+## Decision
+
+Accepted by the owner as proposed, 7 Dec 2026.
 
 **IDs**
 - Requirements: `REQ-NNN` in `docs/requirements.md`. Never reused, never renumbered.
