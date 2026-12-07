@@ -1,0 +1,46 @@
+# ADR-0024: weekly dependency updates; the owner reviews and merges every PR.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    labels: ['type:chore']
+    commit-message:
+      prefix: 'chore(deps)'
+      prefix-development: 'chore(deps)'
+    ignore:
+      # Types stay on the Node line we run (ADR-0018).
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+    groups:
+      # Must always share one version, so every update type is grouped.
+      payload:
+        patterns: ['payload', '@payloadcms/*']
+      next:
+        patterns: ['next', 'eslint-config-next']
+      react:
+        patterns: ['react', 'react-dom', '@types/react', '@types/react-dom']
+      # Everything else: minor and patch in one PR; majors come one by one.
+      minor-and-patch:
+        patterns: ['*']
+        update-types: ['minor', 'patch']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    labels: ['type:chore', 'area:ci']
+    commit-message:
+      prefix: 'chore(deps)'
+
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    labels: ['type:chore']
+    commit-message:
+      prefix: 'chore(deps)'
