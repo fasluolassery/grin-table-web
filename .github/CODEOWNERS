@@ -1,0 +1,3 @@
+# ADR-0004, ADR-0012: the owner reviews everything for now.
+# Frontend paths (src/app/(frontend)/ etc.) go to the UI owner once their GitHub handle is known.
+* @fasluolassery
