@@ -1,0 +1,18 @@
+# Decision log
+
+One file per decision, in [MADR](https://adr.github.io/madr/) format. See ADR-0001 for the rules. Copy `0000-template.md` for a new one.
+
+| ADR | Decision | Status |
+|---|---|---|
+| [0001](0001-record-decisions-with-madr.md) | Record every decision as a MADR file | Accepted |
+| [0002](0002-local-workspace-only-app-on-github.md) | Everything local; only the CMS + frontend repo on GitHub | Accepted |
+| [0003](0003-github-issues-and-actions.md) | GitHub Issues + GitHub Actions | Accepted |
+| [0004](0004-payload-cms-single-nextjs-app.md) | Payload v3, one Next.js app at the repo root | Accepted |
+| [0005](0005-roles-admin-and-editor.md) | Two roles: admin and editor | Accepted |
+| [0006](0006-permissions-fixed-in-code.md) | Permissions fixed in code, in one file | Accepted |
+| [0007](0007-content-model-parked.md) | Content model (only Users + Media for now) | Parked |
+| [0008](0008-conventional-commits.md) | Conventional Commits, enforced by commitlint | Accepted |
+| [0009](0009-branch-pr-squash-merge.md) | Branch + PR + squash merge | Accepted |
+| [0010](0010-mongodb.md) | MongoDB | Accepted |
+| [0011](0011-hosting-and-media-storage-parked.md) | Hosting, DB hosting, media storage | Parked |
+| [0012](0012-repo-conventions.md) | Repo conventions: branches, labels, scopes, templates | **Proposed** |
