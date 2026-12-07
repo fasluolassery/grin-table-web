@@ -33,3 +33,4 @@ One file per decision, in [MADR](https://adr.github.io/madr/) format. See ADR-00
 | [0027](0027-no-handover-note.md) | No design-to-CMS handover note | Accepted |
 | [0028](0028-contributor-onboarding-parked.md) | Contributor onboarding for the UI person | Parked |
 | [0029](0029-mongodb-majors-held.md) | Hold MongoDB major versions until hosting is decided | Accepted |
+| [0030](0030-google-reviews-parked.md) | Showing the Google rating and reviews | Parked |
