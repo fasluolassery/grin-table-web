@@ -4,7 +4,7 @@
 2. **Require.** New needs get a `REQ-NNN` line in `requirements.md`.
 3. **Issue.** Open an issue with the Task, Bug or Decision form. Fill in the REQ and ADR ids.
 4. **Branch.** `type/issue-short-desc`, for example `feat/7-editor-role` (ADR-0012).
-5. **Commit.** Conventional Commits, footer `Refs #N` (ADR-0008). `git config commit.template .gitmessage` gives the template.
+5. **Commit.** Conventional Commits, footer `Refs #N` (ADR-0008). Run `git config commit.template .gitmessage` once to get the template.
 6. **PR.** The title is a Conventional Commit; the body uses the PR template and says `Closes #N`.
 7. **CI** must pass. The owner reviews and **squash-merges** (ADR-0009).
 8. **Trace.** Update `traceability.md`; mark the REQ `Done` when its test passes.

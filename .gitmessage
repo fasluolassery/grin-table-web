@@ -1,0 +1,7 @@
+# type(scope): subject   ← imperative, lower case, no full stop, ≤ 72 chars
+#   types:  feat fix docs chore refactor test ci build perf style revert
+#   scopes: cms web access db ci docs deps repo   (optional)
+
+# Body: why this change, not how (wrap at 72).
+
+# Refs #N   or   Closes #N

@@ -13,6 +13,6 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-003 | 0005 | – | – | – | Not started |
 | REQ-004 | 0006 | – | – | – | Not started |
 | REQ-005 | 0007 | – | – | – | Not started |
-| REQ-006 | – | – | – | – | Proposed |
+| REQ-006 | 0007 | – | – | – | Not started |
 
 Kept by hand for now. A CI script can generate this table from issues, PR bodies and test names later.

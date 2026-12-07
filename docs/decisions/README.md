@@ -15,4 +15,4 @@ One file per decision, in [MADR](https://adr.github.io/madr/) format. See ADR-00
 | [0009](0009-branch-pr-squash-merge.md) | Branch + PR + squash merge | Accepted |
 | [0010](0010-mongodb.md) | MongoDB | Accepted |
 | [0011](0011-hosting-and-media-storage-parked.md) | Hosting, DB hosting, media storage | Parked |
-| [0012](0012-repo-conventions.md) | Repo conventions: branches, labels, scopes, templates | **Proposed** |
+| [0012](0012-repo-conventions.md) | Repo conventions: branches, labels, scopes, templates | Accepted |

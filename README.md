@@ -14,7 +14,7 @@ The Grin Table website: **Payload CMS v3** inside a **Next.js** app, with **Mong
 | Area | State |
 |---|---|
 | Planning base (ADRs, requirements) | In place |
-| Repo governance (templates, labels, CI) | In progress |
+| Repo governance (templates, labels, CI) | In place (#1) |
 | Payload app | Not started |
 | Content model | Parked (ADR-0007) |
 | Hosting | Parked (ADR-0011) |
