@@ -1,6 +1,6 @@
 # Study: showing the Google rating and reviews on the website
 
-**Status:** information only, not a requirement. Asked for by the owner's head, 7 Dec 2026.
+**Status:** information only. Asked for by the owner's head, 7 Dec 2026. **Parked** (ADR-0030) until the open questions at the end are answered.
 **Sources:** Google's developer docs, read 7 Dec 2026: Place Details (New), Places data fields, Maps Platform pricing, Places policies, Business Profile API review data. Prices and rules change; check again before building.
 
 ## What's on Google today
