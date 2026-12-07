@@ -23,3 +23,4 @@ One file per decision, in [MADR](https://adr.github.io/madr/) format. See ADR-00
 | [0017](0017-vitest.md) | Vitest for tests, browser tests later | Accepted |
 | [0018](0018-node-22.md) | Node 22 LTS | Accepted |
 | [0019](0019-roles-and-access-rules.md) | How roles and access rules work | Accepted |
+| [0020](0020-traceability-table-by-hand.md) | Traceability table kept by hand; automation parked | Parked |
