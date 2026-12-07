@@ -4,7 +4,7 @@ The Grin Table website: **Payload CMS v3** inside a **Next.js** app, with **Mong
 
 ## Run it locally
 
-Needs Node 22 (`.nvmrc`; fnm/nvm pick it up), pnpm (`corepack enable`) and Docker.
+Needs Node 26 (`.nvmrc`; fnm/nvm pick it up), pnpm (`corepack enable`) and Docker.
 
 ```sh
 cp .env.example .env          # then set PAYLOAD_SECRET (openssl rand -hex 32)
