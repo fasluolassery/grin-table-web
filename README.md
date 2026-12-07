@@ -26,6 +26,7 @@ pnpm dev                      # admin at http://localhost:3000/admin (next free 
 - [Requirements](docs/requirements.md): what the CMS must do (`REQ-*`)
 - [Traceability](docs/traceability.md): requirement → decision → issue → PR → test
 - [How work flows](docs/process.md): issues, branches, commits, PRs
+- [Inputs](docs/inputs/README.md): material received (information, not requirements), and research notes
 
 ## Status
 
