@@ -21,10 +21,11 @@ One file per decision, in [MADR](https://adr.github.io/madr/) format. See ADR-00
 | [0015](0015-mongodb-docker-for-dev.md) | MongoDB in Docker for local development | Accepted |
 | [0016](0016-lint-format-typescript-hooks.md) | ESLint, Prettier, strict TypeScript, Husky | Accepted |
 | [0017](0017-vitest.md) | Vitest for tests, browser tests later | Accepted |
-| [0018](0018-node-22.md) | Node 22 LTS | Accepted |
+| [0018](0018-node-22.md) | Node 22 LTS | Superseded by 0025 |
 | [0019](0019-roles-and-access-rules.md) | How roles and access rules work | Accepted |
 | [0020](0020-traceability-table-by-hand.md) | Traceability table kept by hand; automation parked | Parked |
 | [0021](0021-email-and-password-reset-parked.md) | Email and password reset | Parked |
 | [0022](0022-admin-branding-parked.md) | Admin branding | Parked |
 | [0023](0023-hosting-last-no-staging.md) | Hosting is the last step, with no staging environment | Accepted |
 | [0024](0024-dependabot.md) | Automatic dependency updates with Dependabot | Accepted |
+| [0025](0025-node-26.md) | Node 26 LTS | Accepted |
