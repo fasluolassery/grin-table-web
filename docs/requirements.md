@@ -18,5 +18,8 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-011 | The last remaining admin cannot be deleted or demoted. | ADR-0019 Q24 | Done |
 | REQ-012 | Signed-in users (admins and editors) can upload, edit and delete media. | ADR-0019 Q25 | Done |
 | REQ-013 | Anyone, including the public, can view media. | ADR-0019 Q26 | Done |
+| REQ-014 | The public (not signed in) can only read **published** content; drafts are visible only to signed-in users. | ADR-0032 Q32 | Accepted |
+| REQ-015 | Editors and admins can save drafts, publish, and see and restore earlier versions of content. | ADR-0032 Q32 | Accepted |
+| REQ-016 | In collections where order matters, editors can drag items into order, and that order is what the site uses. | ADR-0032 Q34 | Accepted |
 
-Content requirements (locations, hours, pages, menu, events, reviews) are **parked** with ADR-0007.
+Content: partly unparked by ADR-0031 (Team, Careers, Catering, Banquet packages, Enquiries, Gallery). Dishes, reviews (ADR-0030) and the home layout stay parked.
