@@ -21,5 +21,8 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-011 | 0019 | #5 | #6 | `access.int.spec.ts` › REQ-011 | Done |
 | REQ-012 | 0019 | #5 | #6 | `access.int.spec.ts` › REQ-012 | Done |
 | REQ-013 | 0019 | #5 | #6 | `access.int.spec.ts` › REQ-013 | Done |
+| REQ-014 | 0032 | #26 | – | – | Not started (built with Team members) |
+| REQ-015 | 0032 | #26 | – | – | Not started (built with Team members) |
+| REQ-016 | 0032 | #26 | – | – | Not started (built with Team members) |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.

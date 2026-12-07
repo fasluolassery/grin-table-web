@@ -25,3 +25,7 @@ The new UI direction is known, or the client confirms what data they will manage
 ## Note (7 Dec 2026)
 
 The site is unconventional, so the content model can't be predicted ahead of the design. When unparked, it will be done one design section at a time. The owner decides each section's fields when building it; there is no separate handover note (ADR-0027).
+
+## Note (7 Dec 2026, later)
+
+Partly unparked by ADR-0031: Team, Careers, Catering, Banquet packages, Enquiries and Gallery. Dishes and the home layout stay parked here.
