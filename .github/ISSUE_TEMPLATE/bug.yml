@@ -1,6 +1,6 @@
 name: Bug
 description: Something that worked, or should work, is broken.
-labels: ["type:bug"]
+labels: ['type:bug']
 body:
   - type: textarea
     id: what
