@@ -36,3 +36,4 @@ One file per decision, in [MADR](https://adr.github.io/madr/) format. See ADR-00
 | [0030](0030-google-reviews-parked.md) | Showing the Google rating and reviews | Parked |
 | [0031](0031-content-model-partly-unparked.md) | Content model partly unparked, from the proposal | Accepted |
 | [0032](0032-content-collection-conventions.md) | Conventions for every content collection | Accepted |
+| [0033](0033-team-members.md) | Team members collection | Accepted |

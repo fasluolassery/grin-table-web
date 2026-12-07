@@ -5,6 +5,7 @@
 import config from '@/payload.config'
 import * as access from '@/access'
 import { Media, mediaAccess, mediaFields } from '@/collections/Media'
+import { TeamMembers, teamMemberFields, teamMembersAccess } from '@/collections/TeamMembers'
 import { Users, userFields, usersAccess } from '@/collections/Users'
 import type { User } from '@/payload-types'
 import sharp from 'sharp'
@@ -300,6 +301,7 @@ describe('REQ-004: all access rules come from src/access', () => {
     for (const [collection, rules, fields] of [
       [Users, usersAccess, userFields],
       [Media, mediaAccess, mediaFields],
+      [TeamMembers, teamMembersAccess, teamMemberFields],
     ] as const) {
       for (const [op, fn] of Object.entries(rules)) {
         expect(allowed.has(fn), `${collection.slug}.access.${op}`).toBe(true)
