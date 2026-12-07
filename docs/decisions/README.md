@@ -29,3 +29,4 @@ One file per decision, in [MADR](https://adr.github.io/madr/) format. See ADR-00
 | [0023](0023-hosting-last-no-staging.md) | Hosting is the last step, with no staging environment | Accepted |
 | [0024](0024-dependabot.md) | Automatic dependency updates with Dependabot | Accepted |
 | [0025](0025-node-26.md) | Node 26 LTS | Accepted |
+| [0026](0026-security-overrides.md) | Fix security alerts, using pnpm overrides for nested packages | Accepted |

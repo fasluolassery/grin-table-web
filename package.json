@@ -30,7 +30,7 @@
     "payload": "3.94.2",
     "react": "19.2.9",
     "react-dom": "19.2.9",
-    "sharp": "0.35.4"
+    "sharp": "0.35.6"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
@@ -48,7 +48,7 @@
     "tsx": "4.23.15",
     "typescript": "5.7.3",
     "vite-tsconfig-paths": "6.0.5",
-    "vitest": "4.0.18"
+    "vitest": "4.1.12"
   },
   "engines": {
     "node": "^26.13.1"
@@ -58,7 +58,12 @@
       "sharp",
       "esbuild",
       "unrs-resolver"
-    ]
+    ],
+    "overrides": {
+      "mongoose": "^8.24.12",
+      "dompurify": "^3.5.1",
+      "happy-dom": "^21.0.4"
+    }
   },
   "private": true,
   "packageManager": "pnpm@10.34.9"
