@@ -22,3 +22,4 @@ One file per decision, in [MADR](https://adr.github.io/madr/) format. See ADR-00
 | [0016](0016-lint-format-typescript-hooks.md) | ESLint, Prettier, strict TypeScript, Husky | Accepted |
 | [0017](0017-vitest.md) | Vitest for tests, browser tests later | Accepted |
 | [0018](0018-node-22.md) | Node 22 LTS | Accepted |
+| [0019](0019-roles-and-access-rules.md) | How roles and access rules work | Accepted |
