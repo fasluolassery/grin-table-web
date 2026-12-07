@@ -16,3 +16,9 @@ One file per decision, in [MADR](https://adr.github.io/madr/) format. See ADR-00
 | [0010](0010-mongodb.md) | MongoDB | Accepted |
 | [0011](0011-hosting-and-media-storage-parked.md) | Hosting, DB hosting, media storage | Parked |
 | [0012](0012-repo-conventions.md) | Repo conventions: branches, labels, scopes, templates | Accepted |
+| [0013](0013-pnpm.md) | pnpm | Accepted |
+| [0014](0014-payload-blank-template.md) | Start from Payload's blank template | Accepted |
+| [0015](0015-mongodb-docker-for-dev.md) | MongoDB in Docker for local development | Accepted |
+| [0016](0016-lint-format-typescript-hooks.md) | ESLint, Prettier, strict TypeScript, Husky | Accepted |
+| [0017](0017-vitest.md) | Vitest for tests, browser tests later | Accepted |
+| [0018](0018-node-22.md) | Node 22 LTS | Accepted |
