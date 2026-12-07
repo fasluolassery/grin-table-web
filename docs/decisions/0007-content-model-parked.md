@@ -21,3 +21,7 @@ The new UI may be completely different from the mockup, so the mockup's pages ca
 ## Revisit when
 
 The new UI direction is known, or the client confirms what data they will manage, whichever comes first.
+
+## Note (7 Dec 2026)
+
+The site is unconventional, so the content model can't be predicted ahead of the design. When unparked, it will be done one design section at a time. A "design to CMS" handover process with the UI owner is proposed and waits for approval from the owner's lead.
