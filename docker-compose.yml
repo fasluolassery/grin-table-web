@@ -1,0 +1,13 @@
+# ADR-0015: local MongoDB for development only. Start with: docker compose up -d
+services:
+  mongo:
+    image: mongo:8
+    ports:
+      - '127.0.0.1:27018:27017' # 27018: 27017 is often taken by other local projects
+    command:
+      - --storageEngine=wiredTiger
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:

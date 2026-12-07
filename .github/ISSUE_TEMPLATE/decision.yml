@@ -1,6 +1,6 @@
 name: Decision
 description: A choice the owner needs to make. Becomes an ADR in docs/decisions/.
-labels: ["type:decision", "status:needs-decision"]
+labels: ['type:decision', 'status:needs-decision']
 body:
   - type: textarea
     id: context
