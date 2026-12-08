@@ -16,6 +16,13 @@ export const teamMembersAccess = {
 
 export const TEAMS = ['kitchen', 'service', 'management'] as const
 
+/** Shared with job openings (ADR-0035 Q42). */
+export const TEAM_OPTIONS = [
+  { label: 'Kitchen', value: 'kitchen' },
+  { label: 'Service', value: 'service' },
+  { label: 'Management', value: 'management' },
+] as const satisfies { label: string; value: (typeof TEAMS)[number] }[]
+
 /** REQ-017. Exported for the REQ-004 test. */
 export const teamMemberFields: Field[] = [
   { name: 'name', type: 'text', required: true },
@@ -37,11 +44,7 @@ export const teamMemberFields: Field[] = [
     name: 'team',
     type: 'select',
     required: true,
-    options: [
-      { label: 'Kitchen', value: 'kitchen' },
-      { label: 'Service', value: 'service' },
-      { label: 'Management', value: 'management' },
-    ],
+    options: [...TEAM_OPTIONS],
   },
   {
     name: 'featured',
