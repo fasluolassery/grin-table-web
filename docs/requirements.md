@@ -7,7 +7,7 @@ The **Source** column says where it came from, so every requirement traces back 
 |---|---|---|---|
 | REQ-001 | Our team and the client's staff can sign in to a web admin to manage site content. | Owner, 7 Dec 2026; ADR-0004 | Done |
 | REQ-002 | An **admin** role (our team) can do everything, including managing users and settings. | ADR-0005 | Done |
-| REQ-003 | An **editor** role (client staff) can create, edit and publish content, but cannot manage users or settings. | ADR-0005 | Done |
+| REQ-003 | An **editor** role (client staff) can create, edit and publish content, but cannot manage users or the app's own settings. Restaurant details (locations, site details) are content, not settings (ADR-0040 Q62). | ADR-0005, ADR-0040 | Done |
 | REQ-004 | All access rules are defined in code in one module, so every permission change goes through a reviewed PR. | ADR-0006 | Done |
 | REQ-005 | A media library stores photos and video for the site. | ADR-0007 | Done |
 | REQ-006 | Media items carry alt text, so the site can meet accessibility needs. | Proposed by assistant, accepted by owner 7 Dec 2026 | Done |
@@ -32,7 +32,12 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-025 | Admins and editors can manage banquet spaces: a name, a type (Banquet hall, Private dining room or Board room), a capacity (maximum guests) and at least one photo (images only), all required, plus an optional description and an optional list of features. | ADR-0038 Q53 | Done |
 | REQ-026 | Admins and editors can manage banquet packages: a name, a short description and at least one highlight (all required), plus optional spaces it's available in and an optional minimum number of guests. Packages have no price. | ADR-0038 Q52, Q54 | Done |
 | REQ-027 | Deleting a banquet space removes it from every package's "available in" list. | ADR-0038 Q52 | Done |
-| REQ-028 | Admins and editors can manage catering services: a name and a short description (up to 300 characters), both required, plus an optional icon and an optional photo (images only). Services have drafts and can be dragged into order. | ADR-0039 Q57, Q59, Q60 | Accepted |
-| REQ-029 | A catering service's icon must be an SVG or PNG image. | ADR-0039 Q58 | Accepted |
+| REQ-028 | Admins and editors can manage catering services: a name and a short description (up to 300 characters), both required, plus an optional icon and an optional photo (images only). Services have drafts and can be dragged into order. | ADR-0039 Q57, Q59, Q60 | Done |
+| REQ-029 | A catering service's icon must be an SVG or PNG image. | ADR-0039 Q58 | Done |
+| REQ-030 | Admins and editors can manage locations. Each has a name and a status (Open or Coming soon). An **Open** location also needs an address, a Google Maps link, latitude and longitude, and at least one phone number; email, WhatsApp, opening hours, an hours note and branch links (Zomato, Swiggy, Google) are optional. A **Coming soon** location needs only its name. Locations can be dragged into order; the first is the main branch. | ADR-0040 Q63, Q67, Q67.1, Q67.2, Q67.3 | Accepted |
+| REQ-031 | Opening hours are structured: each row has one or more days, an opening time and a closing time (24-hour HH:MM). | ADR-0040 Q64 | Accepted |
+| REQ-032 | Locations and site details have no drafts: saving makes a change live. Every change is kept in a version history that admins and editors can see and restore; the public can read the details but not the history. | ADR-0040 Q62, Q65 | Accepted |
+| REQ-033 | A Site details settings page holds the brand-wide social links (Instagram, Facebook, YouTube), editable by admins and editors. | ADR-0040 Q67.2 | Accepted |
+| REQ-034 | A one-off command fills in Perinthalmanna (Open, with its confirmed details and no hours) and the Instagram link, only where the data is still empty. | ADR-0040 Q66, Q67.5 | Accepted |
 
 Content: partly unparked by ADR-0031 (Team, Careers, Catering, Banquet packages, Enquiries, Gallery) and ADR-0034 (Site details, Blog / News). Dishes, reviews (ADR-0030) and the home layout stay parked.

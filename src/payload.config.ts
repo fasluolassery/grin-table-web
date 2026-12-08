@@ -14,6 +14,8 @@ import { GalleryCategories } from './collections/GalleryCategories'
 import { BanquetSpaces } from './collections/BanquetSpaces'
 import { BanquetPackages } from './collections/BanquetPackages'
 import { CateringServices } from './collections/CateringServices'
+import { Locations } from './collections/Locations'
+import { SiteDetails } from './globals/SiteDetails'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -35,7 +37,9 @@ export default buildConfig({
     BanquetSpaces,
     BanquetPackages,
     CateringServices,
+    Locations,
   ],
+  globals: [SiteDetails],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

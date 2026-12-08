@@ -35,7 +35,12 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-025 | 0038 | #40 | #41 | `banquet.int.spec.ts` › REQ-025 | Done |
 | REQ-026 | 0038 | #40 | #41 | `banquet.int.spec.ts` › REQ-026 | Done |
 | REQ-027 | 0038 | #40 | #41 | `banquet.int.spec.ts` › REQ-027 | Done |
-| REQ-028 | 0039 | #42 | #43 | `catering.int.spec.ts` › REQ-028 | Done when merged |
-| REQ-029 | 0039 | #42 | #43 | `catering.int.spec.ts` › REQ-029 | Done when merged |
+| REQ-028 | 0039 | #42 | #43 | `catering.int.spec.ts` › REQ-028 | Done |
+| REQ-029 | 0039 | #42 | #43 | `catering.int.spec.ts` › REQ-029 | Done |
+| REQ-030 | 0040 | #44 | #45 | `locations.int.spec.ts` › REQ-030 | Done when merged |
+| REQ-031 | 0040 | #44 | #45 | `locations.int.spec.ts` › REQ-031 | Done when merged |
+| REQ-032 | 0040 | #44 | #45 | `locations.int.spec.ts` › REQ-032 | Done when merged |
+| REQ-033 | 0040 | #44 | #45 | `locations.int.spec.ts` › REQ-033 | Done when merged |
+| REQ-034 | 0040 | #44 | #45 | `locations.int.spec.ts` › REQ-034 | Done when merged |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.

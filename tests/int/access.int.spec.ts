@@ -22,7 +22,9 @@ import {
 } from '@/collections/GalleryCategories'
 import { GalleryPhotos, galleryPhotoFields, galleryPhotosAccess } from '@/collections/GalleryPhotos'
 import { JobOpenings, jobOpeningFields, jobOpeningsAccess } from '@/collections/JobOpenings'
+import { Locations, locationFields, locationsAccess } from '@/collections/Locations'
 import { Media, mediaAccess, mediaFields } from '@/collections/Media'
+import { SiteDetails, siteDetailsAccess, siteDetailsFields } from '@/globals/SiteDetails'
 import { TeamMembers, teamMemberFields, teamMembersAccess } from '@/collections/TeamMembers'
 import { Users, userFields, usersAccess } from '@/collections/Users'
 import type { User } from '@/payload-types'
@@ -326,6 +328,8 @@ describe('REQ-004: all access rules come from src/access', () => {
       [BanquetSpaces, banquetSpacesAccess, banquetSpaceFields],
       [BanquetPackages, banquetPackagesAccess, banquetPackageFields],
       [CateringServices, cateringServicesAccess, cateringServiceFields],
+      [Locations, locationsAccess, locationFields],
+      [SiteDetails, siteDetailsAccess, siteDetailsFields],
     ] as const) {
       for (const [op, fn] of Object.entries(rules)) {
         expect(allowed.has(fn), `${collection.slug}.access.${op}`).toBe(true)
