@@ -1,4 +1,5 @@
 import { mongooseAdapter } from '@payloadcms/db-mongodb'
+import { seoPlugin } from '@payloadcms/plugin-seo'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
 import { buildConfig } from 'payload'
@@ -15,6 +16,9 @@ import { BanquetSpaces } from './collections/BanquetSpaces'
 import { BanquetPackages } from './collections/BanquetPackages'
 import { CateringServices } from './collections/CateringServices'
 import { Locations } from './collections/Locations'
+import { Posts } from './collections/Posts'
+import { BlogCategories } from './collections/BlogCategories'
+import { generateDescription, generateImage, generateTitle } from './seo'
 import { SiteDetails } from './globals/SiteDetails'
 
 const filename = fileURLToPath(import.meta.url)
@@ -38,6 +42,8 @@ export default buildConfig({
     BanquetPackages,
     CateringServices,
     Locations,
+    Posts,
+    BlogCategories,
   ],
   globals: [SiteDetails],
   editor: lexicalEditor(),
@@ -49,5 +55,15 @@ export default buildConfig({
     url: process.env.DATABASE_URL || '',
   }),
   sharp,
-  plugins: [],
+  plugins: [
+    // ADR-0041 Q71, REQ-039
+    seoPlugin({
+      collections: ['posts'],
+      uploadsCollection: 'media',
+      tabbedUI: true,
+      generateTitle,
+      generateDescription,
+      generateImage,
+    }),
+  ],
 })
