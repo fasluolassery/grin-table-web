@@ -1,9 +1,4 @@
-import {
-  APIError,
-  type CollectionBeforeDeleteHook,
-  type CollectionConfig,
-  type Field,
-} from 'payload'
+import type { CollectionConfig, Field } from 'payload'
 
 import { anyone, signedIn } from '@/access'
 import { blockDeleteWhenUsed } from '@/hooks/blockDeleteWhenUsed'
