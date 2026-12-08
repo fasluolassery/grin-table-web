@@ -22,7 +22,13 @@ import {
 } from '@/collections/GalleryCategories'
 import { GalleryPhotos, galleryPhotoFields, galleryPhotosAccess } from '@/collections/GalleryPhotos'
 import { JobOpenings, jobOpeningFields, jobOpeningsAccess } from '@/collections/JobOpenings'
+import {
+  BlogCategories,
+  blogCategoriesAccess,
+  blogCategoryFields,
+} from '@/collections/BlogCategories'
 import { Locations, locationFields, locationsAccess } from '@/collections/Locations'
+import { Posts, postFields, postsAccess } from '@/collections/Posts'
 import { Media, mediaAccess, mediaFields } from '@/collections/Media'
 import { SiteDetails, siteDetailsAccess, siteDetailsFields } from '@/globals/SiteDetails'
 import { TeamMembers, teamMemberFields, teamMembersAccess } from '@/collections/TeamMembers'
@@ -329,6 +335,8 @@ describe('REQ-004: all access rules come from src/access', () => {
       [BanquetPackages, banquetPackagesAccess, banquetPackageFields],
       [CateringServices, cateringServicesAccess, cateringServiceFields],
       [Locations, locationsAccess, locationFields],
+      [Posts, postsAccess, postFields],
+      [BlogCategories, blogCategoriesAccess, blogCategoryFields],
       [SiteDetails, siteDetailsAccess, siteDetailsFields],
     ] as const) {
       for (const [op, fn] of Object.entries(rules)) {

@@ -6,6 +6,7 @@ import {
 } from 'payload'
 
 import { anyone, signedIn } from '@/access'
+import { blockDeleteWhenUsed } from '@/hooks/blockDeleteWhenUsed'
 
 /**
  * ADR-0036 Q48.1. Admins and editors manage categories; the public reads them
@@ -31,23 +32,12 @@ export const galleryCategoryFields: Field[] = [
 ]
 
 /** REQ-024: a category that photos still use can't be deleted. */
-export const blockDeleteWhenInUse: CollectionBeforeDeleteHook = async ({ id, req }) => {
-  const { totalDocs } = await req.payload.count({
-    collection: 'gallery-photos',
-    where: { category: { equals: id } },
-    overrideAccess: true,
-    req,
-  })
-  if (totalDocs > 0) {
-    const photos = totalDocs === 1 ? '1 photo uses' : `${totalDocs} photos use`
-    throw new APIError(
-      `${photos} this category. Move them to another category first.`,
-      409,
-      null,
-      true,
-    )
-  }
-}
+export const blockDeleteWhenInUse = blockDeleteWhenUsed({
+  by: 'gallery-photos',
+  field: 'category',
+  one: 'photo',
+  many: 'photos',
+})
 
 /** ADR-0036: no drafts (Q48.5), drag-to-reorder (Q48.4), no web address. */
 export const GalleryCategories: CollectionConfig = {
