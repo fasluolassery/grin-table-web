@@ -2,7 +2,7 @@
  * Every access rule in the app lives here (ADR-0006, ADR-0019).
  * Collections and fields import these; none define rules inline.
  */
-import type { Access, FieldAccess, PayloadRequest } from 'payload'
+import type { Access, FieldAccess, PayloadRequest, Where } from 'payload'
 
 export const ROLES = ['admin', 'editor'] as const
 export type Role = (typeof ROLES)[number]
@@ -53,7 +53,7 @@ export const startOfTodayInIndia = (now: Date = new Date()): Date => {
  */
 export const openJobOrSignedIn: Access = ({ req: { user } }) => {
   if (user) return true
-  return {
+  const openAndPublished: Where = {
     and: [
       { _status: { equals: 'published' } },
       {
@@ -65,6 +65,7 @@ export const openJobOrSignedIn: Access = ({ req: { user } }) => {
       },
     ],
   }
+  return openAndPublished
 }
 
 /** Field-level: only admins may set or change it. REQ-009. */
