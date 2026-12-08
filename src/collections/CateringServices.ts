@@ -1,6 +1,7 @@
 import type { CollectionConfig, Field } from 'payload'
 
 import { publishedOrSignedIn, signedIn } from '@/access'
+import { ICON_MIME_TYPES } from '@/fields/icon'
 
 /**
  * ADR-0039. Admins and editors manage catering services; the public sees only published ones.
@@ -13,9 +14,6 @@ export const cateringServicesAccess = {
   delete: signedIn, // REQ-028
   readVersions: signedIn, // REQ-015
 } satisfies CollectionConfig['access']
-
-/** REQ-029: the icon types allowed. */
-export const ICON_MIME_TYPES = ['image/svg+xml', 'image/png'] as const
 
 /** REQ-028, REQ-029. Exported for the REQ-004 test. */
 export const cateringServiceFields: Field[] = [

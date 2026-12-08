@@ -1,8 +1,7 @@
 import type { CollectionConfig, Field } from 'payload'
 
 import { openJobOrSignedIn, signedIn } from '@/access'
-
-import { TEAM_OPTIONS } from './TeamMembers'
+import { existsIn } from '@/fields/validators'
 
 /**
  * ADR-0035. Admins and editors manage job openings; the public sees only published
@@ -25,16 +24,20 @@ export const jobOpeningFields: Field[] = [
     required: true,
     admin: { description: 'For example: Commis Chef' },
   },
-  { name: 'team', type: 'select', required: true, options: [...TEAM_OPTIONS] },
+  {
+    name: 'team',
+    type: 'relationship',
+    relationTo: 'teams', // ADR-0042
+    required: true,
+    validate: existsIn('teams', 'Teams'),
+  },
   {
     name: 'jobType',
     label: 'Job type',
-    type: 'select',
+    type: 'relationship',
+    relationTo: 'job-types', // ADR-0042
     required: true,
-    options: [
-      { label: 'Full-time', value: 'full-time' },
-      { label: 'Part-time', value: 'part-time' },
-    ],
+    validate: existsIn('job-types', 'Job types'),
   },
   {
     name: 'description',

@@ -8,6 +8,8 @@ issue: "#34"
 
 # ADR-0035: Job openings collection (Careers)
 
+> **Partly changed by [ADR-0042](0042-editable-dropdown-lists.md):** dropdown options are editable lists, not fixed in code.
+
 ## Context and problem
 
 The proposal has a Careers page ("job listings with descriptions and online application form") and a home page Careers section ("current open positions with job titles and a 'Join Our Team' link"). See `docs/inputs/2026-12-07-proposal-home-page.md`. ADR-0031 and ADR-0034 made Careers buildable now.

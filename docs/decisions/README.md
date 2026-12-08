@@ -45,3 +45,4 @@ One file per decision, in [MADR](https://adr.github.io/madr/) format. See ADR-00
 | [0039](0039-catering.md) | Catering services | Accepted |
 | [0040](0040-locations-and-site-details.md) | Locations and site details (Contact & Location) | Accepted |
 | [0041](0041-blog.md) | Blog / News: posts and editable categories | Accepted |
+| [0042](0042-editable-dropdown-lists.md) | No hardcoded data in dropdowns | Accepted |

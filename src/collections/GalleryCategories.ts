@@ -28,10 +28,8 @@ export const galleryCategoryFields: Field[] = [
 
 /** REQ-024: a category that photos still use can't be deleted. */
 export const blockDeleteWhenInUse = blockDeleteWhenUsed({
-  by: 'gallery-photos',
-  field: 'category',
-  one: 'photo',
-  many: 'photos',
+  thing: 'category',
+  usedBy: [{ collection: 'gallery-photos', field: 'category', one: 'photo', many: 'photos' }],
 })
 
 /** ADR-0036: no drafts (Q48.5), drag-to-reorder (Q48.4), no web address. */

@@ -79,6 +79,11 @@ export interface Config {
     locations: Location;
     posts: Post;
     'blog-categories': BlogCategory;
+    teams: Team;
+    'job-types': JobType;
+    'space-types': SpaceType;
+    'branch-link-platforms': BranchLinkPlatform;
+    'social-platforms': SocialPlatform;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -98,6 +103,11 @@ export interface Config {
     locations: LocationsSelect<false> | LocationsSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     'blog-categories': BlogCategoriesSelect<false> | BlogCategoriesSelect<true>;
+    teams: TeamsSelect<false> | TeamsSelect<true>;
+    'job-types': JobTypesSelect<false> | JobTypesSelect<true>;
+    'space-types': SpaceTypesSelect<false> | SpaceTypesSelect<true>;
+    'branch-link-platforms': BranchLinkPlatformsSelect<false> | BranchLinkPlatformsSelect<true>;
+    'social-platforms': SocialPlatformsSelect<false> | SocialPlatformsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -208,7 +218,7 @@ export interface TeamMember {
    * A few sentences. Optional.
    */
   bio?: string | null;
-  team: 'kitchen' | 'service' | 'management';
+  team: string | Team;
   /**
    * Show in the home page "Behind the Team" spotlight.
    */
@@ -216,6 +226,19 @@ export interface TeamMember {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * Used by team members and job openings.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "teams".
+ */
+export interface Team {
+  id: string;
+  _order?: string | null;
+  name: string;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -227,8 +250,8 @@ export interface JobOpening {
    * For example: Commis Chef
    */
   title: string;
-  team: 'kitchen' | 'service' | 'management';
-  jobType: 'full-time' | 'part-time';
+  team: string | Team;
+  jobType: string | JobType;
   /**
    * Duties and requirements.
    */
@@ -258,6 +281,19 @@ export interface JobOpening {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * Used by job openings.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "job-types".
+ */
+export interface JobType {
+  id: string;
+  _order?: string | null;
+  name: string;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -305,7 +341,7 @@ export interface BanquetSpace {
    * For example: Board Room
    */
   name: string;
-  type: 'banquet-hall' | 'private-dining' | 'board-room';
+  type: string | SpaceType;
   /**
    * The most guests it holds, for example 24.
    */
@@ -319,6 +355,19 @@ export interface BanquetSpace {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * Used by banquet spaces.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "space-types".
+ */
+export interface SpaceType {
+  id: string;
+  _order?: string | null;
+  name: string;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -422,11 +471,28 @@ export interface Location {
    */
   links?:
     | {
-        platform: 'zomato' | 'swiggy' | 'google';
+        platform: string | BranchLinkPlatform;
         url: string;
         id?: string | null;
       }[]
     | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * For each location’s own pages, for example Zomato.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "branch-link-platforms".
+ */
+export interface BranchLinkPlatform {
+  id: string;
+  _order?: string | null;
+  name: string;
+  /**
+   * Optional. An SVG or PNG icon.
+   */
+  icon?: (string | null) | Media;
   updatedAt: string;
   createdAt: string;
 }
@@ -494,6 +560,23 @@ export interface BlogCategory {
    * For example: Chef specials
    */
   name: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * For the brand-wide links on Site details, for example Instagram.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "social-platforms".
+ */
+export interface SocialPlatform {
+  id: string;
+  _order?: string | null;
+  name: string;
+  /**
+   * Optional. An SVG or PNG icon.
+   */
+  icon?: (string | null) | Media;
   updatedAt: string;
   createdAt: string;
 }
@@ -568,6 +651,26 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'blog-categories';
         value: string | BlogCategory;
+      } | null)
+    | ({
+        relationTo: 'teams';
+        value: string | Team;
+      } | null)
+    | ({
+        relationTo: 'job-types';
+        value: string | JobType;
+      } | null)
+    | ({
+        relationTo: 'space-types';
+        value: string | SpaceType;
+      } | null)
+    | ({
+        relationTo: 'branch-link-platforms';
+        value: string | BranchLinkPlatform;
+      } | null)
+    | ({
+        relationTo: 'social-platforms';
+        value: string | SocialPlatform;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -825,6 +928,58 @@ export interface BlogCategoriesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "teams_select".
+ */
+export interface TeamsSelect<T extends boolean = true> {
+  _order?: T;
+  name?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "job-types_select".
+ */
+export interface JobTypesSelect<T extends boolean = true> {
+  _order?: T;
+  name?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "space-types_select".
+ */
+export interface SpaceTypesSelect<T extends boolean = true> {
+  _order?: T;
+  name?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "branch-link-platforms_select".
+ */
+export interface BranchLinkPlatformsSelect<T extends boolean = true> {
+  _order?: T;
+  name?: T;
+  icon?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "social-platforms_select".
+ */
+export interface SocialPlatformsSelect<T extends boolean = true> {
+  _order?: T;
+  name?: T;
+  icon?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -874,7 +1029,7 @@ export interface SiteDetail {
    */
   socialLinks?:
     | {
-        platform: 'instagram' | 'facebook' | 'youtube';
+        platform: string | SocialPlatform;
         url: string;
         id?: string | null;
       }[]

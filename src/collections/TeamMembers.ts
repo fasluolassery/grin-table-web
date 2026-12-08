@@ -1,6 +1,7 @@
 import type { CollectionConfig, Field } from 'payload'
 
 import { publishedOrSignedIn, signedIn } from '@/access'
+import { existsIn } from '@/fields/validators'
 
 /**
  * ADR-0033. Admins and editors manage team members; the public sees only published ones.
@@ -13,15 +14,6 @@ export const teamMembersAccess = {
   delete: signedIn, // REQ-017
   readVersions: signedIn, // REQ-015
 } satisfies CollectionConfig['access']
-
-export const TEAMS = ['kitchen', 'service', 'management'] as const
-
-/** Shared with job openings (ADR-0035 Q42). */
-export const TEAM_OPTIONS = [
-  { label: 'Kitchen', value: 'kitchen' },
-  { label: 'Service', value: 'service' },
-  { label: 'Management', value: 'management' },
-] as const satisfies { label: string; value: (typeof TEAMS)[number] }[]
 
 /** REQ-017. Exported for the REQ-004 test. */
 export const teamMemberFields: Field[] = [
@@ -42,9 +34,10 @@ export const teamMemberFields: Field[] = [
   },
   {
     name: 'team',
-    type: 'select',
+    type: 'relationship',
+    relationTo: 'teams', // ADR-0042
     required: true,
-    options: [...TEAM_OPTIONS],
+    validate: existsIn('teams', 'Teams'),
   },
   {
     name: 'featured',

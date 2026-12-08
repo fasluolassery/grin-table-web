@@ -14,11 +14,14 @@ import {
 } from 'payload'
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
+import { type ListIds, resetLists } from './lists.helper'
+
 let payload: Payload
 let n = 0
 let admin: User
 let editor: User
 let image: Media
+let lists: ListIds
 
 const password = 'test-password-123'
 
@@ -41,7 +44,10 @@ const upload = (data: Buffer, mimetype: string, name: string) =>
     overrideAccess: true,
   })
 
-type SpaceInput = Partial<Omit<BanquetSpace, 'photos'>> & { photos?: (number | string)[] }
+type SpaceInput = Partial<Omit<BanquetSpace, 'photos' | 'type'>> & {
+  photos?: (number | string)[]
+  type?: number | string
+}
 type PackageInput = Partial<Omit<BanquetPackage, 'availableIn'>> & {
   availableIn?: (number | string)[]
 }
@@ -49,7 +55,7 @@ type PackageInput = Partial<Omit<BanquetPackage, 'availableIn'>> & {
 const spaceData = (data: SpaceInput = {}) =>
   ({
     name: `Room ${++n}`,
-    type: 'private-dining',
+    type: lists['space-types']['Private dining room'],
     capacity: 12,
     photos: [image.id],
     ...data,
@@ -139,6 +145,7 @@ beforeEach(async () => {
   for (const collection of ['banquet-packages', 'banquet-spaces', 'media', 'users'] as const) {
     await payload.db.deleteMany({ collection, where: {} })
   }
+  lists = await resetLists(payload)
   await payload.db.deleteVersions({ collection: 'banquet-spaces', where: {} })
   await payload.db.deleteVersions({ collection: 'banquet-packages', where: {} })
   admin = await newUser({ role: 'admin' })
@@ -160,15 +167,15 @@ describe('REQ-025: banquet spaces', () => {
     )
     const s = await createSpace(editor, {
       name: 'Board Room',
-      type: 'board-room',
+      type: lists['space-types']['Board room'],
       capacity: 24,
       photos: [image.id, second.id],
       description: 'For corporate meetings.',
       features: ['Projector', 'Private entrance'],
     })
+    expect((s.type as { name: string }).name).toBe('Board room')
     expect(s).toMatchObject({
       name: 'Board Room',
-      type: 'board-room',
       capacity: 24,
       description: 'For corporate meetings.',
       features: ['Projector', 'Private entrance'],
@@ -187,10 +194,10 @@ describe('REQ-025: banquet spaces', () => {
     })
   })
 
-  it('REQ-025: type must be one of the three; capacity is a whole number of at least 1', async () => {
+  it('REQ-025: type must be from the Space types list; capacity is a whole number of at least 1', async () => {
     const base = spaceData() as Record<string, unknown>
     await expectRefused('banquet-spaces', {
-      'unknown type': { ...base, type: 'rooftop' },
+      'type not in the list': { ...base, type: '000000000000000000000000' },
       'capacity 0': { ...base, capacity: 0 },
       'capacity 12.5': { ...base, capacity: 12.5 },
     })

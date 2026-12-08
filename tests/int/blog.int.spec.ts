@@ -11,6 +11,8 @@ import sharp from 'sharp'
 import { getPayload, type Payload, type RequiredDataFromCollectionSlug } from 'payload'
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
+import { resetLists } from './lists.helper'
+
 let payload: Payload
 let n = 0
 let admin: User
@@ -373,7 +375,12 @@ describe('REQ-041: optional author from Team members', () => {
   it('REQ-041: a post can name a team member, or none', async () => {
     const chef = (await payload.create({
       collection: 'team-members',
-      data: { name: 'Head Chef', role: 'Head Chef', photo: image.id, team: 'kitchen' },
+      data: {
+        name: 'Head Chef',
+        role: 'Head Chef',
+        photo: image.id,
+        team: (await resetLists(payload)).teams.Kitchen,
+      },
     })) as TeamMember
     const withAuthor = await create(editor, { author: chef.id })
     expect((withAuthor.author as TeamMember).name).toBe('Head Chef')

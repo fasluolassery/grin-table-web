@@ -9,10 +9,13 @@ import type { JobOpening, User } from '@/payload-types'
 import { getPayload, type Payload, type RequiredDataFromCollectionSlug } from 'payload'
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
+import { type ListIds, resetLists } from './lists.helper'
+
 let payload: Payload
 let n = 0
 let admin: User
 let editor: User
+let lists: ListIds
 
 const password = 'test-password-123'
 const DAY = 24 * 60 * 60 * 1000
@@ -53,13 +56,16 @@ const text = (s: string) =>
     },
   }) as JobOpening['description']
 
-type JobInput = Partial<JobOpening>
+type JobInput = Partial<Omit<JobOpening, 'team' | 'jobType'>> & {
+  team?: number | string
+  jobType?: number | string
+}
 
 const job = (data: JobInput = {}) =>
   ({
     title: `Job ${++n}`,
-    team: 'kitchen',
-    jobType: 'full-time',
+    team: lists.teams.Kitchen,
+    jobType: lists['job-types']['Full-time'],
     description: text('Prep and line cooking.'),
     ...data,
   }) as RequiredDataFromCollectionSlug<'job-openings'>
@@ -87,6 +93,7 @@ beforeEach(async () => {
   for (const collection of ['job-openings', 'users'] as const) {
     await payload.db.deleteMany({ collection, where: {} })
   }
+  lists = await resetLists(payload)
   await payload.db.deleteVersions({ collection: 'job-openings', where: {} })
   admin = await newUser({ role: 'admin' })
   editor = await newUser({ role: 'editor' })
@@ -97,15 +104,15 @@ describe('REQ-018: job opening fields and who manages them', () => {
     const closingDate = dayInIndia(10).toISOString()
     const j = await create(editor, {
       title: 'Commis Chef',
-      team: 'kitchen',
-      jobType: 'part-time',
+      team: lists.teams.Kitchen,
+      jobType: lists['job-types']['Part-time'],
       howToApply: 'Send your CV to the restaurant.',
       closingDate,
     })
+    expect((j.team as { name: string }).name).toBe('Kitchen')
+    expect((j.jobType as { name: string }).name).toBe('Part-time')
     expect(j).toMatchObject({
       title: 'Commis Chef',
-      team: 'kitchen',
-      jobType: 'part-time',
       howToApply: 'Send your CV to the restaurant.',
       closingDate,
     })
@@ -134,9 +141,9 @@ describe('REQ-018: job opening fields and who manages them', () => {
     expect(j.closingDate ?? null).toBeNull()
   })
 
-  it('REQ-018: team and job type only accept their listed values', async () => {
-    await expect(create(editor, { team: 'bar' as never })).rejects.toThrow()
-    await expect(create(editor, { jobType: 'contract' as never })).rejects.toThrow()
+  it('REQ-018: team and job type must be items from their lists', async () => {
+    await expect(create(editor, { team: '000000000000000000000000' as never })).rejects.toThrow()
+    await expect(create(editor, { jobType: '000000000000000000000000' as never })).rejects.toThrow()
   })
 
   it('REQ-018: how to apply is at most 500 characters', async () => {

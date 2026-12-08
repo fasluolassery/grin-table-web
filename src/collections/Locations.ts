@@ -2,6 +2,7 @@ import type { CollectionConfig, Field } from 'payload'
 
 import { anyone, signedIn } from '@/access'
 import {
+  existsIn,
   numberWhenOpen,
   phone,
   phonesWhenOpen,
@@ -31,13 +32,6 @@ export const DAYS = [
   { label: 'Friday', value: 'fri' },
   { label: 'Saturday', value: 'sat' },
   { label: 'Sunday', value: 'sun' },
-] as const
-
-/** ADR-0040 Q67.2: links that belong to one branch. */
-export const BRANCH_LINK_PLATFORMS = [
-  { label: 'Zomato', value: 'zomato' },
-  { label: 'Swiggy', value: 'swiggy' },
-  { label: 'Google', value: 'google' },
 ] as const
 
 const showWhenOpen = { condition: (data: { status?: string }) => data?.status === 'open' }
@@ -160,7 +154,13 @@ export const locationFields: Field[] = [
       {
         type: 'row',
         fields: [
-          { name: 'platform', type: 'select', required: true, options: [...BRANCH_LINK_PLATFORMS] },
+          {
+            name: 'platform',
+            type: 'relationship',
+            relationTo: 'branch-link-platforms', // ADR-0042
+            required: true,
+            validate: existsIn('branch-link-platforms', 'Branch link platforms'),
+          },
           { name: 'url', label: 'Web address', type: 'text', required: true, validate: webAddress },
         ],
       },

@@ -18,6 +18,7 @@ import { CateringServices } from './collections/CateringServices'
 import { Locations } from './collections/Locations'
 import { Posts } from './collections/Posts'
 import { BlogCategories } from './collections/BlogCategories'
+import { LISTS } from './collections/Lists'
 import { generateDescription, generateImage, generateTitle } from './seo'
 import { SiteDetails } from './globals/SiteDetails'
 
@@ -44,6 +45,7 @@ export default buildConfig({
     Locations,
     Posts,
     BlogCategories,
+    ...LISTS,
   ],
   globals: [SiteDetails],
   editor: lexicalEditor(),

@@ -14,11 +14,14 @@ import {
 } from 'payload'
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
+import { type ListIds, resetLists } from './lists.helper'
+
 let payload: Payload
 let n = 0
 let admin: User
 let editor: User
 let photo: Media
+let lists: ListIds
 
 const password = 'test-password-123'
 
@@ -33,14 +36,17 @@ const newUser = (data: { role?: User['role'] }) =>
     overrideAccess: true,
   })
 
-type MemberInput = Partial<Omit<TeamMember, 'photo'>> & { photo?: number | string }
+type MemberInput = Partial<Omit<TeamMember, 'photo' | 'team'>> & {
+  photo?: number | string
+  team?: number | string
+}
 
 const member = (data: MemberInput = {}) =>
   ({
     name: `Member ${++n}`,
     role: 'Cook',
     photo: photo.id,
-    team: 'kitchen',
+    team: lists.teams.Kitchen,
     ...data,
   }) as RequiredDataFromCollectionSlug<'team-members'>
 
@@ -79,6 +85,7 @@ beforeEach(async () => {
   for (const collection of ['team-members', 'media', 'users'] as const) {
     await payload.db.deleteMany({ collection, where: {} })
   }
+  lists = await resetLists(payload)
   await payload.db.deleteVersions({ collection: 'team-members', where: {} })
   admin = await newUser({ role: 'admin' })
   editor = await newUser({ role: 'editor' })
@@ -97,12 +104,12 @@ describe('REQ-017: team member fields and who manages them', () => {
   it('REQ-017: an editor can add a member with every field', async () => {
     const m = await create(editor, {
       bio: 'Twenty years at the tandoor.',
-      team: 'kitchen',
+      team: lists.teams.Kitchen,
       featured: true,
     })
+    expect((m.team as { name: string }).name).toBe('Kitchen')
     expect(m).toMatchObject({
       role: 'Cook',
-      team: 'kitchen',
       featured: true,
       bio: 'Twenty years at the tandoor.',
     })
@@ -135,8 +142,10 @@ describe('REQ-017: team member fields and who manages them', () => {
     }
   })
 
-  it('REQ-017: team must be Kitchen, Service or Management', async () => {
-    await expect(create(editor, { team: 'bar' as never })).rejects.toThrow()
+  it('REQ-017: team must be an item from the Teams list', async () => {
+    await expect(create(editor, { team: '000000000000000000000000' as never })).rejects.toThrow()
+    const m = await create(editor, { team: lists.teams.Service })
+    expect((m.team as { name: string }).name).toBe('Service')
   })
 
   it('REQ-017: the short bio is at most 500 characters', async () => {

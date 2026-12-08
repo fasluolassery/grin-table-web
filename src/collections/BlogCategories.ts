@@ -32,7 +32,10 @@ export const BlogCategories: CollectionConfig = {
   orderable: true, // REQ-038
   hooks: {
     beforeDelete: [
-      blockDeleteWhenUsed({ by: 'posts', field: 'category', one: 'post', many: 'posts' }),
+      blockDeleteWhenUsed({
+        thing: 'category',
+        usedBy: [{ collection: 'posts', field: 'category', one: 'post', many: 'posts' }],
+      }),
     ], // REQ-038
   },
   fields: [...blogCategoryFields],

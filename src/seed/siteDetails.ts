@@ -1,5 +1,7 @@
 import type { Payload } from 'payload'
 
+import { findListItem, seedLists } from './lists'
+
 /**
  * ADR-0040 Q66, Q67.5: Perinthalmanna's confirmed details, from client/grin-table-data.md
  * (checked 23 Nov 2026). Opening hours are left out until the client confirms them.
@@ -15,40 +17,53 @@ export const PERINTHALMANNA = {
   phones: ['+91 95264 48899', '+91 95624 48877'],
   links: [
     {
-      platform: 'zomato',
+      platform: 'Zomato', // a name in the Branch link platforms list (ADR-0042)
       url: 'https://www.zomato.com/perinthalmanna/grin-table-perintalmanna-locality-perintalmanna/order',
     },
   ],
 } as const
 
 export const INSTAGRAM = {
-  platform: 'instagram',
+  platform: 'Instagram', // a name in the Social platforms list (ADR-0042)
   url: 'https://www.instagram.com/grintable_restaurant/',
 } as const
 
 type Result = { location: 'added' | 'skipped'; socialLinks: 'added' | 'skipped' }
 
-/** REQ-034: fills in only what is still empty, so it never overwrites an editor's changes. */
+/**
+ * REQ-034: fills in only what is still empty, so it never overwrites an editor's changes.
+ * Fills the dropdown lists first if they are empty (REQ-045).
+ */
 export const seedSiteDetails = async (payload: Payload): Promise<Result> => {
   const result: Result = { location: 'skipped', socialLinks: 'skipped' }
 
+  // The links point at list items, so the lists must exist first (ADR-0042).
+  await seedLists(payload)
+
   const { totalDocs } = await payload.count({ collection: 'locations' })
   if (totalDocs === 0) {
+    const links = []
+    for (const link of PERINTHALMANNA.links) {
+      const platform = await findListItem(payload, 'branch-link-platforms', link.platform)
+      if (platform) links.push({ platform, url: link.url })
+    }
     await payload.create({
       collection: 'locations',
-      data: {
-        ...PERINTHALMANNA,
-        phones: [...PERINTHALMANNA.phones],
-        links: [...PERINTHALMANNA.links],
-      },
+      data: { ...PERINTHALMANNA, phones: [...PERINTHALMANNA.phones], links },
     })
     result.location = 'added'
   }
 
   const details = await payload.findGlobal({ slug: 'site-details' })
   if (!details.socialLinks?.length) {
-    await payload.updateGlobal({ slug: 'site-details', data: { socialLinks: [{ ...INSTAGRAM }] } })
-    result.socialLinks = 'added'
+    const platform = await findListItem(payload, 'social-platforms', INSTAGRAM.platform)
+    if (platform) {
+      await payload.updateGlobal({
+        slug: 'site-details',
+        data: { socialLinks: [{ platform, url: INSTAGRAM.url }] },
+      })
+      result.socialLinks = 'added'
+    }
   }
 
   return result
