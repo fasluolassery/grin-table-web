@@ -39,3 +39,4 @@ One file per decision, in [MADR](https://adr.github.io/madr/) format. See ADR-00
 | [0033](0033-team-members.md) | Team members collection | Accepted |
 | [0034](0034-contact-blog-and-no-pause.md) | Add Contact & Location and Blog / News; no pause for the UI | Accepted |
 | [0035](0035-job-openings.md) | Job openings collection (Careers) | Accepted |
+| [0036](0036-gallery.md) | Gallery: photos and editable categories | Accepted |

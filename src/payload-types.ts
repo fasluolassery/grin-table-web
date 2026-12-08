@@ -71,6 +71,8 @@ export interface Config {
     media: Media;
     'team-members': TeamMember;
     'job-openings': JobOpening;
+    'gallery-photos': GalleryPhoto;
+    'gallery-categories': GalleryCategory;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -82,6 +84,8 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     'team-members': TeamMembersSelect<false> | TeamMembersSelect<true>;
     'job-openings': JobOpeningsSelect<false> | JobOpeningsSelect<true>;
+    'gallery-photos': GalleryPhotosSelect<false> | GalleryPhotosSelect<true>;
+    'gallery-categories': GalleryCategoriesSelect<false> | GalleryCategoriesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -241,6 +245,41 @@ export interface JobOpening {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "gallery-photos".
+ */
+export interface GalleryPhoto {
+  id: string;
+  _order?: string | null;
+  photo: string | Media;
+  category: string | GalleryCategory;
+  /**
+   * Optional. For example: Pack-up celebration for Chadangu
+   */
+  caption?: string | null;
+  /**
+   * Include in the home page gallery section.
+   */
+  showOnHome?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "gallery-categories".
+ */
+export interface GalleryCategory {
+  id: string;
+  _order?: string | null;
+  /**
+   * For example: Interior
+   */
+  name: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -278,6 +317,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'job-openings';
         value: string | JobOpening;
+      } | null)
+    | ({
+        relationTo: 'gallery-photos';
+        value: string | GalleryPhoto;
+      } | null)
+    | ({
+        relationTo: 'gallery-categories';
+        value: string | GalleryCategory;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -394,6 +441,30 @@ export interface JobOpeningsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "gallery-photos_select".
+ */
+export interface GalleryPhotosSelect<T extends boolean = true> {
+  _order?: T;
+  photo?: T;
+  category?: T;
+  caption?: T;
+  showOnHome?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "gallery-categories_select".
+ */
+export interface GalleryCategoriesSelect<T extends boolean = true> {
+  _order?: T;
+  name?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
