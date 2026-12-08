@@ -27,5 +27,14 @@ export const adminOrSelf: Access = ({ req: { user } }) => {
   return { id: { equals: user.id } }
 }
 
+/**
+ * Content with drafts (ADR-0032): signed-in users read everything, drafts included;
+ * the public reads only published documents. REQ-014.
+ */
+export const publishedOrSignedIn: Access = ({ req: { user } }) => {
+  if (user) return true
+  return { _status: { equals: 'published' } }
+}
+
 /** Field-level: only admins may set or change it. REQ-009. */
 export const adminOnlyField: FieldAccess = ({ req: { user } }) => isAdmin(user)

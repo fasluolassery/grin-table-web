@@ -21,5 +21,6 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-014 | The public (not signed in) can only read **published** content; drafts are visible only to signed-in users. | ADR-0032 Q32 | Accepted |
 | REQ-015 | Editors and admins can save drafts, publish, and see and restore earlier versions of content. | ADR-0032 Q32 | Accepted |
 | REQ-016 | In collections where order matters, editors can drag items into order, and that order is what the site uses. | ADR-0032 Q34 | Accepted |
+| REQ-017 | Admins and editors can manage team members: name and role (required), a photo (required), an optional short bio, a team (Kitchen, Service or Management), and a featured flag (any number may be featured). | ADR-0033 | Accepted |
 
 Content: partly unparked by ADR-0031 (Team, Careers, Catering, Banquet packages, Enquiries, Gallery). Dishes, reviews (ADR-0030) and the home layout stay parked.

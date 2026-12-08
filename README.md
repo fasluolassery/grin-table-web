@@ -30,10 +30,14 @@ pnpm dev                      # admin at http://localhost:3000/admin (next free 
 
 ## Status
 
-| Area                                    | State             |
-| --------------------------------------- | ----------------- |
-| Planning base (ADRs, requirements)      | In place          |
-| Repo governance (templates, labels, CI) | In place (#1)     |
-| Payload app                             | Not started       |
-| Content model                           | Parked (ADR-0007) |
-| Hosting                                 | Parked (ADR-0011) |
+| Area                                                           | State                          |
+| -------------------------------------------------------------- | ------------------------------ |
+| Planning base (ADRs, requirements)                             | In place                       |
+| Repo governance (templates, labels, CI, Dependabot)            | In place (#1, #9)              |
+| Payload app (Node 26, MongoDB 8)                               | Built (#3, #13)                |
+| Roles and access (admin, editor)                               | Built (#5)                     |
+| Team members                                                   | Built (#28)                    |
+| Other content (Careers, Catering, Banquet, Enquiries, Gallery) | Unparked, next (ADR-0031)      |
+| Dishes, reviews, home layout                                   | Parked (ADR-0031, ADR-0030)    |
+| Email, admin branding                                          | Parked (ADR-0021, ADR-0022)    |
+| Hosting                                                        | Last step (ADR-0011, ADR-0023) |
