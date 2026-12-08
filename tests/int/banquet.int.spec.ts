@@ -318,6 +318,88 @@ describe('REQ-027: deleting a space removes it from packages', () => {
   })
 })
 
+describe('REQ-027: unpublished edits too', () => {
+  it('REQ-027: an unpublished edit that added the space loses it; the live version is untouched', async () => {
+    const a = await createSpace(editor, { name: 'A' })
+    const b = await createSpace(editor, { name: 'B' })
+    const pkg = await createPackage(editor, { availableIn: [b.id] })
+    // An editor starts an unpublished edit that adds space A.
+    await payload.update({
+      collection: 'banquet-packages',
+      id: pkg.id,
+      data: { availableIn: [a.id, b.id] },
+      draft: true,
+      overrideAccess: false,
+      user: editor,
+    })
+    await payload.delete({
+      collection: 'banquet-spaces',
+      id: a.id,
+      overrideAccess: false,
+      user: editor,
+    })
+    const draft = await payload.findByID({
+      collection: 'banquet-packages',
+      id: pkg.id,
+      draft: true,
+      depth: 0,
+    })
+    expect(ids(draft.availableIn)).toEqual([b.id])
+    const live = await publicFind('banquet-packages')
+    expect(ids((live.docs[0] as BanquetPackage).availableIn)).toEqual([b.id])
+  })
+})
+
+describe('REQ-027: live version and unpublished edit together', () => {
+  it('REQ-027: both lose the space; the edit stays unpublished and nothing is republished', async () => {
+    const a = await createSpace(editor, { name: 'A' })
+    const b = await createSpace(editor, { name: 'B' })
+    const pkg = await createPackage(editor, { name: 'Live name', availableIn: [a.id, b.id] })
+    await payload.update({
+      collection: 'banquet-packages',
+      id: pkg.id,
+      data: { name: 'Draft name', availableIn: [a.id] },
+      draft: true,
+      overrideAccess: false,
+      user: editor,
+    })
+    const versionsBefore = (
+      await payload.findVersions({
+        collection: 'banquet-packages',
+        where: { parent: { equals: pkg.id } },
+      })
+    ).totalDocs
+    await payload.delete({
+      collection: 'banquet-spaces',
+      id: a.id,
+      overrideAccess: false,
+      user: editor,
+    })
+
+    const live = (await publicFind('banquet-packages')).docs[0] as BanquetPackage
+    expect(live.name).toBe('Live name')
+    expect(ids(live.availableIn)).toEqual([b.id])
+
+    const draft = await payload.findByID({
+      collection: 'banquet-packages',
+      id: pkg.id,
+      draft: true,
+      depth: 0,
+    })
+    expect(draft.name).toBe('Draft name')
+    expect(draft._status).toBe('draft')
+    expect(ids(draft.availableIn)).toEqual([])
+
+    const versionsAfter = (
+      await payload.findVersions({
+        collection: 'banquet-packages',
+        where: { parent: { equals: pkg.id } },
+      })
+    ).totalDocs
+    expect(versionsAfter).toBe(versionsBefore)
+  })
+})
+
 describe('REQ-014 to REQ-016 for banquet spaces and packages', () => {
   it('REQ-014: draft spaces and packages are hidden from the public', async () => {
     await createSpace(editor, {}, true)

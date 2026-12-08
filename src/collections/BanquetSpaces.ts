@@ -60,28 +60,51 @@ export const banquetSpaceFields: Field[] = [
   },
 ]
 
-/** REQ-027: remove a deleted space from every package's "available in" list. */
+type Ref = number | string | { id: number | string }
+
+/**
+ * REQ-027: remove a deleted space from every package's "available in" list.
+ *
+ * Edits the stored copies in place: the live document and the latest version (an
+ * unpublished edit, if there is one). Going through payload.update instead would
+ * create new versions and could publish over an editor's unpublished edit.
+ * Older versions in the history keep the old list.
+ */
 export const removeFromPackages: CollectionAfterDeleteHook = async ({ id, req }) => {
-  const { docs } = await req.payload.find({
-    collection: 'banquet-packages',
+  const collection = 'banquet-packages'
+  const without = (list: null | Ref[] | undefined) =>
+    (list ?? [])
+      .map((ref) => (typeof ref === 'object' && ref !== null ? ref.id : ref))
+      .filter((ref) => String(ref) !== String(id))
+
+  const live = await req.payload.db.find<{ id: number | string; availableIn?: Ref[] | null }>({
+    collection,
     where: { availableIn: { in: [id] } },
-    depth: 0,
-    draft: true,
     limit: 0,
-    overrideAccess: true,
     pagination: false,
     req,
   })
-  for (const pkg of docs) {
-    const remaining = (pkg.availableIn ?? [])
-      .map((s) => (typeof s === 'object' && s !== null ? s.id : s))
-      .filter((s) => String(s) !== String(id))
-    await req.payload.update({
-      collection: 'banquet-packages',
-      id: pkg.id,
-      data: { availableIn: remaining },
-      draft: pkg._status === 'draft',
-      overrideAccess: true,
+  for (const doc of live.docs) {
+    await req.payload.db.updateOne({
+      collection,
+      id: doc.id,
+      data: { availableIn: without(doc.availableIn) },
+      req,
+    })
+  }
+
+  const latest = await req.payload.db.findVersions<{ availableIn?: Ref[] | null }>({
+    collection,
+    where: { and: [{ latest: { equals: true } }, { 'version.availableIn': { in: [id] } }] },
+    limit: 0,
+    pagination: false,
+    req,
+  })
+  for (const v of latest.docs) {
+    await req.payload.db.updateVersion({
+      collection,
+      id: v.id,
+      versionData: { ...v, version: { ...v.version, availableIn: without(v.version.availableIn) } },
       req,
     })
   }

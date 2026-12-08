@@ -32,4 +32,4 @@ From ADR-0032: drafts with version history for both. Admins and editors manage t
 
 - Good: a package shared by several rooms is written once.
 - Good: no prices on the site to go out of date.
-- Note: deleting a space removes it from every package's "available in" list, so no package points at a space that no longer exists.
+- Note: deleting a space removes it from every package's "available in" list, so no package points at a space that no longer exists. Both the live package and any unpublished edit are cleaned, without publishing anything or adding versions. Older versions in the history keep the old list.
