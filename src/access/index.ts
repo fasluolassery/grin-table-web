@@ -36,5 +36,36 @@ export const publishedOrSignedIn: Access = ({ req: { user } }) => {
   return { _status: { equals: 'published' } }
 }
 
+/**
+ * The start of today in India time (Asia/Kolkata, UTC+5:30, no daylight saving).
+ * A closing date counts as open through the whole of that day. REQ-019.
+ */
+export const startOfTodayInIndia = (now: Date = new Date()): Date => {
+  const offsetMs = (5 * 60 + 30) * 60 * 1000
+  const local = new Date(now.getTime() + offsetMs)
+  local.setUTCHours(0, 0, 0, 0)
+  return new Date(local.getTime() - offsetMs)
+}
+
+/**
+ * Job openings (ADR-0035): signed-in users read everything; the public reads only
+ * published openings with no closing date, or one that hasn't passed. REQ-014, REQ-019.
+ */
+export const openJobOrSignedIn: Access = ({ req: { user } }) => {
+  if (user) return true
+  return {
+    and: [
+      { _status: { equals: 'published' } },
+      {
+        or: [
+          { closingDate: { exists: false } },
+          { closingDate: { equals: null } },
+          { closingDate: { greater_than_equal: startOfTodayInIndia().toISOString() } },
+        ],
+      },
+    ],
+  }
+}
+
 /** Field-level: only admins may set or change it. REQ-009. */
 export const adminOnlyField: FieldAccess = ({ req: { user } }) => isAdmin(user)

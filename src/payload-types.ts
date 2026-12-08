@@ -70,6 +70,7 @@ export interface Config {
     users: User;
     media: Media;
     'team-members': TeamMember;
+    'job-openings': JobOpening;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -80,6 +81,7 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     'team-members': TeamMembersSelect<false> | TeamMembersSelect<true>;
+    'job-openings': JobOpeningsSelect<false> | JobOpeningsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -197,6 +199,48 @@ export interface TeamMember {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "job-openings".
+ */
+export interface JobOpening {
+  id: string;
+  /**
+   * For example: Commis Chef
+   */
+  title: string;
+  team: 'kitchen' | 'service' | 'management';
+  jobType: 'full-time' | 'part-time';
+  /**
+   * Duties and requirements.
+   */
+  description: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  /**
+   * For example: Send your CV to … or call …  Optional.
+   */
+  howToApply?: string | null;
+  /**
+   * Optional. The opening disappears from the site after this day (India time). Leave empty to keep it up until you unpublish it.
+   */
+  closingDate?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -230,6 +274,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'team-members';
         value: string | TeamMember;
+      } | null)
+    | ({
+        relationTo: 'job-openings';
+        value: string | JobOpening;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -328,6 +376,21 @@ export interface TeamMembersSelect<T extends boolean = true> {
   bio?: T;
   team?: T;
   featured?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "job-openings_select".
+ */
+export interface JobOpeningsSelect<T extends boolean = true> {
+  title?: T;
+  team?: T;
+  jobType?: T;
+  description?: T;
+  howToApply?: T;
+  closingDate?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

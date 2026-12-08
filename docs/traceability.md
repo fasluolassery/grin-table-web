@@ -21,9 +21,12 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-011 | 0019 | #5 | #6 | `access.int.spec.ts` › REQ-011 | Done |
 | REQ-012 | 0019 | #5 | #6 | `access.int.spec.ts` › REQ-012 | Done |
 | REQ-013 | 0019 | #5 | #6 | `access.int.spec.ts` › REQ-013 | Done |
-| REQ-014 | 0032, 0033 | #26, #28 | #29 | `team-members.int.spec.ts` › REQ-014 | Done when merged |
-| REQ-015 | 0032, 0033 | #26, #28 | #29 | `team-members.int.spec.ts` › REQ-015 | Done when merged |
-| REQ-016 | 0032, 0033 | #26, #28 | #29 | `team-members.int.spec.ts` › REQ-016 | Done when merged |
-| REQ-017 | 0033 | #28 | #29 | `team-members.int.spec.ts` › REQ-017 | Done when merged |
+| REQ-014 | 0032, 0033 | #26, #28 | #29 | `team-members.int.spec.ts` › REQ-014 | Done |
+| REQ-015 | 0032, 0033 | #26, #28 | #29 | `team-members.int.spec.ts` › REQ-015 | Done |
+| REQ-016 | 0032, 0033 | #26, #28 | #29 | `team-members.int.spec.ts` › REQ-016 | Done |
+| REQ-017 | 0033 | #28 | #29 | `team-members.int.spec.ts` › REQ-017 | Done |
+| REQ-018 | 0035 | #34 | #35 | `job-openings.int.spec.ts` › REQ-018 | Done when merged |
+| REQ-019 | 0035 | #34 | #35 | `job-openings.int.spec.ts` › REQ-019 | Done when merged |
+| REQ-020 | 0035 | #34 | #35 | `job-openings.int.spec.ts` › REQ-020 | Done when merged |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.
