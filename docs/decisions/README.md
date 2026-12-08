@@ -46,3 +46,4 @@ One file per decision, in [MADR](https://adr.github.io/madr/) format. See ADR-00
 | [0040](0040-locations-and-site-details.md) | Locations and site details (Contact & Location) | Accepted |
 | [0041](0041-blog.md) | Blog / News: posts and editable categories | Accepted |
 | [0042](0042-editable-dropdown-lists.md) | No hardcoded data in dropdowns | Accepted |
+| [0043](0043-women-of-grin-table-and-reserve.md) | Women of Grin Table (team member tick); Reserve a table parked | Accepted / Parked |
