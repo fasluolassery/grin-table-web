@@ -8,6 +8,8 @@ issue: "#40"
 
 # ADR-0038: Banquet (spaces and packages)
 
+> **Partly changed by [ADR-0042](0042-editable-dropdown-lists.md):** dropdown options are editable lists, not fixed in code.
+
 ## Context and problem
 
 The proposal's home page has "Banquet Booking: Quick booking widget for banquet halls and private dining rooms, with capacity information, package highlights, and an 'Enquire for Availability' call-to-action button" (`docs/inputs/2026-12-07-proposal-home-page.md`). ADR-0034 settled that it's an enquiry, not live booking.

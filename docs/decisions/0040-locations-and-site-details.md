@@ -8,6 +8,8 @@ issue: "#44"
 
 # ADR-0040: Locations and site details (Contact & Location)
 
+> **Partly changed by [ADR-0042](0042-editable-dropdown-lists.md):** dropdown options are editable lists, not fixed in code.
+
 ## Context and problem
 
 The proposal's "Contact & Location" page has "Interactive map, opening hours, contact form, social media links" (ADR-0034). The owner's head says Grin Table **will open more branches**; their Instagram already shows "Coming soon: Kochi · Bangalore · Coimbatore".

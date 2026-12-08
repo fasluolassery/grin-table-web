@@ -3,12 +3,14 @@
  * because a custom validate replaces the default (required, min, maxLength…).
  */
 import type {
+  CollectionSlug,
   NumberFieldSingleValidation,
+  RelationshipFieldSingleValidation,
   TextareaFieldValidation,
   TextFieldManyValidation,
   TextFieldSingleValidation,
 } from 'payload'
-import { number, text, textarea } from 'payload/shared'
+import { number, relationship, text, textarea } from 'payload/shared'
 
 const isOpen = (data: unknown) => (data as { status?: string } | undefined)?.status === 'open'
 const REQUIRED_WHEN_OPEN = 'Required for an open location.'
@@ -64,3 +66,25 @@ export const phonesWhenOpen: TextFieldManyValidation = async (value, options) =>
   if (bad) return `"${bad}": use digits and spaces, for example +91 95264 48899.`
   return true
 }
+
+/**
+ * The picked item must exist in the list (REQ-042). Payload's own check only looks at
+ * the id's format, so an id that isn't in the list would otherwise be saved.
+ */
+export const existsIn =
+  (collection: CollectionSlug, label: string): RelationshipFieldSingleValidation =>
+  async (value, options) => {
+    const base = await relationship(value, options)
+    if (base !== true) return base
+    if (value === null || value === undefined || value === '') return true
+    const id = typeof value === 'object' && 'value' in value ? value.value : value
+    const ref =
+      typeof id === 'object' && id !== null && 'id' in id ? (id as { id: unknown }).id : id
+    const { totalDocs } = await options.req.payload.count({
+      collection,
+      where: { id: { equals: ref } },
+      overrideAccess: true,
+      req: options.req,
+    })
+    return totalDocs > 0 ? true : `Pick an item from the ${label} list.`
+  }

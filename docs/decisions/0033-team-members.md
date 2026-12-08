@@ -8,6 +8,8 @@ issue: "#28"
 
 # ADR-0033: Team members collection
 
+> **Partly changed by [ADR-0042](0042-editable-dropdown-lists.md):** dropdown options are editable lists, not fixed in code.
+
 ## Context and problem
 
 The proposal's "Behind the Team" section (a featured chef/team spotlight) and its "Meet Our Team" page (ADR-0031) need team members in the CMS.

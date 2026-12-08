@@ -2,6 +2,7 @@ import type { CollectionAfterDeleteHook, CollectionConfig, Field } from 'payload
 
 import { publishedOrSignedIn, signedIn } from '@/access'
 import { wholeNumber } from '@/fields/wholeNumber'
+import { existsIn } from '@/fields/validators'
 
 /**
  * ADR-0038. Admins and editors manage banquet spaces; the public sees only published ones.
@@ -15,13 +16,6 @@ export const banquetSpacesAccess = {
   readVersions: signedIn, // REQ-015
 } satisfies CollectionConfig['access']
 
-/** ADR-0038 Q53: fixed in code. */
-export const SPACE_TYPES = [
-  { label: 'Banquet hall', value: 'banquet-hall' },
-  { label: 'Private dining room', value: 'private-dining' },
-  { label: 'Board room', value: 'board-room' },
-] as const
-
 /** REQ-025. Exported for the REQ-004 test. */
 export const banquetSpaceFields: Field[] = [
   {
@@ -30,7 +24,13 @@ export const banquetSpaceFields: Field[] = [
     required: true,
     admin: { description: 'For example: Board Room' },
   },
-  { name: 'type', type: 'select', required: true, options: [...SPACE_TYPES] },
+  {
+    name: 'type',
+    type: 'relationship',
+    relationTo: 'space-types', // ADR-0042
+    required: true,
+    validate: existsIn('space-types', 'Space types'),
+  },
   {
     name: 'capacity',
     type: 'number',

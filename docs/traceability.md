@@ -24,30 +24,34 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-014 | 0032, 0033 | #26, #28 | #29 | `team-members.int.spec.ts` › REQ-014 | Done |
 | REQ-015 | 0032, 0033 | #26, #28 | #29 | `team-members.int.spec.ts` › REQ-015 | Done |
 | REQ-016 | 0032, 0033 | #26, #28 | #29 | `team-members.int.spec.ts` › REQ-016 | Done |
-| REQ-017 | 0033 | #28 | #29 | `team-members.int.spec.ts` › REQ-017 | Done |
-| REQ-018 | 0035 | #34 | #35 | `job-openings.int.spec.ts` › REQ-018 | Done |
+| REQ-017 | 0033, 0042 | #28 | #29 | `team-members.int.spec.ts` › REQ-017 | Done |
+| REQ-018 | 0035, 0042 | #34 | #35 | `job-openings.int.spec.ts` › REQ-018 | Done |
 | REQ-019 | 0035 | #34 | #35 | `job-openings.int.spec.ts` › REQ-019 | Done |
 | REQ-020 | 0035 | #34 | #35 | `job-openings.int.spec.ts` › REQ-020 | Done |
 | REQ-021 | 0036 | #36 | #37 | `gallery.int.spec.ts` › REQ-021 | Done |
 | REQ-022 | 0036 | #36 | #37 | `gallery.int.spec.ts` › REQ-022 | Done |
 | REQ-023 | 0036 | #36 | #37 | `gallery.int.spec.ts` › REQ-023 | Done |
 | REQ-024 | 0036 | #36 | #37 | `gallery.int.spec.ts` › REQ-024 | Done |
-| REQ-025 | 0038 | #40 | #41 | `banquet.int.spec.ts` › REQ-025 | Done |
+| REQ-025 | 0038, 0042 | #40 | #41 | `banquet.int.spec.ts` › REQ-025 | Done |
 | REQ-026 | 0038 | #40 | #41 | `banquet.int.spec.ts` › REQ-026 | Done |
 | REQ-027 | 0038 | #40 | #41 | `banquet.int.spec.ts` › REQ-027 | Done |
 | REQ-028 | 0039 | #42 | #43 | `catering.int.spec.ts` › REQ-028 | Done |
 | REQ-029 | 0039 | #42 | #43 | `catering.int.spec.ts` › REQ-029 | Done |
-| REQ-030 | 0040 | #44 | #45 | `locations.int.spec.ts` › REQ-030 | Done |
+| REQ-030 | 0040, 0042 | #44 | #45 | `locations.int.spec.ts` › REQ-030 | Done |
 | REQ-031 | 0040 | #44 | #45 | `locations.int.spec.ts` › REQ-031 | Done |
 | REQ-032 | 0040 | #44 | #45 | `locations.int.spec.ts` › REQ-032 | Done |
-| REQ-033 | 0040 | #44 | #45 | `locations.int.spec.ts` › REQ-033 | Done |
+| REQ-033 | 0040, 0042 | #44 | #45 | `locations.int.spec.ts` › REQ-033 | Done |
 | REQ-034 | 0040 | #44 | #45 | `locations.int.spec.ts` › REQ-034 | Done |
-| REQ-035 | 0041 | #46 | #47 | `blog.int.spec.ts` › REQ-035 | Done when merged |
-| REQ-036 | 0041 | #46 | #47 | `blog.int.spec.ts` › REQ-036 | Done when merged |
-| REQ-037 | 0041 | #46 | #47 | `blog.int.spec.ts` › REQ-037 | Done when merged |
-| REQ-038 | 0041 | #46 | #47 | `blog.int.spec.ts` › REQ-038 | Done when merged |
-| REQ-039 | 0041 | #46 | #47 | `blog.int.spec.ts` › REQ-039 | Done when merged |
-| REQ-040 | 0041 | #46 | #47 | `blog.int.spec.ts` › REQ-040 | Done when merged |
-| REQ-041 | 0041 | #46 | #47 | `blog.int.spec.ts` › REQ-041 | Done when merged |
+| REQ-035 | 0041 | #46 | #47 | `blog.int.spec.ts` › REQ-035 | Done |
+| REQ-036 | 0041 | #46 | #47 | `blog.int.spec.ts` › REQ-036 | Done |
+| REQ-037 | 0041 | #46 | #47 | `blog.int.spec.ts` › REQ-037 | Done |
+| REQ-038 | 0041 | #46 | #47 | `blog.int.spec.ts` › REQ-038 | Done |
+| REQ-039 | 0041 | #46 | #47 | `blog.int.spec.ts` › REQ-039 | Done |
+| REQ-040 | 0041 | #46 | #47 | `blog.int.spec.ts` › REQ-040 | Done |
+| REQ-041 | 0041 | #46 | #47 | `blog.int.spec.ts` › REQ-041 | Done |
+| REQ-042 | 0042 | #48 | #49 | `lists.int.spec.ts` › REQ-042 | Done when merged |
+| REQ-043 | 0042 | #48 | #49 | `lists.int.spec.ts` › REQ-043 | Done when merged |
+| REQ-044 | 0042 | #48 | #49 | `lists.int.spec.ts` › REQ-044 | Done when merged |
+| REQ-045 | 0042 | #48 | #49 | `lists.int.spec.ts` › REQ-045 | Done when merged |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.

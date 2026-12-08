@@ -1,0 +1,127 @@
+import type { CollectionConfig, Field } from 'payload'
+
+import { anyone, signedIn } from '@/access'
+import { ICON_MIME_TYPES } from '@/fields/icon'
+import { blockDeleteWhenUsed } from '@/hooks/blockDeleteWhenUsed'
+
+/**
+ * ADR-0042: the options of every data dropdown are editable lists, not code.
+ * Admins and editors manage them; the public reads them. Exported for the REQ-004 test.
+ */
+export const listAccess = {
+  read: anyone, // REQ-042
+  create: signedIn, // REQ-042
+  update: signedIn, // REQ-042 (also guards drag-to-reorder)
+  delete: signedIn, // REQ-042
+} satisfies CollectionConfig['access']
+
+/** REQ-042, REQ-044. Exported for the REQ-004 test. */
+export const listFields = (withIcon: boolean): Field[] => [
+  { name: 'name', type: 'text', required: true, unique: true, maxLength: 40 },
+  ...(withIcon
+    ? [
+        {
+          name: 'icon',
+          type: 'upload',
+          relationTo: 'media',
+          // REQ-044. Payload applies this in the picker and when saving.
+          filterOptions: { mimeType: { in: [...ICON_MIME_TYPES] } },
+          admin: { description: 'Optional. An SVG or PNG icon.' },
+        } satisfies Field,
+      ]
+    : []),
+]
+
+const list = ({
+  slug,
+  singular,
+  plural,
+  description,
+  withIcon = false,
+  guard,
+}: {
+  slug: string
+  singular: string
+  plural: string
+  description: string
+  withIcon?: boolean
+  guard: Parameters<typeof blockDeleteWhenUsed>[0]
+}): CollectionConfig => ({
+  slug,
+  labels: { singular, plural },
+  admin: { useAsTitle: 'name', group: 'Lists', description },
+  access: { ...listAccess },
+  orderable: true, // REQ-042
+  hooks: { beforeDelete: [blockDeleteWhenUsed(guard)] }, // REQ-043
+  fields: listFields(withIcon),
+})
+
+export const Teams = list({
+  slug: 'teams',
+  singular: 'Team',
+  plural: 'Teams',
+  description: 'Used by team members and job openings.',
+  guard: {
+    thing: 'team',
+    usedBy: [
+      { collection: 'team-members', field: 'team', one: 'team member', many: 'team members' },
+      { collection: 'job-openings', field: 'team', one: 'job opening', many: 'job openings' },
+    ],
+  },
+})
+
+export const JobTypes = list({
+  slug: 'job-types',
+  singular: 'Job type',
+  plural: 'Job types',
+  description: 'Used by job openings.',
+  guard: {
+    thing: 'job type',
+    usedBy: [
+      { collection: 'job-openings', field: 'jobType', one: 'job opening', many: 'job openings' },
+    ],
+  },
+})
+
+export const SpaceTypes = list({
+  slug: 'space-types',
+  singular: 'Space type',
+  plural: 'Space types',
+  description: 'Used by banquet spaces.',
+  guard: {
+    thing: 'space type',
+    usedBy: [
+      { collection: 'banquet-spaces', field: 'type', one: 'banquet space', many: 'banquet spaces' },
+    ],
+  },
+})
+
+export const BranchLinkPlatforms = list({
+  slug: 'branch-link-platforms',
+  singular: 'Branch link platform',
+  plural: 'Branch link platforms',
+  description: 'For each location’s own pages, for example Zomato.',
+  withIcon: true,
+  guard: {
+    thing: 'platform',
+    usedBy: [
+      { collection: 'locations', field: 'links.platform', one: 'location', many: 'locations' },
+    ],
+  },
+})
+
+export const SocialPlatforms = list({
+  slug: 'social-platforms',
+  singular: 'Social platform',
+  plural: 'Social platforms',
+  description: 'For the brand-wide links on Site details, for example Instagram.',
+  withIcon: true,
+  guard: {
+    thing: 'platform',
+    usedByGlobals: [
+      { global: 'site-details', array: 'socialLinks', field: 'platform', label: 'Site details' },
+    ],
+  },
+})
+
+export const LISTS = [Teams, JobTypes, SpaceTypes, BranchLinkPlatforms, SocialPlatforms]

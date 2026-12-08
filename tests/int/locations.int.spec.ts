@@ -14,10 +14,21 @@ import {
 } from 'payload'
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
+import { type ListIds, resetLists } from './lists.helper'
+
 let payload: Payload
 let n = 0
 let admin: User
 let editor: User
+let lists: ListIds
+
+const social = (name: string, url: string) => ({ platform: lists['social-platforms'][name], url })
+const branch = (name: string, url: string) => ({
+  platform: lists['branch-link-platforms'][name],
+  url,
+})
+const names = (rows?: { platform: unknown }[] | null) =>
+  (rows ?? []).map((r) => (r.platform as { name: string }).name)
 
 const password = 'test-password-123'
 
@@ -99,6 +110,7 @@ beforeEach(async () => {
   for (const collection of ['locations', 'users'] as const) {
     await payload.db.deleteMany({ collection, where: {} })
   }
+  lists = await resetLists(payload)
   await payload.db.deleteVersions({ collection: 'locations', where: {} })
   await payload.updateGlobal({ slug: 'site-details', data: { socialLinks: [] } })
   admin = await newUser({ role: 'admin' })
@@ -114,7 +126,7 @@ describe('REQ-030: locations', () => {
         whatsapp: '+91 95264 48899',
         hours: [{ days: ['mon', 'tue'], opens: '07:00', closes: '00:00' }],
         hoursNote: 'Hours may vary on holidays.',
-        links: [{ platform: 'zomato', url: 'https://www.zomato.com/example' }],
+        links: [branch('Zomato', 'https://www.zomato.com/example')],
       }),
     )
     expect(l).toMatchObject({
@@ -124,7 +136,7 @@ describe('REQ-030: locations', () => {
       hoursNote: 'Hours may vary on holidays.',
     })
     expect(l.hours?.[0]).toMatchObject({ days: ['mon', 'tue'], opens: '07:00', closes: '00:00' })
-    expect(l.links?.[0]).toMatchObject({ platform: 'zomato' })
+    expect(names(l.links)).toEqual(['Zomato'])
   })
 
   it('REQ-030: an open location needs address, map link, coordinates and a phone', async () => {
@@ -193,9 +205,10 @@ describe('REQ-030: locations', () => {
       'map not a link': open({ mapUrl: 'Central Plaza' }),
       'latitude out of range': open({ latitude: 91 }),
       'longitude out of range': open({ longitude: -181 }),
-      'link not a link': open({ links: [{ platform: 'zomato', url: 'zomato page' }] }),
+      'link not a link': open({ links: [branch('Zomato', 'zomato page')] }),
       'unknown link platform': open({
-        links: [{ platform: 'instagram' as never, url: 'https://instagram.com/x' }],
+        // a social platform is not a branch link platform
+        links: [{ platform: lists['social-platforms'].Instagram, url: 'https://instagram.com/x' }],
       }),
       'bad email': open({ email: 'not-an-email' }),
     })
@@ -307,7 +320,7 @@ describe('REQ-032: no drafts, but a version history', () => {
     await create(editor, open())
     await payload.updateGlobal({
       slug: 'site-details',
-      data: { socialLinks: [{ ...INSTAGRAM }] },
+      data: { socialLinks: [social('Instagram', INSTAGRAM.url)] },
       overrideAccess: false,
       user: editor,
     })
@@ -326,28 +339,30 @@ describe('REQ-033: site details (brand-wide social links)', () => {
       slug: 'site-details',
       data: {
         socialLinks: [
-          { ...INSTAGRAM },
-          { platform: 'youtube', url: 'https://www.youtube.com/@example' },
+          social('Instagram', INSTAGRAM.url),
+          social('YouTube', 'https://www.youtube.com/@example'),
         ],
       },
       overrideAccess: false,
       user: editor,
     })
     const seen = await payload.findGlobal({ slug: 'site-details', overrideAccess: false })
-    expect(seen.socialLinks?.map((l) => l.platform)).toEqual(['instagram', 'youtube'])
+    expect(names(seen.socialLinks)).toEqual(['Instagram', 'YouTube'])
   })
 
   it('REQ-033: the public cannot change them, and links must be well formed', async () => {
     await expect(
       payload.updateGlobal({
         slug: 'site-details',
-        data: { socialLinks: [{ ...INSTAGRAM }] },
+        data: { socialLinks: [social('Instagram', INSTAGRAM.url)] },
         overrideAccess: false,
       }),
     ).rejects.toThrow()
     for (const bad of [
-      { platform: 'instagram', url: 'grintable_restaurant' },
-      { platform: 'zomato', url: 'https://www.zomato.com/x' },
+      social('Instagram', 'grintable_restaurant'),
+      // a branch link platform is not a social platform
+      branch('Zomato', 'https://www.zomato.com/x'),
+      { platform: '000000000000000000000000', url: 'https://example.com' },
     ]) {
       await expect(
         payload.updateGlobal({
@@ -376,6 +391,8 @@ describe('REQ-034: filling in the confirmed details', () => {
     expect(l.hours ?? []).toEqual([])
     const details = await payload.findGlobal({ slug: 'site-details' })
     expect(details.socialLinks?.map((s) => s.url)).toEqual([INSTAGRAM.url])
+    expect(names(details.socialLinks)).toEqual(['Instagram'])
+    expect(names(l.links)).toEqual(['Zomato'])
   })
 
   it('REQ-034: never overwrites what an editor changed', async () => {
@@ -384,11 +401,11 @@ describe('REQ-034: filling in the confirmed details', () => {
     await payload.update({ collection: 'locations', id: l.id, data: { name: 'Perinthalmanna HQ' } })
     await payload.updateGlobal({
       slug: 'site-details',
-      data: { socialLinks: [{ platform: 'facebook', url: 'https://facebook.com/x' }] },
+      data: { socialLinks: [social('Facebook', 'https://facebook.com/x')] },
     })
     expect(await seedSiteDetails(payload)).toEqual({ location: 'skipped', socialLinks: 'skipped' })
     expect((await publicLocations()).docs.map((d) => d.name)).toEqual(['Perinthalmanna HQ'])
     const details = await payload.findGlobal({ slug: 'site-details' })
-    expect(details.socialLinks?.map((s) => s.platform)).toEqual(['facebook'])
+    expect(names(details.socialLinks)).toEqual(['Facebook'])
   })
 })

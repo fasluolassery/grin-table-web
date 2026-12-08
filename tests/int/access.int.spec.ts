@@ -27,6 +27,7 @@ import {
   blogCategoriesAccess,
   blogCategoryFields,
 } from '@/collections/BlogCategories'
+import { LISTS, listAccess, listFields } from '@/collections/Lists'
 import { Locations, locationFields, locationsAccess } from '@/collections/Locations'
 import { Posts, postFields, postsAccess } from '@/collections/Posts'
 import { Media, mediaAccess, mediaFields } from '@/collections/Media'
@@ -337,6 +338,7 @@ describe('REQ-004: all access rules come from src/access', () => {
       [Locations, locationsAccess, locationFields],
       [Posts, postsAccess, postFields],
       [BlogCategories, blogCategoriesAccess, blogCategoryFields],
+      ...LISTS.map((list) => [list, listAccess, listFields(true)] as const),
       [SiteDetails, siteDetailsAccess, siteDetailsFields],
     ] as const) {
       for (const [op, fn] of Object.entries(rules)) {
