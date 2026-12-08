@@ -1,4 +1,4 @@
-# ADR-0003, ADR-0016, ADR-0017, ADR-0025: install, lint, format, typecheck, test, build.
+# ADR-0003, ADR-0016, ADR-0017, ADR-0025, ADR-0037: install, lint, format, typecheck, import map, test, build.
 name: CI
 
 on:
@@ -32,5 +32,12 @@ jobs:
       - run: pnpm lint --max-warnings 0
       - run: pnpm format:check
       - run: pnpm typecheck
+      - name: Admin import map is up to date (ADR-0037)
+        run: |
+          pnpm generate:importmap
+          git diff --exit-code -- 'src/app/(payload)/admin/importMap.js' || {
+            echo "::error::importMap.js is out of date. Run 'pnpm generate:importmap' and commit the result."
+            exit 1
+          }
       - run: pnpm test
       - run: pnpm build
