@@ -37,3 +37,4 @@ One file per decision, in [MADR](https://adr.github.io/madr/) format. See ADR-00
 | [0031](0031-content-model-partly-unparked.md) | Content model partly unparked, from the proposal | Accepted |
 | [0032](0032-content-collection-conventions.md) | Conventions for every content collection | Accepted |
 | [0033](0033-team-members.md) | Team members collection | Accepted |
+| [0034](0034-contact-blog-and-no-pause.md) | Add Contact & Location and Blog / News; no pause for the UI | Accepted |
