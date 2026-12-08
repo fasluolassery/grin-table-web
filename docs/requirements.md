@@ -22,8 +22,12 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-015 | Editors and admins can save drafts, publish, and see and restore earlier versions of content. | ADR-0032 Q32 | Done |
 | REQ-016 | In collections where order matters, editors can drag items into order, and that order is what the site uses. | ADR-0032 Q34 | Done |
 | REQ-017 | Admins and editors can manage team members: name and role (required), a photo (required), an optional short bio, a team (Kitchen, Service or Management), and a featured flag (any number may be featured). | ADR-0033 | Done |
-| REQ-018 | Admins and editors can manage job openings: a title, a team (Kitchen, Service or Management), a job type (Full-time or Part-time) and a description (all required), plus optional "how to apply" text and an optional closing date. | ADR-0035 Q42 | Accepted |
-| REQ-019 | The public does not see a job opening after its closing date (it stays visible through the closing day, India time). It stays in the admin. | ADR-0035 Q44 | Accepted |
-| REQ-020 | Job openings are listed newest first. | ADR-0035 Q46 | Accepted |
+| REQ-018 | Admins and editors can manage job openings: a title, a team (Kitchen, Service or Management), a job type (Full-time or Part-time) and a description (all required), plus optional "how to apply" text and an optional closing date. | ADR-0035 Q42 | Done |
+| REQ-019 | The public does not see a job opening after its closing date (it stays visible through the closing day, India time). It stays in the admin. | ADR-0035 Q44 | Done |
+| REQ-020 | Job openings are listed newest first. | ADR-0035 Q46 | Done |
+| REQ-021 | Admins and editors can manage gallery photos: a photo and a category (required), an optional caption, and a "show on home page" flag (default no). Photos have drafts and can be dragged into order. | ADR-0036 Q47, Q49, Q51 | Accepted |
+| REQ-022 | Gallery photos accept images only, not video. | ADR-0036 Q50 | Accepted |
+| REQ-023 | Admins and editors can add, rename, delete and reorder gallery categories; the public can read them. A new site starts with Interior, Table settings, Atmosphere and Events. | ADR-0036 Q48, Q48.1, Q48.2, Q48.4, Q48.5 | Accepted |
+| REQ-024 | A gallery category that photos still use cannot be deleted; the message says how many photos use it. | ADR-0036 Q48.3 | Accepted |
 
 Content: partly unparked by ADR-0031 (Team, Careers, Catering, Banquet packages, Enquiries, Gallery) and ADR-0034 (Site details, Blog / News). Dishes, reviews (ADR-0030) and the home layout stay parked.

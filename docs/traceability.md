@@ -25,8 +25,12 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-015 | 0032, 0033 | #26, #28 | #29 | `team-members.int.spec.ts` › REQ-015 | Done |
 | REQ-016 | 0032, 0033 | #26, #28 | #29 | `team-members.int.spec.ts` › REQ-016 | Done |
 | REQ-017 | 0033 | #28 | #29 | `team-members.int.spec.ts` › REQ-017 | Done |
-| REQ-018 | 0035 | #34 | #35 | `job-openings.int.spec.ts` › REQ-018 | Done when merged |
-| REQ-019 | 0035 | #34 | #35 | `job-openings.int.spec.ts` › REQ-019 | Done when merged |
-| REQ-020 | 0035 | #34 | #35 | `job-openings.int.spec.ts` › REQ-020 | Done when merged |
+| REQ-018 | 0035 | #34 | #35 | `job-openings.int.spec.ts` › REQ-018 | Done |
+| REQ-019 | 0035 | #34 | #35 | `job-openings.int.spec.ts` › REQ-019 | Done |
+| REQ-020 | 0035 | #34 | #35 | `job-openings.int.spec.ts` › REQ-020 | Done |
+| REQ-021 | 0036 | #36 | #37 | `gallery.int.spec.ts` › REQ-021 | Done when merged |
+| REQ-022 | 0036 | #36 | #37 | `gallery.int.spec.ts` › REQ-022 | Done when merged |
+| REQ-023 | 0036 | #36 | #37 | `gallery.int.spec.ts` › REQ-023 | Done when merged |
+| REQ-024 | 0036 | #36 | #37 | `gallery.int.spec.ts` › REQ-024 | Done when merged |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.

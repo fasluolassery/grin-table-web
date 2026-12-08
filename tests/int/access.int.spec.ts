@@ -4,6 +4,12 @@
  */
 import config from '@/payload.config'
 import * as access from '@/access'
+import {
+  GalleryCategories,
+  galleryCategoriesAccess,
+  galleryCategoryFields,
+} from '@/collections/GalleryCategories'
+import { GalleryPhotos, galleryPhotoFields, galleryPhotosAccess } from '@/collections/GalleryPhotos'
 import { JobOpenings, jobOpeningFields, jobOpeningsAccess } from '@/collections/JobOpenings'
 import { Media, mediaAccess, mediaFields } from '@/collections/Media'
 import { TeamMembers, teamMemberFields, teamMembersAccess } from '@/collections/TeamMembers'
@@ -304,6 +310,8 @@ describe('REQ-004: all access rules come from src/access', () => {
       [Media, mediaAccess, mediaFields],
       [TeamMembers, teamMembersAccess, teamMemberFields],
       [JobOpenings, jobOpeningsAccess, jobOpeningFields],
+      [GalleryPhotos, galleryPhotosAccess, galleryPhotoFields],
+      [GalleryCategories, galleryCategoriesAccess, galleryCategoryFields],
     ] as const) {
       for (const [op, fn] of Object.entries(rules)) {
         expect(allowed.has(fn), `${collection.slug}.access.${op}`).toBe(true)
