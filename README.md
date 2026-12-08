@@ -39,7 +39,8 @@ pnpm dev                      # admin at http://localhost:3000/admin (next free 
 | Team members                                        | Built (#28)                    |
 | Careers (job openings)                              | Built (#34)                    |
 | Gallery (photos, categories)                        | Built (#36)                    |
-| Other content (Catering, Banquet, Enquiries)        | Unparked, next (ADR-0031)      |
+| Banquet (spaces, packages)                          | Built (#40)                    |
+| Other content (Catering, Enquiries)                 | Unparked, next (ADR-0031)      |
 | Site details (Contact & Location), Blog / News      | Unparked, next (ADR-0034)      |
 | Dishes, reviews, home layout                        | Parked (ADR-0031, ADR-0030)    |
 | Email, admin branding                               | Parked (ADR-0021, ADR-0022)    |

@@ -73,6 +73,8 @@ export interface Config {
     'job-openings': JobOpening;
     'gallery-photos': GalleryPhoto;
     'gallery-categories': GalleryCategory;
+    'banquet-spaces': BanquetSpace;
+    'banquet-packages': BanquetPackage;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -86,6 +88,8 @@ export interface Config {
     'job-openings': JobOpeningsSelect<false> | JobOpeningsSelect<true>;
     'gallery-photos': GalleryPhotosSelect<false> | GalleryPhotosSelect<true>;
     'gallery-categories': GalleryCategoriesSelect<false> | GalleryCategoriesSelect<true>;
+    'banquet-spaces': BanquetSpacesSelect<false> | BanquetSpacesSelect<true>;
+    'banquet-packages': BanquetPackagesSelect<false> | BanquetPackagesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -280,6 +284,60 @@ export interface GalleryCategory {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "banquet-spaces".
+ */
+export interface BanquetSpace {
+  id: string;
+  _order?: string | null;
+  /**
+   * For example: Board Room
+   */
+  name: string;
+  type: 'banquet-hall' | 'private-dining' | 'board-room';
+  /**
+   * The most guests it holds, for example 24.
+   */
+  capacity: number;
+  photos: (string | Media)[];
+  description?: string | null;
+  /**
+   * Optional. Short items, for example: Projector
+   */
+  features?: string[] | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "banquet-packages".
+ */
+export interface BanquetPackage {
+  id: string;
+  _order?: string | null;
+  /**
+   * For example: Birthday celebration
+   */
+  name: string;
+  description: string;
+  /**
+   * At least one. For example: Cake table setup
+   */
+  highlights: string[];
+  /**
+   * Optional. The spaces this package can be booked in.
+   */
+  availableIn?: (string | BanquetSpace)[] | null;
+  /**
+   * Optional.
+   */
+  minGuests?: number | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -325,6 +383,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'gallery-categories';
         value: string | GalleryCategory;
+      } | null)
+    | ({
+        relationTo: 'banquet-spaces';
+        value: string | BanquetSpace;
+      } | null)
+    | ({
+        relationTo: 'banquet-packages';
+        value: string | BanquetPackage;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -465,6 +531,37 @@ export interface GalleryCategoriesSelect<T extends boolean = true> {
   name?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "banquet-spaces_select".
+ */
+export interface BanquetSpacesSelect<T extends boolean = true> {
+  _order?: T;
+  name?: T;
+  type?: T;
+  capacity?: T;
+  photos?: T;
+  description?: T;
+  features?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "banquet-packages_select".
+ */
+export interface BanquetPackagesSelect<T extends boolean = true> {
+  _order?: T;
+  name?: T;
+  description?: T;
+  highlights?: T;
+  availableIn?: T;
+  minGuests?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

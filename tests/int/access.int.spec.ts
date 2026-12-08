@@ -5,6 +5,12 @@
 import config from '@/payload.config'
 import * as access from '@/access'
 import {
+  BanquetPackages,
+  banquetPackageFields,
+  banquetPackagesAccess,
+} from '@/collections/BanquetPackages'
+import { BanquetSpaces, banquetSpaceFields, banquetSpacesAccess } from '@/collections/BanquetSpaces'
+import {
   GalleryCategories,
   galleryCategoriesAccess,
   galleryCategoryFields,
@@ -312,6 +318,8 @@ describe('REQ-004: all access rules come from src/access', () => {
       [JobOpenings, jobOpeningsAccess, jobOpeningFields],
       [GalleryPhotos, galleryPhotosAccess, galleryPhotoFields],
       [GalleryCategories, galleryCategoriesAccess, galleryCategoryFields],
+      [BanquetSpaces, banquetSpacesAccess, banquetSpaceFields],
+      [BanquetPackages, banquetPackagesAccess, banquetPackageFields],
     ] as const) {
       for (const [op, fn] of Object.entries(rules)) {
         expect(allowed.has(fn), `${collection.slug}.access.${op}`).toBe(true)
