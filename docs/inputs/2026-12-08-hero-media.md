@@ -5,7 +5,7 @@
 
 ## What it says
 
-The hero section at the top of the home page will **play a video or show an image**. This matches the proposal's hero line, "Full-width cinematic video/image […]" (see [2026-12-07-proposal-home-page.md](2026-12-07-proposal-home-page.md)), so it's now confirmed and not just in the proposal.
+The hero section at the top of the home page will **play a video or show an image**. This matches the proposal's hero line, "Full-width cinematic video/image […]" (see [2026-12-07-proposal-home-page.md](2026-12-07-proposal-home-page.md)), so it's now confirmed and not just in the proposal. The full proposal text (pages 2–3, received the same day) calls it a **"video/image slider"** with a prominent **"Reserve a Table"** button: several items, not one.
 
 ## What it would mean for the CMS
 
@@ -16,7 +16,7 @@ The hero section at the top of the home page will **play a video or show an imag
 ## Questions for when the design arrives
 
 1. Video, image, or **either**: does the editor choose for each case?
-2. **One item or several** (a slideshow or rotating clips)?
+2. ~~One item or several?~~ **Several**: the proposal says "slider". Still open: how many, and does it auto-advance?
 3. A **still "poster" image** shown while the video loads, on slow connections, and for visitors who turn off motion?
 4. A **different crop or file for phones**?
 5. **Sound:** always muted (browsers only autoplay muted video)? Does it loop?
