@@ -13,6 +13,7 @@ import { GalleryPhotos } from './collections/GalleryPhotos'
 import { GalleryCategories } from './collections/GalleryCategories'
 import { BanquetSpaces } from './collections/BanquetSpaces'
 import { BanquetPackages } from './collections/BanquetPackages'
+import { CateringServices } from './collections/CateringServices'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -33,6 +34,7 @@ export default buildConfig({
     GalleryCategories,
     BanquetSpaces,
     BanquetPackages,
+    CateringServices,
   ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

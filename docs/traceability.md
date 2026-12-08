@@ -32,8 +32,10 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-022 | 0036 | #36 | #37 | `gallery.int.spec.ts` › REQ-022 | Done |
 | REQ-023 | 0036 | #36 | #37 | `gallery.int.spec.ts` › REQ-023 | Done |
 | REQ-024 | 0036 | #36 | #37 | `gallery.int.spec.ts` › REQ-024 | Done |
-| REQ-025 | 0038 | #40 | #41 | `banquet.int.spec.ts` › REQ-025 | Done when merged |
-| REQ-026 | 0038 | #40 | #41 | `banquet.int.spec.ts` › REQ-026 | Done when merged |
-| REQ-027 | 0038 | #40 | #41 | `banquet.int.spec.ts` › REQ-027 | Done when merged |
+| REQ-025 | 0038 | #40 | #41 | `banquet.int.spec.ts` › REQ-025 | Done |
+| REQ-026 | 0038 | #40 | #41 | `banquet.int.spec.ts` › REQ-026 | Done |
+| REQ-027 | 0038 | #40 | #41 | `banquet.int.spec.ts` › REQ-027 | Done |
+| REQ-028 | 0039 | #42 | #43 | `catering.int.spec.ts` › REQ-028 | Done when merged |
+| REQ-029 | 0039 | #42 | #43 | `catering.int.spec.ts` › REQ-029 | Done when merged |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.

@@ -75,6 +75,7 @@ export interface Config {
     'gallery-categories': GalleryCategory;
     'banquet-spaces': BanquetSpace;
     'banquet-packages': BanquetPackage;
+    'catering-services': CateringService;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -90,6 +91,7 @@ export interface Config {
     'gallery-categories': GalleryCategoriesSelect<false> | GalleryCategoriesSelect<true>;
     'banquet-spaces': BanquetSpacesSelect<false> | BanquetSpacesSelect<true>;
     'banquet-packages': BanquetPackagesSelect<false> | BanquetPackagesSelect<true>;
+    'catering-services': CateringServicesSelect<false> | CateringServicesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -338,6 +340,30 @@ export interface BanquetPackage {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "catering-services".
+ */
+export interface CateringService {
+  id: string;
+  _order?: string | null;
+  /**
+   * For example: Weddings
+   */
+  name: string;
+  description: string;
+  /**
+   * Optional. An SVG or PNG icon from the designer.
+   */
+  icon?: (string | null) | Media;
+  /**
+   * Optional.
+   */
+  photo?: (string | null) | Media;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -391,6 +417,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'banquet-packages';
         value: string | BanquetPackage;
+      } | null)
+    | ({
+        relationTo: 'catering-services';
+        value: string | CateringService;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -559,6 +589,20 @@ export interface BanquetPackagesSelect<T extends boolean = true> {
   highlights?: T;
   availableIn?: T;
   minGuests?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "catering-services_select".
+ */
+export interface CateringServicesSelect<T extends boolean = true> {
+  _order?: T;
+  name?: T;
+  description?: T;
+  icon?: T;
+  photo?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
