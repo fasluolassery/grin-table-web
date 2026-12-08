@@ -11,6 +11,11 @@ import {
 } from '@/collections/BanquetPackages'
 import { BanquetSpaces, banquetSpaceFields, banquetSpacesAccess } from '@/collections/BanquetSpaces'
 import {
+  CateringServices,
+  cateringServiceFields,
+  cateringServicesAccess,
+} from '@/collections/CateringServices'
+import {
   GalleryCategories,
   galleryCategoriesAccess,
   galleryCategoryFields,
@@ -320,6 +325,7 @@ describe('REQ-004: all access rules come from src/access', () => {
       [GalleryCategories, galleryCategoriesAccess, galleryCategoryFields],
       [BanquetSpaces, banquetSpacesAccess, banquetSpaceFields],
       [BanquetPackages, banquetPackagesAccess, banquetPackageFields],
+      [CateringServices, cateringServicesAccess, cateringServiceFields],
     ] as const) {
       for (const [op, fn] of Object.entries(rules)) {
         expect(allowed.has(fn), `${collection.slug}.access.${op}`).toBe(true)
