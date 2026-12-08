@@ -41,3 +41,4 @@ One file per decision, in [MADR](https://adr.github.io/madr/) format. See ADR-00
 | [0035](0035-job-openings.md) | Job openings collection (Careers) | Accepted |
 | [0036](0036-gallery.md) | Gallery: photos and editable categories | Accepted |
 | [0037](0037-ci-import-map-check.md) | CI checks the admin import map | Accepted |
+| [0038](0038-banquet.md) | Banquet: spaces and packages | Accepted |

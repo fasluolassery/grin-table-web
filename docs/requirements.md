@@ -25,9 +25,12 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-018 | Admins and editors can manage job openings: a title, a team (Kitchen, Service or Management), a job type (Full-time or Part-time) and a description (all required), plus optional "how to apply" text and an optional closing date. | ADR-0035 Q42 | Done |
 | REQ-019 | The public does not see a job opening after its closing date (it stays visible through the closing day, India time). It stays in the admin. | ADR-0035 Q44 | Done |
 | REQ-020 | Job openings are listed newest first. | ADR-0035 Q46 | Done |
-| REQ-021 | Admins and editors can manage gallery photos: a photo and a category (required), an optional caption, and a "show on home page" flag (default no). Photos have drafts and can be dragged into order. | ADR-0036 Q47, Q49, Q51 | Accepted |
-| REQ-022 | Gallery photos accept images only, not video. | ADR-0036 Q50 | Accepted |
-| REQ-023 | Admins and editors can add, rename, delete and reorder gallery categories; the public can read them. A new site starts with Interior, Table settings, Atmosphere and Events. | ADR-0036 Q48, Q48.1, Q48.2, Q48.4, Q48.5 | Accepted |
-| REQ-024 | A gallery category that photos still use cannot be deleted; the message says how many photos use it. | ADR-0036 Q48.3 | Accepted |
+| REQ-021 | Admins and editors can manage gallery photos: a photo and a category (required), an optional caption, and a "show on home page" flag (default no). Photos have drafts and can be dragged into order. | ADR-0036 Q47, Q49, Q51 | Done |
+| REQ-022 | Gallery photos accept images only, not video. | ADR-0036 Q50 | Done |
+| REQ-023 | Admins and editors can add, rename, delete and reorder gallery categories; the public can read them. A new site starts with Interior, Table settings, Atmosphere and Events. | ADR-0036 Q48, Q48.1, Q48.2, Q48.4, Q48.5 | Done |
+| REQ-024 | A gallery category that photos still use cannot be deleted; the message says how many photos use it. | ADR-0036 Q48.3 | Done |
+| REQ-025 | Admins and editors can manage banquet spaces: a name, a type (Banquet hall, Private dining room or Board room), a capacity (maximum guests) and at least one photo (images only), all required, plus an optional description and an optional list of features. | ADR-0038 Q53 | Accepted |
+| REQ-026 | Admins and editors can manage banquet packages: a name, a short description and at least one highlight (all required), plus optional spaces it's available in and an optional minimum number of guests. Packages have no price. | ADR-0038 Q52, Q54 | Accepted |
+| REQ-027 | Deleting a banquet space removes it from every package's "available in" list. | ADR-0038 Q52 | Accepted |
 
 Content: partly unparked by ADR-0031 (Team, Careers, Catering, Banquet packages, Enquiries, Gallery) and ADR-0034 (Site details, Blog / News). Dishes, reviews (ADR-0030) and the home layout stay parked.

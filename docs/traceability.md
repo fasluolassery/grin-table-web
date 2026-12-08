@@ -28,9 +28,12 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-018 | 0035 | #34 | #35 | `job-openings.int.spec.ts` › REQ-018 | Done |
 | REQ-019 | 0035 | #34 | #35 | `job-openings.int.spec.ts` › REQ-019 | Done |
 | REQ-020 | 0035 | #34 | #35 | `job-openings.int.spec.ts` › REQ-020 | Done |
-| REQ-021 | 0036 | #36 | #37 | `gallery.int.spec.ts` › REQ-021 | Done when merged |
-| REQ-022 | 0036 | #36 | #37 | `gallery.int.spec.ts` › REQ-022 | Done when merged |
-| REQ-023 | 0036 | #36 | #37 | `gallery.int.spec.ts` › REQ-023 | Done when merged |
-| REQ-024 | 0036 | #36 | #37 | `gallery.int.spec.ts` › REQ-024 | Done when merged |
+| REQ-021 | 0036 | #36 | #37 | `gallery.int.spec.ts` › REQ-021 | Done |
+| REQ-022 | 0036 | #36 | #37 | `gallery.int.spec.ts` › REQ-022 | Done |
+| REQ-023 | 0036 | #36 | #37 | `gallery.int.spec.ts` › REQ-023 | Done |
+| REQ-024 | 0036 | #36 | #37 | `gallery.int.spec.ts` › REQ-024 | Done |
+| REQ-025 | 0038 | #40 | #41 | `banquet.int.spec.ts` › REQ-025 | Done when merged |
+| REQ-026 | 0038 | #40 | #41 | `banquet.int.spec.ts` › REQ-026 | Done when merged |
+| REQ-027 | 0038 | #40 | #41 | `banquet.int.spec.ts` › REQ-027 | Done when merged |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.
