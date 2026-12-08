@@ -196,6 +196,12 @@ describe('REQ-036: web addresses', () => {
     expect(p.slug).toContain('specials')
   })
 
+  it('REQ-036: the address field is set up as unique', () => {
+    // The database index outlives config changes, so check the setting itself too.
+    const slug = payload.collections.posts.config.flattenedFields.find((f) => f.name === 'slug')
+    expect(slug && 'unique' in slug && slug.unique).toBe(true)
+  })
+
   it('REQ-036: no two posts share an address', async () => {
     await create(editor, { title: 'Same title' })
     await expect(create(editor, { title: 'Same title' })).rejects.toThrow()
