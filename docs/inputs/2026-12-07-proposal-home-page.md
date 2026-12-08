@@ -1,49 +1,77 @@
-# Input: "Grintable_Proposal.pdf", §3.2 Home Page (screenshot)
+# Input: "Grintable_Proposal.pdf" (pages 2–3 of 7)
 
-**Received:** 7 Dec 2026, from the other designer, as one phone screenshot (WhatsApp). The original is kept in the local workspace: `client/2026-12-07-proposal-home-page-screenshot.jpeg`.
+**Received:**
+- 7 Dec 2026, from the other designer: one cropped phone screenshot of §3.2 (`client/2026-12-07-proposal-home-page-screenshot.jpeg` in the local workspace).
+- 8 Dec 2026: two full-width phone screenshots of **pages 2 and 3** (`client/2026-12-08-proposal-pages-2-3-a.jpeg` and `-b.jpeg`). These replace the cropped one: every line is now readable.
+
 **Status:** information only. Nothing here is a requirement until the owner accepts it.
 
 ## Limits of this input
 
-- It's **one screenshot of a PDF**, with the **right edge cut off**: most lines are missing their last words. The gaps below are marked `[…]`, with a likely reading only where it's obvious.
-- It shows only **§3.2** and the start of **§4**. Sections 1–3.1 (likely the scope and the sitemap) and the rest of §4 are not visible.
-- It's a **proposal**: it's not known whether the client has approved it.
+- We have **pages 2–3 of 7**. Page 1 (likely a cover) and **pages 4–7** (likely timeline, technology, pricing) are missing.
+- It's a **proposal** by AINORAX Technologies to Grintable Restaurant, marked "Confidential". It's not known whether the client has signed it.
+- The PDF spells the restaurant "Grintable"; the brand name is "Grin Table" (see `client/grin-table-data.md`).
 
 ## What it says
 
-**3.2 Home Page — Detailed Specification.** "The Home Page is the most critical touchpoint an[d …] crafted for maximum visual impact and conversion:"
+### 1. Executive Summary
 
-| Section | Text (as visible) | Likely meaning |
-|---|---|---|
-| Hero | "Full-width cinematic video/image s[…] dishes, and atmosphere — with a prominent "Rese[…]" | Video/image of food and space, with a prominent "Reserve [a table]" button |
-| Signature Dishes | "Visually stunning showcase o[f …] photography, brief descriptions, and a Chef's Recom[mendation …]" | Featured dishes with photos, short descriptions, a chef's pick |
-| Customer Reviews | "Dynamic review with reviewe[r …]" | Live reviews with reviewer details; fits the Google reviews study |
-| Restaurant Images | "Curated photography sectio[n …] shots, event highlights — presented in a stylish ma[sonry?]" | Gallery of the space and events |
-| Catering Services | "Visual highlight of catering of[ferings …] description, and a prominent "Enquire for Catering"" | Catering, with an enquiry call to action |
-| Banquet Booking | "Quick booking widget for ban[quets …] information, package highlights, and a " Enquire fo[r …]"" | Banquet packages, with an enquiry or booking widget |
-| Behind the Team | "Featured chef/team spotlight […] linking to the full "Meet Our Team" page" | Team teaser, plus a separate Team page |
-| Careers | "Concise careers section listing current o[penings …] link directing to the full Careers page" | Job openings, plus a separate Careers page |
+A full-service website (strategy, design, development, launch) for "a premium online presence". Its aims: attract new diners, showcase signature dishes and catering, and build reputation "through authentic storytelling and customer reviews".
 
-A table row above §3.2 (mostly hidden) mentions "Events, chef sp[ecials?] … [culin]ary art".
+### 2. Project Overview & Objectives
 
-**4. Out of Scope.** "The following items are explicitly excluded from thi[s …] if needed:"
-- Customer Relationship Management (CRM) systems
-- Point-of-Sale (POS) system integration
-- Online food ordering and delivery platform […] (cut off)
+- A visually immersive experience reflecting the ambiance and culinary philosophy
+- Signature dishes with high-quality food photography and chef's commentary
+- Authentic customer reviews and testimonials
+- Professional photography: interiors, dining settings, events
+- Catering services with a dedicated portfolio, packages and enquiry functionality
+- "Seamless online banquet and event booking with capacity details and package highlights"
+- The team: chefs, service staff, behind-the-scenes story
+- A careers page to attract talent
+- Fully responsive, mobile-first, fast
+
+### 3.1 Website Pages & Feature Coverage (all marked "Included")
+
+| Page / Module | Description |
+|---|---|
+| Home Page | Hero slider, signature dishes, reviews, gallery, catering CTA, booking |
+| Meet the Team | Chef profiles, behind-the-scenes stories, team photography |
+| Careers Page | Job listings with descriptions and online application form |
+| About Us | Restaurant story, philosophy, awards, press features |
+| Contact & Location | Interactive map, opening hours, contact form, social media links |
+| Blog / News | Events, chef specials, culinary articles for SEO |
+
+### 3.2 Home Page: Detailed Specification
+
+| Section | Text |
+|---|---|
+| Hero | Full-width cinematic **video/image slider** showcasing restaurant ambiance, signature dishes, and atmosphere, with a prominent **"Reserve a Table"** call-to-action button |
+| Signature Dishes | Visually stunning showcase of **6–8 hero dishes** with professional food photography, brief descriptions, and a **Chef's Recommendation badge** on selected items |
+| Customer Reviews | Dynamic review with **reviewer names**, and **authentic testimonials** |
+| Restaurant Images | Curated photography: **interior design, table settings, atmospheric shots, event highlights**, in a stylish **masonry or lightbox** gallery |
+| Catering Services | Visual highlight of catering offerings with **service category icons**, a brief description, and a prominent **"Enquire for Catering"** button |
+| Banquet Booking | Quick booking widget for **banquet halls and private dining rooms**, with **capacity information, package highlights**, and an **"Enquire for Availability"** button |
+| Behind the Team | Featured chef/team spotlight with **portrait image, name, role, and brief bio**, linking to the full "Meet Our Team" page |
+| Careers | Concise section listing current open positions with **job titles** and a **"Join Our Team"** link to the full Careers page |
+
+### 4. Out of Scope
+
+Explicitly excluded (would need a separate engagement): CRM; POS integration; online food ordering or delivery; mobile apps (iOS/Android); delivery integrations (Zomato, Swiggy, Talabat, etc.); inventory or kitchen management; loyalty programme or gift cards; ongoing social media management or paid content creation.
 
 ## What it would mean for the CMS (if accepted)
 
-This is the first concrete signal for the parked content model (ADR-0007, ADR-0027).
+- **Six pages**: Home, Meet the Team, Careers, About Us, Contact & Location, Blog / News.
+- **Content editors would manage:** hero slides (video or image), signature dishes (with a chef's-pick badge), testimonials, gallery images (with categories), catering offerings (with icons), banquet spaces and packages (with capacity), team members, job openings, blog/news posts, awards and press, and site-wide details (address, hours, phones, social links).
+- **Five public forms:** reserve a table, catering enquiry, banquet availability enquiry, contact, job application (with a CV upload). The CMS stores submissions; staff would need notifying, which points to email (ADR-0021).
+- **Banquet is an enquiry, not live booking:** the button says "Enquire for Availability". (§2 says "seamless online booking", but §3.2 describes an enquiry.)
+- **Reviews may be partly stored:** "authentic testimonials" could be quotes kept in the CMS, alongside live Google reviews (ADR-0030).
+- **Out of scope confirms the boundary:** no ordering, POS, CRM, loyalty or delivery inside the CMS.
 
-- **A multi-page site**, not a single scrolling story: Home, Meet Our Team, Careers, and likely more.
-- **Content editors would manage:** signature dishes (with a "chef's recommendation" flag), gallery images and events, catering offerings, banquet packages, team members, job openings.
-- **Enquiry forms** (reserve, catering, banquet, maybe job applications): the CMS would store submissions and notify staff. That would likely **unpark email** (ADR-0021) and need spam protection.
-- **Reviews:** live from Google, not stored (see `docs/research/google-reviews.md`).
-- **Out of scope confirms the boundary:** no ordering, POS or CRM inside the CMS.
+## Open questions
 
-## Conflicts and open questions
-
-1. **Dishes vs the real-data rule.** Earlier mockups avoided dish lists because nobody could confirm the current menu. Signature dishes need real names, descriptions and photos from the client.
-2. **Design direction.** The proposal reads like a conventional restaurant site ("conversion", booking widgets), while the mockups were story-led. The new UI will settle that.
-3. **Reserve and banquet "booking":** an enquiry form, or real table booking with availability? Real booking is a much larger system.
-4. **Need the full PDF:** the sitemap, the other pages, the rest of "Out of scope", and whether the client approved it.
+1. **Pages 1 and 4–7.** Do they name a technology, CMS or hosting? If so, check them against ADR-0003 (Payload) and ADR-0011.
+2. **Is the proposal signed** as it stands?
+3. **Dishes and the real-data rule:** the 6–8 dishes need real names, descriptions and photos from the client.
+4. **Reserve a Table:** an enquiry form like banquet, a phone/WhatsApp link, or a third-party booking service? Real availability booking is a much larger system.
+5. **Testimonials vs Google reviews:** stored, live, or both?
+6. **Job applications:** where CVs are kept, who can see them, and for how long (personal data).
