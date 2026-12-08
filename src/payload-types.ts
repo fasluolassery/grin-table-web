@@ -76,6 +76,7 @@ export interface Config {
     'banquet-spaces': BanquetSpace;
     'banquet-packages': BanquetPackage;
     'catering-services': CateringService;
+    locations: Location;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -92,6 +93,7 @@ export interface Config {
     'banquet-spaces': BanquetSpacesSelect<false> | BanquetSpacesSelect<true>;
     'banquet-packages': BanquetPackagesSelect<false> | BanquetPackagesSelect<true>;
     'catering-services': CateringServicesSelect<false> | CateringServicesSelect<true>;
+    locations: LocationsSelect<false> | LocationsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -101,8 +103,12 @@ export interface Config {
     defaultIDType: string;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'site-details': SiteDetail;
+  };
+  globalsSelect: {
+    'site-details': SiteDetailsSelect<false> | SiteDetailsSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -363,6 +369,64 @@ export interface CateringService {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * The first location in the list is the main branch.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "locations".
+ */
+export interface Location {
+  id: string;
+  _order?: string | null;
+  /**
+   * Usually the town or city, for example Perinthalmanna.
+   */
+  name: string;
+  /**
+   * Coming soon needs only the name.
+   */
+  status: 'open' | 'coming-soon';
+  address?: string | null;
+  mapUrl?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+  /**
+   * At least one. For example +91 95264 48899
+   */
+  phones?: string[] | null;
+  email?: string | null;
+  whatsapp?: string | null;
+  /**
+   * Optional until confirmed. For example: every day, 07:00 to 00:00.
+   */
+  hours?:
+    | {
+        days: ('mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun')[];
+        opens: string;
+        /**
+         * 00:00 means midnight.
+         */
+        closes: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Optional. For example: Hours may vary on holidays.
+   */
+  hoursNote?: string | null;
+  /**
+   * Optional. This branch’s Zomato, Swiggy or Google page.
+   */
+  links?:
+    | {
+        platform: 'zomato' | 'swiggy' | 'google';
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -421,6 +485,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'catering-services';
         value: string | CateringService;
+      } | null)
+    | ({
+        relationTo: 'locations';
+        value: string | Location;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -609,6 +677,40 @@ export interface CateringServicesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "locations_select".
+ */
+export interface LocationsSelect<T extends boolean = true> {
+  _order?: T;
+  name?: T;
+  status?: T;
+  address?: T;
+  mapUrl?: T;
+  latitude?: T;
+  longitude?: T;
+  phones?: T;
+  email?: T;
+  whatsapp?: T;
+  hours?:
+    | T
+    | {
+        days?: T;
+        opens?: T;
+        closes?: T;
+        id?: T;
+      };
+  hoursNote?: T;
+  links?:
+    | T
+    | {
+        platform?: T;
+        url?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -646,6 +748,41 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-details".
+ */
+export interface SiteDetail {
+  id: string;
+  /**
+   * Brand-wide. Each branch’s Zomato, Swiggy or Google page goes on its location.
+   */
+  socialLinks?:
+    | {
+        platform: 'instagram' | 'facebook' | 'youtube';
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-details_select".
+ */
+export interface SiteDetailsSelect<T extends boolean = true> {
+  socialLinks?:
+    | T
+    | {
+        platform?: T;
+        url?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

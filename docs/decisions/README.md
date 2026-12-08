@@ -43,3 +43,4 @@ One file per decision, in [MADR](https://adr.github.io/madr/) format. See ADR-00
 | [0037](0037-ci-import-map-check.md) | CI checks the admin import map | Accepted |
 | [0038](0038-banquet.md) | Banquet: spaces and packages | Accepted |
 | [0039](0039-catering.md) | Catering services | Accepted |
+| [0040](0040-locations-and-site-details.md) | Locations and site details (Contact & Location) | Accepted |

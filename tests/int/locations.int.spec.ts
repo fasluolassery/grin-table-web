@@ -1,0 +1,394 @@
+/**
+ * Locations and site details (ADR-0040): REQ-030 to REQ-034, and REQ-003 as clarified.
+ * Calls use overrideAccess: false with a real user (or none, for the public),
+ * so the access rules in src/access are exercised.
+ */
+import config from '@/payload.config'
+import type { Location, User } from '@/payload-types'
+import { INSTAGRAM, PERINTHALMANNA, seedSiteDetails } from '@/seed/siteDetails'
+import {
+  createLocalReq,
+  getPayload,
+  type Payload,
+  type RequiredDataFromCollectionSlug,
+} from 'payload'
+import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
+
+let payload: Payload
+let n = 0
+let admin: User
+let editor: User
+
+const password = 'test-password-123'
+
+const newUser = (data: { role?: User['role'] }) =>
+  payload.create({
+    collection: 'users',
+    data: {
+      email: `locations${++n}@test.local`,
+      password,
+      ...data,
+    } as RequiredDataFromCollectionSlug<'users'>,
+    overrideAccess: true,
+  })
+
+const open = (data: Partial<Location> = {}) =>
+  ({
+    name: `Branch ${++n}`,
+    status: 'open',
+    address: 'Main Road\nSome Town',
+    mapUrl: 'https://maps.app.goo.gl/example',
+    latitude: 10.98,
+    longitude: 76.22,
+    phones: ['+91 95264 48899'],
+    ...data,
+  }) as RequiredDataFromCollectionSlug<'locations'>
+
+const create = (user: User | null, data: Record<string, unknown>) =>
+  payload.create({
+    collection: 'locations',
+    data: data as RequiredDataFromCollectionSlug<'locations'>,
+    overrideAccess: false,
+    user,
+  })
+
+const refused = async (cases: Record<string, Record<string, unknown>>) => {
+  for (const [label, data] of Object.entries(cases)) {
+    await expect(create(editor, data), label).rejects.toThrow()
+  }
+}
+
+const without = (data: Record<string, unknown>, key: string) => {
+  const copy = { ...data }
+  delete copy[key]
+  return copy
+}
+
+/** Calls the real POST /api/reorder endpoint that Payload adds for orderable collections. */
+const reorder = async (user: User | null, move: string, before: string) => {
+  const endpoint = payload.config.endpoints.find(
+    (e) => e.path === '/reorder' && e.method === 'post',
+  )
+  if (!endpoint) throw new Error('reorder endpoint missing')
+  const target = (await payload.findByID({ collection: 'locations', id: before })) as {
+    _order: string
+  }
+  const req = await createLocalReq(user ? { user: { ...user, collection: 'users' } } : {}, payload)
+  req.json = async () => ({
+    collectionSlug: 'locations',
+    docsToMove: [move],
+    newKeyWillBe: 'less',
+    orderableFieldName: '_order',
+    target: { id: before, key: target._order },
+  })
+  try {
+    return await endpoint.handler(req)
+  } catch (error) {
+    return error as Error
+  }
+}
+
+const publicLocations = () =>
+  payload.find({ collection: 'locations', overrideAccess: false, sort: '_order' })
+
+beforeAll(async () => {
+  payload = await getPayload({ config: await config })
+})
+
+beforeEach(async () => {
+  for (const collection of ['locations', 'users'] as const) {
+    await payload.db.deleteMany({ collection, where: {} })
+  }
+  await payload.db.deleteVersions({ collection: 'locations', where: {} })
+  await payload.updateGlobal({ slug: 'site-details', data: { socialLinks: [] } })
+  admin = await newUser({ role: 'admin' })
+  editor = await newUser({ role: 'editor' })
+})
+
+describe('REQ-030: locations', () => {
+  it('REQ-030: an editor can add an open location with every field', async () => {
+    const l = await create(
+      editor,
+      open({
+        email: 'hello@example.com',
+        whatsapp: '+91 95264 48899',
+        hours: [{ days: ['mon', 'tue'], opens: '07:00', closes: '00:00' }],
+        hoursNote: 'Hours may vary on holidays.',
+        links: [{ platform: 'zomato', url: 'https://www.zomato.com/example' }],
+      }),
+    )
+    expect(l).toMatchObject({
+      status: 'open',
+      email: 'hello@example.com',
+      whatsapp: '+91 95264 48899',
+      hoursNote: 'Hours may vary on holidays.',
+    })
+    expect(l.hours?.[0]).toMatchObject({ days: ['mon', 'tue'], opens: '07:00', closes: '00:00' })
+    expect(l.links?.[0]).toMatchObject({ platform: 'zomato' })
+  })
+
+  it('REQ-030: an open location needs address, map link, coordinates and a phone', async () => {
+    const base = open() as Record<string, unknown>
+    await refused({
+      'no address': without(base, 'address'),
+      'no map link': without(base, 'mapUrl'),
+      'no latitude': without(base, 'latitude'),
+      'no longitude': without(base, 'longitude'),
+      'no phones': without(base, 'phones'),
+      'empty phones': { ...base, phones: [] },
+    })
+  })
+
+  it('REQ-030: a coming-soon location needs only its name', async () => {
+    const l = await create(editor, { name: 'Kochi', status: 'coming-soon' })
+    expect(l).toMatchObject({ name: 'Kochi', status: 'coming-soon' })
+  })
+
+  it('REQ-030: switching to Open requires the details', async () => {
+    const l = await create(editor, { name: 'Kochi', status: 'coming-soon' })
+    await expect(
+      payload.update({
+        collection: 'locations',
+        id: l.id,
+        data: { status: 'open' },
+        overrideAccess: false,
+        user: editor,
+      }),
+    ).rejects.toThrow()
+    const updated = await payload.update({
+      collection: 'locations',
+      id: l.id,
+      data: open({ name: 'Kochi' }),
+      overrideAccess: false,
+      user: editor,
+    })
+    expect(updated.status).toBe('open')
+  })
+
+  it('REQ-030: an open location can be edited without resending every field', async () => {
+    const l = await create(editor, open())
+    const updated = await payload.update({
+      collection: 'locations',
+      id: l.id,
+      data: { hoursNote: 'Closed on Onam.' },
+      overrideAccess: false,
+      user: editor,
+    })
+    expect(updated.hoursNote).toBe('Closed on Onam.')
+  })
+
+  it('REQ-030: name and status are required, and names are unique', async () => {
+    await refused({
+      'no name': without(open() as Record<string, unknown>, 'name'),
+      'unknown status': { ...open(), status: 'closed' },
+    })
+    await create(editor, { name: 'Kochi', status: 'coming-soon' })
+    await expect(create(editor, { name: 'Kochi', status: 'coming-soon' })).rejects.toThrow()
+  })
+
+  it('REQ-030: phones, WhatsApp, map and links must be well formed', async () => {
+    await refused({
+      'phone letters': open({ phones: ['call us'] }),
+      'whatsapp letters': open({ whatsapp: 'whatsapp me' }),
+      'map not a link': open({ mapUrl: 'Central Plaza' }),
+      'latitude out of range': open({ latitude: 91 }),
+      'longitude out of range': open({ longitude: -181 }),
+      'link not a link': open({ links: [{ platform: 'zomato', url: 'zomato page' }] }),
+      'unknown link platform': open({
+        links: [{ platform: 'instagram' as never, url: 'https://instagram.com/x' }],
+      }),
+      'bad email': open({ email: 'not-an-email' }),
+    })
+  })
+
+  it('REQ-030: admins and editors can edit and delete; the public cannot add', async () => {
+    const l = await create(admin, open())
+    await payload.update({
+      collection: 'locations',
+      id: l.id,
+      data: { name: 'Renamed' },
+      overrideAccess: false,
+      user: editor,
+    })
+    await payload.delete({ collection: 'locations', id: l.id, overrideAccess: false, user: editor })
+    await expect(create(null, open())).rejects.toThrow()
+  })
+
+  it('REQ-030: locations can be dragged into order; the first is the main branch', async () => {
+    const a = await create(editor, open({ name: 'A' }))
+    const b = await create(editor, { name: 'B', status: 'coming-soon' })
+    expect((await publicLocations()).docs.map((d) => d.name)).toEqual(['A', 'B'])
+    const res = await reorder(editor, String(b.id), String(a.id))
+    expect(res instanceof Response && res.status).toBe(200)
+    expect((await publicLocations()).docs.map((d) => d.name)).toEqual(['B', 'A'])
+  })
+})
+
+describe('REQ-031: structured opening hours', () => {
+  it('REQ-031: each row needs days, an opening time and a closing time', async () => {
+    await refused({
+      'no days': open({ hours: [{ days: [], opens: '07:00', closes: '23:00' }] as never }),
+      'no opens': open({ hours: [{ days: ['mon'], closes: '23:00' }] as never }),
+      'no closes': open({ hours: [{ days: ['mon'], opens: '07:00' }] as never }),
+      'unknown day': open({
+        hours: [{ days: ['funday'], opens: '07:00', closes: '23:00' }] as never,
+      }),
+    })
+  })
+
+  it('REQ-031: times are 24-hour HH:MM', async () => {
+    for (const bad of ['7 AM', '7:00', '24:00', '12:60', 'noon']) {
+      await expect(
+        create(editor, open({ hours: [{ days: ['mon'], opens: bad, closes: '23:00' }] })),
+        bad,
+      ).rejects.toThrow()
+    }
+    const l = await create(
+      editor,
+      open({
+        hours: [
+          {
+            days: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'],
+            opens: '07:00',
+            closes: '00:00',
+          },
+        ],
+      }),
+    )
+    expect(l.hours?.[0].closes).toBe('00:00')
+  })
+
+  it('REQ-031: hours are optional, so an open location can wait for confirmed hours', async () => {
+    const l = await create(editor, open())
+    expect(l.hours ?? []).toEqual([])
+  })
+})
+
+describe('REQ-032: no drafts, but a version history', () => {
+  it('REQ-032: a saved change is live for the public at once', async () => {
+    const l = await create(editor, open({ hoursNote: 'First' }))
+    await payload.update({
+      collection: 'locations',
+      id: l.id,
+      data: { hoursNote: 'Second' },
+      overrideAccess: false,
+      user: editor,
+    })
+    expect((await publicLocations()).docs[0].hoursNote).toBe('Second')
+  })
+
+  it('REQ-032: editors can see the history and restore an earlier version', async () => {
+    const l = await create(editor, open({ hoursNote: 'First' }))
+    await payload.update({
+      collection: 'locations',
+      id: l.id,
+      data: { hoursNote: 'Second' },
+      overrideAccess: false,
+      user: editor,
+    })
+    const versions = await payload.findVersions({
+      collection: 'locations',
+      where: { parent: { equals: l.id } },
+      overrideAccess: false,
+      user: editor,
+    })
+    const first = versions.docs.find((v) => v.version.hoursNote === 'First')
+    expect(first).toBeDefined()
+    await payload.restoreVersion({
+      collection: 'locations',
+      id: String(first!.id),
+      overrideAccess: false,
+      user: editor,
+    })
+    expect((await publicLocations()).docs[0].hoursNote).toBe('First')
+  })
+
+  it('REQ-032: the public cannot read either history', async () => {
+    await create(editor, open())
+    await payload.updateGlobal({
+      slug: 'site-details',
+      data: { socialLinks: [{ ...INSTAGRAM }] },
+      overrideAccess: false,
+      user: editor,
+    })
+    await expect(
+      payload.findVersions({ collection: 'locations', overrideAccess: false }),
+    ).rejects.toThrow()
+    await expect(
+      payload.findGlobalVersions({ slug: 'site-details', overrideAccess: false }),
+    ).rejects.toThrow()
+  })
+})
+
+describe('REQ-033: site details (brand-wide social links)', () => {
+  it('REQ-033: an editor can set the social links; the public can read them', async () => {
+    await payload.updateGlobal({
+      slug: 'site-details',
+      data: {
+        socialLinks: [
+          { ...INSTAGRAM },
+          { platform: 'youtube', url: 'https://www.youtube.com/@example' },
+        ],
+      },
+      overrideAccess: false,
+      user: editor,
+    })
+    const seen = await payload.findGlobal({ slug: 'site-details', overrideAccess: false })
+    expect(seen.socialLinks?.map((l) => l.platform)).toEqual(['instagram', 'youtube'])
+  })
+
+  it('REQ-033: the public cannot change them, and links must be well formed', async () => {
+    await expect(
+      payload.updateGlobal({
+        slug: 'site-details',
+        data: { socialLinks: [{ ...INSTAGRAM }] },
+        overrideAccess: false,
+      }),
+    ).rejects.toThrow()
+    for (const bad of [
+      { platform: 'instagram', url: 'grintable_restaurant' },
+      { platform: 'zomato', url: 'https://www.zomato.com/x' },
+    ]) {
+      await expect(
+        payload.updateGlobal({
+          slug: 'site-details',
+          data: { socialLinks: [bad as never] },
+          overrideAccess: false,
+          user: editor,
+        }),
+        bad.url,
+      ).rejects.toThrow()
+    }
+  })
+})
+
+describe('REQ-034: filling in the confirmed details', () => {
+  it('REQ-034: fills Perinthalmanna (no hours) and Instagram into empty data', async () => {
+    expect(await seedSiteDetails(payload)).toEqual({ location: 'added', socialLinks: 'added' })
+    const [l] = (await publicLocations()).docs
+    expect(l).toMatchObject({
+      name: 'Perinthalmanna',
+      status: 'open',
+      latitude: PERINTHALMANNA.latitude,
+      longitude: PERINTHALMANNA.longitude,
+      phones: [...PERINTHALMANNA.phones],
+    })
+    expect(l.hours ?? []).toEqual([])
+    const details = await payload.findGlobal({ slug: 'site-details' })
+    expect(details.socialLinks?.map((s) => s.url)).toEqual([INSTAGRAM.url])
+  })
+
+  it('REQ-034: never overwrites what an editor changed', async () => {
+    await seedSiteDetails(payload)
+    const [l] = (await publicLocations()).docs
+    await payload.update({ collection: 'locations', id: l.id, data: { name: 'Perinthalmanna HQ' } })
+    await payload.updateGlobal({
+      slug: 'site-details',
+      data: { socialLinks: [{ platform: 'facebook', url: 'https://facebook.com/x' }] },
+    })
+    expect(await seedSiteDetails(payload)).toEqual({ location: 'skipped', socialLinks: 'skipped' })
+    expect((await publicLocations()).docs.map((d) => d.name)).toEqual(['Perinthalmanna HQ'])
+    const details = await payload.findGlobal({ slug: 'site-details' })
+    expect(details.socialLinks?.map((s) => s.platform)).toEqual(['facebook'])
+  })
+})

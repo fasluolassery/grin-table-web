@@ -1,0 +1,16 @@
+/**
+ * One-off: `pnpm seed:site-details`. Run once per database (ADR-0040 Q66).
+ * Fills in only what is still empty.
+ */
+import config from '@payload-config'
+import { getPayload } from 'payload'
+
+import { seedSiteDetails } from './siteDetails'
+
+const payload = await getPayload({ config })
+const result = await seedSiteDetails(payload)
+payload.logger.info(
+  `Locations: ${result.location === 'added' ? 'added Perinthalmanna' : 'already filled, nothing added'}. ` +
+    `Social links: ${result.socialLinks === 'added' ? 'added Instagram' : 'already filled, nothing added'}.`,
+)
+process.exit(0)
