@@ -21,6 +21,7 @@ import {
 } from 'payload'
 
 import { publishedOrSignedIn, signedIn } from '@/access'
+import { existsIn } from '@/fields/validators'
 
 /**
  * ADR-0041. Admins and editors manage posts; the public sees only published ones.
@@ -77,12 +78,14 @@ export const postFields: Field[] = [
     type: 'relationship',
     relationTo: 'blog-categories',
     required: true,
+    validate: existsIn('blog-categories', 'Blog categories'),
     admin: { position: 'sidebar' },
   },
   {
     name: 'author',
     type: 'relationship',
     relationTo: 'team-members',
+    validate: existsIn('team-members', 'Team members'),
     admin: { position: 'sidebar', description: 'Optional.' },
   }, // REQ-041
   {

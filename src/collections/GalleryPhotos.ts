@@ -1,6 +1,7 @@
 import type { CollectionConfig, Field } from 'payload'
 
 import { publishedOrSignedIn, signedIn } from '@/access'
+import { existsIn } from '@/fields/validators'
 
 /**
  * ADR-0036. Admins and editors manage gallery photos; the public sees only published ones.
@@ -29,6 +30,7 @@ export const galleryPhotoFields: Field[] = [
     type: 'relationship',
     relationTo: 'gallery-categories',
     required: true,
+    validate: existsIn('gallery-categories', 'Gallery categories'),
   },
   {
     name: 'caption',

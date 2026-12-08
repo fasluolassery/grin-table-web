@@ -5,7 +5,7 @@
 import type {
   CollectionSlug,
   NumberFieldSingleValidation,
-  RelationshipFieldSingleValidation,
+  RelationshipFieldValidation,
   TextareaFieldValidation,
   TextFieldManyValidation,
   TextFieldSingleValidation,
@@ -68,23 +68,29 @@ export const phonesWhenOpen: TextFieldManyValidation = async (value, options) =>
 }
 
 /**
- * The picked item must exist in the list (REQ-042). Payload's own check only looks at
- * the id's format, so an id that isn't in the list would otherwise be saved.
+ * Every picked item must exist (REQ-042, and the older relationship fields).
+ * Payload's own check only looks at the id's format, so an id that doesn't exist
+ * would otherwise be saved. Works for single and multiple picks.
  */
 export const existsIn =
-  (collection: CollectionSlug, label: string): RelationshipFieldSingleValidation =>
+  (collection: CollectionSlug, label: string): RelationshipFieldValidation =>
   async (value, options) => {
     const base = await relationship(value, options)
     if (base !== true) return base
-    if (value === null || value === undefined || value === '') return true
-    const id = typeof value === 'object' && 'value' in value ? value.value : value
-    const ref =
-      typeof id === 'object' && id !== null && 'id' in id ? (id as { id: unknown }).id : id
+    const refs = (Array.isArray(value) ? value : [value])
+      .map((v) => (typeof v === 'object' && v !== null && 'value' in v ? v.value : v))
+      .map((v) =>
+        typeof v === 'object' && v !== null && 'id' in v ? (v as { id: unknown }).id : v,
+      )
+      .filter((v) => v !== null && v !== undefined && v !== '')
+      .map(String)
+    const unique = [...new Set(refs)]
+    if (unique.length === 0) return true
     const { totalDocs } = await options.req.payload.count({
       collection,
-      where: { id: { equals: ref } },
+      where: { id: { in: unique } },
       overrideAccess: true,
       req: options.req,
     })
-    return totalDocs > 0 ? true : `Pick an item from the ${label} list.`
+    return totalDocs === unique.length ? true : `Pick an item from the ${label} list.`
   }
