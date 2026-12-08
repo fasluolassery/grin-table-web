@@ -50,5 +50,9 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-043 | A list item that content still uses cannot be deleted (including use in Site details); the message says who uses it. | ADR-0042 | Done |
 | REQ-044 | Branch link platforms and social platforms can have an optional icon (SVG or PNG only). | ADR-0042 | Done |
 | REQ-045 | A one-off command fills each empty dropdown list with its starting values, in order, and leaves lists that already have items alone. | ADR-0042 | Done |
+| REQ-046 | A Header settings page holds up to 8 links, in order, each with words (at most 30 characters) and a target: a page on this site (starting with /) or a full https:// web address. Admins and editors edit it; the public reads it; its version history is visible only to signed-in users. | ADR-0044 Q77 | Accepted |
+| REQ-047 | The header has an optional highlighted button with editable words (at most 30 characters) and a target (same rules as REQ-046). Both empty hides it; one without the other is refused. | ADR-0044 Q79 | Accepted |
+| REQ-048 | Site details holds an optional logo for light backgrounds and one for dark backgrounds, SVG or PNG only. | ADR-0044 Q78 | Accepted |
+| REQ-049 | A one-off command fills an empty header with the links and button from Jafer's home page v8, and never overwrites what an editor changed. | ADR-0044 | Accepted |
 
 Content: partly unparked by ADR-0031 (Team, Careers, Catering, Banquet packages, Enquiries, Gallery) and ADR-0034 (Site details, Blog / News). Dishes, reviews (ADR-0030) and the home layout stay parked.

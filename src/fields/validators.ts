@@ -35,6 +35,16 @@ export const webAddress: TextFieldSingleValidation = async (value, options) => {
   return 'Use a full web address starting with https://'
 }
 
+const SITE_PATH_PATTERN = /^\/[^\s]*$/
+
+/** A page on this site (/careers, /#catering) or a full web address. REQ-046. */
+export const siteLink: TextFieldSingleValidation = async (value, options) => {
+  const base = await text(value, options)
+  if (base !== true) return base
+  if (!value || SITE_PATH_PATTERN.test(value) || URL_PATTERN.test(value)) return true
+  return 'Use a page on this site, like /careers or /#catering, or a full web address starting with https://'
+}
+
 export const phone: TextFieldSingleValidation = async (value, options) => {
   const base = await text(value, options)
   if (base !== true) return base

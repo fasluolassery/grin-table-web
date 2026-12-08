@@ -53,5 +53,9 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-043 | 0042 | #48 | #49 | `lists.int.spec.ts` › REQ-043 | Done |
 | REQ-044 | 0042 | #48 | #49 | `lists.int.spec.ts` › REQ-044 | Done |
 | REQ-045 | 0042 | #48 | #49 | `lists.int.spec.ts` › REQ-045 | Done |
+| REQ-046 | 0044 | #54 | #55 | `header.int.spec.ts` › REQ-046 | Done when merged |
+| REQ-047 | 0044 | #54 | #55 | `header.int.spec.ts` › REQ-047 | Done when merged |
+| REQ-048 | 0044 | #54 | #55 | `header.int.spec.ts` › REQ-048 | Done when merged |
+| REQ-049 | 0044 | #54 | #55 | `header.int.spec.ts` › REQ-049 | Done when merged |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.
