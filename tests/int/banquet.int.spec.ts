@@ -295,6 +295,17 @@ describe('REQ-026: banquet packages', () => {
   })
 })
 
+describe('REQ-026: available-in spaces must exist', () => {
+  it('REQ-026: a space id that does not exist is refused, even next to a real one', async () => {
+    const room = await createSpace(editor)
+    await expect(
+      createPackage(editor, { availableIn: [room.id, '000000000000000000000000'] }),
+    ).rejects.toThrow()
+    const ok = await createPackage(editor, { availableIn: [room.id] })
+    expect(ids(ok.availableIn)).toEqual([room.id])
+  })
+})
+
 describe('REQ-027: deleting a space removes it from packages', () => {
   it('REQ-027: published and draft packages lose the deleted space and keep the others', async () => {
     const a = await createSpace(editor, { name: 'A' })

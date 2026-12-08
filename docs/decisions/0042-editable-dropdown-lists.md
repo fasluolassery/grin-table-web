@@ -41,5 +41,5 @@ This changes ADR-0033 Q38 (team), ADR-0035 Q42 (team, job type), ADR-0038 Q53 (s
 
 - Good: client staff can change every label without a developer.
 - Good: a new platform added later can carry its own icon.
-- Found while building: Payload only checks a picked item's id *format*, not that it exists. The five list fields now check that the item exists in the right list (`existsIn`). Older relationship fields (gallery category, blog category, post author, banquet "available in") don't have this check yet.
+- Found while building: Payload only checks a picked item's id *format*, not that it exists. The five list fields now check that the item exists in the right list (`existsIn`). The older relationship fields (gallery category, blog category, post author, banquet "available in") got the same check in #50.
 - Note: Payload doesn't check fields that are hidden. A Coming soon location's hidden fields (address, links…) aren't checked until it's switched to Open.

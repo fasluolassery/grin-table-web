@@ -1,6 +1,7 @@
 import type { CollectionConfig, Field } from 'payload'
 
 import { publishedOrSignedIn, signedIn } from '@/access'
+import { existsIn } from '@/fields/validators'
 import { wholeNumber } from '@/fields/wholeNumber'
 
 /**
@@ -46,6 +47,7 @@ export const banquetPackageFields: Field[] = [
     type: 'relationship',
     relationTo: 'banquet-spaces',
     hasMany: true,
+    validate: existsIn('banquet-spaces', 'Banquet spaces'),
     admin: { description: 'Optional. The spaces this package can be booked in.' },
   },
   {

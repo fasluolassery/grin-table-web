@@ -179,6 +179,12 @@ describe('REQ-021: gallery photo fields and who manages them', () => {
   })
 })
 
+describe('REQ-021: the category must exist', () => {
+  it('REQ-021: a category id that is not in the list is refused', async () => {
+    await expect(create(editor, { category: '000000000000000000000000' })).rejects.toThrow()
+  })
+})
+
 describe('REQ-022: gallery photos accept images only', () => {
   it('REQ-022: a video from the media library is refused', async () => {
     const video = await upload(Buffer.from('not really a video'), 'video/mp4', `clip-${++n}.mp4`)

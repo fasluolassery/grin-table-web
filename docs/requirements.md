@@ -46,9 +46,9 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-039 | Each post has SEO fields (meta title, description and share image) that editors can fill in or generate from the title, summary and cover image. | ADR-0041 Q71 | Done |
 | REQ-040 | The post body allows only headings (H2, H3), bold, italic, underline, bulleted and numbered lists, links, quotes and images from the media library. | ADR-0041 Q73 | Done |
 | REQ-041 | A post can optionally name an author from Team members. | ADR-0041 Q70 | Done |
-| REQ-042 | The options of every data dropdown (Teams, Job types, Space types, Branch link platforms, Social platforms) are editable lists: admins and editors add, rename, delete and reorder them; the public reads them. Names are unique within a list. A field accepts only an item that exists in its own list. | ADR-0042 | Accepted |
-| REQ-043 | A list item that content still uses cannot be deleted (including use in Site details); the message says who uses it. | ADR-0042 | Accepted |
-| REQ-044 | Branch link platforms and social platforms can have an optional icon (SVG or PNG only). | ADR-0042 | Accepted |
-| REQ-045 | A one-off command fills each empty dropdown list with its starting values, in order, and leaves lists that already have items alone. | ADR-0042 | Accepted |
+| REQ-042 | The options of every data dropdown (Teams, Job types, Space types, Branch link platforms, Social platforms) are editable lists: admins and editors add, rename, delete and reorder them; the public reads them. Names are unique within a list. A field accepts only an item that exists in its own list. | ADR-0042 | Done |
+| REQ-043 | A list item that content still uses cannot be deleted (including use in Site details); the message says who uses it. | ADR-0042 | Done |
+| REQ-044 | Branch link platforms and social platforms can have an optional icon (SVG or PNG only). | ADR-0042 | Done |
+| REQ-045 | A one-off command fills each empty dropdown list with its starting values, in order, and leaves lists that already have items alone. | ADR-0042 | Done |
 
 Content: partly unparked by ADR-0031 (Team, Careers, Catering, Banquet packages, Enquiries, Gallery) and ADR-0034 (Site details, Blog / News). Dishes, reviews (ADR-0030) and the home layout stay parked.

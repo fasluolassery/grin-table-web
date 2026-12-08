@@ -186,6 +186,16 @@ describe('REQ-035: posts', () => {
   })
 })
 
+describe('REQ-035 and REQ-041: category and author must exist', () => {
+  it('REQ-035: a category id that is not in the list is refused', async () => {
+    await expect(create(editor, { category: '000000000000000000000000' })).rejects.toThrow()
+  })
+
+  it('REQ-041: an author id that is not a team member is refused', async () => {
+    await expect(create(editor, { author: '000000000000000000000000' })).rejects.toThrow()
+  })
+})
+
 describe('REQ-036: web addresses', () => {
   it('REQ-036: made from the title when left empty', async () => {
     const p = await create(editor, { title: 'Onam Sadya 2026!' })
