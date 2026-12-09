@@ -1,4 +1,8 @@
-/** ADR-0060: the home page. Sections are added one pull request at a time (#93 to #98). */
-export default function HomePage() {
-  return null
+import { getSite } from '@/site/data'
+import { Hero } from '@/site/sections/Hero'
+
+/** ADR-0060: the home page, in v15's order. More sections follow (#94 to #98). */
+export default async function HomePage() {
+  const site = await getSite()
+  return <Hero site={site} />
 }

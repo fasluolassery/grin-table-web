@@ -143,7 +143,7 @@ h1 {
   -webkit-mask-image: linear-gradient(180deg, #000 0, #000 56%, transparent 96%);
   mask-image: linear-gradient(180deg, #000 0, #000 56%, transparent 96%);
 }
-.hero-photo img {
+.hero-photo :is(img, video) {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -188,7 +188,7 @@ h1 {
   border-color: var(--btn-primary-bg-hover);
   color: var(--gt-jungle-900);
 }
-.has-veil .hero-photo img {
+.has-veil .hero-photo :is(img, video) {
   animation: hero-settle 2800ms var(--ease-curtain) 1300ms both;
 }
 .js.has-veil.is-loaded .hero-title {
@@ -204,7 +204,7 @@ h1 {
   .hero-photo {
     height: clamp(320px, 56svh, 520px);
   }
-  .hero-photo img {
+  .hero-photo :is(img, video) {
     object-position: 30% 70%;
   }
   .hero-inner {
@@ -223,8 +223,8 @@ h1 {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .has-veil .hero-photo img,
-  .hero-photo img {
+  .has-veil .hero-photo :is(img, video),
+  .hero-photo :is(img, video) {
     animation: none !important;
   }
 }
@@ -239,7 +239,7 @@ h1 {
   .hero-photo {
     height: clamp(300px, 52svh, 440px);
   }
-  .hero-photo img {
+  .hero-photo :is(img, video) {
     object-position: 18% 68%;
   }
   .hero-actions {
@@ -247,25 +247,25 @@ h1 {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .has-veil .hero-photo img,
-  .hero-photo img {
+  .has-veil .hero-photo :is(img, video),
+  .hero-photo :is(img, video) {
     animation: none !important;
     transform: none;
   }
 }
-.hero-photo img {
+.hero-photo :is(img, video) {
   object-position: 50% 42%;
 }
 @media (max-width: 720px) {
-  .hero-photo img {
+  .hero-photo :is(img, video) {
     object-position: 18% 68%;
   }
 }
-.hero-photo img {
+.hero-photo :is(img, video) {
   object-position: 50% 68%;
 }
 @media (min-width: 721px) {
-  .hero-photo img {
+  .hero-photo :is(img, video) {
     width: calc(100% + 56px);
     max-width: none;
     margin-left: -56px;
@@ -275,7 +275,7 @@ h1 {
   }
 }
 @media (max-width: 720px) {
-  .hero-photo img {
+  .hero-photo :is(img, video) {
     object-position: 18% 68%;
     width: 100%;
     margin-left: 0;
@@ -294,5 +294,18 @@ h1 {
   }
   to {
     transform: scale(1);
+  }
+}
+
+/* REQ-075: a separate hero for phones, when it can't be one <picture> (a video is involved). */
+.hero-photo .hero-phone {
+  display: none;
+}
+@media (max-width: 720px) {
+  .hero-photo .hero-phone {
+    display: block;
+  }
+  .hero-photo .hero-wide {
+    display: none;
   }
 }
