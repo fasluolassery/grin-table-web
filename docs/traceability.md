@@ -86,5 +86,15 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-076 | 0057 | #83 | #84 | `media-sizes.int.spec.ts` › REQ-076 | Done |
 | REQ-077 | 0058 | #85 | #86 | `housekeeping.int.spec.ts` › REQ-077 | Done |
 | REQ-078 | 0058 | #85 | #86 | `housekeeping.int.spec.ts` › REQ-078 | Done |
+| REQ-079 | 0060 | #92 | | Manual: compared side by side with v15 | Planned |
+| REQ-080 | 0060 | #92 | | Manual: compared side by side with v15 | Planned |
+| REQ-081 | 0060 | #90 | | To do | Planned |
+| REQ-082 | 0060 | #91 | | To do | Planned |
+| REQ-083 | 0060 | #91 | | To do | Planned |
+| REQ-084 | 0060 | #92 | | Manual: an edit in the admin shows on the page after a reload | Planned |
+| REQ-085 | 0060 | #93 | | Manual: checked in the browser at phone and desktop widths | Planned |
+| REQ-086 | 0060 | #92 | | Manual: the browser's network list shows no Google requests | Planned |
+| REQ-087 | 0060 | #97 | | Manual: sent a catering and a banquet enquiry, and checked the errors | Planned |
+| REQ-088 | 0060 | #92 | | Manual: compared side by side with v15 | Planned |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.
