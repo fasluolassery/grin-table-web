@@ -87,6 +87,7 @@ export const Media: CollectionConfig = {
   upload: {
     mimeTypes: [...IMAGE_TYPES, ...VIDEO_TYPES], // REQ-055
     imageSizes: [...IMAGE_SIZES], // REQ-076
+    staticDir: process.env.MEDIA_DIR || 'media', // REQ-077: tests set their own folder
   },
   hooks: {
     beforeOperation: [checkUpload], // REQ-055, REQ-056

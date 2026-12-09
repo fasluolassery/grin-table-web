@@ -59,6 +59,7 @@ export default buildConfig({
   globals: [SiteDetails, Header, HomePage],
   // ADR-0047 Q93a: refuse anything over the largest allowed file (videos) before it's read.
   upload: { limits: { fileSize: MAX_VIDEO_BYTES } },
+  graphQL: { disable: true }, // REQ-078 (ADR-0058 Q127a): the frontend reads the regular API
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
