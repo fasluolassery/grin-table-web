@@ -32,7 +32,8 @@ export const headerFields: Field[] = [
     type: 'array',
     maxRows: 8,
     admin: {
-      description: 'Shown in this order. Drag to reorder.',
+      description:
+        'Shown in this order, in the header and in the footer’s Explore list. Drag to reorder.', // ADR-0045 Q84
       initCollapsed: true,
     },
     fields: [

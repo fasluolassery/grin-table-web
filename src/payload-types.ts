@@ -1027,6 +1027,10 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface SiteDetail {
   id: string;
   /**
+   * Shown in the footer, for example "© 2026 Grin Table by Castle Restaurants". The year is added automatically.
+   */
+  companyName?: string | null;
+  /**
    * SVG or PNG. Both are optional.
    */
   logo?: {
@@ -1059,7 +1063,7 @@ export interface SiteDetail {
 export interface Header {
   id: string;
   /**
-   * Shown in this order. Drag to reorder.
+   * Shown in this order, in the header and in the footer’s Explore list. Drag to reorder.
    */
   links?:
     | {
@@ -1086,6 +1090,7 @@ export interface Header {
  * via the `definition` "site-details_select".
  */
 export interface SiteDetailsSelect<T extends boolean = true> {
+  companyName?: T;
   logo?:
     | T
     | {

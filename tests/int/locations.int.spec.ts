@@ -5,7 +5,7 @@
  */
 import config from '@/payload.config'
 import type { Location, User } from '@/payload-types'
-import { INSTAGRAM, PERINTHALMANNA, seedSiteDetails } from '@/seed/siteDetails'
+import { COMPANY_NAME, INSTAGRAM, PERINTHALMANNA, seedSiteDetails } from '@/seed/siteDetails'
 import {
   createLocalReq,
   getPayload,
@@ -112,7 +112,7 @@ beforeEach(async () => {
   }
   lists = await resetLists(payload)
   await payload.db.deleteVersions({ collection: 'locations', where: {} })
-  await payload.updateGlobal({ slug: 'site-details', data: { socialLinks: [] } })
+  await payload.updateGlobal({ slug: 'site-details', data: { socialLinks: [], companyName: null } })
   admin = await newUser({ role: 'admin' })
   editor = await newUser({ role: 'editor' })
 })
@@ -379,7 +379,11 @@ describe('REQ-033: site details (brand-wide social links)', () => {
 
 describe('REQ-034: filling in the confirmed details', () => {
   it('REQ-034: fills Perinthalmanna (no hours) and Instagram into empty data', async () => {
-    expect(await seedSiteDetails(payload)).toEqual({ location: 'added', socialLinks: 'added' })
+    expect(await seedSiteDetails(payload)).toEqual({
+      location: 'added',
+      socialLinks: 'added',
+      companyName: 'added',
+    })
     const [l] = (await publicLocations()).docs
     expect(l).toMatchObject({
       name: 'Perinthalmanna',
@@ -393,6 +397,7 @@ describe('REQ-034: filling in the confirmed details', () => {
     expect(details.socialLinks?.map((s) => s.url)).toEqual([INSTAGRAM.url])
     expect(names(details.socialLinks)).toEqual(['Instagram'])
     expect(names(l.links)).toEqual(['Zomato'])
+    expect(details.companyName).toBe(COMPANY_NAME) // REQ-050
   })
 
   it('REQ-034: never overwrites what an editor changed', async () => {
@@ -401,11 +406,47 @@ describe('REQ-034: filling in the confirmed details', () => {
     await payload.update({ collection: 'locations', id: l.id, data: { name: 'Perinthalmanna HQ' } })
     await payload.updateGlobal({
       slug: 'site-details',
-      data: { socialLinks: [social('Facebook', 'https://facebook.com/x')] },
+      data: {
+        socialLinks: [social('Facebook', 'https://facebook.com/x')],
+        companyName: 'Castle Group',
+      },
     })
-    expect(await seedSiteDetails(payload)).toEqual({ location: 'skipped', socialLinks: 'skipped' })
+    expect(await seedSiteDetails(payload)).toEqual({
+      location: 'skipped',
+      socialLinks: 'skipped',
+      companyName: 'skipped',
+    })
     expect((await publicLocations()).docs.map((d) => d.name)).toEqual(['Perinthalmanna HQ'])
     const details = await payload.findGlobal({ slug: 'site-details' })
     expect(names(details.socialLinks)).toEqual(['Facebook'])
+    expect(details.companyName).toBe('Castle Group')
+  })
+})
+
+describe('REQ-050: the company name for the footer', () => {
+  it('REQ-050: an editor sets it; the public reads it but cannot change it', async () => {
+    await payload.updateGlobal({
+      slug: 'site-details',
+      data: { companyName: 'Castle Restaurants' },
+      overrideAccess: false,
+      user: editor,
+    })
+    const seen = await payload.findGlobal({ slug: 'site-details', overrideAccess: false })
+    expect(seen.companyName).toBe('Castle Restaurants')
+    await expect(
+      payload.updateGlobal({
+        slug: 'site-details',
+        data: { companyName: 'X' },
+        overrideAccess: false,
+        user: null,
+      }),
+    ).rejects.toThrow()
+  })
+
+  it('REQ-050: it is optional and at most 60 characters', async () => {
+    await payload.updateGlobal({ slug: 'site-details', data: { companyName: null } })
+    await expect(
+      payload.updateGlobal({ slug: 'site-details', data: { companyName: 'x'.repeat(61) } }),
+    ).rejects.toThrow()
   })
 })

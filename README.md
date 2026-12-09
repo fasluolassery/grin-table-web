@@ -46,6 +46,7 @@ pnpm dev                      # admin at http://localhost:3000/admin (next free 
 | Blog / News (posts, categories, SEO)                               | Built (#46)                      |
 | Editable dropdown lists (teams, job types, space types, platforms) | Built (#48)                      |
 | Header (links, highlighted button, logo)                           | Built (#54)                      |
+| Footer (company name; reuses header links and contact details)     | Built (#56)                      |
 | Dishes, reviews, home layout                                       | Parked (ADR-0031, ADR-0030)      |
 | Email, admin branding                                              | Parked (ADR-0021, ADR-0022)      |
 | Hosting                                                            | Last step (ADR-0011, ADR-0023)   |
