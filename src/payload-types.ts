@@ -911,7 +911,7 @@ export interface SiteDetail {
    */
   companyName?: string | null;
   /**
-   * SVG or PNG. Both are optional.
+   * SVG or PNG. All are optional.
    */
   logo?: {
     /**
@@ -922,6 +922,18 @@ export interface SiteDetail {
      * Usually the light-coloured logo, for use over photos.
      */
     onDark?: (string | null) | Media;
+    /**
+     * The small mark on its own. Used for the browser tab icon and the opening animation; without it there is no animation and the tab shows the logo.
+     */
+    emblem?: (string | null) | Media;
+    /**
+     * The logo without the tagline, shown in the header once the page is scrolled.
+     */
+    compactOnDark?: (string | null) | Media;
+    /**
+     * Without these, the header keeps the full logo when scrolled.
+     */
+    compactOnLight?: (string | null) | Media;
   };
   /**
    * Brand-wide. Each branch’s Zomato, Swiggy or Google page goes on its location.
@@ -1095,6 +1107,9 @@ export interface SiteDetailsSelect<T extends boolean = true> {
     | {
         onLight?: T;
         onDark?: T;
+        emblem?: T;
+        compactOnDark?: T;
+        compactOnLight?: T;
       };
   socialLinks?:
     | T

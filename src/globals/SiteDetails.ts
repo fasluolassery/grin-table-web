@@ -36,7 +36,7 @@ export const siteDetailsFields: Field[] = [
     name: 'logo',
     label: 'Logo',
     type: 'group',
-    admin: { description: 'SVG or PNG. Both are optional.' }, // ADR-0044 Q78
+    admin: { description: 'SVG or PNG. All are optional.' }, // ADR-0044 Q78
     fields: [
       {
         type: 'row',
@@ -46,6 +46,27 @@ export const siteDetailsFields: Field[] = [
             'onDark',
             'For dark backgrounds',
             'Usually the light-coloured logo, for use over photos.',
+          ),
+        ],
+      },
+      // REQ-082 (ADR-0060 Q145b, Q147a)
+      logoUpload(
+        'emblem',
+        'Emblem',
+        'The small mark on its own. Used for the browser tab icon and the opening animation; without it there is no animation and the tab shows the logo.',
+      ),
+      {
+        type: 'row',
+        fields: [
+          logoUpload(
+            'compactOnDark',
+            'Compact, for dark backgrounds',
+            'The logo without the tagline, shown in the header once the page is scrolled.',
+          ),
+          logoUpload(
+            'compactOnLight',
+            'Compact, for light backgrounds',
+            'Without these, the header keeps the full logo when scrolled.',
           ),
         ],
       },

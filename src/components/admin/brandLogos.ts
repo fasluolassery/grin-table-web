@@ -21,3 +21,15 @@ export const getBrandLogos = async (payload: Payload): Promise<BrandLogos> => {
   const dark = image(details.logo?.onDark)
   return { light: light ?? dark, dark: dark ?? light }
 }
+
+/**
+ * REQ-083 (ADR-0060 Q147a): the tab icon is the emblem when one is uploaded (in both
+ * light and dark mode), otherwise the logo for that mode (REQ-052).
+ */
+export const getTabIcon = async (payload: Payload, dark: boolean): Promise<BrandImage | null> => {
+  const details = await payload.findGlobal({ slug: 'site-details', depth: 1 })
+  const emblem = image(details.logo?.emblem)
+  if (emblem) return emblem
+  const logos = await getBrandLogos(payload)
+  return dark ? logos.dark : logos.light
+}
