@@ -1,4 +1,4 @@
-import type { CollectionConfig, Field } from 'payload'
+import type { CollectionConfig, Field, UploadConfig } from 'payload'
 
 import { anyone, signedIn } from '@/access'
 import { checkUpload, IMAGE_TYPES, VIDEO_TYPES } from '@/fields/uploads'
@@ -57,19 +57,36 @@ const blockDeleteWhenFileUsed = blockDeleteWhenUsed({
     { global: 'site-details', field: ['logo.onLight', 'logo.onDark'], label: 'Site details' },
     {
       global: 'home-page',
-      field: ['hero.media', 'hero.still', 'restaurant.video', 'restaurant.still'],
+      field: [
+        'hero.media',
+        'hero.still',
+        'hero.phoneMedia',
+        'hero.phoneStill',
+        'restaurant.video',
+        'restaurant.still',
+      ],
       label: 'Home page',
     },
   ],
 })
 
 /** ADR-0019, ADR-0047. Rules come from src/access (ADR-0006). */
+/**
+ * REQ-076 (ADR-0057 Q123.3a): smaller copies of every photo, at the widths v14 serves,
+ * in WebP like v14. Payload skips a size wider than the original, and SVGs and videos.
+ */
+export const IMAGE_SIZES = [
+  { name: 'w560', width: 560, formatOptions: { format: 'webp', options: { quality: 80 } } },
+  { name: 'w1000', width: 1000, formatOptions: { format: 'webp', options: { quality: 80 } } },
+] as const satisfies NonNullable<UploadConfig['imageSizes']>
+
 export const Media: CollectionConfig = {
   slug: 'media',
   access: { ...mediaAccess },
   fields: [...mediaFields],
   upload: {
     mimeTypes: [...IMAGE_TYPES, ...VIDEO_TYPES], // REQ-055
+    imageSizes: [...IMAGE_SIZES], // REQ-076
   },
   hooks: {
     beforeOperation: [checkUpload], // REQ-055, REQ-056
