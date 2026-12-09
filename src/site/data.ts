@@ -44,3 +44,22 @@ export const getPublished = cache(
     return docs
   },
 )
+
+/** REQ-090: a section's photos: published, ticked "Show on home page", in the editors' order. */
+export const getGalleryPhotos = cache(async (category: unknown) => {
+  const id = typeof category === 'object' && category ? (category as { id: string }).id : category
+  if (!id) return []
+  const payload = await getPayload({ config })
+  const { docs } = await payload.find({
+    collection: 'gallery-photos',
+    where: {
+      _status: { equals: 'published' },
+      showOnHome: { equals: true },
+      category: { equals: id },
+    },
+    sort: '_order',
+    limit: 200,
+    depth: 1,
+  })
+  return docs.map((d) => media(d.photo)).filter((m): m is Media => Boolean(m))
+})

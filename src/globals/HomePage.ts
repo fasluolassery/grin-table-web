@@ -41,6 +41,18 @@ const paragraph = (name: string, title: string): Field => ({
   maxLength: TEXT,
 })
 
+/** REQ-090 (ADR-0060 Q151a): which gallery category feeds a section's photo carousel. */
+const galleryCategory: Field = {
+  name: 'galleryCategory',
+  label: 'Gallery category',
+  type: 'relationship',
+  relationTo: 'gallery-categories',
+  admin: {
+    description:
+      'Its published photos ticked "Show on home page" fill this section’s carousel. Empty: no photos.',
+  },
+}
+
 const idOf = (ref: unknown) =>
   typeof ref === 'object' && ref !== null && 'id' in ref ? (ref as { id: unknown }).id : ref
 
@@ -151,6 +163,7 @@ const tabs: Tab[] = [
         admin: { description: 'Optional. Plays muted on a loop.' },
       },
       stillImage('video', 'Needed when there is a kitchen video.'),
+      galleryCategory,
       wordsGroup('restaurant'),
     ],
   },
@@ -190,6 +203,7 @@ const tabs: Tab[] = [
         fields: [heading('heading', 'Banquets heading'), paragraph('text', 'Banquets text')],
       },
       heading('photosHeading', 'Heading above the event photos'),
+      galleryCategory,
       wordsGroup('events'),
     ],
   },

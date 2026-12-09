@@ -2,7 +2,7 @@
 status: Accepted
 date: 2026-12-09
 deciders: fasluolassery
-requirements: [REQ-079, REQ-080, REQ-081, REQ-082, REQ-083, REQ-084, REQ-085, REQ-086, REQ-087, REQ-088, REQ-089]
+requirements: [REQ-079, REQ-080, REQ-081, REQ-082, REQ-083, REQ-084, REQ-085, REQ-086, REQ-087, REQ-088, REQ-089, REQ-090]
 issue: "#89"
 ---
 
@@ -38,6 +38,10 @@ Later choices, 9 Dec 2026, after the page frame (#102):
 - **Q148 (a): Jafer's full logos replace the uploaded emblem-only ones;** the one-off logo command uploads them too, when empty.
 - **Q149 (a): a Search & sharing tab** holds the page title, description and link preview, filled with v15's wording.
 - **Q150 (b): the local content follows v15:** the address in two lines, the phone as "095264 48899" (its link still dials +91), and "GrinTable by Castle Restaurants" as the company name.
+- **Q151 (a): each photo section picks its gallery category** in Home page settings (Restaurant and Catering & Banquets tabs), so renaming a category breaks nothing; a category in use cannot be deleted (REQ-090).
+- **Q152 (b): the "Show on home page" tick stays;** only ticked photos show. The v14 import ticks the photos it adds, and the 11 local photos were ticked.
+- **Q153 (a): Find us shows the location's full address,** one source that is always right, rather than a separate short line.
+- **Q154 (a): the Restaurant section writes a 00:00 closing as "midnight",** an editable shared word, as v15 does there; the footer keeps "12:00 am", as v15's does.
 
 ## Consequences
 

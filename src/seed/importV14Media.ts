@@ -68,7 +68,12 @@ export const importV14Media = async (
         for (const file of files) {
           await payload.create({
             collection: 'gallery-photos',
-            data: { photo: await upload(file), category: ids[key]!, ...published },
+            data: {
+              photo: await upload(file),
+              category: ids[key]!,
+              showOnHome: true, // Q152b: v14 shows them all on the home page
+              ...published,
+            },
           })
         }
       }
@@ -104,6 +109,29 @@ export const importV14Media = async (
   }
 
   const page = await payload.findGlobal({ slug: 'home-page', depth: 0 })
+  // REQ-090 (Q151a): point the two sections at v14's categories, if not set yet.
+  if (page.hero?.headline && (!page.restaurant?.galleryCategory || !page.events?.galleryCategory)) {
+    const idOf = async (name: string) =>
+      (
+        await payload.find({
+          collection: 'gallery-categories',
+          where: { name: { equals: name } },
+          limit: 1,
+          depth: 0,
+        })
+      ).docs[0]?.id
+    const restaurant =
+      page.restaurant?.galleryCategory || (await idOf(GALLERY_CATEGORIES.restaurant))
+    const events = page.events?.galleryCategory || (await idOf(GALLERY_CATEGORIES.events))
+    await payload.updateGlobal({
+      slug: 'home-page',
+      data: {
+        restaurant: { ...page.restaurant, galleryCategory: restaurant ?? null },
+        events: { ...page.events, galleryCategory: events ?? null },
+      } as object,
+    })
+    Object.assign(page, await payload.findGlobal({ slug: 'home-page', depth: 0 }))
+  }
   if (!page.hero?.headline) {
     result.hero = result.kitchen = 'no home page text'
   } else {

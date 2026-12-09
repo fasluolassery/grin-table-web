@@ -30,6 +30,13 @@ export const galleryCategoryFields: Field[] = [
 export const blockDeleteWhenInUse = blockDeleteWhenUsed({
   thing: 'category',
   usedBy: [{ collection: 'gallery-photos', field: 'category', one: 'photo', many: 'photos' }],
+  usedByGlobals: [
+    {
+      global: 'home-page',
+      field: ['restaurant.galleryCategory', 'events.galleryCategory'], // REQ-090
+      label: 'Home page',
+    },
+  ],
 })
 
 /** ADR-0036: no drafts (Q48.5), drag-to-reorder (Q48.4), no web address. */

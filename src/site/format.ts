@@ -7,10 +7,14 @@ export const clock = (time: string) => {
   return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`
 }
 
-/** One line per hours row: the days, then "11:30 am to 12:00 am". */
+/**
+ * One line per hours row: the days, then "11:30 am to 12:00 am". Given a word for
+ * midnight (Q154a, the Restaurant section), a 00:00 closing reads "11:30 am to midnight".
+ */
 export const hoursLines = (
   location: Location | undefined,
   words: { everyDay: string; until: string },
+  midnight?: string,
 ) =>
   (location?.hours ?? []).map((row) => ({
     days:
@@ -19,7 +23,7 @@ export const hoursLines = (
         : DAYS.filter((d) => row.days.includes(d.value))
             .map((d) => d.label)
             .join(', '),
-    times: `${clock(row.opens)} ${words.until} ${clock(row.closes)}`,
+    times: `${clock(row.opens)} ${words.until} ${midnight && row.closes === '00:00' ? midnight : clock(row.closes)}`,
   }))
 
 /** "+91 95264 48899" or "095264 48899" -> "tel:+919526448899", so it works from abroad too. */
@@ -30,3 +34,9 @@ export const telLink = (phone: string) => {
 
 /** A link the editor typed: "/#dishes" on the home page becomes "#dishes" (no reload). */
 export const pageLink = (link: string) => (link.startsWith('/#') ? link.slice(1) : link)
+
+/** "https://www.instagram.com/grintable_restaurant/" -> "@grintable_restaurant". */
+export const handleOf = (url: string) => {
+  const path = new URL(url).pathname.split('/').filter(Boolean)
+  return path.length ? `@${path[path.length - 1]}` : url
+}
