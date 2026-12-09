@@ -1,5 +1,5 @@
 ---
-status: Parked
+status: Superseded by ADR-0046
 date: 2026-12-07
 deciders: fasluolassery
 requirements: []
@@ -7,6 +7,8 @@ issue: "#7"
 ---
 
 # ADR-0022: Admin branding is parked
+
+> **Superseded by [ADR-0046](0046-admin-branding.md)** (9 Dec 2026).
 
 ## Context and problem
 

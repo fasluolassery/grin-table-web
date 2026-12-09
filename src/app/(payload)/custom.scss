@@ -1,0 +1,34 @@
+@use 'brand-colours'; // ADR-0046 Q88b
+
+/* ADR-0046: the Grin Table logo, uploaded in Site details, in light and dark mode (Q90a). */
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+
+  img {
+    display: block;
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  &--login {
+    height: 96px;
+    max-width: 260px;
+  }
+
+  &--nav {
+    height: 28px;
+    max-width: 160px;
+  }
+}
+
+.brand-logo__dark,
+html[data-theme='dark'] .brand-logo__light {
+  display: none !important;
+}
+
+html[data-theme='dark'] .brand-logo__dark {
+  display: block !important;
+}

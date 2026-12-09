@@ -25,7 +25,7 @@ One file per decision, in [MADR](https://adr.github.io/madr/) format. See ADR-00
 | [0019](0019-roles-and-access-rules.md) | How roles and access rules work | Accepted |
 | [0020](0020-traceability-table-by-hand.md) | Traceability table kept by hand; automation parked | Parked |
 | [0021](0021-email-and-password-reset-parked.md) | Email and password reset | Parked |
-| [0022](0022-admin-branding-parked.md) | Admin branding | Parked |
+| [0022](0022-admin-branding-parked.md) | Admin branding | Superseded by 0046 |
 | [0023](0023-hosting-last-no-staging.md) | Hosting is the last step, with no staging environment | Accepted |
 | [0024](0024-dependabot.md) | Automatic dependency updates with Dependabot | Accepted |
 | [0025](0025-node-26.md) | Node 26 LTS | Accepted |
@@ -49,3 +49,4 @@ One file per decision, in [MADR](https://adr.github.io/madr/) format. See ADR-00
 | [0043](0043-women-of-grin-table-and-reserve.md) | Women of Grin Table (team member tick); Reserve a table parked | Accepted / Parked |
 | [0044](0044-header.md) | Header: editable links, highlighted button and logo | Accepted |
 | [0045](0045-footer.md) | Footer: Explore reuses header links; company name in Site details | Accepted |
+| [0046](0046-admin-branding.md) | Admin branding: logo from Site details, brand colours, light and dark | Accepted |

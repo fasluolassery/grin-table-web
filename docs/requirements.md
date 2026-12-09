@@ -50,10 +50,13 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-043 | A list item that content still uses cannot be deleted (including use in Site details); the message says who uses it. | ADR-0042 | Done |
 | REQ-044 | Branch link platforms and social platforms can have an optional icon (SVG or PNG only). | ADR-0042 | Done |
 | REQ-045 | A one-off command fills each empty dropdown list with its starting values, in order, and leaves lists that already have items alone. | ADR-0042 | Done |
-| REQ-046 | A Header settings page holds up to 8 links, in order, each with words (at most 30 characters) and a target: a page on this site (starting with /) or a full https:// web address. Admins and editors edit it; the public reads it; its version history is visible only to signed-in users. | ADR-0044 Q77 | Accepted |
-| REQ-047 | The header has an optional highlighted button with editable words (at most 30 characters) and a target (same rules as REQ-046). Both empty hides it; one without the other is refused. | ADR-0044 Q79 | Accepted |
-| REQ-048 | Site details holds an optional logo for light backgrounds and one for dark backgrounds, SVG or PNG only. | ADR-0044 Q78 | Accepted |
-| REQ-049 | A one-off command fills an empty header with the links and button from Jafer's home page v8, and never overwrites what an editor changed. | ADR-0044 | Accepted |
-| REQ-050 | Site details holds an optional company name (at most 60 characters) for the footer, editable by admins and editors and readable by the public. The one-off site details command fills it with Castle Restaurants when empty. | ADR-0045 Q85 | Accepted |
+| REQ-046 | A Header settings page holds up to 8 links, in order, each with words (at most 30 characters) and a target: a page on this site (starting with /) or a full https:// web address. Admins and editors edit it; the public reads it; its version history is visible only to signed-in users. | ADR-0044 Q77 | Done |
+| REQ-047 | The header has an optional highlighted button with editable words (at most 30 characters) and a target (same rules as REQ-046). Both empty hides it; one without the other is refused. | ADR-0044 Q79 | Done |
+| REQ-048 | Site details holds an optional logo for light backgrounds and one for dark backgrounds, SVG or PNG only. | ADR-0044 Q78 | Done |
+| REQ-049 | A one-off command fills an empty header with the links and button from Jafer's home page v8, and never overwrites what an editor changed. | ADR-0044 | Done |
+| REQ-050 | Site details holds an optional company name (at most 60 characters) for the footer, editable by admins and editors and readable by the public. The one-off site details command fills it with Castle Restaurants when empty. | ADR-0045 Q85 | Done |
+| REQ-051 | The admin's sign-in page and menu show the logo uploaded in Site details: the light-background logo in light mode and the dark-background one in dark mode (either one if only one is uploaded), or Payload's own logo if none is uploaded. | ADR-0046 Q88a, Q89b, Q90a | Accepted |
+| REQ-052 | The admin's browser tab shows "Grin Table" in its title and the uploaded logo as its icon. | ADR-0046 Q88a | Accepted |
+| REQ-053 | The admin's main buttons and the current menu page use the brand colours: teal (#004547) in light mode, gold (#FFD18B) in dark mode. | ADR-0046 Q88b | Accepted |
 
 Content: partly unparked by ADR-0031 (Team, Careers, Catering, Banquet packages, Enquiries, Gallery) and ADR-0034 (Site details, Blog / News). Dishes, reviews (ADR-0030) and the home layout stay parked.
