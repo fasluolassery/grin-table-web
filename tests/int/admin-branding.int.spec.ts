@@ -1,5 +1,5 @@
 /**
- * Admin branding (ADR-0046): REQ-051 and REQ-052.
+ * Admin branding (ADR-0046): REQ-051, REQ-052 and REQ-059.
  */
 import { GET } from '@/app/(payload)/brand-icon/route'
 import { getBrandLogos } from '@/components/admin/brandLogos'
@@ -96,5 +96,11 @@ describe('REQ-052: the browser tab shows Grin Table', () => {
 
   it('REQ-052: with no logo uploaded, the tab icon is not found', async () => {
     expect((await icon()).status).toBe(404)
+  })
+})
+
+describe('REQ-059: the theme follows each person', () => {
+  it('REQ-059: no theme is forced; light and dark are both offered', () => {
+    expect(payload.config.admin.theme ?? 'all').toBe('all')
   })
 })

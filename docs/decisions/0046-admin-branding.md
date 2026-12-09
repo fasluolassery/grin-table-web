@@ -2,7 +2,7 @@
 status: Accepted
 date: 2026-12-09
 deciders: fasluolassery
-requirements: [REQ-051, REQ-052, REQ-053]
+requirements: [REQ-051, REQ-052, REQ-053, REQ-059]
 issue: "#58"
 ---
 
@@ -22,6 +22,10 @@ Owner's choices, 9 Dec 2026:
 - **Q89 (b): the logo comes from Site details,** the one the client uploads, not from files in the code. Until one is uploaded, Payload's own logo shows. If only one of the two is uploaded, it's used in both modes.
 - **Q90 (a): light and dark mode both stay.** Light mode uses the "for light backgrounds" logo; dark mode uses the "for dark backgrounds" one.
 - **Q88 (b): brand colours, kept after a preview.** The owner saw a local preview on 9 Dec 2026 and kept it: main buttons in brand teal (#004547, white text) in light mode and brand gold (#FFD18B, teal text) in dark mode; the current page in the menu in the same colour. Everything else keeps Payload's look.
+
+## Addendum (9 Dec 2026): default theme
+
+- **Q96: no forced default.** The admin follows each person's computer (Payload's "Automatic"): dark if their computer is in dark mode, light otherwise. Each person can change it under their account, Admin Theme.
 
 ## Consequences
 

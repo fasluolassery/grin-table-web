@@ -65,6 +65,7 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-055 | 0047 | #60 | #61 | `media-safety.int.spec.ts` › REQ-055 | Done |
 | REQ-056 | 0047 | #60 | #61 | `media-safety.int.spec.ts` › REQ-056 | Done |
 | REQ-057 | 0047 | #60 | #61 | `media-safety.int.spec.ts` › REQ-057 | Done |
-| REQ-058 | 0048 | #62 | #63 | `traceability.int.spec.ts` › REQ-058 | Done when merged |
+| REQ-058 | 0048 | #62 | #63 | `traceability.int.spec.ts` › REQ-058 | Done |
+| REQ-059 | 0046 | #64 | #65 | `admin-branding.int.spec.ts` › REQ-059 | Done when merged |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.
