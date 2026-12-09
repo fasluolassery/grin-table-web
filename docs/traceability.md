@@ -67,11 +67,13 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-057 | 0047 | #60 | #61 | Removed (ADR-0049) | Dropped |
 | REQ-058 | 0048 | #62 | #63 | `traceability.int.spec.ts` › REQ-058 | Done |
 | REQ-059 | 0046 | #64 | #65 | `admin-branding.int.spec.ts` › REQ-059 | Done |
-| REQ-060 | 0050 | #68 | | `home-page.int.spec.ts` › REQ-060 | Planned |
-| REQ-061 | 0050 | #68 | | `home-page.int.spec.ts` › REQ-061 | Planned |
-| REQ-062 | 0050 | #68 | | `home-page.int.spec.ts` › REQ-062 | Planned |
-| REQ-063 | 0050 | #68 | | `home-page.int.spec.ts` › REQ-063 | Planned |
-| REQ-064 | 0051 | #70 | | `signature-dishes.int.spec.ts` › REQ-064 | Planned |
-| REQ-065 | 0051 | #70 | | `signature-dishes.int.spec.ts` › REQ-065 | Planned |
+| REQ-060 | 0050 | #68 | #69 | `home-page.int.spec.ts` › REQ-060 | Done |
+| REQ-061 | 0050 | #68 | #69 | `home-page.int.spec.ts` › REQ-061 | Done |
+| REQ-062 | 0050 | #68 | #69 | `home-page.int.spec.ts` › REQ-062 | Done |
+| REQ-063 | 0050 | #68 | #69 | `home-page.int.spec.ts` › REQ-063 | Done |
+| REQ-064 | 0051 | #70 | #71 | `signature-dishes.int.spec.ts` › REQ-064 | Done |
+| REQ-065 | 0051 | #70 | #71 | `signature-dishes.int.spec.ts` › REQ-065 | Done |
+| REQ-066 | 0052 | #72 | | `event-videos.int.spec.ts` › REQ-066 | Planned |
+| REQ-067 | 0052 | #72 | | `event-videos.int.spec.ts` › REQ-067 | Planned |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.
