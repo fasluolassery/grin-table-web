@@ -28,20 +28,6 @@ const blockDeleteWhenFileUsed = blockDeleteWhenUsed({
   usedBy: [
     { collection: 'team-members', field: 'photo', one: 'team member', many: 'team members' },
     { collection: 'gallery-photos', field: 'photo', one: 'gallery photo', many: 'gallery photos' },
-    { collection: 'banquet-spaces', field: 'photos', one: 'banquet space', many: 'banquet spaces' },
-    {
-      collection: 'catering-services',
-      field: ['icon', 'photo'],
-      one: 'catering service',
-      many: 'catering services',
-    },
-    {
-      collection: 'posts',
-      field: ['coverImage', 'meta.image'],
-      richText: ['body'],
-      one: 'post',
-      many: 'posts',
-    },
     {
       collection: 'branch-link-platforms',
       field: 'icon',

@@ -46,7 +46,7 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-039 | Each post has SEO fields (meta title, description and share image) that editors can fill in or generate from the title, summary and cover image. | ADR-0041 Q71, ADR-0049 | Dropped |
 | REQ-040 | The post body allows only headings (H2, H3), bold, italic, underline, bulleted and numbered lists, links, quotes and images from the media library. | ADR-0041 Q73, ADR-0049 | Dropped |
 | REQ-041 | A post can optionally name an author from Team members. | ADR-0041 Q70, ADR-0049 | Dropped |
-| REQ-042 | The options of every data dropdown (Teams, Job types, Space types, Branch link platforms, Social platforms) are editable lists: admins and editors add, rename, delete and reorder them; the public reads them. Names are unique within a list. A field accepts only an item that exists in its own list. | ADR-0042 | Done |
+| REQ-042 | The options of every data dropdown (Teams, Branch link platforms, Social platforms; Job types and Space types were removed with ADR-0049) are editable lists: admins and editors add, rename, delete and reorder them; the public reads them. Names are unique within a list. A field accepts only an item that exists in its own list. | ADR-0042, ADR-0049 | Done |
 | REQ-043 | A list item that content still uses cannot be deleted (including use in Site details); the message says who uses it. | ADR-0042 | Done |
 | REQ-044 | Branch link platforms and social platforms can have an optional icon (SVG or PNG only). | ADR-0042 | Done |
 | REQ-045 | A one-off command fills each empty dropdown list with its starting values, in order, and leaves lists that already have items alone. | ADR-0042 | Done |
@@ -58,7 +58,7 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-051 | The admin's sign-in page and menu show the logo uploaded in Site details: the light-background logo in light mode and the dark-background one in dark mode (either one if only one is uploaded), or Payload's own logo if none is uploaded. | ADR-0046 Q88a, Q89b, Q90a | Done |
 | REQ-052 | The admin's browser tab shows "Grin Table" in its title and the uploaded logo as its icon. | ADR-0046 Q88a | Done |
 | REQ-053 | The admin's main buttons and the current menu page use the brand colours: teal (#004547) in light mode, gold (#FFD18B) in dark mode. | ADR-0046 Q88b | Done |
-| REQ-054 | A media file that anything uses (team members, gallery photos, banquet spaces, catering services, posts including images inside their text, platform icons, Site details logos), drafts included, cannot be deleted; the message says who uses it. | ADR-0047 Q91 | Done |
+| REQ-054 | A media file that anything uses (team members, gallery photos, platform icons, Site details logos), drafts included, cannot be deleted; the message says who uses it. | ADR-0047 Q91, ADR-0049 | Done |
 | REQ-055 | Media accepts only JPEG, PNG, WebP, AVIF, GIF and SVG images (at most 10 MB) and MP4 and WebM videos (at most 100 MB), checked by the file's content; the message gives the limit and the file's size. | ADR-0047 Q92, Q93 | Done |
 | REQ-056 | SVG files are cleaned on upload: scripts and event handlers are removed. | ADR-0047 Q94 | Done |
 | REQ-057 | Deleting a team member clears them as author on their posts (live and newest draft); the posts stay as they are otherwise. | ADR-0047 Q95, ADR-0049 | Dropped |

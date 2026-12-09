@@ -1,4 +1,4 @@
-import type { CollectionAfterDeleteHook, CollectionConfig, Field } from 'payload'
+import type { CollectionConfig, Field } from 'payload'
 
 import { publishedOrSignedIn, signedIn } from '@/access'
 import { existsIn } from '@/fields/validators'
@@ -48,40 +48,6 @@ export const teamMemberFields: Field[] = [
 ]
 
 /** ADR-0033, following ADR-0032: drafts and versions, drag-to-reorder, no web address. */
-/**
- * REQ-057 (ADR-0047 Q95a): posts written by a deleted team member stay, without an author.
- * Edits the stored copies directly, so live posts and their newest drafts both change
- * without publishing anything or adding versions.
- */
-export const clearAsPostAuthor: CollectionAfterDeleteHook = async ({ id, req }) => {
-  const collection = 'posts'
-  const live = await req.payload.db.find<{ id: number | string }>({
-    collection,
-    where: { author: { equals: id } },
-    limit: 0,
-    pagination: false,
-    req,
-  })
-  for (const doc of live.docs) {
-    await req.payload.db.updateOne({ collection, id: doc.id, data: { author: null }, req })
-  }
-  const latest = await req.payload.db.findVersions<{ author?: unknown }>({
-    collection,
-    where: { and: [{ latest: { equals: true } }, { 'version.author': { equals: id } }] },
-    limit: 0,
-    pagination: false,
-    req,
-  })
-  for (const v of latest.docs) {
-    await req.payload.db.updateVersion({
-      collection,
-      id: v.id,
-      versionData: { ...v, version: { ...v.version, author: null } },
-      req,
-    })
-  }
-}
-
 export const TeamMembers: CollectionConfig = {
   slug: 'team-members',
   admin: {
@@ -91,6 +57,5 @@ export const TeamMembers: CollectionConfig = {
   access: { ...teamMembersAccess },
   versions: { drafts: true }, // REQ-015 (keeps the last 100 versions per member)
   orderable: true, // REQ-016
-  hooks: { afterDelete: [clearAsPostAuthor] }, // REQ-057
   fields: [...teamMemberFields],
 }

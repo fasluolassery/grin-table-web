@@ -12,8 +12,6 @@ type CollectionUse = {
   collection: CollectionSlug
   /** The field (or fields) holding the reference; dotted paths for arrays and groups. */
   field: string | string[]
-  /** Rich text fields that may hold the item inside the text (an inline image). */
-  richText?: string[]
   /** For the message: "1 photo" / "2 photos". */
   one: string
   many: string
@@ -48,7 +46,7 @@ const usersIn = async (use: CollectionUse, id: number | string, req: PayloadRequ
   const fields = Array.isArray(use.field) ? use.field : [use.field]
   const where: Where = { or: fields.map((f) => ({ [f]: { equals: id } })) }
   const ids = new Set<string>()
-  if (fields.length) {
+  {
     const { docs } = await req.payload.db.find<{ id: number | string }>({
       collection: use.collection,
       where,
@@ -59,7 +57,7 @@ const usersIn = async (use: CollectionUse, id: number | string, req: PayloadRequ
     docs.forEach((d) => ids.add(String(d.id)))
   }
   const drafts = Boolean(req.payload.collections[use.collection].config.versions?.drafts)
-  if (drafts && fields.length) {
+  if (drafts) {
     // The newest draft can use it even when the live copy doesn't.
     const { docs } = await req.payload.db.findVersions<Record<string, unknown>>({
       collection: use.collection,
@@ -74,36 +72,6 @@ const usersIn = async (use: CollectionUse, id: number | string, req: PayloadRequ
       req,
     })
     docs.forEach((v) => ids.add(String(idOf(v.parent))))
-  }
-  if (use.richText?.length) {
-    // Inline images are stored inside the text; look for the id in it.
-    const needle = `"${String(id)}"`
-    const { docs } = await req.payload.db.find<Record<string, unknown>>({
-      collection: use.collection,
-      where: {},
-      limit: 0,
-      pagination: false,
-      req,
-    })
-    for (const doc of docs) {
-      if (use.richText.some((f) => JSON.stringify(at(doc, f) ?? '').includes(needle))) {
-        ids.add(String(doc.id))
-      }
-    }
-    if (drafts) {
-      const { docs: versions } = await req.payload.db.findVersions<Record<string, unknown>>({
-        collection: use.collection,
-        where: { latest: { equals: true } },
-        limit: 0,
-        pagination: false,
-        req,
-      })
-      for (const v of versions) {
-        if (use.richText.some((f) => JSON.stringify(at(v.version, f) ?? '').includes(needle))) {
-          ids.add(String(idOf(v.parent)))
-        }
-      }
-    }
   }
   return ids.size
 }

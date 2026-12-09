@@ -1,10 +1,10 @@
 /**
- * Keeping content safe (ADR-0047): REQ-054 to REQ-057.
+ * Keeping content safe (ADR-0047): REQ-054 to REQ-056.
  * Calls use overrideAccess: false with a real user, so the access rules are exercised too.
  */
 import { MAX_IMAGE_BYTES, MAX_VIDEO_BYTES } from '@/fields/uploads'
 import config from '@/payload.config'
-import type { Media, Post, User } from '@/payload-types'
+import type { Media, User } from '@/payload-types'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import sharp from 'sharp'
@@ -51,54 +51,14 @@ const remove = (media: Media) =>
 const stillThere = async (media: Media) =>
   (await payload.count({ collection: 'media', where: { id: { equals: media.id } } })).totalDocs
 
-const text = (t: string) => ({
-  type: 'text',
-  text: t,
-  detail: 0,
-  format: 0,
-  mode: 'normal',
-  style: '',
-  version: 1,
-})
-const block = (type: string, children: unknown[], extra: Record<string, unknown> = {}) => ({
-  type,
-  children,
-  direction: 'ltr',
-  format: '',
-  indent: 0,
-  version: 1,
-  ...extra,
-})
-const inlineImage = (media: Media) => ({
-  type: 'upload',
-  relationTo: 'media',
-  value: media.id,
-  fields: null,
-  format: '',
-  version: 3,
-  id: `node${++n}`,
-})
-const body = (...children: unknown[]) =>
-  ({
-    root: block('root', [block('paragraph', [text('Hello.')], { textFormat: 0 }), ...children]),
-  }) as unknown as Post['body']
-
-const post = async (data: Partial<Post> & { coverImage: string }, draft = false) => {
+const galleryPhoto = async (photo: Media) => {
   const category = await payload.create({
-    collection: 'blog-categories',
+    collection: 'gallery-categories',
     data: { name: `Cat ${++n}` },
   })
   return payload.create({
-    collection: 'posts',
-    data: {
-      title: `Post ${++n}`,
-      summary: 'A short summary.',
-      body: body(),
-      category: category.id,
-      _status: draft ? 'draft' : 'published',
-      ...data,
-    } as RequiredDataFromCollectionSlug<'posts'>,
-    draft,
+    collection: 'gallery-photos',
+    data: { photo: photo.id, category: category.id, _status: 'published' },
   })
 }
 
@@ -117,17 +77,15 @@ beforeAll(async () => {
 
 beforeEach(async () => {
   for (const collection of [
-    'posts',
-    'blog-categories',
+    'gallery-photos',
+    'gallery-categories',
     'team-members',
-    'banquet-spaces',
-    'catering-services',
     'media',
     'users',
   ] as const) {
     await payload.db.deleteMany({ collection, where: {} })
   }
-  for (const collection of ['posts', 'team-members', 'catering-services'] as const) {
+  for (const collection of ['gallery-photos', 'team-members'] as const) {
     await payload.db.deleteVersions({ collection, where: {} })
   }
   await payload.updateGlobal({
@@ -148,40 +106,33 @@ describe('REQ-054: a file in use cannot be deleted', () => {
     expect(await stillThere(photo)).toBe(1)
   })
 
-  it('REQ-054: counts every kind of use, including images inside post text and Site details', async () => {
+  it('REQ-054: counts every kind of use, including platform icons and Site details', async () => {
     const file = await image()
-    const cover = await image()
-    await payload.create({
-      collection: 'banquet-spaces',
-      data: {
-        name: 'Board Room',
-        type: lists['space-types']['Board room'],
-        capacity: 24,
-        photos: [cover.id, file.id],
-        _status: 'published',
-      },
+    await member(file)
+    await galleryPhoto(file)
+    await galleryPhoto(file)
+    await payload.update({
+      collection: 'social-platforms',
+      id: lists['social-platforms'].Instagram,
+      data: { icon: file.id },
     })
-    await post({ coverImage: file.id })
-    await post({ coverImage: cover.id, body: body(inlineImage(file)) })
     await payload.updateGlobal({ slug: 'site-details', data: { logo: { onDark: file.id } } })
     await expect(remove(file)).rejects.toThrow(
-      '1 banquet space, 2 posts and Site details use this file. Remove it from them first.',
+      '1 team member, 2 gallery photos, 1 social platform and Site details use this file. Remove it from them first.',
     )
   })
 
   it('REQ-054: an unpublished edit that uses the file also blocks the delete', async () => {
     const photo = await image()
-    const service = await payload.create({
-      collection: 'catering-services',
-      data: { name: 'Weddings', description: 'Food for weddings.', _status: 'published' },
-    })
+    const other = await image()
+    const m = await member(other)
     await payload.update({
-      collection: 'catering-services',
-      id: service.id,
+      collection: 'team-members',
+      id: m.id,
       data: { photo: photo.id, _status: 'draft' },
       draft: true,
     })
-    await expect(remove(photo)).rejects.toThrow('1 catering service uses this file.')
+    await expect(remove(photo)).rejects.toThrow('1 team member uses this file.')
   })
 
   it('REQ-054: a file nothing uses can be deleted, and so can one after it is removed', async () => {
@@ -257,46 +208,5 @@ describe('REQ-056: SVG files are cleaned on upload', () => {
     expect(saved).not.toMatch(/script|onload|alert/i)
     expect(saved).toContain('<circle')
     expect(media.filesize).toBe(Buffer.byteLength(saved))
-  })
-})
-
-describe('REQ-057: deleting a team member who wrote posts', () => {
-  it('REQ-057: the posts stay, without an author, live and newest draft alike', async () => {
-    const author = await member(await image())
-    const cover = await image()
-    const live = await post({ coverImage: cover.id, author: author.id })
-    const withDraft = await post({ coverImage: cover.id })
-    await payload.update({
-      collection: 'posts',
-      id: withDraft.id,
-      data: { author: author.id, _status: 'draft' },
-      draft: true,
-    })
-
-    await payload.delete({
-      collection: 'team-members',
-      id: author.id,
-      overrideAccess: false,
-      user: editor,
-    })
-
-    const again = await payload.findByID({ collection: 'posts', id: live.id, depth: 0 })
-    expect(again._status).toBe('published')
-    expect(again.author ?? null).toBeNull()
-    const draft = await payload.findByID({
-      collection: 'posts',
-      id: withDraft.id,
-      depth: 0,
-      draft: true,
-    })
-    expect(draft.author ?? null).toBeNull()
-    // Saving the post again works: nothing points at the deleted member.
-    await payload.update({
-      collection: 'posts',
-      id: live.id,
-      data: { title: 'Edited' },
-      overrideAccess: false,
-      user: editor,
-    })
   })
 })

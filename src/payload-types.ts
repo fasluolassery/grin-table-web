@@ -70,18 +70,10 @@ export interface Config {
     users: User;
     media: Media;
     'team-members': TeamMember;
-    'job-openings': JobOpening;
     'gallery-photos': GalleryPhoto;
     'gallery-categories': GalleryCategory;
-    'banquet-spaces': BanquetSpace;
-    'banquet-packages': BanquetPackage;
-    'catering-services': CateringService;
     locations: Location;
-    posts: Post;
-    'blog-categories': BlogCategory;
     teams: Team;
-    'job-types': JobType;
-    'space-types': SpaceType;
     'branch-link-platforms': BranchLinkPlatform;
     'social-platforms': SocialPlatform;
     'payload-kv': PayloadKv;
@@ -94,18 +86,10 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     'team-members': TeamMembersSelect<false> | TeamMembersSelect<true>;
-    'job-openings': JobOpeningsSelect<false> | JobOpeningsSelect<true>;
     'gallery-photos': GalleryPhotosSelect<false> | GalleryPhotosSelect<true>;
     'gallery-categories': GalleryCategoriesSelect<false> | GalleryCategoriesSelect<true>;
-    'banquet-spaces': BanquetSpacesSelect<false> | BanquetSpacesSelect<true>;
-    'banquet-packages': BanquetPackagesSelect<false> | BanquetPackagesSelect<true>;
-    'catering-services': CateringServicesSelect<false> | CateringServicesSelect<true>;
     locations: LocationsSelect<false> | LocationsSelect<true>;
-    posts: PostsSelect<false> | PostsSelect<true>;
-    'blog-categories': BlogCategoriesSelect<false> | BlogCategoriesSelect<true>;
     teams: TeamsSelect<false> | TeamsSelect<true>;
-    'job-types': JobTypesSelect<false> | JobTypesSelect<true>;
-    'space-types': SpaceTypesSelect<false> | SpaceTypesSelect<true>;
     'branch-link-platforms': BranchLinkPlatformsSelect<false> | BranchLinkPlatformsSelect<true>;
     'social-platforms': SocialPlatformsSelect<false> | SocialPlatformsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -230,67 +214,12 @@ export interface TeamMember {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Used by team members and job openings.
+ * Used by team members.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "teams".
  */
 export interface Team {
-  id: string;
-  _order?: string | null;
-  name: string;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "job-openings".
- */
-export interface JobOpening {
-  id: string;
-  /**
-   * For example: Commis Chef
-   */
-  title: string;
-  team: string | Team;
-  jobType: string | JobType;
-  /**
-   * Duties and requirements.
-   */
-  description: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  };
-  /**
-   * For example: Send your CV to … or call …  Optional.
-   */
-  howToApply?: string | null;
-  /**
-   * Optional. The opening disappears from the site after this day (India time). Leave empty to keep it up until you unpublish it.
-   */
-  closingDate?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * Used by job openings.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "job-types".
- */
-export interface JobType {
   id: string;
   _order?: string | null;
   name: string;
@@ -331,97 +260,6 @@ export interface GalleryCategory {
   name: string;
   updatedAt: string;
   createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "banquet-spaces".
- */
-export interface BanquetSpace {
-  id: string;
-  _order?: string | null;
-  /**
-   * For example: Board Room
-   */
-  name: string;
-  type: string | SpaceType;
-  /**
-   * The most guests it holds, for example 24.
-   */
-  capacity: number;
-  photos: (string | Media)[];
-  description?: string | null;
-  /**
-   * Optional. Short items, for example: Projector
-   */
-  features?: string[] | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * Used by banquet spaces.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "space-types".
- */
-export interface SpaceType {
-  id: string;
-  _order?: string | null;
-  name: string;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "banquet-packages".
- */
-export interface BanquetPackage {
-  id: string;
-  _order?: string | null;
-  /**
-   * For example: Birthday celebration
-   */
-  name: string;
-  description: string;
-  /**
-   * At least one. For example: Cake table setup
-   */
-  highlights: string[];
-  /**
-   * Optional. The spaces this package can be booked in.
-   */
-  availableIn?: (string | BanquetSpace)[] | null;
-  /**
-   * Optional.
-   */
-  minGuests?: number | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "catering-services".
- */
-export interface CateringService {
-  id: string;
-  _order?: string | null;
-  /**
-   * For example: Weddings
-   */
-  name: string;
-  description: string;
-  /**
-   * Optional. An SVG or PNG icon from the designer.
-   */
-  icon?: (string | null) | Media;
-  /**
-   * Optional.
-   */
-  photo?: (string | null) | Media;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
 }
 /**
  * The first location in the list is the main branch.
@@ -499,73 +337,6 @@ export interface BranchLinkPlatform {
   createdAt: string;
 }
 /**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "posts".
- */
-export interface Post {
-  id: string;
-  title: string;
-  /**
-   * When enabled, the slug will auto-generate from the title field on save and autosave.
-   */
-  generateSlug?: boolean | null;
-  slug: string;
-  coverImage: string | Media;
-  /**
-   * Shown on post cards and in Google results. Up to 200 characters.
-   */
-  summary: string;
-  body: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  };
-  category: string | BlogCategory;
-  /**
-   * Optional.
-   */
-  author?: (string | null) | TeamMember;
-  /**
-   * Set automatically the first time the post is published. You can change it.
-   */
-  publishedAt?: string | null;
-  meta?: {
-    title?: string | null;
-    description?: string | null;
-    /**
-     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
-     */
-    image?: (string | null) | Media;
-  };
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "blog-categories".
- */
-export interface BlogCategory {
-  id: string;
-  _order?: string | null;
-  /**
-   * For example: Chef specials
-   */
-  name: string;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
  * For the brand-wide links on Site details, for example Instagram.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -619,10 +390,6 @@ export interface PayloadLockedDocument {
         value: string | TeamMember;
       } | null)
     | ({
-        relationTo: 'job-openings';
-        value: string | JobOpening;
-      } | null)
-    | ({
         relationTo: 'gallery-photos';
         value: string | GalleryPhoto;
       } | null)
@@ -631,40 +398,12 @@ export interface PayloadLockedDocument {
         value: string | GalleryCategory;
       } | null)
     | ({
-        relationTo: 'banquet-spaces';
-        value: string | BanquetSpace;
-      } | null)
-    | ({
-        relationTo: 'banquet-packages';
-        value: string | BanquetPackage;
-      } | null)
-    | ({
-        relationTo: 'catering-services';
-        value: string | CateringService;
-      } | null)
-    | ({
         relationTo: 'locations';
         value: string | Location;
       } | null)
     | ({
-        relationTo: 'posts';
-        value: string | Post;
-      } | null)
-    | ({
-        relationTo: 'blog-categories';
-        value: string | BlogCategory;
-      } | null)
-    | ({
         relationTo: 'teams';
         value: string | Team;
-      } | null)
-    | ({
-        relationTo: 'job-types';
-        value: string | JobType;
-      } | null)
-    | ({
-        relationTo: 'space-types';
-        value: string | SpaceType;
       } | null)
     | ({
         relationTo: 'branch-link-platforms';
@@ -777,21 +516,6 @@ export interface TeamMembersSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "job-openings_select".
- */
-export interface JobOpeningsSelect<T extends boolean = true> {
-  title?: T;
-  team?: T;
-  jobType?: T;
-  description?: T;
-  howToApply?: T;
-  closingDate?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "gallery-photos_select".
  */
 export interface GalleryPhotosSelect<T extends boolean = true> {
@@ -813,51 +537,6 @@ export interface GalleryCategoriesSelect<T extends boolean = true> {
   name?: T;
   updatedAt?: T;
   createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "banquet-spaces_select".
- */
-export interface BanquetSpacesSelect<T extends boolean = true> {
-  _order?: T;
-  name?: T;
-  type?: T;
-  capacity?: T;
-  photos?: T;
-  description?: T;
-  features?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "banquet-packages_select".
- */
-export interface BanquetPackagesSelect<T extends boolean = true> {
-  _order?: T;
-  name?: T;
-  description?: T;
-  highlights?: T;
-  availableIn?: T;
-  minGuests?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "catering-services_select".
- */
-export interface CateringServicesSelect<T extends boolean = true> {
-  _order?: T;
-  name?: T;
-  description?: T;
-  icon?: T;
-  photo?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -895,64 +574,9 @@ export interface LocationsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "posts_select".
- */
-export interface PostsSelect<T extends boolean = true> {
-  title?: T;
-  generateSlug?: T;
-  slug?: T;
-  coverImage?: T;
-  summary?: T;
-  body?: T;
-  category?: T;
-  author?: T;
-  publishedAt?: T;
-  meta?:
-    | T
-    | {
-        title?: T;
-        description?: T;
-        image?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "blog-categories_select".
- */
-export interface BlogCategoriesSelect<T extends boolean = true> {
-  _order?: T;
-  name?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "teams_select".
  */
 export interface TeamsSelect<T extends boolean = true> {
-  _order?: T;
-  name?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "job-types_select".
- */
-export interface JobTypesSelect<T extends boolean = true> {
-  _order?: T;
-  name?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "space-types_select".
- */
-export interface SpaceTypesSelect<T extends boolean = true> {
   _order?: T;
   name?: T;
   updatedAt?: T;
