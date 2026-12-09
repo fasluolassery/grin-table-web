@@ -13,6 +13,7 @@ import { Locations } from './collections/Locations'
 import { LISTS } from './collections/Lists'
 import { MAX_VIDEO_BYTES } from './fields/uploads'
 import { Header } from './globals/Header'
+import { HomePage } from './globals/HomePage'
 import { SiteDetails } from './globals/SiteDetails'
 
 const filename = fileURLToPath(import.meta.url)
@@ -40,7 +41,7 @@ export default buildConfig({
     },
   },
   collections: [Users, Media, TeamMembers, GalleryPhotos, GalleryCategories, Locations, ...LISTS],
-  globals: [SiteDetails, Header],
+  globals: [SiteDetails, Header, HomePage],
   // ADR-0047 Q93a: refuse anything over the largest allowed file (videos) before it's read.
   upload: { limits: { fileSize: MAX_VIDEO_BYTES } },
   secret: process.env.PAYLOAD_SECRET || '',

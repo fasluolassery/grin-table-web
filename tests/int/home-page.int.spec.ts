@@ -1,0 +1,251 @@
+/**
+ * Home page settings (ADR-0050): REQ-060 to REQ-063.
+ * Calls use overrideAccess: false with a real user (or none, for the public),
+ * so the access rules in src/access are exercised.
+ */
+import config from '@/payload.config'
+import type { HomePage, Media, User } from '@/payload-types'
+import { seedHomePage, V14_HOME_PAGE } from '@/seed/homePage'
+import sharp from 'sharp'
+import { getPayload, type Payload, type RequiredDataFromCollectionSlug } from 'payload'
+import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
+
+import { TINY_MP4 } from './fixtures'
+
+let payload: Payload
+let n = 0
+let editor: User
+let png: Buffer
+
+const newUser = (data: { role?: User['role'] }) =>
+  payload.create({
+    collection: 'users',
+    data: {
+      email: `home${++n}@test.local`,
+      password: 'test-password-123',
+      ...data,
+    } as RequiredDataFromCollectionSlug<'users'>,
+    overrideAccess: true,
+  })
+
+const upload = (data: Buffer, mimetype: string, name: string) =>
+  payload.create({
+    collection: 'media',
+    data: { alt: name },
+    file: { data, mimetype, name, size: data.length },
+    overrideAccess: true,
+  })
+const image = () => upload(png, 'image/png', `img-${++n}.png`)
+const video = () => upload(TINY_MP4, 'video/mp4', `v-${++n}.mp4`)
+
+/** The full v14 words, with changes on top: every save needs the required text. */
+const page = (changes: (p: typeof V14_HOME_PAGE) => void = () => {}) => {
+  const p = structuredClone(V14_HOME_PAGE)
+  changes(p)
+  return p as unknown as Partial<HomePage>
+}
+const save = (user: User | null, data: Partial<HomePage>) =>
+  payload.updateGlobal({ slug: 'home-page', data, overrideAccess: false, user })
+
+/** The message Payload gives for one field (its summary names only the field). */
+const fieldError = async (attempt: Promise<unknown>) => {
+  const error = await attempt.then(
+    () => null,
+    (e: { data?: { errors?: { message: string }[] } }) => e,
+  )
+  expect(error, 'the save should fail').not.toBeNull()
+  return error?.data?.errors?.map((e) => e.message).join(' ') ?? ''
+}
+
+const hero = (media: Media | null, still: Media | null) =>
+  page((p) => Object.assign(p.hero, { media: media?.id ?? null, still: still?.id ?? null }))
+const kitchen = (videoFile: Media | null, still: Media | null) =>
+  page((p) =>
+    Object.assign(p.restaurant, { video: videoFile?.id ?? null, still: still?.id ?? null }),
+  )
+
+/** Start each test with no home page at all, as on a fresh database. */
+const emptyPage = async () => {
+  await payload.db.deleteVersions({ globalSlug: 'home-page', where: {} })
+  const { globals } = payload.db as unknown as {
+    globals: { deleteMany: (q: object) => Promise<unknown> }
+  }
+  await globals.deleteMany({ globalType: 'home-page' })
+}
+
+beforeAll(async () => {
+  payload = await getPayload({ config: await config })
+  png = await sharp({
+    create: { width: 8, height: 8, channels: 3, background: '#004547' },
+  })
+    .png()
+    .toBuffer()
+})
+
+beforeEach(async () => {
+  for (const collection of ['media', 'users'] as const) {
+    await payload.db.deleteMany({ collection, where: {} })
+  }
+  await emptyPage()
+  editor = await newUser({ role: 'editor' })
+})
+
+describe('REQ-060: the home page text, one tab per section', () => {
+  it('REQ-060: editors save it, the public reads it but cannot change it', async () => {
+    await save(editor, page())
+    const read = await payload.findGlobal({ slug: 'home-page', overrideAccess: false })
+    expect(read.hero?.headline).toBe('Every meal is a memory.')
+    expect(read.events?.catering?.facts?.map((f) => f.value)).toEqual([
+      'Set and custom menus',
+      'Perinthalmanna',
+    ])
+    await expect(save(null, page())).rejects.toThrow()
+  })
+
+  it('REQ-060: every label, heading and intro is required', async () => {
+    for (const [section, field] of [
+      ['hero', 'headline'],
+      ['dishes', 'label'],
+      ['restaurant', 'intro'],
+      ['events', 'heading'],
+      ['enquiry', 'intro'],
+      ['team', 'heading'],
+      ['careers', 'text'],
+    ] as const) {
+      await expect(
+        save(
+          editor,
+          page((p) => {
+            ;(p[section] as Record<string, unknown>)[field] = ''
+          }),
+        ),
+        `${section}.${field}`,
+      ).rejects.toThrow()
+    }
+  })
+
+  it('REQ-060: text has length limits', async () => {
+    await expect(
+      save(
+        editor,
+        page((p) => (p.dishes.label = 'x'.repeat(41))),
+      ),
+    ).rejects.toThrow()
+    await expect(
+      save(
+        editor,
+        page((p) => (p.team.heading = 'x'.repeat(81))),
+      ),
+    ).rejects.toThrow()
+    await expect(
+      save(
+        editor,
+        page((p) => (p.team.intro = 'x'.repeat(301))),
+      ),
+    ).rejects.toThrow()
+  })
+
+  it('REQ-060: a button needs both its words and a link; a phone link is allowed', async () => {
+    expect(
+      await fieldError(
+        save(
+          editor,
+          page((p) => (p.careers.button = { label: 'Call us', link: '' })),
+        ),
+      ),
+    ).toContain('Add where the button goes, or clear its words.')
+    await save(
+      editor,
+      page((p) => (p.careers.button = { label: '', link: '' })),
+    )
+    await save(
+      editor,
+      page((p) => (p.careers.button.link = 'tel:+919526448899')),
+    )
+    await expect(
+      save(
+        editor,
+        page((p) => (p.careers.button.link = 'call me')),
+      ),
+    ).rejects.toThrow()
+  })
+
+  it('REQ-060: no drafts; each save is kept in the version history', async () => {
+    await save(editor, page())
+    await save(
+      editor,
+      page((p) => (p.team.heading = 'Our people')),
+    )
+    const { docs } = await payload.findGlobalVersions({ slug: 'home-page' })
+    expect(docs.length).toBeGreaterThanOrEqual(2)
+    expect(payload.globals.config.find((g) => g.slug === 'home-page')?.versions).toMatchObject({
+      drafts: false,
+    })
+  })
+})
+
+describe('REQ-061: the hero is one image or one video', () => {
+  it('REQ-061: an image needs no still image', async () => {
+    await save(editor, hero(await image(), null))
+  })
+
+  it('REQ-061: a video needs a still image', async () => {
+    const clip = await video()
+    expect(await fieldError(save(editor, hero(clip, null)))).toContain(
+      'A video needs a still image',
+    )
+    const saved = await save(editor, hero(clip, await image()))
+    expect((saved.hero?.media as Media).mimeType).toBe('video/mp4')
+  })
+
+  it('REQ-061: the still image must be an image', async () => {
+    expect(await fieldError(save(editor, hero(await video(), await video())))).toContain(
+      'invalid selections',
+    )
+  })
+
+  it('REQ-061: a file the hero uses cannot be deleted', async () => {
+    const clip = await video()
+    await save(editor, hero(clip, await image()))
+    await expect(
+      payload.delete({ collection: 'media', id: clip.id, overrideAccess: false, user: editor }),
+    ).rejects.toThrow('Home page')
+  })
+})
+
+describe('REQ-062: the kitchen video in The Restaurant', () => {
+  it('REQ-062: it is optional', async () => {
+    await save(editor, kitchen(null, null))
+  })
+
+  it('REQ-062: it must be a video, with a still image', async () => {
+    expect(await fieldError(save(editor, kitchen(await image(), null)))).toContain(
+      'invalid selections',
+    )
+    const clip = await video()
+    expect(await fieldError(save(editor, kitchen(clip, null)))).toContain(
+      'A video needs a still image',
+    )
+    await save(editor, kitchen(clip, await image()))
+  })
+})
+
+describe("REQ-063: filling the home page with v14's words", () => {
+  it('REQ-063: an empty page gets every section', async () => {
+    const { added } = await seedHomePage(payload)
+    expect(added).toEqual(Object.keys(V14_HOME_PAGE))
+    const read = await payload.findGlobal({ slug: 'home-page' })
+    expect(read.careers?.button).toMatchObject(V14_HOME_PAGE.careers.button)
+    expect(read.events?.banquets?.heading).toBe(V14_HOME_PAGE.events.banquets.heading)
+  })
+
+  it("REQ-063: an editor's words are left alone", async () => {
+    await save(
+      editor,
+      page((p) => (p.team.heading = 'Our people')),
+    )
+    expect((await seedHomePage(payload)).added).toEqual([])
+    const read = await payload.findGlobal({ slug: 'home-page' })
+    expect(read.team?.heading).toBe('Our people')
+  })
+})

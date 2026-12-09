@@ -37,12 +37,23 @@ export const webAddress: TextFieldSingleValidation = async (value, options) => {
 
 const SITE_PATH_PATTERN = /^\/[^\s]*$/
 
-/** A page on this site (/careers, /#catering) or a full web address. REQ-046. */
+const PHONE_LINK_PATTERN = /^tel:\+?[0-9]{7,15}$/
+
+/**
+ * A page on this site (/careers, /#catering), a full web address, or a phone link
+ * (tel:+919526448899). REQ-046, REQ-060.
+ */
 export const siteLink: TextFieldSingleValidation = async (value, options) => {
   const base = await text(value, options)
   if (base !== true) return base
-  if (!value || SITE_PATH_PATTERN.test(value) || URL_PATTERN.test(value)) return true
-  return 'Use a page on this site, like /careers or /#catering, or a full web address starting with https://'
+  if (
+    !value ||
+    SITE_PATH_PATTERN.test(value) ||
+    URL_PATTERN.test(value) ||
+    PHONE_LINK_PATTERN.test(value)
+  )
+    return true
+  return 'Use a page on this site (/careers or /#catering), a web address starting with https://, or a phone link like tel:+919526448899'
 }
 
 export const phone: TextFieldSingleValidation = async (value, options) => {

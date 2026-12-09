@@ -53,3 +53,4 @@ One file per decision, in [MADR](https://adr.github.io/madr/) format. See ADR-00
 | [0047](0047-content-safety.md) | Keeping content safe: files in use, upload limits, removing a post author | Accepted |
 | [0048](0048-traceability-check.md) | Check traceability automatically in CI | Accepted |
 | [0049](0049-v14-benchmark.md) | Jafer's v14 is the benchmark | Accepted |
+| [0050](0050-home-page-settings.md) | Home page settings, and the choices for v14's new pieces | Accepted |

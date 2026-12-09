@@ -104,10 +104,12 @@ export interface Config {
   globals: {
     'site-details': SiteDetail;
     header: Header;
+    'home-page': HomePage;
   };
   globalsSelect: {
     'site-details': SiteDetailsSelect<false> | SiteDetailsSelect<true>;
     header: HeaderSelect<false> | HeaderSelect<true>;
+    'home-page': HomePageSelect<false> | HomePageSelect<true>;
   };
   locale: null;
   widgets: {
@@ -706,11 +708,122 @@ export interface Header {
       }[]
     | null;
   /**
-   * The button at the end of the header, for example "Reserve a table". Leave both empty to hide it.
+   * The button at the end of the header, for example "Enquire". Leave both empty to hide it.
    */
   button?: {
     label?: string | null;
     link?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-page".
+ */
+export interface HomePage {
+  id: string;
+  hero: {
+    /**
+     * One image, or one video that plays muted on a loop (Q107a).
+     */
+    media?: (string | null) | Media;
+    /**
+     * Needed when the hero is a video.
+     */
+    still?: (string | null) | Media;
+    headline: string;
+    intro: string;
+    /**
+     * Leave both empty to hide it.
+     */
+    primaryButton?: {
+      label?: string | null;
+      link?: string | null;
+    };
+    /**
+     * Leave both empty to hide it.
+     */
+    secondaryButton?: {
+      label?: string | null;
+      link?: string | null;
+    };
+  };
+  dishes: {
+    /**
+     * The small line above the heading, for example "From the kitchen".
+     */
+    label: string;
+    heading: string;
+  };
+  restaurant: {
+    /**
+     * The small line above the heading, for example "From the kitchen".
+     */
+    label: string;
+    heading: string;
+    intro: string;
+    /**
+     * Optional. Plays muted on a loop.
+     */
+    video?: (string | null) | Media;
+    /**
+     * Needed when there is a kitchen video.
+     */
+    still?: (string | null) | Media;
+  };
+  events: {
+    /**
+     * The small line above the heading, for example "From the kitchen".
+     */
+    label: string;
+    heading: string;
+    catering: {
+      heading: string;
+      text: string;
+      /**
+       * Short facts, for example "Menus: Set and custom menus".
+       */
+      facts?:
+        | {
+            label: string;
+            value: string;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    banquets: {
+      heading: string;
+      text: string;
+    };
+    photosHeading: string;
+  };
+  enquiry: {
+    heading: string;
+    intro: string;
+  };
+  team: {
+    /**
+     * The small line above the heading, for example "From the kitchen".
+     */
+    label: string;
+    heading: string;
+    intro: string;
+  };
+  careers: {
+    /**
+     * The small line above the heading, for example "From the kitchen".
+     */
+    label: string;
+    heading: string;
+    text: string;
+    /**
+     * Leave both empty to hide it.
+     */
+    button?: {
+      label?: string | null;
+      link?: string | null;
+    };
   };
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -755,6 +868,102 @@ export interface HeaderSelect<T extends boolean = true> {
     | {
         label?: T;
         link?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "home-page_select".
+ */
+export interface HomePageSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        media?: T;
+        still?: T;
+        headline?: T;
+        intro?: T;
+        primaryButton?:
+          | T
+          | {
+              label?: T;
+              link?: T;
+            };
+        secondaryButton?:
+          | T
+          | {
+              label?: T;
+              link?: T;
+            };
+      };
+  dishes?:
+    | T
+    | {
+        label?: T;
+        heading?: T;
+      };
+  restaurant?:
+    | T
+    | {
+        label?: T;
+        heading?: T;
+        intro?: T;
+        video?: T;
+        still?: T;
+      };
+  events?:
+    | T
+    | {
+        label?: T;
+        heading?: T;
+        catering?:
+          | T
+          | {
+              heading?: T;
+              text?: T;
+              facts?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    id?: T;
+                  };
+            };
+        banquets?:
+          | T
+          | {
+              heading?: T;
+              text?: T;
+            };
+        photosHeading?: T;
+      };
+  enquiry?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+      };
+  team?:
+    | T
+    | {
+        label?: T;
+        heading?: T;
+        intro?: T;
+      };
+  careers?:
+    | T
+    | {
+        label?: T;
+        heading?: T;
+        text?: T;
+        button?:
+          | T
+          | {
+              label?: T;
+              link?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;
