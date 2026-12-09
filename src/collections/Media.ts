@@ -29,6 +29,12 @@ const blockDeleteWhenFileUsed = blockDeleteWhenUsed({
     { collection: 'team-members', field: 'photo', one: 'team member', many: 'team members' },
     { collection: 'gallery-photos', field: 'photo', one: 'gallery photo', many: 'gallery photos' },
     {
+      collection: 'signature-dishes',
+      field: 'photo',
+      one: 'signature dish',
+      many: 'signature dishes',
+    },
+    {
       collection: 'branch-link-platforms',
       field: 'icon',
       one: 'branch link platform',

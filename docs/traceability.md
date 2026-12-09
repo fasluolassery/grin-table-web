@@ -71,5 +71,7 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-061 | 0050 | #68 | | `home-page.int.spec.ts` › REQ-061 | Planned |
 | REQ-062 | 0050 | #68 | | `home-page.int.spec.ts` › REQ-062 | Planned |
 | REQ-063 | 0050 | #68 | | `home-page.int.spec.ts` › REQ-063 | Planned |
+| REQ-064 | 0051 | #70 | | `signature-dishes.int.spec.ts` › REQ-064 | Planned |
+| REQ-065 | 0051 | #70 | | `signature-dishes.int.spec.ts` › REQ-065 | Planned |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.

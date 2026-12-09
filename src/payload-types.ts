@@ -70,6 +70,7 @@ export interface Config {
     users: User;
     media: Media;
     'team-members': TeamMember;
+    'signature-dishes': SignatureDish;
     'gallery-photos': GalleryPhoto;
     'gallery-categories': GalleryCategory;
     locations: Location;
@@ -86,6 +87,7 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     'team-members': TeamMembersSelect<false> | TeamMembersSelect<true>;
+    'signature-dishes': SignatureDishesSelect<false> | SignatureDishesSelect<true>;
     'gallery-photos': GalleryPhotosSelect<false> | GalleryPhotosSelect<true>;
     'gallery-categories': GalleryCategoriesSelect<false> | GalleryCategoriesSelect<true>;
     locations: LocationsSelect<false> | LocationsSelect<true>;
@@ -233,6 +235,25 @@ export interface Team {
   name: string;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "signature-dishes".
+ */
+export interface SignatureDish {
+  id: string;
+  _order?: string | null;
+  /**
+   * For example: Mandi Platter. Also describes the photo for screen readers.
+   */
+  name: string;
+  /**
+   * Any shape. The site shows it in portrait (4:5), cropped around the focus point you set on the photo.
+   */
+  photo: string | Media;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -398,6 +419,10 @@ export interface PayloadLockedDocument {
         value: string | TeamMember;
       } | null)
     | ({
+        relationTo: 'signature-dishes';
+        value: string | SignatureDish;
+      } | null)
+    | ({
         relationTo: 'gallery-photos';
         value: string | GalleryPhoto;
       } | null)
@@ -518,6 +543,18 @@ export interface TeamMembersSelect<T extends boolean = true> {
   bio?: T;
   team?: T;
   featured?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "signature-dishes_select".
+ */
+export interface SignatureDishesSelect<T extends boolean = true> {
+  _order?: T;
+  name?: T;
+  photo?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
