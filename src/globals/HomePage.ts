@@ -214,6 +214,51 @@ const tabs: Tab[] = [
     ],
   },
   {
+    // REQ-089 (ADR-0060 Q149a): what search results and link previews show
+    name: 'seo',
+    label: 'Search & sharing',
+    fields: [
+      {
+        name: 'title',
+        label: 'Page title',
+        type: 'text',
+        required: true,
+        maxLength: 70,
+        admin: { description: 'The browser tab and the headline in search results.' },
+      },
+      {
+        name: 'description',
+        label: 'Description',
+        type: 'textarea',
+        required: true,
+        maxLength: 200,
+        admin: { description: 'The line under the headline in search results.' },
+      },
+      {
+        name: 'shareTitle',
+        label: 'Title for link previews',
+        type: 'text',
+        maxLength: 70,
+        admin: { description: 'Optional. WhatsApp, Facebook and others. Empty: the page title.' },
+      },
+      {
+        name: 'shareDescription',
+        label: 'Description for link previews',
+        type: 'textarea',
+        maxLength: 200,
+        admin: { description: 'Optional. Empty: the description above.' },
+      },
+      {
+        name: 'shareImage',
+        label: 'Image for link previews',
+        type: 'upload',
+        relationTo: 'media',
+        filterOptions: { mimeType: { contains: 'image/' } },
+        admin: { description: 'Optional. Empty: the hero image (or its still image).' },
+      },
+    ],
+  },
+  {
     // REQ-081 (ADR-0060 Q146a): words used all over the page
     name: 'shared',
     label: 'Shared words',

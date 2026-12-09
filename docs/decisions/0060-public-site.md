@@ -2,7 +2,7 @@
 status: Accepted
 date: 2026-12-09
 deciders: fasluolassery
-requirements: [REQ-079, REQ-080, REQ-081, REQ-082, REQ-083, REQ-084, REQ-085, REQ-086, REQ-087, REQ-088]
+requirements: [REQ-079, REQ-080, REQ-081, REQ-082, REQ-083, REQ-084, REQ-085, REQ-086, REQ-087, REQ-088, REQ-089]
 issue: "#89"
 ---
 
@@ -32,6 +32,12 @@ Owner's choices, 9 Dec 2026:
 - **Q146 (a): each word sits next to its section** in Home page settings; words used everywhere ("Previous", "Next", "Skip to content", the menu and footer words) go in a new Shared words tab. Every word is required, has a length limit, and starts as v15's wording (built in as each field's starting value, so no one-off command is needed). Three messages v15 doesn't have (after sending, if sending fails, after too many enquiries) are new wording for the owner to check.
 - **Q144 (a): the "Rating: 4.7 on Google" fact is left out** with reviews. "Open" and "Find us" come from the location's hours and address.
 - **Q145 (b), Q147 (a): Site details gets three optional uploads:** the emblem and two compact logos (on dark, on light). With no emblem there is no opening animation and the tab icon uses the logo; with no compact logo the header keeps the full logo when scrolled. The admin's tab icon uses the emblem once uploaded. A one-off command uploads Jafer's three files.
+
+Later choices, 9 Dec 2026, after the page frame (#102):
+
+- **Q148 (a): Jafer's full logos replace the uploaded emblem-only ones;** the one-off logo command uploads them too, when empty.
+- **Q149 (a): a Search & sharing tab** holds the page title, description and link preview, filled with v15's wording.
+- **Q150 (b): the local content follows v15:** the address in two lines, the phone as "095264 48899" (its link still dials +91), and "GrinTable by Castle Restaurants" as the company name.
 
 ## Consequences
 

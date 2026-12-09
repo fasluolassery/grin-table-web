@@ -1,6 +1,6 @@
 /**
  * One-off: `pnpm seed:brand-marks [path to Jafer's repo]` (ADR-0060).
- * Uploads the emblem and compact logos into Site details, only where empty.
+ * Uploads the logos, emblem and compact logos into Site details, only where empty.
  */
 import { existsSync } from 'node:fs'
 import path from 'node:path'

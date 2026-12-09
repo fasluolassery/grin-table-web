@@ -22,8 +22,11 @@ export const hoursLines = (
     times: `${clock(row.opens)} ${words.until} ${clock(row.closes)}`,
   }))
 
-/** "+91 95264 48899" -> "tel:+919526448899". */
-export const telLink = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`
+/** "+91 95264 48899" or "095264 48899" -> "tel:+919526448899", so it works from abroad too. */
+export const telLink = (phone: string) => {
+  const digits = phone.replace(/[^\d+]/g, '')
+  return `tel:${/^0\d{10}$/.test(digits) ? '+91' + digits.slice(1) : digits}`
+}
 
 /** A link the editor typed: "/#dishes" on the home page becomes "#dishes" (no reload). */
 export const pageLink = (link: string) => (link.startsWith('/#') ? link.slice(1) : link)

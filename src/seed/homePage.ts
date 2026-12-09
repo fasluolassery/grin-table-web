@@ -53,6 +53,14 @@ export const V14_HOME_PAGE = {
     text: 'If you would like to work with us, call and we will tell you what is open.',
     button: { label: 'Work with GrinTable', link: 'tel:+919526448899' },
   },
+  // REQ-089: v15's page title, description and link preview (Q149a)
+  seo: {
+    title: 'GrinTable, Perinthalmanna · Malabar, Arabic and Indian dining',
+    description:
+      'GrinTable by Castle Restaurants, Central Plaza, Bypass Road, Perinthalmanna. Malabar specials, Arabic grills and Indian curries. Enquire about catering and banquets.',
+    shareTitle: 'GrinTable · Every meal is a memory',
+    shareDescription: 'Malabar specials, Arabic grills and Indian curries in Perinthalmanna.',
+  },
 }
 
 type Section = keyof typeof V14_HOME_PAGE
@@ -70,7 +78,7 @@ export const seedHomePage = async (payload: Payload) => {
   const data: Record<string, unknown> = {}
   for (const section of Object.keys(V14_HOME_PAGE) as Section[]) {
     const current = page[section] ?? {}
-    const key = section === 'hero' ? 'headline' : 'heading'
+    const key = section === 'hero' ? 'headline' : section === 'seo' ? 'title' : 'heading'
     if (current[key]) {
       data[section] = current
     } else {

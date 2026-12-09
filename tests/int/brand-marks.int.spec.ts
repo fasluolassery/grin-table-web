@@ -108,14 +108,17 @@ describe('REQ-082: an emblem and two compact logos in Site details', () => {
       for (const { file } of Object.values(BRAND_MARKS)) writeFileSync(path.join(dir, file), SVG)
     })
 
-    it('REQ-082: fills the empty slots with Jafer’s files and their descriptions', async () => {
+    it('REQ-082: fills the empty slots with Jafer’s files (logos too, Q148a) and their descriptions', async () => {
       expect(await importBrandMarks(payload, dir)).toEqual([
+        'onLight',
+        'onDark',
         'emblem',
         'compactOnDark',
         'compactOnLight',
       ])
       const details = await payload.findGlobal({ slug: 'site-details', depth: 1 })
       expect((details.logo?.emblem as Media).alt).toBe('GrinTable emblem')
+      expect((details.logo?.onDark as Media).alt).toBe('GrinTable by Castle Restaurants')
       expect((details.logo?.compactOnLight as Media).alt).toBe(
         'GrinTable logo, compact, for light backgrounds',
       )
@@ -124,11 +127,16 @@ describe('REQ-082: an emblem and two compact logos in Site details', () => {
     it('REQ-082: running it again adds nothing, and a filled slot is left alone', async () => {
       const mine = await svg('Mine')
       await logo({ emblem: mine.id })
-      expect(await importBrandMarks(payload, dir)).toEqual(['compactOnDark', 'compactOnLight'])
+      expect(await importBrandMarks(payload, dir)).toEqual([
+        'onLight',
+        'onDark',
+        'compactOnDark',
+        'compactOnLight',
+      ])
       expect(await importBrandMarks(payload, dir)).toEqual([])
       const details = await payload.findGlobal({ slug: 'site-details', depth: 0 })
       expect(details.logo?.emblem).toBe(mine.id)
-      expect((await payload.count({ collection: 'media' })).totalDocs).toBe(3)
+      expect((await payload.count({ collection: 'media' })).totalDocs).toBe(5)
     })
   })
 })
