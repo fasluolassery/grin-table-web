@@ -1023,6 +1023,9 @@ export interface HomePage {
      */
     label: string;
     heading: string;
+    words: {
+      item: string;
+    };
   };
   restaurant: {
     /**
@@ -1039,6 +1042,13 @@ export interface HomePage {
      * Needed when there is a kitchen video.
      */
     still?: (string | null) | Media;
+    words: {
+      item: string;
+      photosName: string;
+      open: string;
+      findUs: string;
+      follow: string;
+    };
   };
   events: {
     /**
@@ -1065,10 +1075,49 @@ export interface HomePage {
       text: string;
     };
     photosHeading: string;
+    words: {
+      videoItem: string;
+      videosName: string;
+      withSound: string;
+      playForSound: string;
+      photoItem: string;
+      photosName: string;
+    };
   };
   enquiry: {
     heading: string;
     intro: string;
+    words: {
+      typeQuestion: string;
+      catering: string;
+      banquet: string;
+      showingCatering: string;
+      showingBanquet: string;
+      eventDate: string;
+      datePlaceholder: string;
+      openCalendar: string;
+      chooseDate: string;
+      previousMonth: string;
+      nextMonth: string;
+      dateError: string;
+      guests: string;
+      choose: string;
+      occasion: string;
+      venue: string;
+      optional: string;
+      name: string;
+      mobile: string;
+      mobilePlaceholder: string;
+      submitCatering: string;
+      submitBanquet: string;
+      callPrompt: string;
+      missing: string;
+      checkOne: string;
+      checkMany: string;
+      thanks: string;
+      sendFailed: string;
+      tooMany: string;
+    };
   };
   team: {
     /**
@@ -1077,6 +1126,10 @@ export interface HomePage {
     label: string;
     heading: string;
     intro: string;
+    words: {
+      item: string;
+      photosName: string;
+    };
   };
   careers: {
     /**
@@ -1092,6 +1145,29 @@ export interface HomePage {
       label?: string | null;
       link?: string | null;
     };
+  };
+  shared: {
+    skipLink: string;
+    homeLink: string;
+    menuName: string;
+    openMenu: string;
+    closeMenu: string;
+    previous: string;
+    next: string;
+    of: string;
+    swipeHint: string;
+    playVideo: string;
+    pauseVideo: string;
+    everyDay: string;
+    until: string;
+    footerVisit: string;
+    footerHours: string;
+    footerExplore: string;
+    footerContact: string;
+    getDirections: string;
+    quickActions: string;
+    directions: string;
+    call: string;
   };
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1176,6 +1252,11 @@ export interface HomePageSelect<T extends boolean = true> {
     | {
         label?: T;
         heading?: T;
+        words?:
+          | T
+          | {
+              item?: T;
+            };
       };
   restaurant?:
     | T
@@ -1185,6 +1266,15 @@ export interface HomePageSelect<T extends boolean = true> {
         intro?: T;
         video?: T;
         still?: T;
+        words?:
+          | T
+          | {
+              item?: T;
+              photosName?: T;
+              open?: T;
+              findUs?: T;
+              follow?: T;
+            };
       };
   events?:
     | T
@@ -1211,12 +1301,55 @@ export interface HomePageSelect<T extends boolean = true> {
               text?: T;
             };
         photosHeading?: T;
+        words?:
+          | T
+          | {
+              videoItem?: T;
+              videosName?: T;
+              withSound?: T;
+              playForSound?: T;
+              photoItem?: T;
+              photosName?: T;
+            };
       };
   enquiry?:
     | T
     | {
         heading?: T;
         intro?: T;
+        words?:
+          | T
+          | {
+              typeQuestion?: T;
+              catering?: T;
+              banquet?: T;
+              showingCatering?: T;
+              showingBanquet?: T;
+              eventDate?: T;
+              datePlaceholder?: T;
+              openCalendar?: T;
+              chooseDate?: T;
+              previousMonth?: T;
+              nextMonth?: T;
+              dateError?: T;
+              guests?: T;
+              choose?: T;
+              occasion?: T;
+              venue?: T;
+              optional?: T;
+              name?: T;
+              mobile?: T;
+              mobilePlaceholder?: T;
+              submitCatering?: T;
+              submitBanquet?: T;
+              callPrompt?: T;
+              missing?: T;
+              checkOne?: T;
+              checkMany?: T;
+              thanks?: T;
+              sendFailed?: T;
+              tooMany?: T;
+            };
       };
   team?:
     | T
@@ -1224,6 +1357,12 @@ export interface HomePageSelect<T extends boolean = true> {
         label?: T;
         heading?: T;
         intro?: T;
+        words?:
+          | T
+          | {
+              item?: T;
+              photosName?: T;
+            };
       };
   careers?:
     | T
@@ -1237,6 +1376,31 @@ export interface HomePageSelect<T extends boolean = true> {
               label?: T;
               link?: T;
             };
+      };
+  shared?:
+    | T
+    | {
+        skipLink?: T;
+        homeLink?: T;
+        menuName?: T;
+        openMenu?: T;
+        closeMenu?: T;
+        previous?: T;
+        next?: T;
+        of?: T;
+        swipeHint?: T;
+        playVideo?: T;
+        pauseVideo?: T;
+        everyDay?: T;
+        until?: T;
+        footerVisit?: T;
+        footerHours?: T;
+        footerExplore?: T;
+        footerContact?: T;
+        getDirections?: T;
+        quickActions?: T;
+        directions?: T;
+        call?: T;
       };
   updatedAt?: T;
   createdAt?: T;

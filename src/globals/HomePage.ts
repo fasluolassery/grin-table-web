@@ -5,6 +5,8 @@ import { anyone, signedIn } from '@/access'
 import { buttonField } from '@/fields/button'
 import { VIDEO_TYPES } from '@/fields/uploads'
 
+import { wordFields, wordsGroup } from './pageWords'
+
 /** ADR-0050. Exported for the REQ-004 test. */
 export const homePageAccess = {
   read: anyone, // REQ-060
@@ -131,7 +133,7 @@ const tabs: Tab[] = [
   {
     name: 'dishes',
     label: 'Signature dishes',
-    fields: [label(), heading()],
+    fields: [label(), heading(), wordsGroup('dishes')],
   },
   {
     name: 'restaurant',
@@ -149,6 +151,7 @@ const tabs: Tab[] = [
         admin: { description: 'Optional. Plays muted on a loop.' },
       },
       stillImage('video', 'Needed when there is a kitchen video.'),
+      wordsGroup('restaurant'),
     ],
   },
   {
@@ -187,17 +190,18 @@ const tabs: Tab[] = [
         fields: [heading('heading', 'Banquets heading'), paragraph('text', 'Banquets text')],
       },
       heading('photosHeading', 'Heading above the event photos'),
+      wordsGroup('events'),
     ],
   },
   {
     name: 'enquiry',
     label: 'Enquiry form',
-    fields: [heading(), paragraph('intro', 'Intro')],
+    fields: [heading(), paragraph('intro', 'Intro'), wordsGroup('enquiry')],
   },
   {
     name: 'team',
     label: 'Team',
-    fields: [label(), heading(), paragraph('intro', 'Intro')],
+    fields: [label(), heading(), paragraph('intro', 'Intro'), wordsGroup('team')],
   },
   {
     name: 'careers',
@@ -208,6 +212,13 @@ const tabs: Tab[] = [
       paragraph('text', 'Text'),
       buttonField({ name: 'button', label: 'Button' }),
     ],
+  },
+  {
+    // REQ-081 (ADR-0060 Q146a): words used all over the page
+    name: 'shared',
+    label: 'Shared words',
+    description: 'Words the page uses in many places: menus, carousels, videos, footer.',
+    fields: wordFields('shared'),
   },
 ]
 

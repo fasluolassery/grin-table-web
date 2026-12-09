@@ -88,7 +88,7 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-078 | 0058 | #85 | #86 | `housekeeping.int.spec.ts` › REQ-078 | Done |
 | REQ-079 | 0060 | #92 | | Manual: compared side by side with v15 | Planned |
 | REQ-080 | 0060 | #92 | | Manual: compared side by side with v15 | Planned |
-| REQ-081 | 0060 | #90 | | To do | Planned |
+| REQ-081 | 0060 | #90 | | `page-words.int.spec.ts` › REQ-081 | Planned |
 | REQ-082 | 0060 | #91 | | `brand-marks.int.spec.ts` › REQ-082 | Planned |
 | REQ-083 | 0060 | #91 | | `brand-marks.int.spec.ts` › REQ-083 (the page's animation and header: checked by hand in #92) | Planned |
 | REQ-084 | 0060 | #92 | | Manual: an edit in the admin shows on the page after a reload | Planned |
