@@ -1,8 +1,14 @@
 import { getSite } from '@/site/data'
+import { Dishes } from '@/site/sections/Dishes'
 import { Hero } from '@/site/sections/Hero'
 
 /** ADR-0060: the home page, in v15's order. More sections follow (#94 to #98). */
 export default async function HomePage() {
   const site = await getSite()
-  return <Hero site={site} />
+  return (
+    <>
+      <Hero site={site} />
+      <Dishes site={site} />
+    </>
+  )
 }
