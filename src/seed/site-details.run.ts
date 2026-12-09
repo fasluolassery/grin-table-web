@@ -11,6 +11,7 @@ const payload = await getPayload({ config })
 const result = await seedSiteDetails(payload)
 payload.logger.info(
   `Locations: ${result.location === 'added' ? 'added Perinthalmanna' : 'already filled, nothing added'}. ` +
-    `Social links: ${result.socialLinks === 'added' ? 'added Instagram' : 'already filled, nothing added'}.`,
+    `Social links: ${result.socialLinks === 'added' ? 'added Instagram' : 'already filled, nothing added'}. ` +
+    `Company name: ${result.companyName === 'added' ? 'added Castle Restaurants' : 'already filled, nothing added'}.`,
 )
 process.exit(0)

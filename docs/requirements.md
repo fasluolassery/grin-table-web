@@ -54,5 +54,6 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-047 | The header has an optional highlighted button with editable words (at most 30 characters) and a target (same rules as REQ-046). Both empty hides it; one without the other is refused. | ADR-0044 Q79 | Accepted |
 | REQ-048 | Site details holds an optional logo for light backgrounds and one for dark backgrounds, SVG or PNG only. | ADR-0044 Q78 | Accepted |
 | REQ-049 | A one-off command fills an empty header with the links and button from Jafer's home page v8, and never overwrites what an editor changed. | ADR-0044 | Accepted |
+| REQ-050 | Site details holds an optional company name (at most 60 characters) for the footer, editable by admins and editors and readable by the public. The one-off site details command fills it with Castle Restaurants when empty. | ADR-0045 Q85 | Accepted |
 
 Content: partly unparked by ADR-0031 (Team, Careers, Catering, Banquet packages, Enquiries, Gallery) and ADR-0034 (Site details, Blog / News). Dishes, reviews (ADR-0030) and the home layout stay parked.

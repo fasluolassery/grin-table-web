@@ -28,14 +28,21 @@ export const INSTAGRAM = {
   url: 'https://www.instagram.com/grintable_restaurant/',
 } as const
 
-type Result = { location: 'added' | 'skipped'; socialLinks: 'added' | 'skipped' }
+/** ADR-0045 Q85: "by Castle Restaurants" is printed on the logo (client/grin-table-data.md, confirmed). */
+export const COMPANY_NAME = 'Castle Restaurants'
+
+type Result = {
+  location: 'added' | 'skipped'
+  socialLinks: 'added' | 'skipped'
+  companyName: 'added' | 'skipped'
+}
 
 /**
  * REQ-034: fills in only what is still empty, so it never overwrites an editor's changes.
  * Fills the dropdown lists first if they are empty (REQ-045).
  */
 export const seedSiteDetails = async (payload: Payload): Promise<Result> => {
-  const result: Result = { location: 'skipped', socialLinks: 'skipped' }
+  const result: Result = { location: 'skipped', socialLinks: 'skipped', companyName: 'skipped' }
 
   // The links point at list items, so the lists must exist first (ADR-0042).
   await seedLists(payload)
@@ -64,6 +71,11 @@ export const seedSiteDetails = async (payload: Payload): Promise<Result> => {
       })
       result.socialLinks = 'added'
     }
+  }
+
+  if (!details.companyName?.trim()) {
+    await payload.updateGlobal({ slug: 'site-details', data: { companyName: COMPANY_NAME } })
+    result.companyName = 'added'
   }
 
   return result

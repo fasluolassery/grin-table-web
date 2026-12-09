@@ -20,8 +20,18 @@ const logoUpload = (name: string, label: string, description: string): Field => 
   admin: { description },
 })
 
-/** REQ-033, REQ-048. Exported for the REQ-004 test. */
+/** REQ-033, REQ-048, REQ-050. Exported for the REQ-004 test. */
 export const siteDetailsFields: Field[] = [
+  {
+    name: 'companyName',
+    label: 'Company name',
+    type: 'text',
+    maxLength: 60,
+    admin: {
+      description:
+        'Shown in the footer, for example "© 2026 Grin Table by Castle Restaurants". The year is added automatically.',
+    }, // ADR-0045 Q85
+  },
   {
     name: 'logo',
     label: 'Logo',
