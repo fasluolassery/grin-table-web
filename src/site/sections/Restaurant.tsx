@@ -1,0 +1,95 @@
+import { Carousel } from '../components/Carousel'
+import { LoopVideo } from '../components/LoopVideo'
+import { getGalleryPhotos, media, type Site } from '../data'
+import { handleOf, hoursLines } from '../format'
+import { CardPhoto } from './Dishes'
+
+/**
+ * 3. The Restaurant (REQ-062, REQ-090): intro, Open and Find us facts (from the location),
+ * the kitchen video, the restaurant photos, and a link to the first social account.
+ * The Google rating is left out with reviews (Q144a).
+ */
+export async function Restaurant({ site }: { site: Site }) {
+  const { page, location, details } = site
+  const section = page.restaurant
+  if (!section?.heading) return null
+  const words = section.words!
+  const photos = await getGalleryPhotos(section.galleryCategory)
+  const video = media(section.video)
+  const still = media(section.still)
+  const hours = hoursLines(location, page.shared!)
+  const address = location?.address?.split('\n').join(', ')
+  const social = details.socialLinks?.[0]
+
+  return (
+    <section className="gallery rs" id="restaurant" aria-labelledby="restaurant-title">
+      <div className="wrap">
+        <div className="rs-intro rs-intro--v10">
+          <div className="rs-intro-main">
+            <p className="label">{section.label}</p>
+            <h2 id="restaurant-title" className="h2">
+              {section.heading}
+            </h2>
+            <p className="lead">{section.intro}</p>
+          </div>
+          {(hours.length > 0 || address) && (
+            <ul className="facts rs-facts">
+              {hours.map((row, i) => (
+                <li key={i}>
+                  <span className="facts-k">{words.open}</span>
+                  <span>
+                    {row.days}, {row.times}
+                  </span>
+                </li>
+              ))}
+              {address && (
+                <li>
+                  <span className="facts-k">{words.findUs}</span>
+                  <span>{address}</span>
+                </li>
+              )}
+            </ul>
+          )}
+        </div>
+        {(video || photos.length > 0) && (
+          <div className="rs-grid">
+            {video && (
+              <LoopVideo
+                className="rs-vid"
+                src={video.url!}
+                poster={still?.url ?? undefined}
+                width={video.width ?? undefined}
+                height={video.height ?? undefined}
+                label={video.alt}
+                words={page.shared!}
+              />
+            )}
+            {photos.length > 0 && (
+              <Carousel
+                name={words.photosName}
+                item={words.item}
+                words={page.shared!}
+                wrapClass="rv-wrap--wide"
+                trackClass="rv-track--media r45"
+                trackId="restaurant-track"
+              >
+                {photos.map((photo) => (
+                  <li key={photo.id} className="rv-card cx-slide">
+                    <CardPhoto file={photo} sizes="(max-width: 720px) 78vw, 640px" />
+                  </li>
+                ))}
+              </Carousel>
+            )}
+          </div>
+        )}
+        {social && (
+          <p className="gallery-foot">
+            <a className="text-link" href={social.url} rel="noopener noreferrer">
+              {words.follow} {handleOf(social.url)} <span aria-hidden="true">↗</span>
+            </a>
+          </p>
+        )}
+      </div>
+    </section>
+  )
+}

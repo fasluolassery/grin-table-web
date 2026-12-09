@@ -201,14 +201,6 @@ button {
   text-transform: uppercase;
   padding-top: 0;
 }
-.facts li > span:last-child {
-  white-space: nowrap;
-}
-@media (max-width: 720px) {
-  .facts li > span:last-child {
-    white-space: normal;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

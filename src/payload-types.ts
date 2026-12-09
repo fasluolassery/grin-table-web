@@ -1042,6 +1042,10 @@ export interface HomePage {
      * Needed when there is a kitchen video.
      */
     still?: (string | null) | Media;
+    /**
+     * Its published photos ticked "Show on home page" fill this section’s carousel. Empty: no photos.
+     */
+    galleryCategory?: (string | null) | GalleryCategory;
     words: {
       item: string;
       photosName: string;
@@ -1075,6 +1079,10 @@ export interface HomePage {
       text: string;
     };
     photosHeading: string;
+    /**
+     * Its published photos ticked "Show on home page" fill this section’s carousel. Empty: no photos.
+     */
+    galleryCategory?: (string | null) | GalleryCategory;
     words: {
       videoItem: string;
       videosName: string;
@@ -1289,6 +1297,7 @@ export interface HomePageSelect<T extends boolean = true> {
         intro?: T;
         video?: T;
         still?: T;
+        galleryCategory?: T;
         words?:
           | T
           | {
@@ -1324,6 +1333,7 @@ export interface HomePageSelect<T extends boolean = true> {
               text?: T;
             };
         photosHeading?: T;
+        galleryCategory?: T;
         words?:
           | T
           | {

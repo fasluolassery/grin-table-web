@@ -1,5 +1,5 @@
 /**
- * Importing v14's photos and videos (ADR-0055): REQ-073.
+ * Importing v14's photos and videos (ADR-0055): REQ-073; the home page's photo sections: REQ-090.
  * Uses a tiny stand-in for Jafer's folder, with the same shape as the real list.
  */
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
@@ -190,5 +190,32 @@ describe("REQ-073: importing v14's photos and videos", () => {
     expect(result.hero).toBe('no home page text')
     expect(result.kitchen).toBe('no home page text')
     expect((await payload.count({ collection: 'gallery-photos' })).totalDocs).toBe(0)
+  })
+})
+
+describe('REQ-090: the import points the sections at v14’s photos', () => {
+  it('REQ-090: its photos are ticked for the home page, and the two pickers are set', async () => {
+    await categories()
+    await seedHomePage(payload)
+    await importV14Media(payload, dir, SAMPLE)
+    const photos = await payload.find({ collection: 'gallery-photos' })
+    expect(photos.docs.every((p) => p.showOnHome)).toBe(true)
+    const page = await payload.findGlobal({ slug: 'home-page' })
+    expect((page.restaurant?.galleryCategory as { name: string }).name).toBe('The Restaurant')
+    expect((page.events?.galleryCategory as { name: string }).name).toBe('Events')
+  })
+
+  it('REQ-090: a category the home page uses cannot be deleted', async () => {
+    await categories()
+    await seedHomePage(payload)
+    await importV14Media(payload, dir, SAMPLE)
+    await payload.db.deleteMany({ collection: 'gallery-photos', where: {} })
+    const { docs } = await payload.find({
+      collection: 'gallery-categories',
+      where: { name: { equals: 'Events' } },
+    })
+    await expect(
+      payload.delete({ collection: 'gallery-categories', id: docs[0].id }),
+    ).rejects.toThrow('Home page')
   })
 })

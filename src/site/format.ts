@@ -30,3 +30,9 @@ export const telLink = (phone: string) => {
 
 /** A link the editor typed: "/#dishes" on the home page becomes "#dishes" (no reload). */
 export const pageLink = (link: string) => (link.startsWith('/#') ? link.slice(1) : link)
+
+/** "https://www.instagram.com/grintable_restaurant/" -> "@grintable_restaurant". */
+export const handleOf = (url: string) => {
+  const path = new URL(url).pathname.split('/').filter(Boolean)
+  return path.length ? `@${path[path.length - 1]}` : url
+}
