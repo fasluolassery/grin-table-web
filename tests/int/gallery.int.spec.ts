@@ -15,6 +15,8 @@ import {
 } from 'payload'
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
+import { TINY_MP4 } from './fixtures'
+
 let payload: Payload
 let n = 0
 let admin: User
@@ -187,7 +189,7 @@ describe('REQ-021: the category must exist', () => {
 
 describe('REQ-022: gallery photos accept images only', () => {
   it('REQ-022: a video from the media library is refused', async () => {
-    const video = await upload(Buffer.from('not really a video'), 'video/mp4', `clip-${++n}.mp4`)
+    const video = await upload(TINY_MP4, 'video/mp4', `clip-${++n}.mp4`)
     expect(video.mimeType).toBe('video/mp4')
     await expect(create(editor, { photo: video.id })).rejects.toThrow()
   })

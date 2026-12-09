@@ -11,6 +11,8 @@ import sharp from 'sharp'
 import { getPayload, type Payload, type RequiredDataFromCollectionSlug } from 'payload'
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
+import { TINY_MP4 } from './fixtures'
+
 import { resetLists } from './lists.helper'
 
 let payload: Payload
@@ -158,7 +160,7 @@ describe('REQ-035: posts', () => {
   })
 
   it('REQ-035: the summary is at most 200 characters, and the cover must be an image', async () => {
-    const video = await upload(Buffer.from('not really a video'), 'video/mp4', `clip-${++n}.mp4`)
+    const video = await upload(TINY_MP4, 'video/mp4', `clip-${++n}.mp4`)
     await refused({
       'long summary': { ...postData(), summary: 'x'.repeat(201) },
       'video cover': { ...postData(), coverImage: video.id },
