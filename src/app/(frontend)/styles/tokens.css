@@ -1,0 +1,120 @@
+/* Colours, fonts, sizes and timings. From Jafer's v15 (9 Dec 2026), rules v15 uses only (ADR-0060 Q136a). */
+:root {
+  --gt-jungle-600: #004547;
+  --gt-peach-300: #ffd18b;
+  --gt-tomato-500: #ff634a;
+  --gt-jungle-800: #00302f;
+  --gt-jungle-900: #002224;
+  --gt-jungle-500: #1f5c5e;
+  --gt-ivory-50: #fbf6ec;
+  --gt-ivory-100: #f4ebda;
+  --gt-peach-100: #fff0d6;
+  --gt-ink-900: #102a2b;
+  --gt-ink-600: #44595a;
+  --gt-cream-100: #f6eedf;
+  --gt-cream-300: #cfd9d4;
+  --color-bg: var(--gt-ivory-50);
+  --color-fg: var(--gt-ink-900);
+  --color-fg-muted: var(--gt-ink-600);
+  --color-accent: var(--gt-tomato-500);
+  --color-on-accent: var(--gt-jungle-900);
+  --color-link: var(--gt-jungle-600);
+  --color-hairline: rgb(16 42 43 / 0.14);
+  --color-hairline-on-brand: rgb(246 238 223 / 0.18);
+  --color-focus: var(--gt-jungle-600);
+  --color-focus-on-brand: var(--gt-peach-300);
+  --font-display: var(--font-marcellus), 'Cormorant Garamond', Georgia, serif; /* REQ-086 */
+  --font-text: var(--font-albert), 'Helvetica Neue', Arial, sans-serif;
+  --fs-h2: clamp(2rem, 1.35rem + 2.3vw, 3.5rem);
+  --fs-h3: clamp(1.375rem, 1.15rem + 0.7vw, 1.75rem);
+  --fs-lead: 1.1875rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-label: 0.8125rem;
+  --lh-heading: 1.12;
+  --lh-body: 1.65;
+  --track-display: -0.01em;
+  --track-label: 0.08em;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --section-pad-top: clamp(96px, 8vw, 136px);
+  --section-pad-bottom: clamp(64px, 6vw, 104px);
+  --gutter: clamp(24px, 5.5vw, 80px);
+  --content-max: 1280px;
+  --header-h: 72px;
+  --radius-0: 0;
+  --radius-pill: 999px;
+  --shadow-lift: 0 18px 40px -24px rgb(0 34 36 / 0.45);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 220ms;
+  --btn-h: 52px;
+  --btn-pad-x: 28px;
+  --btn-primary-bg: var(--color-accent);
+  --btn-primary-fg: var(--color-on-accent);
+  --btn-primary-bg-hover: #f0573f;
+  --field-h: 52px;
+  --field-bg: var(--gt-ivory-50);
+  --field-border: rgb(16 42 43 / 0.6);
+}
+:root {
+  --edge-h: 0px;
+}
+@media (max-width: 1100px) {
+  :root {
+    --header-h: 72px;
+  }
+}
+@media (max-width: 720px) {
+  :root {
+    --header-h: 64px;
+  }
+}
+:root {
+  --v7-rule: rgb(0 69 71 / 0.22);
+  --v7-rule-strong: rgb(0 69 71 / 0.42);
+  --v7-section: clamp(112px, 11vw, 176px);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+}
+:root {
+  --header-h8: 88px;
+}
+:root {
+  --nav-fg: #fbf6ec;
+  --nav-scrim-from: rgba(18, 16, 14, 0.64);
+  --nav-scrim-to: rgba(18, 16, 14, 0);
+  --nav-scrim-h: 140px;
+  --nav-scrim-hold: 88px;
+  --nav-bg-solid: var(--gt-ivory-50);
+  --nav-solid-fg: var(--gt-jungle-600);
+  --nav-shadow: none;
+  --nav-shadow-scrolled: 0 1px 0 rgb(0 69 71 / 0.14), 0 8px 24px -12px rgb(16 42 43 / 0.18);
+  --nav-fade-ms: 220ms;
+  --nav-fade-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (max-width: 1100px) {
+  :root {
+    --nav-scrim-h: 120px;
+    --nav-scrim-hold: 72px;
+    --header-h8: 72px;
+  }
+}
+@media (max-width: 720px) {
+  :root {
+    --nav-scrim-h: 112px;
+    --nav-scrim-hold: 64px;
+    --header-h8: 64px;
+  }
+}
+:root {
+  --v9-rule: var(--v7-rule);
+  --v9-gap: clamp(20px, 2.4vw, 32px);
+}

@@ -88,9 +88,9 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-081 | The page's built-in words are edited in Home page settings next to their section, with words used everywhere in a Shared words tab; each is required and has a length limit; each starts as v15's wording, and a message must keep its `{field}` or `{count}`. | ADR-0060 Q143, Q146 | Planned |
 | REQ-082 | Site details has three optional uploads, SVG or PNG like the logos: an emblem, a compact logo for dark backgrounds and one for light; a file they use cannot be deleted; a one-off command uploads Jafer's files when they're empty. | ADR-0060 Q145, Q147 | Planned |
 | REQ-083 | With an emblem the page opens with v15's emblem animation and the site's and admin's tab icons use it; without one there is no animation and the tab icon uses the logo. Without compact logos the header keeps the full logo when scrolled. | ADR-0060 Q147 | Planned |
-| REQ-084 | The page is built ahead of time and rebuilt as soon as anything it shows is published or changed. | ADR-0060 Q139 | Planned |
+| REQ-084 | The page is built ahead of time and rebuilt as soon as anything it shows is published or changed. | ADR-0060 Q139 | Done |
 | REQ-085 | Photos use the 560 and 1000 pixel copies, the browser choosing the size; phones show the phone hero when there is one. | ADR-0060 Q140 | Planned |
-| REQ-086 | The fonts (Albert Sans, Marcellus) are served by the site itself; the page makes no requests to Google. | ADR-0060 Q141 | Planned |
+| REQ-086 | The fonts (Albert Sans, Marcellus) are served by the site itself; the page makes no requests to Google. | ADR-0060 Q141 | Done |
 | REQ-087 | The enquiry form sends to `/api/enquiries`, with its choices from the CMS lists, the hidden trap field, v15's checks and messages, and the server's errors shown next to their field. | ADR-0060 Q138 | Planned |
 | REQ-088 | The page behaves like v15: carousels with arrows, swipe, keys and a counter; the phone menu; the header changing on scroll; the kitchen video playing muted when in view; event videos playing with sound when pressed; the date picker; less motion when the visitor asks for it. | ADR-0060 Q134 | Planned |
 

@@ -1,0 +1,54 @@
+/* 5. Team. From Jafer's v15 (9 Dec 2026), rules v15 uses only (ADR-0060 Q136a). */
+.team {
+  padding: var(--section-pad-top) 0 var(--section-pad-bottom);
+  background: var(--color-bg);
+}
+.team .h2 {
+  max-width: 12ch;
+  margin-bottom: var(--space-8);
+}
+.team {
+  background: var(--gt-ivory-50);
+  color: var(--gt-ink-900);
+  padding: var(--v7-section) 0;
+}
+.team > .wrap {
+  position: relative;
+}
+.team > .wrap::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(-1 * var(--v7-section) / 2);
+  width: min(1280px, calc(100vw - 2 * var(--gutter)));
+  height: 1px;
+  background: var(--v7-rule);
+  transform: translateX(-50%);
+}
+.team .h2 {
+  margin-bottom: var(--space-6);
+  max-width: 14ch;
+}
+.team {
+  padding: var(--v7-section) 0;
+}
+.section-head--center .lead {
+  max-width: 48ch;
+  margin-top: var(--space-6);
+  color: var(--gt-ink-900);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+.team {
+  border-top: 1px solid var(--v7-rule);
+}
+.team > .wrap::before {
+  display: none;
+}
+.section-head--center .lead {
+  margin-inline: auto;
+  text-align: center;
+}
+.team .section-head--center {
+  margin-bottom: var(--space-12);
+}

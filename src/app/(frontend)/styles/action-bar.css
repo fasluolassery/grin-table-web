@@ -1,0 +1,46 @@
+/* Phone quick-action bar. From Jafer's v15 (9 Dec 2026), rules v15 uses only (ADR-0060 Q136a). */
+.action-bar :focus-visible {
+  outline-color: var(--color-focus-on-brand);
+}
+.btn-ghost-dark {
+  border-color: var(--gt-cream-100);
+  color: var(--gt-cream-100);
+}
+.action-bar {
+  display: none;
+}
+@media (max-width: 720px) {
+  .action-bar {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 8px;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    background: var(--gt-jungle-800);
+    box-shadow: 0 -1px 0 var(--color-hairline-on-brand);
+    transform: translateY(110%);
+    visibility: hidden;
+    transition:
+      transform 260ms var(--ease-out),
+      visibility 0s 260ms;
+  }
+  .action-bar.is-visible {
+    transform: none;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .action-bar .btn {
+    min-height: 48px;
+    padding: 0 12px;
+  }
+}
+.action-bar .btn-primary {
+  background: var(--gt-tomato-500);
+  border-color: var(--gt-tomato-500);
+  color: var(--gt-jungle-900);
+}
+.action-bar .btn-primary:hover {
+  background: var(--btn-primary-bg-hover);
+}

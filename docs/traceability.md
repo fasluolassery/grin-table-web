@@ -91,9 +91,9 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-081 | 0060 | #90 | | `page-words.int.spec.ts` › REQ-081 | Planned |
 | REQ-082 | 0060 | #91 | | `brand-marks.int.spec.ts` › REQ-082 | Planned |
 | REQ-083 | 0060 | #91 | | `brand-marks.int.spec.ts` › REQ-083 (the page's animation and header: checked by hand in #92) | Planned |
-| REQ-084 | 0060 | #92 | | Manual: an edit in the admin shows on the page after a reload | Planned |
+| REQ-084 | 0060 | #92 | | Manual: on the production build, a changed header link showed on the next visit, and the restored one after (9 Dec 2026) | Done |
 | REQ-085 | 0060 | #93 | | Manual: checked in the browser at phone and desktop widths | Planned |
-| REQ-086 | 0060 | #92 | | Manual: the browser's network list shows no Google requests | Planned |
+| REQ-086 | 0060 | #92 | | Manual: the page loads both fonts from the site itself, no Google requests (9 Dec 2026) | Done |
 | REQ-087 | 0060 | #97 | | Manual: sent a catering and a banquet enquiry, and checked the errors | Planned |
 | REQ-088 | 0060 | #92 | | Manual: compared side by side with v15 | Planned |
 

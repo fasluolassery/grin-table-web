@@ -18,6 +18,7 @@ import { MAX_VIDEO_BYTES } from './fields/uploads'
 import { Header } from './globals/Header'
 import { HomePage } from './globals/HomePage'
 import { SiteDetails } from './globals/SiteDetails'
+import { refreshSiteOnChange, refreshSiteOnSave } from './hooks/refreshSite'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -44,6 +45,7 @@ export default buildConfig({
       ],
     },
   },
+  // REQ-084: saving anything the page shows rebuilds it.
   collections: [
     Users,
     Media,
@@ -55,8 +57,8 @@ export default buildConfig({
     GalleryCategories,
     Locations,
     ...LISTS,
-  ],
-  globals: [SiteDetails, Header, HomePage],
+  ].map(refreshSiteOnChange),
+  globals: [SiteDetails, Header, HomePage].map(refreshSiteOnSave),
   // ADR-0047 Q93a: refuse anything over the largest allowed file (videos) before it's read.
   upload: { limits: { fileSize: MAX_VIDEO_BYTES } },
   graphQL: { disable: true }, // REQ-078 (ADR-0058 Q127a): the frontend reads the regular API

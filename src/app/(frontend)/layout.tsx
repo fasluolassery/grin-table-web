@@ -1,18 +1,86 @@
-import React from 'react'
-import './styles.css'
+import localFont from 'next/font/local'
+import type { ReactNode } from 'react'
 
-export const metadata = {
-  description: 'A blank template using Payload in a Next.js app.',
-  title: 'Payload Blank Template',
-}
+import { ActionBar } from '@/site/components/ActionBar'
+import { Footer } from '@/site/components/Footer'
+import { Header } from '@/site/components/Header'
+import { PageMotion } from '@/site/components/PageMotion'
+import { Veil } from '@/site/components/Veil'
+import { getSite, media } from '@/site/data'
+import { earlyScript } from '@/site/earlyScript'
+import { telLink } from '@/site/format'
 
-export default async function RootLayout(props: { children: React.ReactNode }) {
-  const { children } = props
+// ADR-0060 Q136a: Jafer's v15 styles, one file per section, in this order.
+import './styles/tokens.css'
+import './styles/base.css'
+import './styles/veil.css'
+import './styles/header.css'
+import './styles/carousel.css'
+import './styles/hero.css'
+import './styles/dishes.css'
+import './styles/restaurant.css'
+import './styles/events.css'
+import './styles/enquiry.css'
+import './styles/team.css'
+import './styles/careers.css'
+import './styles/footer.css'
+import './styles/action-bar.css'
+
+// REQ-086 (Q141a): the exact files v15 gets from Google (see fonts/README.md), served by the site.
+const text = localFont({
+  src: './fonts/albert-sans-latin.woff2',
+  weight: '400 600',
+  variable: '--font-albert',
+})
+const display = localFont({
+  src: './fonts/marcellus-latin.woff2',
+  weight: '400',
+  variable: '--font-marcellus',
+})
+
+export default async function SiteLayout({ children }: { children: ReactNode }) {
+  const site = await getSite()
+  const { header, details, page, location } = site
+  const words = page.shared!
+  const emblem = media(details.logo?.emblem)
+  const image = (value: unknown) => {
+    const m = media(value)
+    return m ? { url: m.url!, alt: m.alt } : null
+  }
+  const phone = location?.phones?.[0]
 
   return (
-    <html lang="en">
+    <html lang="en-IN" className={`${text.variable} ${display.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: earlyScript(Boolean(emblem)) }} />
+        {emblem && <link rel="icon" href={emblem.url!} />}
+      </head>
       <body>
-        <main>{children}</main>
+        <a className="skip-link" href="#main">
+          {words.skipLink}
+        </a>
+        {emblem && <Veil emblem={emblem} />}
+        <Header
+          links={(header.links ?? []).map(({ label, link }) => ({ label, link }))}
+          button={
+            header.button?.label && header.button.link
+              ? (header.button as { label: string; link: string })
+              : null
+          }
+          logo={image(details.logo?.onLight)}
+          compactOnDark={image(details.logo?.compactOnDark)}
+          compactOnLight={image(details.logo?.compactOnLight)}
+          words={words}
+        />
+        <div className="header-spacer" aria-hidden="true" />
+        <main id="main">{children}</main>
+        <Footer site={site} />
+        <ActionBar
+          label={words.quickActions}
+          directions={location?.mapUrl ? { label: words.directions, href: location.mapUrl } : null}
+          call={phone ? { label: words.call, href: telLink(phone) } : null}
+        />
+        <PageMotion />
       </body>
     </html>
   )

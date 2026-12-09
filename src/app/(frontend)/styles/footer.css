@@ -1,0 +1,83 @@
+/* Footer. From Jafer's v15 (9 Dec 2026), rules v15 uses only (ADR-0060 Q136a). */
+.site-footer :focus-visible {
+  outline-color: var(--color-focus-on-brand);
+}
+.site-footer {
+  position: relative;
+  z-index: 1;
+  background: var(--gt-jungle-800);
+  color: var(--gt-cream-100);
+  padding: var(--space-24) 0 var(--space-8);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr 1.2fr;
+  gap: var(--space-8);
+}
+.footer-brand img {
+  width: 150px;
+  height: auto;
+}
+.footer-h {
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--gt-peach-300);
+  margin-bottom: var(--space-4);
+}
+.footer-col p {
+  font-size: 15px;
+  color: var(--gt-cream-100);
+  margin-bottom: var(--space-3);
+}
+.footer-col a:not(.btn) {
+  color: var(--gt-cream-100);
+  text-decoration: underline;
+  text-decoration-color: rgb(246 238 223 / 0.35);
+  text-underline-offset: 4px;
+}
+.footer-col a:not(.btn):hover {
+  text-decoration-color: currentColor;
+}
+.footer-links li {
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+.footer-base {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: var(--space-16);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-hairline-on-brand);
+  font-size: var(--fs-label);
+  color: var(--gt-cream-300);
+}
+@media (max-width: 1100px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .footer-brand {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 720px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-base {
+    flex-direction: column;
+  }
+  .site-footer {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+}
+.site-footer::before {
+  display: none;
+}
+@media (max-width: 720px) {
+  .site-footer {
+    padding-bottom: calc(108px + env(safe-area-inset-bottom));
+  }
+}

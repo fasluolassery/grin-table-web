@@ -1,0 +1,55 @@
+/* 6. Careers. From Jafer's v15 (9 Dec 2026), rules v15 uses only (ADR-0060 Q136a). */
+.h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+}
+.careers {
+  padding: 0 0 calc(var(--section-pad-bottom) + var(--edge-h));
+  background: var(--color-bg);
+}
+.careers .label {
+  margin-bottom: var(--space-3);
+}
+.careers-title {
+  font-size: 2rem;
+  color: var(--gt-jungle-600);
+}
+.careers {
+  padding-bottom: var(--section-pad-bottom);
+}
+.careers {
+  padding: var(--space-16) 0 var(--v7-section);
+}
+.careers {
+  padding: var(--v7-section) 0;
+  border-top: 1px solid var(--v7-rule);
+}
+.careers .label {
+  margin-bottom: var(--space-3);
+}
+.careers-invite {
+  max-width: 44ch;
+  color: var(--gt-ink-900);
+  margin: 0 0 var(--space-8);
+}
+.cr .careers-invite {
+  margin: 0 0 var(--space-6);
+}
+.cr-v10 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+}
+.cr-v10 .careers-invite {
+  margin: var(--space-3) 0 0;
+  max-width: 52ch;
+}
+@media (max-width: 720px) {
+  .cr-v10 .btn {
+    width: 100%;
+  }
+}
