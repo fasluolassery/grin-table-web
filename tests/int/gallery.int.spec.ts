@@ -5,7 +5,7 @@
  */
 import config from '@/payload.config'
 import type { GalleryCategory, GalleryPhoto, Media, User } from '@/payload-types'
-import { STARTING_GALLERY_CATEGORIES, seedGalleryCategories } from '@/seed/galleryCategories'
+import { seedGalleryCategories } from '@/seed/galleryCategories'
 import sharp from 'sharp'
 import {
   createLocalReq,
@@ -254,23 +254,23 @@ describe('REQ-023: editable gallery categories', () => {
     expect(await order()).toEqual(['Events', 'Interior'])
   })
 
-  it('REQ-023: the starting four are added, in order, to an empty list only', async () => {
+  it('REQ-023: the starting two are added, in order, to an empty list only', async () => {
     await payload.db.deleteMany({ collection: 'gallery-categories', where: {} })
     expect(await seedGalleryCategories(payload)).toBe('added')
     const names = async () =>
       (await payload.find({ collection: 'gallery-categories', sort: '_order' })).docs.map(
         (d) => d.name,
       )
-    expect(await names()).toEqual([...STARTING_GALLERY_CATEGORIES])
+    expect(await names()).toEqual(['The Restaurant', 'Events'])
     // An editor renames one; running the command again must not bring the old name back.
     const first = (await payload.find({ collection: 'gallery-categories', sort: '_order' })).docs[0]
     await payload.update({
       collection: 'gallery-categories',
       id: first.id,
-      data: { name: 'Interiors' },
+      data: { name: 'Restaurant' },
     })
     expect(await seedGalleryCategories(payload)).toBe('skipped')
-    expect(await names()).toEqual(['Interiors', 'Table settings', 'Atmosphere', 'Events'])
+    expect(await names()).toEqual(['Restaurant', 'Events'])
   })
 })
 
