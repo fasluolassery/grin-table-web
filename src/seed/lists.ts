@@ -3,8 +3,6 @@ import type { CollectionSlug, Payload } from 'payload'
 /** ADR-0042: today's values, as the starting content of each list. */
 export const STARTING_LISTS = {
   teams: ['Kitchen', 'Service', 'Management'],
-  'job-types': ['Full-time', 'Part-time'],
-  'space-types': ['Banquet hall', 'Private dining room', 'Board room'],
   'branch-link-platforms': ['Zomato', 'Swiggy', 'Google'],
   'social-platforms': ['Instagram', 'Facebook', 'YouTube'],
 } as const satisfies Partial<Record<CollectionSlug, readonly string[]>>

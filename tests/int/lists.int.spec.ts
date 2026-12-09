@@ -78,14 +78,7 @@ beforeAll(async () => {
 })
 
 beforeEach(async () => {
-  for (const collection of [
-    'team-members',
-    'job-openings',
-    'banquet-spaces',
-    'locations',
-    'media',
-    'users',
-  ] as const) {
+  for (const collection of ['team-members', 'locations', 'media', 'users'] as const) {
     await payload.db.deleteMany({ collection, where: {} })
   }
   await payload.updateGlobal({ slug: 'site-details', data: { socialLinks: [] } })
@@ -195,76 +188,17 @@ describe('REQ-042: every data dropdown is an editable list', () => {
 })
 
 describe('REQ-043: a list item in use cannot be deleted', () => {
-  it('REQ-043: Teams: blocked while team members or job openings use it', async () => {
+  it('REQ-043: Teams: blocked while a team member uses it', async () => {
     const kitchen = lists.teams.Kitchen
     await payload.create({
       collection: 'team-members',
       data: { name: 'A', role: 'Cook', photo: image.id, team: kitchen },
     })
-    await payload.create({
-      collection: 'job-openings',
-      data: {
-        title: 'Commis Chef',
-        team: kitchen,
-        jobType: lists['job-types']['Full-time'],
-        description: {
-          root: {
-            type: 'root',
-            direction: 'ltr',
-            format: '',
-            indent: 0,
-            version: 1,
-            children: [
-              {
-                type: 'paragraph',
-                direction: 'ltr',
-                format: '',
-                indent: 0,
-                version: 1,
-                textFormat: 0,
-                children: [
-                  {
-                    type: 'text',
-                    text: 'Cook.',
-                    detail: 0,
-                    format: 0,
-                    mode: 'normal',
-                    style: '',
-                    version: 1,
-                  },
-                ],
-              },
-            ],
-          },
-        },
-        _status: 'draft',
-      },
-      draft: true,
-    })
     await expect(remove(editor, 'teams', kitchen)).rejects.toThrow(
-      '1 team member and 1 job opening use this team. Move them to another team first.',
-    )
-    await expect(remove(editor, 'job-types', lists['job-types']['Full-time'])).rejects.toThrow(
-      '1 job opening uses this job type.',
+      '1 team member uses this team. Move them to another team first.',
     )
     // An unused item can still be deleted.
     await remove(editor, 'teams', lists.teams.Service)
-  })
-
-  it('REQ-043: Space types: blocked while a banquet space uses it', async () => {
-    await payload.create({
-      collection: 'banquet-spaces',
-      data: {
-        name: 'Board Room',
-        type: lists['space-types']['Board room'],
-        capacity: 24,
-        photos: [image.id],
-        _status: 'published',
-      },
-    })
-    await expect(remove(editor, 'space-types', lists['space-types']['Board room'])).rejects.toThrow(
-      '1 banquet space uses this space type.',
-    )
   })
 
   it('REQ-043: Branch link platforms: blocked while a location links to it', async () => {
@@ -326,8 +260,8 @@ describe('REQ-044: platforms can have an icon', () => {
     }
   })
 
-  it('REQ-044: the other lists have no icon field', () => {
-    for (const collection of ['teams', 'job-types', 'space-types'] as const) {
+  it('REQ-044: Teams has no icon field', () => {
+    for (const collection of ['teams'] as const) {
       const names = payload.collections[collection].config.flattenedFields.map((f) => f.name)
       expect(names, collection).not.toContain('icon')
     }
@@ -352,10 +286,10 @@ describe("REQ-045: filling the lists with today's values", () => {
       id: lists.teams.Kitchen,
       data: { name: 'Culinary' },
     })
-    await payload.db.deleteMany({ collection: 'job-types', where: {} })
+    await payload.db.deleteMany({ collection: 'social-platforms', where: {} })
     const result = await seedLists(payload)
     expect(result.teams).toBe('skipped')
-    expect(result['job-types']).toBe('added')
+    expect(result['social-platforms']).toBe('added')
     expect(await namesIn('teams')).toEqual(['Culinary', 'Service', 'Management'])
   })
 })

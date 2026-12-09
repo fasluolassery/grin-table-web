@@ -5,7 +5,7 @@
  */
 import config from '@/payload.config'
 import type { Header, Media, User } from '@/payload-types'
-import { seedHeader, V8_HEADER } from '@/seed/header'
+import { seedHeader, V14_HEADER } from '@/seed/header'
 import sharp from 'sharp'
 import { getPayload, type Payload, type RequiredDataFromCollectionSlug } from 'payload'
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
@@ -175,14 +175,14 @@ describe('REQ-048: the logo', () => {
   })
 })
 
-describe("REQ-049: filling the header with v8's values", () => {
-  it('REQ-049: an empty header gets the v8 links and button', async () => {
+describe("REQ-049: filling the header with v14's values", () => {
+  it('REQ-049: an empty header gets the v14 links and button', async () => {
     expect(await seedHeader(payload)).toEqual({ links: 'added', button: 'added' })
     const h = await payload.findGlobal({ slug: 'header' })
     expect(h.links?.map((l) => [l.label, l.link])).toEqual(
-      V8_HEADER.links.map((l) => [l.label, l.link]),
+      V14_HEADER.links.map((l) => [l.label, l.link]),
     )
-    expect(h.button).toMatchObject(V8_HEADER.button)
+    expect(h.button).toMatchObject(V14_HEADER.button)
   })
 
   it('REQ-049: never overwrites what an editor changed', async () => {

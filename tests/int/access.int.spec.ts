@@ -5,31 +5,13 @@
 import config from '@/payload.config'
 import * as access from '@/access'
 import {
-  BanquetPackages,
-  banquetPackageFields,
-  banquetPackagesAccess,
-} from '@/collections/BanquetPackages'
-import { BanquetSpaces, banquetSpaceFields, banquetSpacesAccess } from '@/collections/BanquetSpaces'
-import {
-  CateringServices,
-  cateringServiceFields,
-  cateringServicesAccess,
-} from '@/collections/CateringServices'
-import {
   GalleryCategories,
   galleryCategoriesAccess,
   galleryCategoryFields,
 } from '@/collections/GalleryCategories'
 import { GalleryPhotos, galleryPhotoFields, galleryPhotosAccess } from '@/collections/GalleryPhotos'
-import { JobOpenings, jobOpeningFields, jobOpeningsAccess } from '@/collections/JobOpenings'
-import {
-  BlogCategories,
-  blogCategoriesAccess,
-  blogCategoryFields,
-} from '@/collections/BlogCategories'
 import { LISTS, listAccess, listFields } from '@/collections/Lists'
 import { Locations, locationFields, locationsAccess } from '@/collections/Locations'
-import { Posts, postFields, postsAccess } from '@/collections/Posts'
 import { Media, mediaAccess, mediaFields } from '@/collections/Media'
 import { Header, headerAccess, headerFields } from '@/globals/Header'
 import { SiteDetails, siteDetailsAccess, siteDetailsFields } from '@/globals/SiteDetails'
@@ -330,15 +312,9 @@ describe('REQ-004: all access rules come from src/access', () => {
       [Users, usersAccess, userFields],
       [Media, mediaAccess, mediaFields],
       [TeamMembers, teamMembersAccess, teamMemberFields],
-      [JobOpenings, jobOpeningsAccess, jobOpeningFields],
       [GalleryPhotos, galleryPhotosAccess, galleryPhotoFields],
       [GalleryCategories, galleryCategoriesAccess, galleryCategoryFields],
-      [BanquetSpaces, banquetSpacesAccess, banquetSpaceFields],
-      [BanquetPackages, banquetPackagesAccess, banquetPackageFields],
-      [CateringServices, cateringServicesAccess, cateringServiceFields],
       [Locations, locationsAccess, locationFields],
-      [Posts, postsAccess, postFields],
-      [BlogCategories, blogCategoriesAccess, blogCategoryFields],
       ...LISTS.map((list) => [list, listAccess, listFields(true)] as const),
       [SiteDetails, siteDetailsAccess, siteDetailsFields],
       [Header, headerAccess, headerFields],

@@ -126,20 +126,27 @@ describe('REQ-017: team member fields and who manages them', () => {
     expect(featured.totalDocs).toBe(2)
   })
 
-  it('REQ-017: name, role, photo and team are required', async () => {
-    for (const missing of ['name', 'role', 'photo', 'team']) {
-      const data = member() as Record<string, unknown>
-      delete data[missing]
-      await expect(
-        payload.create({
-          collection: 'team-members',
-          data: data as never,
-          overrideAccess: false,
-          user: editor,
-        }),
-        missing,
-      ).rejects.toThrow()
-    }
+  it('REQ-017: only the photo is required; name, role and team are optional', async () => {
+    const noPhoto = member() as Record<string, unknown>
+    delete noPhoto.photo
+    await expect(
+      payload.create({
+        collection: 'team-members',
+        data: noPhoto as never,
+        overrideAccess: false,
+        user: editor,
+      }),
+    ).rejects.toThrow()
+    const photoOnly = member() as Record<string, unknown>
+    for (const optional of ['name', 'role', 'team']) delete photoOnly[optional]
+    const m = await payload.create({
+      collection: 'team-members',
+      data: photoOnly as never,
+      overrideAccess: false,
+      user: editor,
+    })
+    expect(m.name ?? null).toBeNull()
+    expect(m.team ?? null).toBeNull()
   })
 
   it('REQ-017: team must be an item from the Teams list', async () => {

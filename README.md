@@ -37,13 +37,9 @@ pnpm dev                      # admin at http://localhost:3000/admin (next free 
 | Payload app (Node 26, MongoDB 8)                                   | Built (#3, #13)                  |
 | Roles and access (admin, editor)                                   | Built (#5)                       |
 | Team members                                                       | Built (#28)                      |
-| Careers (job openings)                                             | Built (#34)                      |
 | Gallery (photos, categories)                                       | Built (#36)                      |
-| Banquet (spaces, packages)                                         | Built (#40)                      |
-| Catering (services)                                                | Built (#42)                      |
 | Locations and site details (Contact & Location)                    | Built (#44)                      |
 | Enquiries (forms)                                                  | Unparked; needs email (ADR-0021) |
-| Blog / News (posts, categories, SEO)                               | Built (#46)                      |
 | Editable dropdown lists (teams, job types, space types, platforms) | Built (#48)                      |
 | Header (links, highlighted button, logo)                           | Built (#54)                      |
 | Footer (company name; reuses header links and contact details)     | Built (#56)                      |

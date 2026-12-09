@@ -60,38 +60,11 @@ export const Teams = list({
   slug: 'teams',
   singular: 'Team',
   plural: 'Teams',
-  description: 'Used by team members and job openings.',
+  description: 'Used by team members.',
   guard: {
     thing: 'team',
     usedBy: [
       { collection: 'team-members', field: 'team', one: 'team member', many: 'team members' },
-      { collection: 'job-openings', field: 'team', one: 'job opening', many: 'job openings' },
-    ],
-  },
-})
-
-export const JobTypes = list({
-  slug: 'job-types',
-  singular: 'Job type',
-  plural: 'Job types',
-  description: 'Used by job openings.',
-  guard: {
-    thing: 'job type',
-    usedBy: [
-      { collection: 'job-openings', field: 'jobType', one: 'job opening', many: 'job openings' },
-    ],
-  },
-})
-
-export const SpaceTypes = list({
-  slug: 'space-types',
-  singular: 'Space type',
-  plural: 'Space types',
-  description: 'Used by banquet spaces.',
-  guard: {
-    thing: 'space type',
-    usedBy: [
-      { collection: 'banquet-spaces', field: 'type', one: 'banquet space', many: 'banquet spaces' },
     ],
   },
 })
@@ -124,4 +97,4 @@ export const SocialPlatforms = list({
   },
 })
 
-export const LISTS = [Teams, JobTypes, SpaceTypes, BranchLinkPlatforms, SocialPlatforms]
+export const LISTS = [Teams, BranchLinkPlatforms, SocialPlatforms]

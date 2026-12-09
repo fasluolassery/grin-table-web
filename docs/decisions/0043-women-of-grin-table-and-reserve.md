@@ -1,5 +1,5 @@
 ---
-status: Accepted (Q75); Parked (Q76)
+status: Superseded by ADR-0049
 date: 2026-12-08
 deciders: fasluolassery
 requirements: []
@@ -7,6 +7,8 @@ issue: "#52"
 ---
 
 # ADR-0043: Women of Grin Table, and Reserve a table (parked)
+
+> **Settled (9 Dec 2026), [ADR-0049](0049-v14-benchmark.md):** v14 removed both Women of Grin Table and Reserve a table, so both are dropped.
 
 ## Context
 
