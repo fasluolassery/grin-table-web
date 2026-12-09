@@ -54,7 +54,17 @@ const blockDeleteWhenFileUsed = blockDeleteWhenUsed({
     },
   ],
   usedByGlobals: [
-    { global: 'site-details', field: ['logo.onLight', 'logo.onDark'], label: 'Site details' },
+    {
+      global: 'site-details',
+      field: [
+        'logo.onLight',
+        'logo.onDark',
+        'logo.emblem', // REQ-082
+        'logo.compactOnDark',
+        'logo.compactOnLight',
+      ],
+      label: 'Site details',
+    },
     {
       global: 'home-page',
       field: [

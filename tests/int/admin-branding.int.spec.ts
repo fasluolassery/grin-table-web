@@ -27,7 +27,15 @@ const svg = (alt: string) => {
 const setLogos = (onLight: Media | null, onDark: Media | null) =>
   payload.updateGlobal({
     slug: 'site-details',
-    data: { logo: { onLight: onLight?.id ?? null, onDark: onDark?.id ?? null } },
+    data: {
+      logo: {
+        onLight: onLight?.id ?? null,
+        onDark: onDark?.id ?? null,
+        emblem: null, // REQ-083: the emblem would replace the logo as tab icon
+        compactOnDark: null,
+        compactOnLight: null,
+      },
+    },
   })
 
 const icon = (query = '') => GET(new Request(`http://localhost:3001/brand-icon${query}`))
