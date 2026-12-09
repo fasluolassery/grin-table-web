@@ -57,3 +57,4 @@ One file per decision, in [MADR](https://adr.github.io/madr/) format. See ADR-00
 | [0051](0051-signature-dishes.md) | Signature dishes | Accepted |
 | [0052](0052-event-videos.md) | Event videos | Accepted |
 | [0053](0053-gallery-categories-v14.md) | Gallery categories follow v14 | Accepted |
+| [0054](0054-enquiries.md) | Enquiries | Accepted |

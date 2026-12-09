@@ -30,7 +30,7 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-020 | 0035 | #34 | #35 | Removed (ADR-0049) | Dropped |
 | REQ-021 | 0036 | #36, #50 | #37, #51 | `gallery.int.spec.ts` › REQ-021 | Done |
 | REQ-022 | 0036 | #36 | #37 | `gallery.int.spec.ts` › REQ-022 | Done |
-| REQ-023 | 0036, 0053 | #36, #74 | #37 | `gallery.int.spec.ts` › REQ-023 | Done |
+| REQ-023 | 0036, 0053 | #36, #74 | #37, #75 | `gallery.int.spec.ts` › REQ-023 | Done |
 | REQ-024 | 0036 | #36 | #37 | `gallery.int.spec.ts` › REQ-024 | Done |
 | REQ-025 | 0038, 0042 | #40 | #41 | Removed (ADR-0049) | Dropped |
 | REQ-026 | 0038 | #40, #50 | #41, #51 | Removed (ADR-0049) | Dropped |
@@ -73,7 +73,12 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-063 | 0050 | #68 | #69 | `home-page.int.spec.ts` › REQ-063 | Done |
 | REQ-064 | 0051 | #70 | #71 | `signature-dishes.int.spec.ts` › REQ-064 | Done |
 | REQ-065 | 0051 | #70 | #71 | `signature-dishes.int.spec.ts` › REQ-065 | Done |
-| REQ-066 | 0052 | #72 | | `event-videos.int.spec.ts` › REQ-066 | Planned |
-| REQ-067 | 0052 | #72 | | `event-videos.int.spec.ts` › REQ-067 | Planned |
+| REQ-066 | 0052 | #72 | #73 | `event-videos.int.spec.ts` › REQ-066 | Done |
+| REQ-067 | 0052 | #72 | #73 | `event-videos.int.spec.ts` › REQ-067 | Done |
+| REQ-068 | 0054 | #76 | | `enquiries.int.spec.ts` › REQ-068 | Planned |
+| REQ-069 | 0054 | #76 | | `enquiries.int.spec.ts` › REQ-069 | Planned |
+| REQ-070 | 0054 | #76 | | `enquiries.int.spec.ts` › REQ-070 | Planned |
+| REQ-071 | 0054 | #76 | | `enquiries.int.spec.ts` › REQ-071 | Planned |
+| REQ-072 | 0054 | #76 | | `enquiries.int.spec.ts` › REQ-072 | Planned |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.

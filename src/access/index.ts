@@ -14,6 +14,9 @@ export const isAdmin = (user: MaybeUser): boolean => user?.role === 'admin'
 /** Anyone, signed in or not. REQ-013 (public media). */
 export const anyone: Access = () => true
 
+/** Nobody, not even admins: for values kept as they were saved. REQ-069, REQ-072. */
+export const nobody = (): boolean => false
+
 /** Any signed-in user, admin or editor. REQ-012. */
 export const signedIn = ({ req: { user } }: { req: PayloadRequest }): boolean => Boolean(user)
 
