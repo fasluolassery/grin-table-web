@@ -1191,6 +1191,7 @@ export interface HomePage {
     pauseVideo: string;
     everyDay: string;
     until: string;
+    midnight: string;
     footerVisit: string;
     footerHours: string;
     footerExplore: string;
@@ -1436,6 +1437,7 @@ export interface HomePageSelect<T extends boolean = true> {
         pauseVideo?: T;
         everyDay?: T;
         until?: T;
+        midnight?: T;
         footerVisit?: T;
         footerHours?: T;
         footerExplore?: T;

@@ -17,7 +17,7 @@ export async function Restaurant({ site }: { site: Site }) {
   const photos = await getGalleryPhotos(section.galleryCategory)
   const video = media(section.video)
   const still = media(section.still)
-  const hours = hoursLines(location, page.shared!)
+  const hours = hoursLines(location, page.shared!, page.shared!.midnight)
   const address = location?.address?.split('\n').join(', ')
   const social = details.socialLinks?.[0]
 
