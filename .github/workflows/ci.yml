@@ -39,5 +39,7 @@ jobs:
             echo "::error::importMap.js is out of date. Run 'pnpm generate:importmap' and commit the result."
             exit 1
           }
+      - name: Requirements, traceability and tests agree (ADR-0048)
+        run: pnpm check:traceability
       - run: pnpm test
       - run: pnpm build

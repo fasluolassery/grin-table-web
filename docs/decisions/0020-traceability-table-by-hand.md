@@ -1,5 +1,5 @@
 ---
-status: Parked
+status: Superseded by ADR-0048
 date: 2026-12-07
 deciders: fasluolassery
 requirements: []
@@ -7,6 +7,8 @@ issue: "#7"
 ---
 
 # ADR-0020: The traceability table is kept by hand; automation is parked
+
+> **Superseded by [ADR-0048](0048-traceability-check.md)** (9 Dec 2026): automation is now built.
 
 ## Context and problem
 
