@@ -6,6 +6,7 @@ import sharp from 'sharp'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
+import { SignatureDishes } from './collections/SignatureDishes'
 import { TeamMembers } from './collections/TeamMembers'
 import { GalleryPhotos } from './collections/GalleryPhotos'
 import { GalleryCategories } from './collections/GalleryCategories'
@@ -40,7 +41,16 @@ export default buildConfig({
       ],
     },
   },
-  collections: [Users, Media, TeamMembers, GalleryPhotos, GalleryCategories, Locations, ...LISTS],
+  collections: [
+    Users,
+    Media,
+    TeamMembers,
+    SignatureDishes,
+    GalleryPhotos,
+    GalleryCategories,
+    Locations,
+    ...LISTS,
+  ],
   globals: [SiteDetails, Header, HomePage],
   // ADR-0047 Q93a: refuse anything over the largest allowed file (videos) before it's read.
   upload: { limits: { fileSize: MAX_VIDEO_BYTES } },

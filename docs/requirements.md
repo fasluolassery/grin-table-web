@@ -58,7 +58,7 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-051 | The admin's sign-in page and menu show the logo uploaded in Site details: the light-background logo in light mode and the dark-background one in dark mode (either one if only one is uploaded), or Payload's own logo if none is uploaded. | ADR-0046 Q88a, Q89b, Q90a | Done |
 | REQ-052 | The admin's browser tab shows "GrinTable" in its title and the uploaded logo as its icon. | ADR-0046 Q88a, ADR-0049 Q97 | Done |
 | REQ-053 | The admin's main buttons and the current menu page use the brand colours: teal (#004547) in light mode, gold (#FFD18B) in dark mode. | ADR-0046 Q88b | Done |
-| REQ-054 | A media file that anything uses (team members, gallery photos, platform icons, Site details logos, the Home page's hero, still images and kitchen video), drafts included, cannot be deleted; the message says who uses it. | ADR-0047 Q91, ADR-0049 | Done |
+| REQ-054 | A media file that anything uses (team members, gallery photos, platform icons, signature dishes, Site details logos, the Home page's hero, still images and kitchen video), drafts included, cannot be deleted; the message says who uses it. | ADR-0047 Q91, ADR-0049 | Done |
 | REQ-055 | Media accepts only JPEG, PNG, WebP, AVIF, GIF and SVG images (at most 10 MB) and MP4 and WebM videos (at most 100 MB), checked by the file's content; the message gives the limit and the file's size. | ADR-0047 Q92, Q93 | Done |
 | REQ-056 | SVG files are cleaned on upload: scripts and event handlers are removed. | ADR-0047 Q94 | Done |
 | REQ-057 | Deleting a team member clears them as author on their posts (live and newest draft); the posts stay as they are otherwise. | ADR-0047 Q95, ADR-0049 | Dropped |
@@ -68,5 +68,7 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-061 | The hero is one image or one video; a video needs a still image (which must be an image). A file the hero uses cannot be deleted. | ADR-0050 Q107 | Planned |
 | REQ-062 | The Restaurant section can have a kitchen video (optional, videos only), with a still image required when there is one. | ADR-0049 Q102, ADR-0050 | Planned |
 | REQ-063 | A one-off command fills the home page with v14's words, only in sections that are still empty. | ADR-0050 Q108 | Planned |
+| REQ-064 | Admins and editors manage signature dishes: a dish name (required, up to 60 characters, also the photo's description) and a photo (required), nothing else; drafts, version history and drag to order. A photo a dish uses cannot be deleted. | ADR-0049 Q100, ADR-0051 Q114 | Planned |
+| REQ-065 | Dish photos are images only, of any shape; the site crops them to 4:5 around the focus point set on the photo. | ADR-0050 Q109, ADR-0051 | Planned |
 
 Content: partly unparked by ADR-0031 (Team, Careers, Catering, Banquet packages, Enquiries, Gallery) and ADR-0034 (Site details, Blog / News). Dishes, reviews (ADR-0030) and the home layout stay parked.
