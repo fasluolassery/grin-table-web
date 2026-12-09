@@ -4,7 +4,7 @@ import { findListItem, seedLists } from './lists'
 
 /**
  * ADR-0040 Q66, Q67.5: Perinthalmanna's confirmed details, from client/grin-table-data.md
- * (checked 23 Nov 2026). Opening hours are left out until the client confirms them.
+ * (checked 23 Nov 2026). Opening hours: see HOURS below.
  */
 export const PERINTHALMANNA = {
   name: 'Perinthalmanna',
@@ -23,6 +23,14 @@ export const PERINTHALMANNA = {
   ],
 } as const
 
+/**
+ * ADR-0049 Q98a: every day, 11:30 to midnight, as shown on Jafer's live v14
+ * (approved by the owner's head, 9 Dec 2026). 00:00 means midnight.
+ */
+export const HOURS = [
+  { days: ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'], opens: '11:30', closes: '00:00' },
+] as const
+
 export const INSTAGRAM = {
   platform: 'Instagram', // a name in the Social platforms list (ADR-0042)
   url: 'https://www.instagram.com/grintable_restaurant/',
@@ -35,6 +43,7 @@ type Result = {
   location: 'added' | 'skipped'
   socialLinks: 'added' | 'skipped'
   companyName: 'added' | 'skipped'
+  hours: 'added' | 'skipped'
 }
 
 /**
@@ -42,7 +51,12 @@ type Result = {
  * Fills the dropdown lists first if they are empty (REQ-045).
  */
 export const seedSiteDetails = async (payload: Payload): Promise<Result> => {
-  const result: Result = { location: 'skipped', socialLinks: 'skipped', companyName: 'skipped' }
+  const result: Result = {
+    location: 'skipped',
+    socialLinks: 'skipped',
+    companyName: 'skipped',
+    hours: 'skipped',
+  }
 
   // The links point at list items, so the lists must exist first (ADR-0042).
   await seedLists(payload)
@@ -59,6 +73,21 @@ export const seedSiteDetails = async (payload: Payload): Promise<Result> => {
       data: { ...PERINTHALMANNA, phones: [...PERINTHALMANNA.phones], links },
     })
     result.location = 'added'
+  }
+
+  // Q98a: fill Perinthalmanna's hours if they are still empty (also on an existing location).
+  const { docs: found } = await payload.find({
+    collection: 'locations',
+    where: { name: { equals: PERINTHALMANNA.name } },
+    limit: 1,
+  })
+  if (found[0] && !found[0].hours?.length) {
+    await payload.update({
+      collection: 'locations',
+      id: found[0].id,
+      data: { hours: HOURS.map((h) => ({ ...h, days: [...h.days] })) },
+    })
+    result.hours = 'added'
   }
 
   const details = await payload.findGlobal({ slug: 'site-details' })

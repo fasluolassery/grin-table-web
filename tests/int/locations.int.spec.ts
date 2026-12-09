@@ -5,7 +5,7 @@
  */
 import config from '@/payload.config'
 import type { Location, User } from '@/payload-types'
-import { COMPANY_NAME, INSTAGRAM, PERINTHALMANNA, seedSiteDetails } from '@/seed/siteDetails'
+import { COMPANY_NAME, HOURS, INSTAGRAM, PERINTHALMANNA, seedSiteDetails } from '@/seed/siteDetails'
 import {
   createLocalReq,
   getPayload,
@@ -378,11 +378,12 @@ describe('REQ-033: site details (brand-wide social links)', () => {
 })
 
 describe('REQ-034: filling in the confirmed details', () => {
-  it('REQ-034: fills Perinthalmanna (no hours) and Instagram into empty data', async () => {
+  it('REQ-034: fills Perinthalmanna (with v14 hours) and Instagram into empty data', async () => {
     expect(await seedSiteDetails(payload)).toEqual({
       location: 'added',
       socialLinks: 'added',
       companyName: 'added',
+      hours: 'added',
     })
     const [l] = (await publicLocations()).docs
     expect(l).toMatchObject({
@@ -392,7 +393,9 @@ describe('REQ-034: filling in the confirmed details', () => {
       longitude: PERINTHALMANNA.longitude,
       phones: [...PERINTHALMANNA.phones],
     })
-    expect(l.hours ?? []).toEqual([])
+    expect(l.hours?.map(({ days, opens, closes }) => ({ days, opens, closes }))).toEqual(
+      HOURS.map((h) => ({ ...h, days: [...h.days] })),
+    )
     const details = await payload.findGlobal({ slug: 'site-details' })
     expect(details.socialLinks?.map((s) => s.url)).toEqual([INSTAGRAM.url])
     expect(names(details.socialLinks)).toEqual(['Instagram'])
@@ -415,11 +418,31 @@ describe('REQ-034: filling in the confirmed details', () => {
       location: 'skipped',
       socialLinks: 'skipped',
       companyName: 'skipped',
+      hours: 'skipped',
     })
     expect((await publicLocations()).docs.map((d) => d.name)).toEqual(['Perinthalmanna HQ'])
     const details = await payload.findGlobal({ slug: 'site-details' })
     expect(names(details.socialLinks)).toEqual(['Facebook'])
     expect(details.companyName).toBe('Castle Group')
+  })
+})
+
+describe('REQ-034: hours on an existing location', () => {
+  it('REQ-034: fills empty hours on an existing Perinthalmanna, and leaves edited hours alone', async () => {
+    await payload.create({
+      collection: 'locations',
+      data: { ...PERINTHALMANNA, phones: [...PERINTHALMANNA.phones], links: [] },
+    })
+    expect((await seedSiteDetails(payload)).hours).toBe('added')
+    const [l] = (await publicLocations()).docs
+    await payload.update({
+      collection: 'locations',
+      id: l.id,
+      data: { hours: [{ days: ['mon'], opens: '09:00', closes: '17:00' }] },
+    })
+    expect((await seedSiteDetails(payload)).hours).toBe('skipped')
+    const [again] = (await publicLocations()).docs
+    expect(again.hours?.map((h) => h.opens)).toEqual(['09:00'])
   })
 })
 

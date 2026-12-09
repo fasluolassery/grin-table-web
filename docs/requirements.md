@@ -21,7 +21,7 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-014 | The public (not signed in) can only read **published** content; drafts are visible only to signed-in users. | ADR-0032 Q32 | Done |
 | REQ-015 | Editors and admins can save drafts, publish, and see and restore earlier versions of content. | ADR-0032 Q32 | Done |
 | REQ-016 | In collections where order matters, editors can drag items into order, and that order is what the site uses. | ADR-0032 Q34 | Done |
-| REQ-017 | Admins and editors can manage team members: name and role (required), a photo (required), an optional short bio, a team (from the Teams list), and a featured flag (any number may be featured). | ADR-0033, ADR-0042 | Done |
+| REQ-017 | Admins and editors can manage team members: a photo (required), and optionally a name, a role, a short bio (up to 500 characters), a team (from the Teams list) and a featured flag. | ADR-0033, ADR-0042, ADR-0049 Q105 | Done |
 | REQ-018 | Admins and editors can manage job openings: a title, a team (from the Teams list), a job type (from the Job types list) and a description (all required), plus optional "how to apply" text and an optional closing date. | ADR-0035 Q42, ADR-0042, ADR-0049 | Dropped |
 | REQ-019 | The public does not see a job opening after its closing date (it stays visible through the closing day, India time). It stays in the admin. | ADR-0035 Q44, ADR-0049 | Dropped |
 | REQ-020 | Job openings are listed newest first. | ADR-0035 Q46, ADR-0049 | Dropped |
@@ -38,7 +38,7 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-031 | Opening hours are structured: each row has one or more days, an opening time and a closing time (24-hour HH:MM). | ADR-0040 Q64 | Done |
 | REQ-032 | Locations and site details have no drafts: saving makes a change live. Every change is kept in a version history that admins and editors can see and restore; the public can read the details but not the history. | ADR-0040 Q62, Q65 | Done |
 | REQ-033 | A Site details settings page holds the brand-wide social links (platform from the Social platforms list), editable by admins and editors. | ADR-0040 Q67.2, ADR-0042 | Done |
-| REQ-034 | A one-off command fills in Perinthalmanna (Open, with its confirmed details and no hours) and the Instagram link, only where the data is still empty. | ADR-0040 Q66, Q67.5 | Done |
+| REQ-034 | A one-off command fills in Perinthalmanna (Open, with its confirmed details and v14's hours: every day 11:30 to midnight), the Instagram link and the company name, only where the data is still empty; it also fills empty hours on an existing Perinthalmanna. | ADR-0040 Q66, Q67.5, ADR-0049 Q98 | Done |
 | REQ-035 | Admins and editors can manage blog posts: a title, a cover image (images only), a summary (up to 200 characters), a body and a category, all required. Posts have drafts and version history, and are listed newest first by published date. | ADR-0041 Q68, ADR-0049 | Dropped |
 | REQ-036 | Each post has a web address made from its title (lowercase, words joined by hyphens), which editors can change; no two posts share one. | ADR-0041 Q68; ADR-0032 Q35, ADR-0049 | Dropped |
 | REQ-037 | A post's published date is set automatically the first time it's published, is not changed by later edits, and can be changed by an editor. | ADR-0041 Q68, ADR-0049 | Dropped |
@@ -53,10 +53,10 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-046 | A Header settings page holds up to 8 links, in order, each with words (at most 30 characters) and a target: a page on this site (starting with /) or a full https:// web address. Admins and editors edit it; the public reads it; its version history is visible only to signed-in users. | ADR-0044 Q77 | Done |
 | REQ-047 | The header has an optional highlighted button with editable words (at most 30 characters) and a target (same rules as REQ-046). Both empty hides it; one without the other is refused. | ADR-0044 Q79 | Done |
 | REQ-048 | Site details holds an optional logo for light backgrounds and one for dark backgrounds, SVG or PNG only. | ADR-0044 Q78 | Done |
-| REQ-049 | A one-off command fills an empty header with the links and button from Jafer's home page v8, and never overwrites what an editor changed. | ADR-0044 | Done |
+| REQ-049 | A one-off command fills an empty header with the links and button from Jafer's home page v14 (Menu, Restaurant, Catering & Banquets, Team, Careers; button Enquire), and never overwrites what an editor changed. | ADR-0044, ADR-0049 | Done |
 | REQ-050 | Site details holds an optional company name (at most 60 characters) for the footer, editable by admins and editors and readable by the public. The one-off site details command fills it with Castle Restaurants when empty. | ADR-0045 Q85 | Done |
 | REQ-051 | The admin's sign-in page and menu show the logo uploaded in Site details: the light-background logo in light mode and the dark-background one in dark mode (either one if only one is uploaded), or Payload's own logo if none is uploaded. | ADR-0046 Q88a, Q89b, Q90a | Done |
-| REQ-052 | The admin's browser tab shows "Grin Table" in its title and the uploaded logo as its icon. | ADR-0046 Q88a | Done |
+| REQ-052 | The admin's browser tab shows "GrinTable" in its title and the uploaded logo as its icon. | ADR-0046 Q88a, ADR-0049 Q97 | Done |
 | REQ-053 | The admin's main buttons and the current menu page use the brand colours: teal (#004547) in light mode, gold (#FFD18B) in dark mode. | ADR-0046 Q88b | Done |
 | REQ-054 | A media file that anything uses (team members, gallery photos, platform icons, Site details logos), drafts included, cannot be deleted; the message says who uses it. | ADR-0047 Q91, ADR-0049 | Done |
 | REQ-055 | Media accepts only JPEG, PNG, WebP, AVIF, GIF and SVG images (at most 10 MB) and MP4 and WebM videos (at most 100 MB), checked by the file's content; the message gives the limit and the file's size. | ADR-0047 Q92, Q93 | Done |

@@ -194,17 +194,23 @@ export interface Media {
 export interface TeamMember {
   id: string;
   _order?: string | null;
-  name: string;
   /**
-   * For example: Head Chef
+   * Optional.
    */
-  role: string;
+  name?: string | null;
+  /**
+   * Optional. For example: Head Chef
+   */
+  role?: string | null;
   photo: string | Media;
   /**
    * A few sentences. Optional.
    */
   bio?: string | null;
-  team: string | Team;
+  /**
+   * Optional.
+   */
+  team?: (string | null) | Team;
   /**
    * Show in the home page "Behind the Team" spotlight.
    */

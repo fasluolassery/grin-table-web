@@ -70,8 +70,8 @@ describe('REQ-051: the admin shows the logo uploaded in Site details', () => {
 })
 
 describe('REQ-052: the browser tab shows Grin Table', () => {
-  it('REQ-052: the tab title ends with "Grin Table"', () => {
-    expect(payload.config.admin.meta?.titleSuffix).toBe(' - Grin Table')
+  it('REQ-052: the tab title ends with "GrinTable"', () => {
+    expect(payload.config.admin.meta?.titleSuffix).toBe(' - GrinTable')
   })
 
   it('REQ-052: the tab icon is the uploaded logo, light or dark, not cached', async () => {

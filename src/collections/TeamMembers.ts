@@ -15,14 +15,13 @@ export const teamMembersAccess = {
   readVersions: signedIn, // REQ-015
 } satisfies CollectionConfig['access']
 
-/** REQ-017. Exported for the REQ-004 test. */
+/** REQ-017 (ADR-0049 Q105a: only the photo is required). Exported for the REQ-004 test. */
 export const teamMemberFields: Field[] = [
-  { name: 'name', type: 'text', required: true },
+  { name: 'name', type: 'text', admin: { description: 'Optional.' } },
   {
     name: 'role',
     type: 'text',
-    required: true,
-    admin: { description: 'For example: Head Chef' },
+    admin: { description: 'Optional. For example: Head Chef' },
   },
   { name: 'photo', type: 'upload', relationTo: 'media', required: true },
   {
@@ -36,8 +35,8 @@ export const teamMemberFields: Field[] = [
     name: 'team',
     type: 'relationship',
     relationTo: 'teams', // ADR-0042
-    required: true,
     validate: existsIn('teams', 'Teams'),
+    admin: { description: 'Optional.' },
   },
   {
     name: 'featured',

@@ -32,7 +32,7 @@ export default buildConfig({
       },
     },
     meta: {
-      titleSuffix: ' - Grin Table',
+      titleSuffix: ' - GrinTable', // ADR-0049 Q97a
       icons: [
         { rel: 'icon', url: '/brand-icon' },
         { rel: 'icon', url: '/brand-icon?scheme=dark', media: '(prefers-color-scheme: dark)' },
