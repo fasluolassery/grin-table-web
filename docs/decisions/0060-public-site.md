@@ -29,7 +29,7 @@ Owner's choices, 9 Dec 2026:
 - **Q141 (a): fonts (Albert Sans, Marcellus) are served by the site itself,** not by Google.
 - **Q142 (b): no browser tests.** The page is checked by hand against v15; CMS changes keep their tests.
 - **Q143 (b): the page's built-in words are editable,** for example "Dish 1 of 37", "Previous dish", the form's labels and messages, and "press play for sound".
-- **Q146 (a): each word sits next to its section** in Home page settings; words used everywhere ("Previous", "Next", "Skip to content", the menu and footer words) go in a new Shared words tab. Every word is required, has a length limit, and is filled once with v15's wording.
+- **Q146 (a): each word sits next to its section** in Home page settings; words used everywhere ("Previous", "Next", "Skip to content", the menu and footer words) go in a new Shared words tab. Every word is required, has a length limit, and starts as v15's wording (built in as each field's starting value, so no one-off command is needed). Three messages v15 doesn't have (after sending, if sending fails, after too many enquiries) are new wording for the owner to check.
 - **Q144 (a): the "Rating: 4.7 on Google" fact is left out** with reviews. "Open" and "Find us" come from the location's hours and address.
 - **Q145 (b), Q147 (a): Site details gets three optional uploads:** the emblem and two compact logos (on dark, on light). With no emblem there is no opening animation and the tab icon uses the logo; with no compact logo the header keeps the full logo when scrolled. The admin's tab icon uses the emblem once uploaded. A one-off command uploads Jafer's three files.
 
