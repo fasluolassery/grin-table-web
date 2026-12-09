@@ -75,10 +75,11 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-065 | 0051 | #70 | #71 | `signature-dishes.int.spec.ts` › REQ-065 | Done |
 | REQ-066 | 0052 | #72 | #73 | `event-videos.int.spec.ts` › REQ-066 | Done |
 | REQ-067 | 0052 | #72 | #73 | `event-videos.int.spec.ts` › REQ-067 | Done |
-| REQ-068 | 0054 | #76 | | `enquiries.int.spec.ts` › REQ-068 | Planned |
-| REQ-069 | 0054 | #76 | | `enquiries.int.spec.ts` › REQ-069 | Planned |
-| REQ-070 | 0054 | #76 | | `enquiries.int.spec.ts` › REQ-070 | Planned |
-| REQ-071 | 0054 | #76 | | `enquiries.int.spec.ts` › REQ-071 | Planned |
-| REQ-072 | 0054 | #76 | | `enquiries.int.spec.ts` › REQ-072 | Planned |
+| REQ-068 | 0054 | #76 | #77 | `enquiries.int.spec.ts` › REQ-068 | Done |
+| REQ-069 | 0054 | #76 | #77 | `enquiries.int.spec.ts` › REQ-069 | Done |
+| REQ-070 | 0054 | #76 | #77 | `enquiries.int.spec.ts` › REQ-070 | Done |
+| REQ-071 | 0054 | #76 | #77 | `enquiries.int.spec.ts` › REQ-071 | Done |
+| REQ-072 | 0054 | #76 | #77 | `enquiries.int.spec.ts` › REQ-072 | Done |
+| REQ-073 | 0055 | #78 | | `v14-media.int.spec.ts` › REQ-073 | Planned |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.
