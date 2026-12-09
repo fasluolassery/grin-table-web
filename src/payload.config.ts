@@ -32,6 +32,20 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
+    // ADR-0046: Grin Table's logo (uploaded in Site details) and name in the admin.
+    components: {
+      graphics: {
+        Logo: '@/components/admin/BrandGraphics#BrandLogo',
+        Icon: '@/components/admin/BrandGraphics#BrandIcon',
+      },
+    },
+    meta: {
+      titleSuffix: ' - Grin Table',
+      icons: [
+        { rel: 'icon', url: '/brand-icon' },
+        { rel: 'icon', url: '/brand-icon?scheme=dark', media: '(prefers-color-scheme: dark)' },
+      ],
+    },
   },
   collections: [
     Users,
