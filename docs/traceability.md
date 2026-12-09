@@ -25,30 +25,30 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-015 | 0032, 0033 | #26, #28 | #29 | `team-members.int.spec.ts` › REQ-015 | Done |
 | REQ-016 | 0032, 0033 | #26, #28 | #29 | `team-members.int.spec.ts` › REQ-016 | Done |
 | REQ-017 | 0033, 0042 | #28 | #29 | `team-members.int.spec.ts` › REQ-017 | Done |
-| REQ-018 | 0035, 0042 | #34 | #35 | `job-openings.int.spec.ts` › REQ-018 | Done |
-| REQ-019 | 0035 | #34 | #35 | `job-openings.int.spec.ts` › REQ-019 | Done |
-| REQ-020 | 0035 | #34 | #35 | `job-openings.int.spec.ts` › REQ-020 | Done |
+| REQ-018 | 0035, 0042 | #34 | #35 | Removed (ADR-0049) | Dropped |
+| REQ-019 | 0035 | #34 | #35 | Removed (ADR-0049) | Dropped |
+| REQ-020 | 0035 | #34 | #35 | Removed (ADR-0049) | Dropped |
 | REQ-021 | 0036 | #36, #50 | #37, #51 | `gallery.int.spec.ts` › REQ-021 | Done |
 | REQ-022 | 0036 | #36 | #37 | `gallery.int.spec.ts` › REQ-022 | Done |
 | REQ-023 | 0036 | #36 | #37 | `gallery.int.spec.ts` › REQ-023 | Done |
 | REQ-024 | 0036 | #36 | #37 | `gallery.int.spec.ts` › REQ-024 | Done |
-| REQ-025 | 0038, 0042 | #40 | #41 | `banquet.int.spec.ts` › REQ-025 | Done |
-| REQ-026 | 0038 | #40, #50 | #41, #51 | `banquet.int.spec.ts` › REQ-026 | Done |
-| REQ-027 | 0038 | #40 | #41 | `banquet.int.spec.ts` › REQ-027 | Done |
-| REQ-028 | 0039 | #42 | #43 | `catering.int.spec.ts` › REQ-028 | Done |
-| REQ-029 | 0039 | #42 | #43 | `catering.int.spec.ts` › REQ-029 | Done |
+| REQ-025 | 0038, 0042 | #40 | #41 | Removed (ADR-0049) | Dropped |
+| REQ-026 | 0038 | #40, #50 | #41, #51 | Removed (ADR-0049) | Dropped |
+| REQ-027 | 0038 | #40 | #41 | Removed (ADR-0049) | Dropped |
+| REQ-028 | 0039 | #42 | #43 | Removed (ADR-0049) | Dropped |
+| REQ-029 | 0039 | #42 | #43 | Removed (ADR-0049) | Dropped |
 | REQ-030 | 0040, 0042 | #44 | #45 | `locations.int.spec.ts` › REQ-030 | Done |
 | REQ-031 | 0040 | #44 | #45 | `locations.int.spec.ts` › REQ-031 | Done |
 | REQ-032 | 0040 | #44 | #45 | `locations.int.spec.ts` › REQ-032 | Done |
 | REQ-033 | 0040, 0042 | #44 | #45 | `locations.int.spec.ts` › REQ-033 | Done |
 | REQ-034 | 0040 | #44 | #45 | `locations.int.spec.ts` › REQ-034 | Done |
-| REQ-035 | 0041 | #46, #50 | #47, #51 | `blog.int.spec.ts` › REQ-035 | Done |
-| REQ-036 | 0041 | #46 | #47 | `blog.int.spec.ts` › REQ-036 | Done |
-| REQ-037 | 0041 | #46 | #47 | `blog.int.spec.ts` › REQ-037 | Done |
-| REQ-038 | 0041 | #46 | #47 | `blog.int.spec.ts` › REQ-038 | Done |
-| REQ-039 | 0041 | #46 | #47 | `blog.int.spec.ts` › REQ-039 | Done |
-| REQ-040 | 0041 | #46 | #47 | `blog.int.spec.ts` › REQ-040 | Done |
-| REQ-041 | 0041 | #46, #50 | #47, #51 | `blog.int.spec.ts` › REQ-041 | Done |
+| REQ-035 | 0041 | #46, #50 | #47, #51 | Removed (ADR-0049) | Dropped |
+| REQ-036 | 0041 | #46 | #47 | Removed (ADR-0049) | Dropped |
+| REQ-037 | 0041 | #46 | #47 | Removed (ADR-0049) | Dropped |
+| REQ-038 | 0041 | #46 | #47 | Removed (ADR-0049) | Dropped |
+| REQ-039 | 0041 | #46 | #47 | Removed (ADR-0049) | Dropped |
+| REQ-040 | 0041 | #46 | #47 | Removed (ADR-0049) | Dropped |
+| REQ-041 | 0041 | #46, #50 | #47, #51 | Removed (ADR-0049) | Dropped |
 | REQ-042 | 0042 | #48 | #49 | `lists.int.spec.ts` › REQ-042 | Done |
 | REQ-043 | 0042 | #48 | #49 | `lists.int.spec.ts` › REQ-043 | Done |
 | REQ-044 | 0042 | #48 | #49 | `lists.int.spec.ts` › REQ-044 | Done |
@@ -64,8 +64,8 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-054 | 0047 | #60 | #61 | `media-safety.int.spec.ts` › REQ-054 | Done |
 | REQ-055 | 0047 | #60 | #61 | `media-safety.int.spec.ts` › REQ-055 | Done |
 | REQ-056 | 0047 | #60 | #61 | `media-safety.int.spec.ts` › REQ-056 | Done |
-| REQ-057 | 0047 | #60 | #61 | `media-safety.int.spec.ts` › REQ-057 | Done |
+| REQ-057 | 0047 | #60 | #61 | Removed (ADR-0049) | Dropped |
 | REQ-058 | 0048 | #62 | #63 | `traceability.int.spec.ts` › REQ-058 | Done |
-| REQ-059 | 0046 | #64 | #65 | `admin-branding.int.spec.ts` › REQ-059 | Done when merged |
+| REQ-059 | 0046 | #64 | #65 | `admin-branding.int.spec.ts` › REQ-059 | Done |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.

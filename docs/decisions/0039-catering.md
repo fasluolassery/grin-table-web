@@ -1,5 +1,5 @@
 ---
-status: Accepted
+status: Superseded by ADR-0049 (removed)
 date: 2026-12-08
 deciders: fasluolassery
 requirements: [REQ-014, REQ-015, REQ-016, REQ-028, REQ-029]
@@ -7,6 +7,8 @@ issue: "#42"
 ---
 
 # ADR-0039: Catering services
+
+> **Removed (9 Dec 2026), [ADR-0049](0049-v14-benchmark.md):** Catering services aren't in v14, the benchmark, so the code was deleted. Kept for history.
 
 ## Context and problem
 

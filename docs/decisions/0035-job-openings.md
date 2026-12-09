@@ -1,5 +1,5 @@
 ---
-status: Accepted
+status: Superseded by ADR-0049 (removed)
 date: 2026-12-08
 deciders: fasluolassery
 requirements: [REQ-014, REQ-015, REQ-018, REQ-019, REQ-020]
@@ -7,6 +7,8 @@ issue: "#34"
 ---
 
 # ADR-0035: Job openings collection (Careers)
+
+> **Removed (9 Dec 2026), [ADR-0049](0049-v14-benchmark.md):** Job openings aren't in v14, the benchmark, so the code was deleted. Kept for history.
 
 > **Partly changed by [ADR-0042](0042-editable-dropdown-lists.md):** dropdown options are editable lists, not fixed in code.
 

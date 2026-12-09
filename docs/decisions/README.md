@@ -38,17 +38,18 @@ One file per decision, in [MADR](https://adr.github.io/madr/) format. See ADR-00
 | [0032](0032-content-collection-conventions.md) | Conventions for every content collection | Accepted |
 | [0033](0033-team-members.md) | Team members collection | Accepted |
 | [0034](0034-contact-blog-and-no-pause.md) | Add Contact & Location and Blog / News; no pause for the UI | Accepted |
-| [0035](0035-job-openings.md) | Job openings collection (Careers) | Accepted |
+| [0035](0035-job-openings.md) | Job openings collection (Careers) | Superseded by 0049 (removed) |
 | [0036](0036-gallery.md) | Gallery: photos and editable categories | Accepted |
 | [0037](0037-ci-import-map-check.md) | CI checks the admin import map | Accepted |
-| [0038](0038-banquet.md) | Banquet: spaces and packages | Accepted |
-| [0039](0039-catering.md) | Catering services | Accepted |
+| [0038](0038-banquet.md) | Banquet: spaces and packages | Superseded by 0049 (removed) |
+| [0039](0039-catering.md) | Catering services | Superseded by 0049 (removed) |
 | [0040](0040-locations-and-site-details.md) | Locations and site details (Contact & Location) | Accepted |
-| [0041](0041-blog.md) | Blog / News: posts and editable categories | Accepted |
+| [0041](0041-blog.md) | Blog / News: posts and editable categories | Superseded by 0049 (removed) |
 | [0042](0042-editable-dropdown-lists.md) | No hardcoded data in dropdowns | Accepted |
-| [0043](0043-women-of-grin-table-and-reserve.md) | Women of Grin Table (team member tick); Reserve a table parked | Accepted / Parked |
+| [0043](0043-women-of-grin-table-and-reserve.md) | Women of Grin Table (team member tick); Reserve a table parked | Superseded by 0049 |
 | [0044](0044-header.md) | Header: editable links, highlighted button and logo | Accepted |
 | [0045](0045-footer.md) | Footer: Explore reuses header links; company name in Site details | Accepted |
 | [0046](0046-admin-branding.md) | Admin branding: logo from Site details, brand colours, light and dark | Accepted |
 | [0047](0047-content-safety.md) | Keeping content safe: files in use, upload limits, removing a post author | Accepted |
 | [0048](0048-traceability-check.md) | Check traceability automatically in CI | Accepted |
+| [0049](0049-v14-benchmark.md) | Jafer's v14 is the benchmark | Accepted |
