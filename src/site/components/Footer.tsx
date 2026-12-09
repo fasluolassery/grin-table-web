@@ -1,0 +1,89 @@
+import { Fragment } from 'react'
+
+import { hoursLines, pageLink, telLink } from '../format'
+import { media, type Site } from '../data'
+
+/** v15's footer: logo, Visit, Hours, Explore (the header's links), Contact, copyright. */
+export function Footer({ site }: { site: Site }) {
+  const { header, details, page, location } = site
+  const words = page.shared!
+  const logo = media(details.logo?.onDark)
+  const phone = location?.phones?.[0]
+  const lines = (text: string) =>
+    text.split('\n').map((line, i, all) => (
+      <Fragment key={i}>
+        {line}
+        {i < all.length - 1 && <br />}
+      </Fragment>
+    ))
+
+  return (
+    <footer className="site-footer">
+      <div className="wrap footer-grid">
+        <div className="footer-brand">
+          {logo && <img src={logo.url!} alt={logo.alt} loading="lazy" />}
+        </div>
+        {location?.address && (
+          <div className="footer-col">
+            <h2 className="footer-h">{words.footerVisit}</h2>
+            <p>{lines(location.address)}</p>
+            {location.mapUrl && (
+              <p>
+                <a href={location.mapUrl} rel="noopener noreferrer">
+                  {words.getDirections} <span aria-hidden="true">↗</span>
+                </a>
+              </p>
+            )}
+          </div>
+        )}
+        {location?.hours?.length ? (
+          <div className="footer-col">
+            <h2 className="footer-h">{words.footerHours}</h2>
+            {hoursLines(location, words).map((row, i) => (
+              <p key={i}>
+                {row.days}
+                <br />
+                {row.times}
+              </p>
+            ))}
+          </div>
+        ) : null}
+        {header.links?.length ? (
+          <div className="footer-col">
+            <h2 className="footer-h">{words.footerExplore}</h2>
+            <ul className="footer-links">
+              {header.links.map((l) => (
+                <li key={l.id}>
+                  <a href={pageLink(l.link)}>{l.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+        <div className="footer-col footer-cta">
+          <h2 className="footer-h">{words.footerContact}</h2>
+          {phone && (
+            <p>
+              {words.call} <a href={telLink(phone)}>{phone}</a>
+            </p>
+          )}
+          {details.socialLinks?.map((s) => (
+            <p key={s.id}>
+              <a href={s.url} rel="noopener noreferrer">
+                {typeof s.platform === 'object' ? s.platform.name : ''}{' '}
+                <span aria-hidden="true">↗</span>
+              </a>
+            </p>
+          ))}
+        </div>
+      </div>
+      {details.companyName && (
+        <div className="wrap footer-base">
+          <p>
+            © {new Date().getFullYear()} {details.companyName}
+          </p>
+        </div>
+      )}
+    </footer>
+  )
+}

@@ -1,0 +1,166 @@
+/* Carousels shared by dishes, restaurant, events and team. From Jafer's v15 (9 Dec 2026), rules v15 uses only (ADR-0060 Q136a). */
+.rv-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.rv-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: var(--space-6);
+}
+.rv-count {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gt-jungle-600);
+}
+.rv-ctrl {
+  display: flex;
+  gap: 12px;
+}
+.rv-btn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--gt-jungle-600);
+  background: transparent;
+  color: var(--gt-jungle-600);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out);
+}
+.rv-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rv-btn:hover {
+  background: var(--gt-jungle-600);
+  color: var(--gt-ivory-50);
+}
+.rv-btn:focus-visible {
+  outline: 2px solid var(--gt-jungle-600);
+  outline-offset: 3px;
+}
+.rv-btn[aria-disabled='true'] {
+  opacity: 0.38;
+  cursor: default;
+}
+.rv-btn[aria-disabled='true']:hover {
+  background: transparent;
+  color: var(--gt-jungle-600);
+}
+.rv-track {
+  display: flex;
+  gap: var(--v9-gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 12px;
+  scrollbar-width: none;
+}
+.rv-track::-webkit-scrollbar {
+  display: none;
+}
+.rv-track:focus-visible {
+  outline: 2px solid var(--gt-jungle-600);
+  outline-offset: 4px;
+}
+.rv-card {
+  flex: 0 0 calc((100% - 2 * var(--v9-gap)) / 3);
+  scroll-snap-align: start;
+  min-width: 0;
+  display: flex;
+}
+.rv-progress {
+  height: 2px;
+  margin-top: var(--space-6);
+  background: var(--v9-rule);
+}
+.rv-progress span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--gt-jungle-600);
+  transform-origin: 0 50%;
+  transform: scaleX(0.3);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+@media (max-width: 1100px) {
+  .rv-card {
+    flex-basis: calc((100% - var(--v9-gap)) / 2);
+  }
+}
+@media (max-width: 640px) {
+  .rv-card {
+    flex-basis: 86%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv-track {
+    scroll-behavior: auto;
+  }
+  .rv-progress span,
+  .rv-btn {
+    transition: none;
+  }
+}
+.rv-track {
+  position: relative;
+}
+.rv-wrap--wide {
+  max-width: none;
+}
+.rv-track--media {
+  --cx-h: clamp(320px, 36vw, 540px);
+  align-items: flex-start;
+}
+.rv-track--media .rv-card.cx-slide {
+  flex: 0 0 auto;
+  display: block;
+  height: var(--cx-h);
+  aspect-ratio: var(--ar);
+  min-width: 0;
+  overflow: hidden;
+  background: var(--gt-peach-100);
+  scroll-snap-align: start;
+}
+.cx-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 1024px) {
+  .rv-track--media {
+    --cx-h: clamp(300px, 44vw, 460px);
+  }
+}
+@media (max-width: 720px) {
+  .rv-track--media .rv-card.cx-slide {
+    flex: 0 0 82%;
+    height: auto;
+  }
+  .rv-track--media {
+    align-items: center;
+  }
+}
+.rv-track--media.r45 .rv-card.cx-slide {
+  aspect-ratio: 4/5;
+}
+.cx-slide img {
+  aspect-ratio: auto;
+}

@@ -1,0 +1,49 @@
+/* 2. Signature dishes. From Jafer's v15 (9 Dec 2026), rules v15 uses only (ADR-0060 Q136a). */
+.dishes {
+  padding: var(--section-pad-top) 0 var(--section-pad-bottom);
+}
+.dishes {
+  background: var(--gt-ivory-50);
+  color: var(--gt-ink-900);
+  padding: var(--v7-section) 0;
+}
+.dishes > .wrap {
+  position: relative;
+}
+.dishes > .wrap::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(-1 * var(--v7-section) / 2);
+  width: min(1280px, calc(100vw - 2 * var(--gutter)));
+  height: 1px;
+  background: var(--v7-rule);
+  transform: translateX(-50%);
+}
+.dishes .section-head {
+  margin-bottom: var(--space-16);
+}
+.dishes {
+  padding: var(--v7-section) 0;
+}
+.dishes > .wrap::before {
+  display: none;
+}
+.dishes {
+  border-top: 1px solid var(--v7-rule);
+}
+.hero + .dishes {
+  border-top: 0;
+}
+.hero + .dishes {
+  padding-top: clamp(32px, 3.5vw, 56px);
+  border-top: 0;
+}
+@media (max-width: 720px) {
+  .hero + .dishes {
+    padding-top: var(--space-8);
+  }
+}
+.dx .section-head {
+  margin-bottom: var(--space-16);
+}

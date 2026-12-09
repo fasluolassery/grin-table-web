@@ -1,0 +1,73 @@
+/* Opening animation (needs the emblem). From Jafer's v15 (9 Dec 2026), rules v15 uses only (ADR-0060 Q136a). */
+.veil {
+  display: none;
+}
+.has-veil .veil {
+  display: grid;
+  place-items: center;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: var(--gt-ivory-100);
+  border-bottom: 1px solid var(--v7-rule-strong);
+  pointer-events: none;
+  animation: veil-lift 950ms var(--ease-curtain) 1450ms forwards;
+}
+.veil-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+.veil-emblem {
+  width: clamp(132px, 13vw, 196px);
+  height: auto;
+  opacity: 0;
+  animation: veil-emblem 900ms var(--ease-enter) 80ms forwards;
+}
+.veil-rule {
+  display: block;
+  width: clamp(180px, 22vw, 320px);
+  height: 1px;
+  background: var(--gt-jungle-600);
+  transform: scaleX(0);
+  transform-origin: 50% 50%;
+  animation: veil-rule 900ms var(--ease-curtain) 620ms forwards;
+}
+.has-veil.veil-skip .veil {
+  animation: veil-lift 420ms var(--ease-curtain) 0ms forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .veil,
+  .has-veil .veil {
+    display: none !important;
+  }
+}
+@keyframes veil-emblem {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes veil-rule {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes veil-lift {
+  0% {
+    transform: translateY(0);
+  }
+  99% {
+    transform: translateY(-100%);
+    visibility: visible;
+  }
+  100% {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}

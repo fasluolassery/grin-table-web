@@ -25,6 +25,11 @@ export default defineConfig([
       ],
     },
   },
+  {
+    // ADR-0060 Q140a: the public site uses plain images with the CMS's own smaller copies.
+    files: ['src/site/**', 'src/app/(frontend)/**'],
+    rules: { '@next/next/no-img-element': 'off' },
+  },
   globalIgnores([
     '.next/',
     'src/payload-types.ts',
