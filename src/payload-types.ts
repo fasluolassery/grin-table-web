@@ -119,9 +119,11 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     'site-details': SiteDetail;
+    header: Header;
   };
   globalsSelect: {
     'site-details': SiteDetailsSelect<false> | SiteDetailsSelect<true>;
+    header: HeaderSelect<false> | HeaderSelect<true>;
   };
   locale: null;
   widgets: {
@@ -1025,6 +1027,19 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface SiteDetail {
   id: string;
   /**
+   * SVG or PNG. Both are optional.
+   */
+  logo?: {
+    /**
+     * Usually the dark-coloured logo.
+     */
+    onLight?: (string | null) | Media;
+    /**
+     * Usually the light-coloured logo, for use over photos.
+     */
+    onDark?: (string | null) | Media;
+  };
+  /**
    * Brand-wide. Each branch’s Zomato, Swiggy or Google page goes on its location.
    */
   socialLinks?:
@@ -1039,15 +1054,72 @@ export interface SiteDetail {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "header".
+ */
+export interface Header {
+  id: string;
+  /**
+   * Shown in this order. Drag to reorder.
+   */
+  links?:
+    | {
+        label: string;
+        /**
+         * A page on this site, like /careers or /#catering, or https://…
+         */
+        link: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * The button at the end of the header, for example "Reserve a table". Leave both empty to hide it.
+   */
+  button?: {
+    label?: string | null;
+    link?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-details_select".
  */
 export interface SiteDetailsSelect<T extends boolean = true> {
+  logo?:
+    | T
+    | {
+        onLight?: T;
+        onDark?: T;
+      };
   socialLinks?:
     | T
     | {
         platform?: T;
         url?: T;
         id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "header_select".
+ */
+export interface HeaderSelect<T extends boolean = true> {
+  links?:
+    | T
+    | {
+        label?: T;
+        link?: T;
+        id?: T;
+      };
+  button?:
+    | T
+    | {
+        label?: T;
+        link?: T;
       };
   updatedAt?: T;
   createdAt?: T;

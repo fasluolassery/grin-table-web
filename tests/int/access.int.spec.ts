@@ -31,6 +31,7 @@ import { LISTS, listAccess, listFields } from '@/collections/Lists'
 import { Locations, locationFields, locationsAccess } from '@/collections/Locations'
 import { Posts, postFields, postsAccess } from '@/collections/Posts'
 import { Media, mediaAccess, mediaFields } from '@/collections/Media'
+import { Header, headerAccess, headerFields } from '@/globals/Header'
 import { SiteDetails, siteDetailsAccess, siteDetailsFields } from '@/globals/SiteDetails'
 import { TeamMembers, teamMemberFields, teamMembersAccess } from '@/collections/TeamMembers'
 import { Users, userFields, usersAccess } from '@/collections/Users'
@@ -340,6 +341,7 @@ describe('REQ-004: all access rules come from src/access', () => {
       [BlogCategories, blogCategoriesAccess, blogCategoryFields],
       ...LISTS.map((list) => [list, listAccess, listFields(true)] as const),
       [SiteDetails, siteDetailsAccess, siteDetailsFields],
+      [Header, headerAccess, headerFields],
     ] as const) {
       for (const [op, fn] of Object.entries(rules)) {
         expect(allowed.has(fn), `${collection.slug}.access.${op}`).toBe(true)

@@ -1,6 +1,7 @@
 import type { Field, GlobalConfig } from 'payload'
 
 import { anyone, signedIn } from '@/access'
+import { ICON_MIME_TYPES } from '@/fields/icon'
 import { existsIn, webAddress } from '@/fields/validators'
 
 /** ADR-0040 Q62, Q67.2. Exported for the REQ-004 test. */
@@ -10,8 +11,36 @@ export const siteDetailsAccess = {
   readVersions: signedIn, // REQ-032
 } satisfies GlobalConfig['access']
 
-/** REQ-033. Exported for the REQ-004 test. */
+const logoUpload = (name: string, label: string, description: string): Field => ({
+  name,
+  label,
+  type: 'upload',
+  relationTo: 'media',
+  filterOptions: { mimeType: { in: [...ICON_MIME_TYPES] } }, // REQ-048: SVG or PNG
+  admin: { description },
+})
+
+/** REQ-033, REQ-048. Exported for the REQ-004 test. */
 export const siteDetailsFields: Field[] = [
+  {
+    name: 'logo',
+    label: 'Logo',
+    type: 'group',
+    admin: { description: 'SVG or PNG. Both are optional.' }, // ADR-0044 Q78
+    fields: [
+      {
+        type: 'row',
+        fields: [
+          logoUpload('onLight', 'For light backgrounds', 'Usually the dark-coloured logo.'),
+          logoUpload(
+            'onDark',
+            'For dark backgrounds',
+            'Usually the light-coloured logo, for use over photos.',
+          ),
+        ],
+      },
+    ],
+  },
   {
     name: 'socialLinks',
     label: 'Social links',
@@ -42,7 +71,7 @@ export const siteDetailsFields: Field[] = [
 export const SiteDetails: GlobalConfig = {
   slug: 'site-details',
   label: 'Site details',
-  admin: { group: 'Contact & Location' },
+  admin: { group: 'Site' },
   access: { ...siteDetailsAccess },
   versions: true, // REQ-032
   fields: [...siteDetailsFields],

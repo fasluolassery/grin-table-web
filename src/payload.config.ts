@@ -20,6 +20,7 @@ import { Posts } from './collections/Posts'
 import { BlogCategories } from './collections/BlogCategories'
 import { LISTS } from './collections/Lists'
 import { generateDescription, generateImage, generateTitle } from './seo'
+import { Header } from './globals/Header'
 import { SiteDetails } from './globals/SiteDetails'
 
 const filename = fileURLToPath(import.meta.url)
@@ -47,7 +48,7 @@ export default buildConfig({
     BlogCategories,
     ...LISTS,
   ],
-  globals: [SiteDetails],
+  globals: [SiteDetails, Header],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
