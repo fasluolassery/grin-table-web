@@ -78,5 +78,6 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-071 | The form's choices are editable lists (Guest ranges, Catering occasions, Banquet occasions) that start with v14's values; the public reads them; a choice an enquiry uses cannot be deleted. | ADR-0054 Q117 | Done |
 | REQ-072 | Spam protection: a hidden trap field, and at most 5 enquiries per hour from one connection (signed-in users aren't limited); only a one-way fingerprint of the connection is stored, and nobody can read it. | ADR-0054 Q113, Q120 | Done |
 | REQ-073 | A one-off command imports v14's photos and videos (dishes, gallery, team, event videos, hero, kitchen video) with v14's descriptions, published, filling each part only while it is empty. | ADR-0055 Q110, Q121 | Done |
+| REQ-074 | The admin home page shows how many enquiries are New, in words, linking to the enquiries list filtered to New; highlighted in the brand colour while any are waiting. | ADR-0056 Q124 | Planned |
 
 Content: partly unparked by ADR-0031 (Team, Careers, Catering, Banquet packages, Enquiries, Gallery) and ADR-0034 (Site details, Blog / News). Dishes, reviews (ADR-0030) and the home layout stay parked.

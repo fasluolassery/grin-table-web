@@ -59,3 +59,4 @@ One file per decision, in [MADR](https://adr.github.io/madr/) format. See ADR-00
 | [0053](0053-gallery-categories-v14.md) | Gallery categories follow v14 | Accepted |
 | [0054](0054-enquiries.md) | Enquiries | Accepted |
 | [0055](0055-import-v14-media.md) | Import v14's photos and videos | Accepted |
+| [0056](0056-admin-dashboard-and-next.md) | New enquiries on the admin home page; what's next after v14 | Accepted |
