@@ -74,13 +74,24 @@ describe('REQ-052: the browser tab shows Grin Table', () => {
     expect(payload.config.admin.meta?.titleSuffix).toBe(' - Grin Table')
   })
 
-  it('REQ-052: the tab icon points to the uploaded logo, light or dark', async () => {
+  it('REQ-052: the tab icon is the uploaded logo, light or dark, not cached', async () => {
     await setLogos(light, dark)
-    const res = await icon()
-    expect(res.status).toBe(307)
-    expect(new URL(res.headers.get('location')!).pathname).toBe(light.url)
-    const resDark = await icon('?scheme=dark')
-    expect(new URL(resDark.headers.get('location')!).pathname).toBe(dark.url)
+    const asked: string[] = []
+    const realFetch = globalThis.fetch
+    globalThis.fetch = (async (url: URL | string) => {
+      asked.push(new URL(String(url)).pathname)
+      return new Response('<svg/>', { headers: { 'content-type': 'image/svg+xml' } })
+    }) as typeof fetch
+    try {
+      const res = await icon()
+      expect(res.status).toBe(200)
+      expect(res.headers.get('content-type')).toBe('image/svg+xml')
+      expect(res.headers.get('cache-control')).toBe('no-cache')
+      await icon('?scheme=dark')
+    } finally {
+      globalThis.fetch = realFetch
+    }
+    expect(asked).toEqual([light.url, dark.url])
   })
 
   it('REQ-052: with no logo uploaded, the tab icon is not found', async () => {
