@@ -74,9 +74,13 @@ const stillWhenVideo =
       : true
   }
 
-const stillImage = (mediaField: string, description: string): Field => ({
-  name: 'still',
-  label: 'Still image',
+const stillImage = (
+  mediaField: string,
+  description: string,
+  { name = 'still', label = 'Still image' } = {},
+): Field => ({
+  name,
+  label,
   type: 'upload',
   relationTo: 'media',
   filterOptions: { mimeType: { contains: 'image/' } },
@@ -98,6 +102,21 @@ const tabs: Tab[] = [
         admin: { description: 'One image, or one video that plays muted on a loop (Q107a).' },
       },
       stillImage('media', 'Needed when the hero is a video.'),
+      {
+        // REQ-075 (ADR-0057 Q123.1a, Q123.2a)
+        name: 'phoneMedia',
+        label: 'Image or video for phones',
+        type: 'upload',
+        relationTo: 'media',
+        admin: {
+          description:
+            'Optional. A portrait version for phones. When empty, phones show the one above.',
+        },
+      },
+      stillImage('phoneMedia', 'Needed when the phone version is a video.', {
+        name: 'phoneStill',
+        label: 'Still image for phones',
+      }),
       { ...heading('headline', 'Headline') },
       paragraph('intro', 'Intro line'),
       {

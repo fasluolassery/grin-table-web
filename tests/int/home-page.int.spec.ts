@@ -1,5 +1,5 @@
 /**
- * Home page settings (ADR-0050): REQ-060 to REQ-063.
+ * Home page settings (ADR-0050, ADR-0057): REQ-060 to REQ-063, REQ-075.
  * Calls use overrideAccess: false with a real user (or none, for the public),
  * so the access rules in src/access are exercised.
  */
@@ -209,6 +209,42 @@ describe('REQ-061: the hero is one image or one video', () => {
     await save(editor, hero(clip, await image()))
     await expect(
       payload.delete({ collection: 'media', id: clip.id, overrideAccess: false, user: editor }),
+    ).rejects.toThrow('Home page')
+  })
+})
+
+const phone = (media: Media | null, still: Media | null) =>
+  page((p) =>
+    Object.assign(p.hero, { phoneMedia: media?.id ?? null, phoneStill: still?.id ?? null }),
+  )
+
+describe('REQ-075: a separate hero image or video for phones', () => {
+  it('REQ-075: it is optional', async () => {
+    const saved = await save(editor, phone(null, null))
+    expect(saved.hero?.phoneMedia ?? null).toBeNull()
+  })
+
+  it('REQ-075: a phone image needs no still image', async () => {
+    const saved = await save(editor, phone(await image(), null))
+    expect((saved.hero?.phoneMedia as Media).mimeType).toBe('image/png')
+  })
+
+  it('REQ-075: a phone video needs its own still image, which must be an image', async () => {
+    const clip = await video()
+    expect(await fieldError(save(editor, phone(clip, null)))).toContain(
+      'A video needs a still image',
+    )
+    expect(await fieldError(save(editor, phone(clip, await video())))).toContain(
+      'invalid selections',
+    )
+    await save(editor, phone(clip, await image()))
+  })
+
+  it('REQ-075: a file the phone version uses cannot be deleted', async () => {
+    const file = await image()
+    await save(editor, phone(file, null))
+    await expect(
+      payload.delete({ collection: 'media', id: file.id, overrideAccess: false, user: editor }),
     ).rejects.toThrow('Home page')
   })
 })

@@ -58,7 +58,7 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-051 | The admin's sign-in page and menu show the logo uploaded in Site details: the light-background logo in light mode and the dark-background one in dark mode (either one if only one is uploaded), or Payload's own logo if none is uploaded. | ADR-0046 Q88a, Q89b, Q90a | Done |
 | REQ-052 | The admin's browser tab shows "GrinTable" in its title and the uploaded logo as its icon. | ADR-0046 Q88a, ADR-0049 Q97 | Done |
 | REQ-053 | The admin's main buttons and the current menu page use the brand colours: teal (#004547) in light mode, gold (#FFD18B) in dark mode. | ADR-0046 Q88b | Done |
-| REQ-054 | A media file that anything uses (team members, gallery photos, platform icons, signature dishes, event videos and their still images, Site details logos, the Home page's hero, still images and kitchen video), drafts included, cannot be deleted; the message says who uses it. | ADR-0047 Q91, ADR-0049 | Done |
+| REQ-054 | A media file that anything uses (team members, gallery photos, platform icons, signature dishes, event videos and their still images, Site details logos, the Home page's hero, phone hero, still images and kitchen video), drafts included, cannot be deleted; the message says who uses it. | ADR-0047 Q91, ADR-0049 | Done |
 | REQ-055 | Media accepts only JPEG, PNG, WebP, AVIF, GIF and SVG images (at most 10 MB) and MP4 and WebM videos (at most 100 MB), checked by the file's content; the message gives the limit and the file's size. | ADR-0047 Q92, Q93 | Done |
 | REQ-056 | SVG files are cleaned on upload: scripts and event handlers are removed. | ADR-0047 Q94 | Done |
 | REQ-057 | Deleting a team member clears them as author on their posts (live and newest draft); the posts stay as they are otherwise. | ADR-0047 Q95, ADR-0049 | Dropped |
@@ -78,6 +78,8 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-071 | The form's choices are editable lists (Guest ranges, Catering occasions, Banquet occasions) that start with v14's values; the public reads them; a choice an enquiry uses cannot be deleted. | ADR-0054 Q117 | Done |
 | REQ-072 | Spam protection: a hidden trap field, and at most 5 enquiries per hour from one connection (signed-in users aren't limited); only a one-way fingerprint of the connection is stored, and nobody can read it. | ADR-0054 Q113, Q120 | Done |
 | REQ-073 | A one-off command imports v14's photos and videos (dishes, gallery, team, event videos, hero, kitchen video) with v14's descriptions, published, filling each part only while it is empty. | ADR-0055 Q110, Q121 | Done |
-| REQ-074 | The admin home page shows how many enquiries are New, in words, linking to the enquiries list filtered to New; highlighted in the brand colour while any are waiting. | ADR-0056 Q124 | Planned |
+| REQ-074 | The admin home page shows how many enquiries are New, in words, linking to the enquiries list filtered to New; highlighted in the brand colour while any are waiting. | ADR-0056 Q124 | Done |
+| REQ-075 | The hero can have a separate image or video for phones (optional; phones fall back to the main hero); a phone video needs its own still image; a file it uses cannot be deleted. | ADR-0057 Q123.1, Q123.2 | Planned |
+| REQ-076 | Every photo gets 560 and 1000 pixel wide WebP copies on upload (never wider than the original; none for SVGs or videos); a one-off command makes them for photos uploaded earlier. | ADR-0057 Q123.3 | Planned |
 
 Content: partly unparked by ADR-0031 (Team, Careers, Catering, Banquet packages, Enquiries, Gallery) and ADR-0034 (Site details, Blog / News). Dishes, reviews (ADR-0030) and the home layout stay parked.

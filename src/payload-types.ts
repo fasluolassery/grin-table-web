@@ -200,6 +200,24 @@ export interface Media {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
+  sizes?: {
+    w560?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    w1000?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -638,6 +656,30 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+  sizes?:
+    | T
+    | {
+        w560?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        w1000?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -938,6 +980,14 @@ export interface HomePage {
      * Needed when the hero is a video.
      */
     still?: (string | null) | Media;
+    /**
+     * Optional. A portrait version for phones. When empty, phones show the one above.
+     */
+    phoneMedia?: (string | null) | Media;
+    /**
+     * Needed when the phone version is a video.
+     */
+    phoneStill?: (string | null) | Media;
     headline: string;
     intro: string;
     /**
@@ -1089,6 +1139,8 @@ export interface HomePageSelect<T extends boolean = true> {
     | {
         media?: T;
         still?: T;
+        phoneMedia?: T;
+        phoneStill?: T;
         headline?: T;
         intro?: T;
         primaryButton?:

@@ -14,6 +14,7 @@
     "seed:header": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/header.run.ts",
     "seed:home-page": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/home-page.run.ts",
     "seed:v14-media": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/v14-media.run.ts",
+    "media:sizes": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/image-sizes.run.ts",
     "seed:lists": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/lists.run.ts",
     "seed:site-details": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/site-details.run.ts",
     "seed:gallery-categories": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/gallery-categories.run.ts",
