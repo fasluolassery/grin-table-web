@@ -42,6 +42,7 @@ Later choices, 9 Dec 2026, after the page frame (#102):
 - **Q152 (b): the "Show on home page" tick stays;** only ticked photos show. The v14 import ticks the photos it adds, and the 11 local photos were ticked.
 - **Q153 (a): Find us shows the location's full address,** one source that is always right, rather than a separate short line.
 - **Q154 (a): the Restaurant section writes a 00:00 closing as "midnight",** an editable shared word, as v15 does there; the footer keeps "12:00 am", as v15's does.
+- **Q155 (a): an event video's length is read from the file by the browser as it loads** ("1:01 · press play for sound"); nothing is stored, so it can never be out of date.
 
 ## Consequences
 

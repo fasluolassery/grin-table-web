@@ -62,19 +62,14 @@ export async function Events({ site }: { site: Site }) {
           >
             {playable.map((v) => (
               <li key={v.id} className="rv-card cx-slide--evv">
-                <figure className="evv-fig" aria-labelledby={`evv-${v.id}`}>
-                  <EventVideo
-                    src={v.file.url!}
-                    poster={v.poster?.url ?? undefined}
-                    label={`${v.title}, ${words.withSound}`}
-                  />
-                  <figcaption className="evv-cap">
-                    <h3 className="evv-title" id={`evv-${v.id}`}>
-                      {v.title}
-                    </h3>
-                    <p className="evv-meta">{words.playForSound}</p>
-                  </figcaption>
-                </figure>
+                <EventVideo
+                  id={v.id}
+                  title={v.title}
+                  src={v.file.url!}
+                  poster={v.poster?.url ?? undefined}
+                  label={`${v.title}, ${words.withSound}`}
+                  hint={words.playForSound}
+                />
               </li>
             ))}
           </Carousel>
