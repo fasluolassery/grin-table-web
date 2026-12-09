@@ -77,6 +77,6 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-070 | The mobile is an Indian mobile (10 digits starting 6 to 9, optional +91 or 0); the event date is today or later, India time, when sent. | ADR-0054 Q118, Q119 | Done |
 | REQ-071 | The form's choices are editable lists (Guest ranges, Catering occasions, Banquet occasions) that start with v14's values; the public reads them; a choice an enquiry uses cannot be deleted. | ADR-0054 Q117 | Done |
 | REQ-072 | Spam protection: a hidden trap field, and at most 5 enquiries per hour from one connection (signed-in users aren't limited); only a one-way fingerprint of the connection is stored, and nobody can read it. | ADR-0054 Q113, Q120 | Done |
-| REQ-073 | A one-off command imports v14's photos and videos (dishes, gallery, team, event videos, hero, kitchen video) with v14's descriptions, published, filling each part only while it is empty. | ADR-0055 Q110, Q121 | Planned |
+| REQ-073 | A one-off command imports v14's photos and videos (dishes, gallery, team, event videos, hero, kitchen video) with v14's descriptions, published, filling each part only while it is empty. | ADR-0055 Q110, Q121 | Done |
 
 Content: partly unparked by ADR-0031 (Team, Careers, Catering, Banquet packages, Enquiries, Gallery) and ADR-0034 (Site details, Blog / News). Dishes, reviews (ADR-0030) and the home layout stay parked.
