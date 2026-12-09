@@ -62,3 +62,4 @@ One file per decision, in [MADR](https://adr.github.io/madr/) format. See ADR-00
 | [0056](0056-admin-dashboard-and-next.md) | New enquiries on the admin home page; what's next after v14 | Accepted |
 | [0057](0057-hero-phone-and-image-sizes.md) | A hero for phones, and smaller copies of every photo | Accepted |
 | [0058](0058-test-uploads-and-graphql.md) | Test uploads in their own folder; GraphQL off | Accepted |
+| [0059](0059-public-repo.md) | The repo is public, for free CI | Accepted |

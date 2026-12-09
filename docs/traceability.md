@@ -84,7 +84,7 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-074 | 0056 | #81 | #82 | `new-enquiries.int.spec.ts` › REQ-074 | Done |
 | REQ-075 | 0057 | #83 | #84 | `home-page.int.spec.ts` › REQ-075 | Done |
 | REQ-076 | 0057 | #83 | #84 | `media-sizes.int.spec.ts` › REQ-076 | Done |
-| REQ-077 | 0058 | #85 | | `housekeeping.int.spec.ts` › REQ-077 | Planned |
-| REQ-078 | 0058 | #85 | | `housekeeping.int.spec.ts` › REQ-078 | Planned |
+| REQ-077 | 0058 | #85 | #86 | `housekeeping.int.spec.ts` › REQ-077 | Done |
+| REQ-078 | 0058 | #85 | #86 | `housekeeping.int.spec.ts` › REQ-078 | Done |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.
