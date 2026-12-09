@@ -14,6 +14,8 @@ import {
 } from 'payload'
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
+import { TINY_MP4 } from './fixtures'
+
 import { type ListIds, resetLists } from './lists.helper'
 
 let payload: Payload
@@ -210,7 +212,7 @@ describe('REQ-025: banquet spaces', () => {
   })
 
   it('REQ-025: photos accept images only', async () => {
-    const video = await upload(Buffer.from('not really a video'), 'video/mp4', `clip-${++n}.mp4`)
+    const video = await upload(TINY_MP4, 'video/mp4', `clip-${++n}.mp4`)
     await expect(createSpace(editor, { photos: [video.id] })).rejects.toThrow()
   })
 

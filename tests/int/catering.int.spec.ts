@@ -14,6 +14,8 @@ import {
 } from 'payload'
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
+import { TINY_MP4 } from './fixtures'
+
 let payload: Payload
 let n = 0
 let admin: User
@@ -151,7 +153,7 @@ describe('REQ-028: catering service fields and who manages them', () => {
   })
 
   it('REQ-028: the photo accepts images only', async () => {
-    const video = await upload(Buffer.from('not really a video'), 'video/mp4', `clip-${++n}.mp4`)
+    const video = await upload(TINY_MP4, 'video/mp4', `clip-${++n}.mp4`)
     await expect(create(editor, { photo: video.id })).rejects.toThrow()
   })
 
@@ -181,7 +183,7 @@ describe('REQ-029: the icon must be SVG or PNG', () => {
   })
 
   it('REQ-029: a JPEG or a video is refused as an icon', async () => {
-    const video = await upload(Buffer.from('not really a video'), 'video/mp4', `clip-${++n}.mp4`)
+    const video = await upload(TINY_MP4, 'video/mp4', `clip-${++n}.mp4`)
     await expect(create(editor, { icon: jpeg.id })).rejects.toThrow()
     await expect(create(editor, { icon: video.id })).rejects.toThrow()
   })

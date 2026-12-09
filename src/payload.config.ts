@@ -20,6 +20,7 @@ import { Posts } from './collections/Posts'
 import { BlogCategories } from './collections/BlogCategories'
 import { LISTS } from './collections/Lists'
 import { generateDescription, generateImage, generateTitle } from './seo'
+import { MAX_VIDEO_BYTES } from './fields/uploads'
 import { Header } from './globals/Header'
 import { SiteDetails } from './globals/SiteDetails'
 
@@ -63,6 +64,8 @@ export default buildConfig({
     ...LISTS,
   ],
   globals: [SiteDetails, Header],
+  // ADR-0047 Q93a: refuse anything over the largest allowed file (videos) before it's read.
+  upload: { limits: { fileSize: MAX_VIDEO_BYTES } },
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
