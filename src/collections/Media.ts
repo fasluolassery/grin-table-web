@@ -74,6 +74,7 @@ const blockDeleteWhenFileUsed = blockDeleteWhenUsed({
         'hero.phoneStill',
         'restaurant.video',
         'restaurant.still',
+        'seo.shareImage', // REQ-089
       ],
       label: 'Home page',
     },

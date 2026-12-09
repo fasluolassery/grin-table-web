@@ -88,13 +88,14 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-078 | 0058 | #85 | #86 | `housekeeping.int.spec.ts` › REQ-078 | Done |
 | REQ-079 | 0060 | #92 | | Manual: compared side by side with v15 | Planned |
 | REQ-080 | 0060 | #92 | | Manual: compared side by side with v15 | Planned |
-| REQ-081 | 0060 | #90 | | `page-words.int.spec.ts` › REQ-081 | Planned |
-| REQ-082 | 0060 | #91 | | `brand-marks.int.spec.ts` › REQ-082 | Planned |
-| REQ-083 | 0060 | #91 | | `brand-marks.int.spec.ts` › REQ-083 (the page's animation and header: checked by hand in #92) | Planned |
+| REQ-081 | 0060 | #90 | #101 | `page-words.int.spec.ts` › REQ-081 | Done |
+| REQ-082 | 0060 | #91, #103 | #100 | `brand-marks.int.spec.ts` › REQ-082 | Done |
+| REQ-083 | 0060 | #91 | #100, #102 | `brand-marks.int.spec.ts` › REQ-083 (the page's animation and header: checked by hand in #102) | Done |
 | REQ-084 | 0060 | #92 | | Manual: on the production build, a changed header link showed on the next visit, and the restored one after (9 Dec 2026) | Done |
 | REQ-085 | 0060 | #93 | | Manual: checked in the browser at phone and desktop widths | Planned |
 | REQ-086 | 0060 | #92 | | Manual: the page loads both fonts from the site itself, no Google requests (9 Dec 2026) | Done |
 | REQ-087 | 0060 | #97 | | Manual: sent a catering and a banquet enquiry, and checked the errors | Planned |
 | REQ-088 | 0060 | #92 | | Manual: compared side by side with v15 | Planned |
+| REQ-089 | 0060 | #103 | | `home-page.int.spec.ts` › REQ-089 | Planned |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.

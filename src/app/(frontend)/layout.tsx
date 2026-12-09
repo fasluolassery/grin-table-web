@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import type { ReactNode } from 'react'
 
@@ -38,6 +39,26 @@ const display = localFont({
   variable: '--font-marcellus',
 })
 
+/** REQ-089: the title, description and link preview from Search & sharing. */
+export async function generateMetadata(): Promise<Metadata> {
+  const { page, details } = await getSite()
+  const seo = page.seo
+  const share = media(seo?.shareImage) ?? media(page.hero?.still) ?? media(page.hero?.media)
+  const emblem = media(details.logo?.emblem)
+  return {
+    title: seo?.title,
+    description: seo?.description,
+    openGraph: {
+      title: seo?.shareTitle || seo?.title,
+      description: seo?.shareDescription || seo?.description || undefined,
+      type: 'website',
+      images: share?.mimeType?.startsWith('image/') ? [{ url: share.url! }] : undefined,
+    },
+    twitter: { card: 'summary_large_image' },
+    icons: emblem ? [{ url: emblem.url! }] : undefined,
+  }
+}
+
 export default async function SiteLayout({ children }: { children: ReactNode }) {
   const site = await getSite()
   const { header, details, page, location } = site
@@ -53,7 +74,6 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
     <html lang="en-IN" className={`${text.variable} ${display.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: earlyScript(Boolean(emblem)) }} />
-        {emblem && <link rel="icon" href={emblem.url!} />}
       </head>
       <body>
         <a className="skip-link" href="#main">

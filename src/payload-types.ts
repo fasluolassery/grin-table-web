@@ -1146,6 +1146,28 @@ export interface HomePage {
       link?: string | null;
     };
   };
+  seo: {
+    /**
+     * The browser tab and the headline in search results.
+     */
+    title: string;
+    /**
+     * The line under the headline in search results.
+     */
+    description: string;
+    /**
+     * Optional. WhatsApp, Facebook and others. Empty: the page title.
+     */
+    shareTitle?: string | null;
+    /**
+     * Optional. Empty: the description above.
+     */
+    shareDescription?: string | null;
+    /**
+     * Optional. Empty: the hero image (or its still image).
+     */
+    shareImage?: (string | null) | Media;
+  };
   shared: {
     skipLink: string;
     homeLink: string;
@@ -1376,6 +1398,15 @@ export interface HomePageSelect<T extends boolean = true> {
               label?: T;
               link?: T;
             };
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        shareTitle?: T;
+        shareDescription?: T;
+        shareImage?: T;
       };
   shared?:
     | T

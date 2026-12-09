@@ -2,8 +2,11 @@ import path from 'node:path'
 
 import type { Payload } from 'payload'
 
-/** Jafer's files (v15 `assets/`), with descriptions. */
+/** Jafer's logo files (v15 `assets/`), with descriptions. */
 export const BRAND_MARKS = {
+  // Q148a: the full logos too
+  onLight: { file: 'assets/grintable-logo-on-light.svg', alt: 'GrinTable by Castle Restaurants' },
+  onDark: { file: 'assets/grintable-logo-on-dark.svg', alt: 'GrinTable by Castle Restaurants' },
   emblem: { file: 'assets/grintable-emblem.svg', alt: 'GrinTable emblem' },
   compactOnDark: {
     file: 'assets/grintable-lockup-notag-on-dark.svg',
@@ -18,7 +21,7 @@ export const BRAND_MARKS = {
 export type BrandMark = keyof typeof BRAND_MARKS
 
 /**
- * REQ-082: uploads Jafer's emblem and compact logos from a copy of his repo (`dir`) into
+ * REQ-082: uploads Jafer's logos, emblem and compact logos from a copy of his repo (`dir`) into
  * Site details, each only while its slot is empty. Returns the slots it filled.
  */
 export const importBrandMarks = async (payload: Payload, dir: string): Promise<BrandMark[]> => {

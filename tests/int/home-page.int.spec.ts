@@ -1,5 +1,5 @@
 /**
- * Home page settings (ADR-0050, ADR-0057): REQ-060 to REQ-063, REQ-075.
+ * Home page settings (ADR-0050, ADR-0057, ADR-0060): REQ-060 to REQ-063, REQ-075, REQ-089.
  * Calls use overrideAccess: false with a real user (or none, for the public),
  * so the access rules in src/access are exercised.
  */
@@ -283,5 +283,42 @@ describe("REQ-063: filling the home page with v14's words", () => {
     expect((await seedHomePage(payload)).added).toEqual([])
     const read = await payload.findGlobal({ slug: 'home-page' })
     expect(read.team?.heading).toBe('Our people')
+  })
+})
+
+describe('REQ-089: search and link-preview settings', () => {
+  const seo = (changes: Record<string, unknown>) =>
+    page((p) => Object.assign(p.seo, changes)) as Partial<HomePage>
+
+  it('REQ-089: the page title and description are required and limited', async () => {
+    expect(await fieldError(save(editor, seo({ title: '' })))).toMatch(/required/i)
+    expect(await fieldError(save(editor, seo({ description: '' })))).toMatch(/required/i)
+    expect(await fieldError(save(editor, seo({ title: 'x'.repeat(71) })))).toMatch(/shorter/i)
+    expect(await fieldError(save(editor, seo({ description: 'x'.repeat(201) })))).toMatch(
+      /shorter/i,
+    )
+  })
+
+  it('REQ-089: the link-preview title, description and image are optional', async () => {
+    await save(editor, seo({ shareTitle: null, shareDescription: null, shareImage: null }))
+    const read = await payload.findGlobal({ slug: 'home-page' })
+    expect(read.seo?.title).toBe(V14_HOME_PAGE.seo.title)
+  })
+
+  it('REQ-089: the preview image must be an image, and cannot be deleted while used', async () => {
+    expect(await fieldError(save(editor, seo({ shareImage: (await video()).id })))).toMatch(
+      /invalid/i,
+    )
+    const file = await image()
+    await save(editor, seo({ shareImage: file.id }))
+    await expect(
+      payload.delete({ collection: 'media', id: file.id, overrideAccess: false, user: editor }),
+    ).rejects.toThrow('Home page')
+  })
+
+  it('REQ-089: the one-off command fills it with v15’s wording', async () => {
+    await seedHomePage(payload)
+    const read = await payload.findGlobal({ slug: 'home-page' })
+    expect(read.seo).toMatchObject(V14_HOME_PAGE.seo)
   })
 })
