@@ -5,6 +5,16 @@ export const STARTING_LISTS = {
   teams: ['Kitchen', 'Service', 'Management'],
   'branch-link-platforms': ['Zomato', 'Swiggy', 'Google'],
   'social-platforms': ['Instagram', 'Facebook', 'YouTube'],
+  // ADR-0054 Q117a: v14's enquiry form, read on 9 Dec 2026.
+  'guest-ranges': ['20 to 50', '50 to 100', '100 to 200', '200 or more'],
+  'catering-occasions': ['Wedding', 'Family function', 'Office gathering', 'Other'],
+  'banquet-occasions': [
+    'Family celebration',
+    'Birthday',
+    'Engagement or wedding',
+    'Corporate event',
+    'Other',
+  ],
 } as const satisfies Partial<Record<CollectionSlug, readonly string[]>>
 
 export type ListSlug = keyof typeof STARTING_LISTS

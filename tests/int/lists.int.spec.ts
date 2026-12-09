@@ -260,8 +260,13 @@ describe('REQ-044: platforms can have an icon', () => {
     }
   })
 
-  it('REQ-044: Teams has no icon field', () => {
-    for (const collection of ['teams'] as const) {
+  it('REQ-044: Teams and the enquiry lists have no icon field', () => {
+    for (const collection of [
+      'teams',
+      'guest-ranges',
+      'catering-occasions',
+      'banquet-occasions',
+    ] as const) {
       const names = payload.collections[collection].config.flattenedFields.map((f) => f.name)
       expect(names, collection).not.toContain('icon')
     }

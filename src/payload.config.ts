@@ -6,6 +6,7 @@ import sharp from 'sharp'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
+import { Enquiries } from './collections/Enquiries'
 import { EventVideos } from './collections/EventVideos'
 import { SignatureDishes } from './collections/SignatureDishes'
 import { TeamMembers } from './collections/TeamMembers'
@@ -48,6 +49,7 @@ export default buildConfig({
     TeamMembers,
     SignatureDishes,
     EventVideos,
+    Enquiries,
     GalleryPhotos,
     GalleryCategories,
     Locations,

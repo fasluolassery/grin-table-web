@@ -72,12 +72,16 @@ export interface Config {
     'team-members': TeamMember;
     'signature-dishes': SignatureDish;
     'event-videos': EventVideo;
+    enquiries: Enquiry;
     'gallery-photos': GalleryPhoto;
     'gallery-categories': GalleryCategory;
     locations: Location;
     teams: Team;
     'branch-link-platforms': BranchLinkPlatform;
     'social-platforms': SocialPlatform;
+    'guest-ranges': GuestRange;
+    'catering-occasions': CateringOccasion;
+    'banquet-occasions': BanquetOccasion;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -90,12 +94,16 @@ export interface Config {
     'team-members': TeamMembersSelect<false> | TeamMembersSelect<true>;
     'signature-dishes': SignatureDishesSelect<false> | SignatureDishesSelect<true>;
     'event-videos': EventVideosSelect<false> | EventVideosSelect<true>;
+    enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
     'gallery-photos': GalleryPhotosSelect<false> | GalleryPhotosSelect<true>;
     'gallery-categories': GalleryCategoriesSelect<false> | GalleryCategoriesSelect<true>;
     locations: LocationsSelect<false> | LocationsSelect<true>;
     teams: TeamsSelect<false> | TeamsSelect<true>;
     'branch-link-platforms': BranchLinkPlatformsSelect<false> | BranchLinkPlatformsSelect<true>;
     'social-platforms': SocialPlatformsSelect<false> | SocialPlatformsSelect<true>;
+    'guest-ranges': GuestRangesSelect<false> | GuestRangesSelect<true>;
+    'catering-occasions': CateringOccasionsSelect<false> | CateringOccasionsSelect<true>;
+    'banquet-occasions': BanquetOccasionsSelect<false> | BanquetOccasionsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -279,6 +287,64 @@ export interface EventVideo {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiries".
+ */
+export interface Enquiry {
+  id: string;
+  status: 'new' | 'called' | 'done';
+  type: 'catering' | 'banquet';
+  name: string;
+  mobile: string;
+  eventDate: string;
+  guests: string | GuestRange;
+  cateringOccasion?: (string | null) | CateringOccasion;
+  venue?: string | null;
+  banquetOccasion?: (string | null) | BanquetOccasion;
+  source?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * A choice in the enquiry form.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "guest-ranges".
+ */
+export interface GuestRange {
+  id: string;
+  _order?: string | null;
+  name: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * A choice in the enquiry form.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "catering-occasions".
+ */
+export interface CateringOccasion {
+  id: string;
+  _order?: string | null;
+  name: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * A choice in the enquiry form.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "banquet-occasions".
+ */
+export interface BanquetOccasion {
+  id: string;
+  _order?: string | null;
+  name: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "gallery-photos".
  */
 export interface GalleryPhoto {
@@ -449,6 +515,10 @@ export interface PayloadLockedDocument {
         value: string | EventVideo;
       } | null)
     | ({
+        relationTo: 'enquiries';
+        value: string | Enquiry;
+      } | null)
+    | ({
         relationTo: 'gallery-photos';
         value: string | GalleryPhoto;
       } | null)
@@ -471,6 +541,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'social-platforms';
         value: string | SocialPlatform;
+      } | null)
+    | ({
+        relationTo: 'guest-ranges';
+        value: string | GuestRange;
+      } | null)
+    | ({
+        relationTo: 'catering-occasions';
+        value: string | CateringOccasion;
+      } | null)
+    | ({
+        relationTo: 'banquet-occasions';
+        value: string | BanquetOccasion;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -600,6 +682,24 @@ export interface EventVideosSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiries_select".
+ */
+export interface EnquiriesSelect<T extends boolean = true> {
+  status?: T;
+  type?: T;
+  name?: T;
+  mobile?: T;
+  eventDate?: T;
+  guests?: T;
+  cateringOccasion?: T;
+  venue?: T;
+  banquetOccasion?: T;
+  source?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "gallery-photos_select".
  */
 export interface GalleryPhotosSelect<T extends boolean = true> {
@@ -685,6 +785,36 @@ export interface SocialPlatformsSelect<T extends boolean = true> {
   _order?: T;
   name?: T;
   icon?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "guest-ranges_select".
+ */
+export interface GuestRangesSelect<T extends boolean = true> {
+  _order?: T;
+  name?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "catering-occasions_select".
+ */
+export interface CateringOccasionsSelect<T extends boolean = true> {
+  _order?: T;
+  name?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "banquet-occasions_select".
+ */
+export interface BanquetOccasionsSelect<T extends boolean = true> {
+  _order?: T;
+  name?: T;
   updatedAt?: T;
   createdAt?: T;
 }

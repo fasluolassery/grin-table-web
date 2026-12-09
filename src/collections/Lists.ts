@@ -97,4 +97,38 @@ export const SocialPlatforms = list({
   },
 })
 
-export const LISTS = [Teams, BranchLinkPlatforms, SocialPlatforms]
+/** ADR-0054 Q117a: the enquiry form's choices. */
+const enquiryList = (slug: string, singular: string, plural: string, field: string) =>
+  list({
+    slug,
+    singular,
+    plural,
+    description: 'A choice in the enquiry form.',
+    guard: {
+      thing: singular.toLowerCase(),
+      usedBy: [{ collection: 'enquiries', field, one: 'enquiry', many: 'enquiries' }],
+    },
+  })
+
+export const GuestRanges = enquiryList('guest-ranges', 'Guest range', 'Guest ranges', 'guests')
+export const CateringOccasions = enquiryList(
+  'catering-occasions',
+  'Catering occasion',
+  'Catering occasions',
+  'cateringOccasion',
+)
+export const BanquetOccasions = enquiryList(
+  'banquet-occasions',
+  'Banquet occasion',
+  'Banquet occasions',
+  'banquetOccasion',
+)
+
+export const LISTS = [
+  Teams,
+  BranchLinkPlatforms,
+  SocialPlatforms,
+  GuestRanges,
+  CateringOccasions,
+  BanquetOccasions,
+]
