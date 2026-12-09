@@ -55,8 +55,12 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-048 | Site details holds an optional logo for light backgrounds and one for dark backgrounds, SVG or PNG only. | ADR-0044 Q78 | Done |
 | REQ-049 | A one-off command fills an empty header with the links and button from Jafer's home page v8, and never overwrites what an editor changed. | ADR-0044 | Done |
 | REQ-050 | Site details holds an optional company name (at most 60 characters) for the footer, editable by admins and editors and readable by the public. The one-off site details command fills it with Castle Restaurants when empty. | ADR-0045 Q85 | Done |
-| REQ-051 | The admin's sign-in page and menu show the logo uploaded in Site details: the light-background logo in light mode and the dark-background one in dark mode (either one if only one is uploaded), or Payload's own logo if none is uploaded. | ADR-0046 Q88a, Q89b, Q90a | Accepted |
-| REQ-052 | The admin's browser tab shows "Grin Table" in its title and the uploaded logo as its icon. | ADR-0046 Q88a | Accepted |
-| REQ-053 | The admin's main buttons and the current menu page use the brand colours: teal (#004547) in light mode, gold (#FFD18B) in dark mode. | ADR-0046 Q88b | Accepted |
+| REQ-051 | The admin's sign-in page and menu show the logo uploaded in Site details: the light-background logo in light mode and the dark-background one in dark mode (either one if only one is uploaded), or Payload's own logo if none is uploaded. | ADR-0046 Q88a, Q89b, Q90a | Done |
+| REQ-052 | The admin's browser tab shows "Grin Table" in its title and the uploaded logo as its icon. | ADR-0046 Q88a | Done |
+| REQ-053 | The admin's main buttons and the current menu page use the brand colours: teal (#004547) in light mode, gold (#FFD18B) in dark mode. | ADR-0046 Q88b | Done |
+| REQ-054 | A media file that anything uses (team members, gallery photos, banquet spaces, catering services, posts including images inside their text, platform icons, Site details logos), drafts included, cannot be deleted; the message says who uses it. | ADR-0047 Q91 | Accepted |
+| REQ-055 | Media accepts only JPEG, PNG, WebP, AVIF, GIF and SVG images (at most 10 MB) and MP4 and WebM videos (at most 100 MB), checked by the file's content; the message gives the limit and the file's size. | ADR-0047 Q92, Q93 | Accepted |
+| REQ-056 | SVG files are cleaned on upload: scripts and event handlers are removed. | ADR-0047 Q94 | Accepted |
+| REQ-057 | Deleting a team member clears them as author on their posts (live and newest draft); the posts stay as they are otherwise. | ADR-0047 Q95 | Accepted |
 
 Content: partly unparked by ADR-0031 (Team, Careers, Catering, Banquet packages, Enquiries, Gallery) and ADR-0034 (Site details, Blog / News). Dishes, reviews (ADR-0030) and the home layout stay parked.

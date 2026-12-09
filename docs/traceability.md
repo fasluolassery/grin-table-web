@@ -58,8 +58,12 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-048 | 0044 | #54 | #55 | `header.int.spec.ts` › REQ-048 | Done |
 | REQ-049 | 0044 | #54 | #55 | `header.int.spec.ts` › REQ-049 | Done |
 | REQ-050 | 0045 | #56 | #57 | `locations.int.spec.ts` › REQ-050 | Done |
-| REQ-051 | 0046 | #58 | #59 | `admin-branding.int.spec.ts` › REQ-051 | Done when merged |
-| REQ-052 | 0046 | #58 | #59 | `admin-branding.int.spec.ts` › REQ-052 | Done when merged |
-| REQ-053 | 0046 | #58 | #59 | Manual: the owner viewed it in light and dark mode (9 Dec 2026) | Done when merged |
+| REQ-051 | 0046 | #58 | #59 | `admin-branding.int.spec.ts` › REQ-051 | Done |
+| REQ-052 | 0046 | #58 | #59 | `admin-branding.int.spec.ts` › REQ-052 | Done |
+| REQ-053 | 0046 | #58 | #59 | Manual: the owner viewed it in light and dark mode (9 Dec 2026) | Done |
+| REQ-054 | 0047 | #60 | #61 | `media-safety.int.spec.ts` › REQ-054 | Done when merged |
+| REQ-055 | 0047 | #60 | #61 | `media-safety.int.spec.ts` › REQ-055 | Done when merged |
+| REQ-056 | 0047 | #60 | #61 | `media-safety.int.spec.ts` › REQ-056 | Done when merged |
+| REQ-057 | 0047 | #60 | #61 | `media-safety.int.spec.ts` › REQ-057 | Done when merged |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.

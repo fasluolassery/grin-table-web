@@ -50,3 +50,4 @@ One file per decision, in [MADR](https://adr.github.io/madr/) format. See ADR-00
 | [0044](0044-header.md) | Header: editable links, highlighted button and logo | Accepted |
 | [0045](0045-footer.md) | Footer: Explore reuses header links; company name in Site details | Accepted |
 | [0046](0046-admin-branding.md) | Admin branding: logo from Site details, brand colours, light and dark | Accepted |
+| [0047](0047-content-safety.md) | Keeping content safe: files in use, upload limits, removing a post author | Accepted |
