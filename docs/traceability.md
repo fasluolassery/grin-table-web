@@ -80,6 +80,6 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-070 | 0054 | #76 | #77 | `enquiries.int.spec.ts` › REQ-070 | Done |
 | REQ-071 | 0054 | #76 | #77 | `enquiries.int.spec.ts` › REQ-071 | Done |
 | REQ-072 | 0054 | #76 | #77 | `enquiries.int.spec.ts` › REQ-072 | Done |
-| REQ-073 | 0055 | #78 | | `v14-media.int.spec.ts` › REQ-073 | Planned |
+| REQ-073 | 0055 | #78 | #79 | `v14-media.int.spec.ts` › REQ-073 | Done |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.
