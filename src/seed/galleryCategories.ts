@@ -1,12 +1,7 @@
 import type { Payload } from 'payload'
 
-/** ADR-0036 Q48.2: the proposal's four categories, in this order. */
-export const STARTING_GALLERY_CATEGORIES = [
-  'Interior',
-  'Table settings',
-  'Atmosphere',
-  'Events',
-] as const
+/** ADR-0053 Q111a: v14's two categories, in this order (replacing ADR-0036 Q48.2's four). */
+export const STARTING_GALLERY_CATEGORIES = ['The Restaurant', 'Events'] as const
 
 /**
  * Adds the starting categories, but only to an empty list, so a category an editor

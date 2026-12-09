@@ -30,7 +30,7 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-020 | 0035 | #34 | #35 | Removed (ADR-0049) | Dropped |
 | REQ-021 | 0036 | #36, #50 | #37, #51 | `gallery.int.spec.ts` › REQ-021 | Done |
 | REQ-022 | 0036 | #36 | #37 | `gallery.int.spec.ts` › REQ-022 | Done |
-| REQ-023 | 0036 | #36 | #37 | `gallery.int.spec.ts` › REQ-023 | Done |
+| REQ-023 | 0036, 0053 | #36, #74 | #37 | `gallery.int.spec.ts` › REQ-023 | Done |
 | REQ-024 | 0036 | #36 | #37 | `gallery.int.spec.ts` › REQ-024 | Done |
 | REQ-025 | 0038, 0042 | #40 | #41 | Removed (ADR-0049) | Dropped |
 | REQ-026 | 0038 | #40, #50 | #41, #51 | Removed (ADR-0049) | Dropped |

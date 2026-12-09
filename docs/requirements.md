@@ -27,7 +27,7 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-020 | Job openings are listed newest first. | ADR-0035 Q46, ADR-0049 | Dropped |
 | REQ-021 | Admins and editors can manage gallery photos: a photo and a category (required), an optional caption, and a "show on home page" flag (default no). Photos have drafts and can be dragged into order. | ADR-0036 Q47, Q49, Q51 | Done |
 | REQ-022 | Gallery photos accept images only, not video. | ADR-0036 Q50 | Done |
-| REQ-023 | Admins and editors can add, rename, delete and reorder gallery categories; the public can read them. A new site starts with Interior, Table settings, Atmosphere and Events. | ADR-0036 Q48, Q48.1, Q48.2, Q48.4, Q48.5 | Done |
+| REQ-023 | Admins and editors can add, rename, delete and reorder gallery categories; the public can read them. A new site starts with v14's The Restaurant and Events. | ADR-0036 Q48, Q48.1, Q48.4, Q48.5, ADR-0053 Q111 | Done |
 | REQ-024 | A gallery category that photos still use cannot be deleted; the message says how many photos use it. | ADR-0036 Q48.3 | Done |
 | REQ-025 | Admins and editors can manage banquet spaces: a name, a type (from the Space types list), a capacity (maximum guests) and at least one photo (images only), all required, plus an optional description and an optional list of features. | ADR-0038 Q53, ADR-0042, ADR-0049 | Dropped |
 | REQ-026 | Admins and editors can manage banquet packages: a name, a short description and at least one highlight (all required), plus optional spaces it's available in and an optional minimum number of guests. Packages have no price. | ADR-0038 Q52, Q54, ADR-0049 | Dropped |

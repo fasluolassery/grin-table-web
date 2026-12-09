@@ -56,3 +56,4 @@ One file per decision, in [MADR](https://adr.github.io/madr/) format. See ADR-00
 | [0050](0050-home-page-settings.md) | Home page settings, and the choices for v14's new pieces | Accepted |
 | [0051](0051-signature-dishes.md) | Signature dishes | Accepted |
 | [0052](0052-event-videos.md) | Event videos | Accepted |
+| [0053](0053-gallery-categories-v14.md) | Gallery categories follow v14 | Accepted |

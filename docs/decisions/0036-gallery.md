@@ -21,7 +21,7 @@ Owner's choices, 8 Dec 2026:
 | Q47 | One item | **One photo per item**, with a category. One gallery the site can filter, not albums. Albums can be added later as an optional field without losing photos |
 | Q48 | Categories | **Editable in the admin**, as their own list |
 | Q48.1 | Who edits categories | **Admins and editors** |
-| Q48.2 | Starting categories | **Interior, Table settings, Atmosphere, Events** (from the proposal); editors can change them |
+| Q48.2 | Starting categories | ~~Interior, Table settings, Atmosphere, Events~~ **Superseded by ADR-0053:** v14's The Restaurant and Events; editors can change them |
 | Q48.3 | Deleting a category in use | **Blocked**, with a message saying how many photos use it |
 | Q48.4 | Category order | **Drag-to-reorder** |
 | Q48.5 | Drafts for categories | **None.** A category is live as soon as it's saved |
