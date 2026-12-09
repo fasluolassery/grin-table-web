@@ -10,7 +10,7 @@ One file per decision, in [MADR](https://adr.github.io/madr/) format. See ADR-00
 | [0004](0004-payload-cms-single-nextjs-app.md) | Payload v3, one Next.js app at the repo root | Accepted |
 | [0005](0005-roles-admin-and-editor.md) | Two roles: admin and editor | Accepted |
 | [0006](0006-permissions-fixed-in-code.md) | Permissions fixed in code, in one file | Accepted |
-| [0007](0007-content-model-parked.md) | Content model (only Users + Media for now) | Parked |
+| [0007](0007-content-model-parked.md) | Content model (only Users + Media for now) | Superseded by 0031 |
 | [0008](0008-conventional-commits.md) | Conventional Commits, enforced by commitlint | Accepted |
 | [0009](0009-branch-pr-squash-merge.md) | Branch + PR + squash merge | Accepted |
 | [0010](0010-mongodb.md) | MongoDB | Accepted |
@@ -31,7 +31,7 @@ One file per decision, in [MADR](https://adr.github.io/madr/) format. See ADR-00
 | [0025](0025-node-26.md) | Node 26 LTS | Accepted |
 | [0026](0026-security-overrides.md) | Fix security alerts, using pnpm overrides for nested packages | Accepted |
 | [0027](0027-no-handover-note.md) | No design-to-CMS handover note | Accepted |
-| [0028](0028-contributor-onboarding-parked.md) | Contributor onboarding for the UI person | Parked |
+| [0028](0028-contributor-onboarding-parked.md) | Contributor onboarding for the UI person | Closed (not needed) |
 | [0029](0029-mongodb-majors-held.md) | Hold MongoDB major versions until hosting is decided | Accepted |
 | [0030](0030-google-reviews-parked.md) | Showing the Google rating and reviews | Parked |
 | [0031](0031-content-model-partly-unparked.md) | Content model partly unparked, from the proposal | Accepted |

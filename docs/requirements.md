@@ -62,6 +62,7 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-055 | Media accepts only JPEG, PNG, WebP, AVIF, GIF and SVG images (at most 10 MB) and MP4 and WebM videos (at most 100 MB), checked by the file's content; the message gives the limit and the file's size. | ADR-0047 Q92, Q93 | Done |
 | REQ-056 | SVG files are cleaned on upload: scripts and event handlers are removed. | ADR-0047 Q94 | Done |
 | REQ-057 | Deleting a team member clears them as author on their posts (live and newest draft); the posts stay as they are otherwise. | ADR-0047 Q95 | Done |
-| REQ-058 | CI fails when requirements, the traceability table and the tests disagree: a requirement without a row, a row without a requirement, a missing test file or test, a test naming an unknown requirement, or Done in one place but not the other. Rows that only a person can check start with "Manual:". | ADR-0048 | Accepted |
+| REQ-058 | CI fails when requirements, the traceability table and the tests disagree: a requirement without a row, a row without a requirement, a missing test file or test, a test naming an unknown requirement, or Done in one place but not the other. Rows that only a person can check start with "Manual:". | ADR-0048 | Done |
+| REQ-059 | The admin doesn't force a theme: it follows each person's computer (light or dark), and each person can switch it. | ADR-0046 Q96 | Accepted |
 
 Content: partly unparked by ADR-0031 (Team, Careers, Catering, Banquet packages, Enquiries, Gallery) and ADR-0034 (Site details, Blog / News). Dishes, reviews (ADR-0030) and the home layout stay parked.

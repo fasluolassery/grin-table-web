@@ -1,5 +1,5 @@
 ---
-status: Parked
+status: Closed (not needed)
 date: 2026-12-07
 deciders: fasluolassery
 requirements: []
@@ -7,6 +7,8 @@ issue: "#22"
 ---
 
 # ADR-0028: Contributor onboarding for the UI person is parked
+
+> **Closed (9 Dec 2026): not needed.** The UI person only designs; the owner writes the code (owner, 8 Dec 2026). CODEOWNERS stays `* @fasluolassery`. Reopen if someone else will open PRs here.
 
 ## Context and problem
 
