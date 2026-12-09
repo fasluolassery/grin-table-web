@@ -49,6 +49,7 @@ pnpm dev                      # admin at http://localhost:3000/admin (next free 
 | Footer (company name; reuses header links and contact details)     | Built (#56)                      |
 | Admin branding (logo from Site details, brand colours)             | Built (#58)                      |
 | Content safety (files in use, upload limits, SVG cleaning)         | Built (#60)                      |
+| Automatic traceability check in CI                                 | Built (#62)                      |
 | Dishes, reviews, home layout                                       | Parked (ADR-0031, ADR-0030)      |
 | Email, admin branding                                              | Parked (ADR-0021, ADR-0022)      |
 | Hosting                                                            | Last step (ADR-0011, ADR-0023)   |

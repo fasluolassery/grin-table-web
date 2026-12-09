@@ -10,6 +10,7 @@
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
     "lint": "cross-env NODE_OPTIONS=--no-deprecation eslint .",
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
+    "check:traceability": "tsx scripts/check-traceability.ts",
     "seed:header": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/header.run.ts",
     "seed:lists": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/lists.run.ts",
     "seed:site-details": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/site-details.run.ts",

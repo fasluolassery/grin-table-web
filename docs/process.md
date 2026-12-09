@@ -8,4 +8,4 @@
 5. **Commit.** Conventional Commits, footer `Refs #N` (ADR-0008). Run `git config commit.template .gitmessage` once to get the template.
 6. **PR.** The title is a Conventional Commit; the body uses the PR template and says `Closes #N`.
 7. **CI** must pass. The owner reviews and **squash-merges** (ADR-0009).
-8. **Trace.** Update `traceability.md`; mark the REQ `Done` when its test passes.
+8. **Trace.** Update `traceability.md`; mark the REQ `Done` when its test passes, in both `requirements.md` and `traceability.md`. CI runs `pnpm check:traceability` and fails if they disagree (ADR-0048).
