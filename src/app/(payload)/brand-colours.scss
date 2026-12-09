@@ -1,0 +1,22 @@
+/* ADR-0046 Q88b: Grin Table's colours on the admin's main buttons and the current menu page. */
+html[data-theme='light'] .btn--style-primary:not(.btn--disabled) {
+  --bg-color: #004547; /* brand teal */
+  --hover-bg: #0b5d60;
+  --color: #ffffff;
+}
+
+html[data-theme='dark'] .btn--style-primary:not(.btn--disabled) {
+  --bg-color: #ffd18b; /* brand gold */
+  --hover-bg: #ffdea8;
+  --color: #004547;
+}
+
+html[data-theme='light'] .nav__link.active {
+  color: #004547;
+  font-weight: 600;
+}
+
+html[data-theme='dark'] .nav__link.active {
+  color: #ffd18b;
+  font-weight: 600;
+}

@@ -57,5 +57,6 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-050 | Site details holds an optional company name (at most 60 characters) for the footer, editable by admins and editors and readable by the public. The one-off site details command fills it with Castle Restaurants when empty. | ADR-0045 Q85 | Done |
 | REQ-051 | The admin's sign-in page and menu show the logo uploaded in Site details: the light-background logo in light mode and the dark-background one in dark mode (either one if only one is uploaded), or Payload's own logo if none is uploaded. | ADR-0046 Q88a, Q89b, Q90a | Accepted |
 | REQ-052 | The admin's browser tab shows "Grin Table" in its title and the uploaded logo as its icon. | ADR-0046 Q88a | Accepted |
+| REQ-053 | The admin's main buttons and the current menu page use the brand colours: teal (#004547) in light mode, gold (#FFD18B) in dark mode. | ADR-0046 Q88b | Accepted |
 
 Content: partly unparked by ADR-0031 (Team, Careers, Catering, Banquet packages, Enquiries, Gallery) and ADR-0034 (Site details, Blog / News). Dishes, reviews (ADR-0030) and the home layout stay parked.

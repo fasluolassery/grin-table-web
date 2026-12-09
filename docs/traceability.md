@@ -60,5 +60,6 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-050 | 0045 | #56 | #57 | `locations.int.spec.ts` › REQ-050 | Done |
 | REQ-051 | 0046 | #58 | #59 | `admin-branding.int.spec.ts` › REQ-051 | Done when merged |
 | REQ-052 | 0046 | #58 | #59 | `admin-branding.int.spec.ts` › REQ-052 | Done when merged |
+| REQ-053 | 0046 | #58 | #59 | Manual: the owner viewed it in light and dark mode (9 Dec 2026) | Done when merged |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.

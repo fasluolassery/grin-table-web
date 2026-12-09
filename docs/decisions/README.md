@@ -49,4 +49,4 @@ One file per decision, in [MADR](https://adr.github.io/madr/) format. See ADR-00
 | [0043](0043-women-of-grin-table-and-reserve.md) | Women of Grin Table (team member tick); Reserve a table parked | Accepted / Parked |
 | [0044](0044-header.md) | Header: editable links, highlighted button and logo | Accepted |
 | [0045](0045-footer.md) | Footer: Explore reuses header links; company name in Site details | Accepted |
-| [0046](0046-admin-branding.md) | Admin branding: logo from Site details, light and dark | Accepted (colours pending) |
+| [0046](0046-admin-branding.md) | Admin branding: logo from Site details, brand colours, light and dark | Accepted |

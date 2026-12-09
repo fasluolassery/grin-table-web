@@ -1,8 +1,8 @@
 ---
-status: Accepted (Q88a, Q89b, Q90a); Q88b waiting for the owner to see a preview
+status: Accepted
 date: 2026-12-09
 deciders: fasluolassery
-requirements: [REQ-051, REQ-052]
+requirements: [REQ-051, REQ-052, REQ-053]
 issue: "#58"
 ---
 
@@ -21,7 +21,7 @@ Owner's choices, 9 Dec 2026:
 - **Q88 (a): the admin shows Grin Table** on the sign-in page (logo), at the top of the menu (logo) and in the browser tab (title "… - Grin Table" and the logo as the tab icon).
 - **Q89 (b): the logo comes from Site details,** the one the client uploads, not from files in the code. Until one is uploaded, Payload's own logo shows. If only one of the two is uploaded, it's used in both modes.
 - **Q90 (a): light and dark mode both stay.** Light mode uses the "for light backgrounds" logo; dark mode uses the "for dark backgrounds" one.
-- **Q88 (b), brand colours on buttons: not decided.** The owner wants to see it first; a local preview (teal buttons in light mode, gold in dark) is shown before any decision.
+- **Q88 (b): brand colours, kept after a preview.** The owner saw a local preview on 9 Dec 2026 and kept it: main buttons in brand teal (#004547, white text) in light mode and brand gold (#FFD18B, teal text) in dark mode; the current page in the menu in the same colour. Everything else keeps Payload's look.
 
 ## Consequences
 
