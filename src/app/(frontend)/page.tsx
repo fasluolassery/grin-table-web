@@ -1,5 +1,6 @@
 import { getSite } from '@/site/data'
 import { Dishes } from '@/site/sections/Dishes'
+import { Events } from '@/site/sections/Events'
 import { Hero } from '@/site/sections/Hero'
 import { Restaurant } from '@/site/sections/Restaurant'
 
@@ -11,6 +12,7 @@ export default async function HomePage() {
       <Hero site={site} />
       <Dishes site={site} />
       <Restaurant site={site} />
+      <Events site={site} />
     </>
   )
 }

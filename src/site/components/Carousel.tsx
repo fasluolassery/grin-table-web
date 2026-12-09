@@ -14,6 +14,8 @@ type Props = {
   children: ReactNode[]
   wrapClass?: string
   trackClass?: string
+  /** False when the slides hold their own controls (the event videos), as in v15. */
+  trackFocusable?: boolean
   trackId?: string
 }
 
@@ -28,6 +30,7 @@ export function Carousel({
   children,
   wrapClass = '',
   trackClass,
+  trackFocusable = true,
   trackId,
 }: Props) {
   const track = useRef<HTMLUListElement>(null)
@@ -150,7 +153,7 @@ export function Carousel({
         ref={track}
         className={`rv-track ${trackClass ?? ''}`.trim()}
         id={trackId}
-        tabIndex={0}
+        tabIndex={trackFocusable ? 0 : undefined}
         aria-label={`${name}, ${words.swipeHint}`}
         onKeyDown={onKey}
       >
