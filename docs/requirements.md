@@ -81,7 +81,7 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-074 | The admin home page shows how many enquiries are New, in words, linking to the enquiries list filtered to New; highlighted in the brand colour while any are waiting. | ADR-0056 Q124 | Done |
 | REQ-075 | The hero can have a separate image or video for phones (optional; phones fall back to the main hero); a phone video needs its own still image; a file it uses cannot be deleted. | ADR-0057 Q123.1, Q123.2 | Done |
 | REQ-076 | Every photo gets 560 and 1000 pixel wide WebP copies on upload (never wider than the original; none for SVGs or videos); a one-off command makes them for photos uploaded earlier. | ADR-0057 Q123.3 | Done |
-| REQ-077 | Tests save their uploads to their own folder (`media-test`), emptied at the start of each run; the site's `media` folder holds only real files. | ADR-0058 Q126 | Planned |
-| REQ-078 | GraphQL is off and its routes are removed; content is read through the regular API only. | ADR-0058 Q127 | Planned |
+| REQ-077 | Tests save their uploads to their own folder (`media-test`), emptied at the start of each run; the site's `media` folder holds only real files. | ADR-0058 Q126 | Done |
+| REQ-078 | GraphQL is off and its routes are removed; content is read through the regular API only. | ADR-0058 Q127 | Done |
 
 Content: partly unparked by ADR-0031 (Team, Careers, Catering, Banquet packages, Enquiries, Gallery) and ADR-0034 (Site details, Blog / News). Dishes, reviews (ADR-0030) and the home layout stay parked.
