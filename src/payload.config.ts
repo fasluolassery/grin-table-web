@@ -34,6 +34,7 @@ export default buildConfig({
         Logo: '@/components/admin/BrandGraphics#BrandLogo',
         Icon: '@/components/admin/BrandGraphics#BrandIcon',
       },
+      beforeDashboard: ['@/components/admin/NewEnquiries#NewEnquiries'], // ADR-0056 Q124
     },
     meta: {
       titleSuffix: ' - GrinTable', // ADR-0049 Q97a
