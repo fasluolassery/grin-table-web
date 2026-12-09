@@ -16,6 +16,7 @@ import { Media, mediaAccess, mediaFields } from '@/collections/Media'
 import { Header, headerAccess, headerFields } from '@/globals/Header'
 import { HomePage, homePageAccess, homePageFields } from '@/globals/HomePage'
 import { SiteDetails, siteDetailsAccess, siteDetailsFields } from '@/globals/SiteDetails'
+import { EventVideos, eventVideoFields, eventVideosAccess } from '@/collections/EventVideos'
 import {
   SignatureDishes,
   signatureDishFields,
@@ -319,6 +320,7 @@ describe('REQ-004: all access rules come from src/access', () => {
       [Media, mediaAccess, mediaFields],
       [TeamMembers, teamMembersAccess, teamMemberFields],
       [SignatureDishes, signatureDishesAccess, signatureDishFields],
+      [EventVideos, eventVideosAccess, eventVideoFields],
       [GalleryPhotos, galleryPhotosAccess, galleryPhotoFields],
       [GalleryCategories, galleryCategoriesAccess, galleryCategoryFields],
       [Locations, locationsAccess, locationFields],

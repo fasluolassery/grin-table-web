@@ -71,6 +71,7 @@ export interface Config {
     media: Media;
     'team-members': TeamMember;
     'signature-dishes': SignatureDish;
+    'event-videos': EventVideo;
     'gallery-photos': GalleryPhoto;
     'gallery-categories': GalleryCategory;
     locations: Location;
@@ -88,6 +89,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     'team-members': TeamMembersSelect<false> | TeamMembersSelect<true>;
     'signature-dishes': SignatureDishesSelect<false> | SignatureDishesSelect<true>;
+    'event-videos': EventVideosSelect<false> | EventVideosSelect<true>;
     'gallery-photos': GalleryPhotosSelect<false> | GalleryPhotosSelect<true>;
     'gallery-categories': GalleryCategoriesSelect<false> | GalleryCategoriesSelect<true>;
     locations: LocationsSelect<false> | LocationsSelect<true>;
@@ -251,6 +253,26 @@ export interface SignatureDish {
    * Any shape. The site shows it in portrait (4:5), cropped around the focus point you set on the photo.
    */
   photo: string | Media;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "event-videos".
+ */
+export interface EventVideo {
+  id: string;
+  _order?: string | null;
+  /**
+   * For example: Business Conference
+   */
+  title: string;
+  video: string | Media;
+  /**
+   * Shown before the video plays.
+   */
+  poster: string | Media;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -423,6 +445,10 @@ export interface PayloadLockedDocument {
         value: string | SignatureDish;
       } | null)
     | ({
+        relationTo: 'event-videos';
+        value: string | EventVideo;
+      } | null)
+    | ({
         relationTo: 'gallery-photos';
         value: string | GalleryPhoto;
       } | null)
@@ -555,6 +581,19 @@ export interface SignatureDishesSelect<T extends boolean = true> {
   _order?: T;
   name?: T;
   photo?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "event-videos_select".
+ */
+export interface EventVideosSelect<T extends boolean = true> {
+  _order?: T;
+  title?: T;
+  video?: T;
+  poster?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
