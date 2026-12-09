@@ -27,3 +27,20 @@ export type Site = Awaited<ReturnType<typeof getSite>>
 /** An uploaded file, or nothing when the slot is empty or not loaded. */
 export const media = (value: unknown): Media | null =>
   value && typeof value === 'object' && 'url' in value ? (value as Media) : null
+
+/** Published items of a collection, in the order editors set (drag to order). */
+export const getPublished = cache(
+  async <T extends 'signature-dishes' | 'gallery-photos' | 'event-videos' | 'team-members'>(
+    collection: T,
+  ) => {
+    const payload = await getPayload({ config })
+    const { docs } = await payload.find({
+      collection,
+      where: { _status: { equals: 'published' } },
+      sort: '_order',
+      limit: 200,
+      depth: 1,
+    })
+    return docs
+  },
+)

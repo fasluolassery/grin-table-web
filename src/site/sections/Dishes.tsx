@@ -1,0 +1,57 @@
+import type { Media } from '@/payload-types'
+
+import { Carousel } from '../components/Carousel'
+import { getPublished, media, type Site } from '../data'
+import { srcSet } from '../images'
+
+/** A 4:5 card photo, cropped around the focus point set on it (REQ-065). */
+export function CardPhoto({ file, sizes, eager }: { file: Media; sizes: string; eager?: boolean }) {
+  return (
+    <img
+      src={file.sizes?.w560?.url ?? file.url!}
+      srcSet={srcSet(file)}
+      sizes={sizes}
+      width={file.width ?? undefined}
+      height={file.height ?? undefined}
+      alt={file.alt}
+      loading={eager ? undefined : 'lazy'}
+      decoding="async"
+      style={{ objectPosition: `${file.focalX ?? 50}% ${file.focalY ?? 50}%` }}
+    />
+  )
+}
+
+/** 2. Signature dishes (REQ-064, REQ-065): the heading and a carousel of dish photos. */
+export async function Dishes({ site }: { site: Site }) {
+  const section = site.page.dishes
+  const dishes = (await getPublished('signature-dishes'))
+    .map((dish) => media(dish.photo))
+    .filter((photo): photo is Media => Boolean(photo))
+  if (!section?.heading || dishes.length === 0) return null
+  return (
+    <section className="dishes dx" id="dishes" aria-labelledby="dishes-title">
+      <div className="wrap">
+        <header className="section-head section-head--center">
+          <p className="label">{section.label}</p>
+          <h2 id="dishes-title" className="h2">
+            {section.heading}
+          </h2>
+        </header>
+        <Carousel
+          name={section.heading}
+          item={section.words!.item}
+          words={site.page.shared!}
+          wrapClass="rv-wrap--wide"
+          trackClass="rv-track--media r45"
+          trackId="dishes-track"
+        >
+          {dishes.map((photo, i) => (
+            <li key={photo.id} className="rv-card cx-slide">
+              <CardPhoto file={photo} sizes="(max-width: 720px) 82vw, 440px" eager={i < 2} />
+            </li>
+          ))}
+        </Carousel>
+      </div>
+    </section>
+  )
+}

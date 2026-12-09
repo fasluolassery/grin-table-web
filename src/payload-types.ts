@@ -1178,6 +1178,7 @@ export interface HomePage {
     next: string;
     of: string;
     swipeHint: string;
+    carousel: string;
     playVideo: string;
     pauseVideo: string;
     everyDay: string;
@@ -1420,6 +1421,7 @@ export interface HomePageSelect<T extends boolean = true> {
         next?: T;
         of?: T;
         swipeHint?: T;
+        carousel?: T;
         playVideo?: T;
         pauseVideo?: T;
         everyDay?: T;
