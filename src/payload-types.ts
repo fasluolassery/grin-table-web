@@ -390,7 +390,15 @@ export interface Location {
    * Coming soon needs only the name.
    */
   status: 'open' | 'coming-soon';
-  address?: string | null;
+  address?: {
+    /**
+     * One or two lines, for example Central Plaza, Bypass Road
+     */
+    street?: string | null;
+    town?: string | null;
+    state?: string | null;
+    pinCode?: string | null;
+  };
   mapUrl?: string | null;
   latitude?: number | null;
   longitude?: number | null;
@@ -764,7 +772,14 @@ export interface LocationsSelect<T extends boolean = true> {
   _order?: T;
   name?: T;
   status?: T;
-  address?: T;
+  address?:
+    | T
+    | {
+        street?: T;
+        town?: T;
+        state?: T;
+        pinCode?: T;
+      };
   mapUrl?: T;
   latitude?: T;
   longitude?: T;

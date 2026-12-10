@@ -4,6 +4,7 @@ import { Carousel } from '../components/Carousel'
 import { LoopVideo } from '../components/LoopVideo'
 import { getGalleryPhotos, media, type Site } from '../data'
 import { handleOf, hoursLines } from '../format'
+import { addressLines } from '@/lib/address'
 import { CardPhoto } from './Dishes'
 
 /**
@@ -21,7 +22,7 @@ export async function Restaurant({ site, block }: { site: Site; block: Restauran
   const video = media(section.video)
   const still = media(section.still)
   const hours = hoursLines(location, page.shared!, page.shared!.midnight)
-  const address = location?.address?.split('\n').join(', ')
+  const address = addressLines(location?.address).join(', ') || undefined
   const social = details.socialLinks?.[0]
 
   return (

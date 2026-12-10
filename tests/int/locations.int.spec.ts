@@ -47,7 +47,7 @@ const open = (data: Partial<Location> = {}) =>
   ({
     name: `Branch ${++n}`,
     status: 'open',
-    address: 'Main Road\nSome Town',
+    address: { street: 'Main Road', town: 'Some Town', state: 'Kerala', pinCode: '679322' },
     mapUrl: 'https://maps.app.goo.gl/example',
     latitude: 10.98,
     longitude: 76.22,

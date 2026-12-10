@@ -113,5 +113,6 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-106 | CMS search tools (S3.3): a preview of the Google result with length meters, and a branded 1200×630 share card when no share image is set. | ADR-0061 S3.3, Q219, Q220 | Planned |
 | REQ-107 | On-page audit (S3.4): headings, link text, image sizes and page speed, measured with Lighthouse. | ADR-0061 S3.4 | Planned |
 | REQ-108 | Off-page checklist (S3.5) for the owner and the client: Google Business Profile, the same name, address and phone everywhere, listings, reviews and social profiles. | ADR-0061 S3.5 | Planned |
+| REQ-109 | A location's address is in parts: street (one or two lines), town, state and a six-digit PIN code, each required for an open location. The page shows the street lines, then "Town, State PIN"; search engines get each part. Addresses saved as one box are split once by a script; what it cannot read stays in the street box for an editor to finish. | ADR-0061 S3.2, Q230 | Planned |
 
 Content: partly unparked by ADR-0031 (Team, Careers, Catering, Banquet packages, Enquiries, Gallery) and ADR-0034 (Site details, Blog / News). Dishes, reviews (ADR-0030) and the home layout stay parked.

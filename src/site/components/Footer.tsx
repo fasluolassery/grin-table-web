@@ -1,6 +1,7 @@
 import { Fragment } from 'react'
 
 import { hoursLines, pageLink, telLink } from '../format'
+import { addressLines } from '@/lib/address'
 import { media, type Site } from '../data'
 
 /** v15's footer: logo, Visit, Hours, Explore (the header's links), Contact, copyright. */
@@ -23,13 +24,13 @@ export function Footer({ site }: { site: Site }) {
         <div className="footer-brand">
           {logo && <img src={logo.url!} alt={logo.alt} loading="lazy" />}
         </div>
-        {location?.address && (
+        {addressLines(location?.address).length > 0 && (
           <div className="footer-col footer-col--wide">
             <h2 className="footer-h">{words.footerVisit}</h2>
-            <p>{lines(location.address)}</p>
-            {location.mapUrl && (
+            <p>{lines(addressLines(location!.address).join('\n'))}</p>
+            {location!.mapUrl && (
               <p>
-                <a href={location.mapUrl} rel="noopener noreferrer">
+                <a href={location!.mapUrl} rel="noopener noreferrer">
                   {words.getDirections} <span aria-hidden="true">↗</span>
                 </a>
               </p>

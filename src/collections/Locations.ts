@@ -6,7 +6,9 @@ import {
   numberWhenOpen,
   phone,
   phonesWhenOpen,
+  pinCodeWhenOpen,
   textareaWhenOpen,
+  textWhenOpen,
   time,
   webAddress,
   webAddressWhenOpen,
@@ -63,12 +65,37 @@ export const locationFields: Field[] = [
       },
     ],
   },
+  // REQ-109 (Q230a): in parts, so search engines match it; shown as lines on the page.
   {
     name: 'address',
-    type: 'textarea',
-    maxLength: 300,
-    validate: textareaWhenOpen,
+    type: 'group',
     admin: showWhenOpen,
+    fields: [
+      {
+        name: 'street',
+        type: 'textarea',
+        maxLength: 200,
+        validate: textareaWhenOpen,
+        admin: {
+          rows: 2,
+          description: 'One or two lines, for example Central Plaza, Bypass Road',
+        },
+      },
+      {
+        type: 'row',
+        fields: [
+          { name: 'town', type: 'text', maxLength: 60, validate: textWhenOpen },
+          { name: 'state', type: 'text', maxLength: 60, validate: textWhenOpen },
+          {
+            name: 'pinCode',
+            label: 'PIN code',
+            type: 'text',
+            maxLength: 6,
+            validate: pinCodeWhenOpen,
+          },
+        ],
+      },
+    ],
   },
   {
     name: 'mapUrl',

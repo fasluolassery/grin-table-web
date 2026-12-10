@@ -116,5 +116,6 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-106 | 0061 | #143 | | | Planned |
 | REQ-107 | 0061 | #144 | | | Planned |
 | REQ-108 | 0061 | #145 | | | Planned |
+| REQ-109 | 0061 | #149 | | `address.int.spec.ts` › REQ-109; Manual: the footer and the Restaurant section after the split, checked in the PR | Planned |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.

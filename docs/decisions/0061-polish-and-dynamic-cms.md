@@ -111,14 +111,14 @@ Owner's choices, 10 Dec 2026:
   - Q221 (a): Cuisines (an editable list) and Price range become optional Site details fields, filled with the client's real answers, never guessed.
   - Q222 (b): search-engine verification codes come at hosting, not now.
   - Q223 (a): indexing is allowed only when a request reaches the real address in `SITE_URL`, set at hosting. Everything else says noindex. No CMS switch, so nobody can turn Google off by accident.
-  - Q224 (Lighthouse scores in each S3 PR): open.
+  - Q224 (a): each S3 PR reports the page's Lighthouse scores (SEO, speed, accessibility, good practice), aiming for 95 or more on SEO.
 - **S3.2, structured data** (#142, REQ-105), the owner's choices on 10 Dec:
   - Q225 (a): one Restaurant entry per open location, sharing the brand's name, logo and socials, plus one WebSite entry. A second branch appears by itself.
   - Q226 (a): Cuisines is an editable list under Lists, picked on Site details. It starts empty.
   - Q227 (a): Price range is an optional short text on Site details.
   - Q228: no guessing. Cuisines and price range stay empty until the client gives them, and are not sent until then.
-  - Site details had no field for the restaurant's own name (Company name is the legal-style "… by Castle Restaurants"), so it gets an optional Restaurant name. Until it is filled in, nothing is sent to search engines.
-  - Addresses are one free-text field, so Google gets the whole address as one street line. Splitting it into street, town and PIN code is a later choice.
+  - Q229 (a): Site details had no field for the restaurant's own name (Company name is the legal-style "… by Castle Restaurants"), so it gets an optional Restaurant name. Until it is filled in, nothing is sent to search engines.
+  - Q230 (a): a location's address is in parts, street, town, state and PIN code, so Google matches it (REQ-109, #149). `src/seed/split-addresses.run.ts` splits addresses saved as one box, once per database; run it on the hosted one too. The seed's district line (Malappuram) is dropped, as the town and PIN code already place it.
 
 ## Order
 
