@@ -69,6 +69,22 @@ export const textareaWhenOpen: TextareaFieldValidation = async (value, options) 
   return textarea(value, options)
 }
 
+export const textWhenOpen: TextFieldSingleValidation = async (value, options) => {
+  if (isOpen(options.data) && !value?.trim()) return REQUIRED_WHEN_OPEN
+  return text(value, options)
+}
+
+/** REQ-109: an Indian PIN code, six digits. */
+export const PIN_PATTERN = /^[1-9][0-9]{5}$/
+
+export const pinCodeWhenOpen: TextFieldSingleValidation = async (value, options) => {
+  if (isOpen(options.data) && !value?.trim()) return REQUIRED_WHEN_OPEN
+  const base = await text(value, options)
+  if (base !== true) return base
+  if (!value || PIN_PATTERN.test(value.trim())) return true
+  return 'Use the six-digit PIN code, for example 679322.'
+}
+
 export const webAddressWhenOpen: TextFieldSingleValidation = async (value, options) => {
   if (isOpen(options.data) && !value?.trim()) return REQUIRED_WHEN_OPEN
   return webAddress(value, options)

@@ -59,15 +59,19 @@ export const structuredData = ({ details, locations, base, logo, image }: Input)
       image,
       telephone: l.phones?.[0],
       email: l.email,
-      address: l.address
-        ? {
+      // REQ-109: the address in parts
+      address: l.address?.street
+        ? clean({
             '@type': 'PostalAddress',
-            streetAddress: l.address
+            streetAddress: l.address.street
               .split('\n')
               .map((s) => s.trim())
               .filter(Boolean)
               .join(', '),
-          }
+            addressLocality: l.address.town,
+            addressRegion: l.address.state,
+            postalCode: l.address.pinCode,
+          })
         : null,
       geo:
         typeof l.latitude === 'number' && typeof l.longitude === 'number'

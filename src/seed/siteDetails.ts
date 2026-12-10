@@ -9,8 +9,13 @@ import { findListItem, seedLists } from './lists'
 export const PERINTHALMANNA = {
   name: 'Perinthalmanna',
   status: 'open',
-  address:
-    'Central Plaza, Bypass Road\nNear Nesto Hypermarket\nPerinthalmanna, Malappuram\nKerala 679322',
+  // REQ-109: in parts
+  address: {
+    street: 'Central Plaza, Bypass Road\nNear Nesto Hypermarket',
+    town: 'Perinthalmanna',
+    state: 'Kerala',
+    pinCode: '679322',
+  },
   mapUrl: 'https://maps.app.goo.gl/SGS6vVzbXVXqYn8y5',
   latitude: 10.9845429,
   longitude: 76.2217693,

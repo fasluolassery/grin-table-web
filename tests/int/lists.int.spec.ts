@@ -185,7 +185,7 @@ describe('REQ-042: every data dropdown is an editable list', () => {
         data: {
           name: 'Kochi',
           status: 'open',
-          address: 'Main Road',
+          address: { street: 'Main Road', town: 'Kochi', state: 'Kerala', pinCode: '682001' },
           mapUrl: 'https://maps.app.goo.gl/x',
           latitude: 10,
           longitude: 76,
