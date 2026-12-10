@@ -27,6 +27,22 @@ export const canIndex = (host: string, site = siteUrl()) =>
 export const baseFor = (host: string, site = siteUrl()) =>
   site ?? new URL(`http://${host || 'localhost'}`)
 
+/** REQ-106 (Q220a): the branded card shared links show when no share image is set. */
+export const SHARE_CARD_PATH = '/share-card'
+
+type ShareFile = {
+  url?: string | null
+  mimeType?: string | null
+  width?: number | null
+  height?: number | null
+}
+
+/** REQ-106 (Q220a): what a shared link shows: the share image, or else the branded card. */
+export const shareImages = (share: ShareFile | null, headline: string) =>
+  share?.url && share.mimeType?.startsWith('image/')
+    ? [{ url: share.url, width: share.width ?? undefined, height: share.height ?? undefined }]
+    : [{ url: SHARE_CARD_PATH, width: 1200, height: 630, alt: headline }]
+
 /** Never crawled: the CMS, its API, and the preview switch. */
 export const PRIVATE_PATHS = ['/admin', '/api', '/preview']
 
