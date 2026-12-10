@@ -111,6 +111,17 @@ const stillImage = (
   admin: { description },
 })
 
+/** REQ-093 (Q174a, Q177a): every section, the hero included, can be switched off. */
+const showSwitch = (description: string): Field => ({
+  name: 'show',
+  label: 'Show on page',
+  type: 'checkbox',
+  defaultValue: true,
+  admin: { description },
+})
+const SECTION_OFF =
+  'Off: the section and every link to it are left out of the page. Its content is kept.'
+
 /** The id a section's links jump to, like /#restaurant (REQ-097, ADR-0061 Q171a). */
 export const ANCHOR_PATTERN = /^[a-z][a-z0-9-]*$/
 /** Ids the page already uses for itself. */
@@ -241,6 +252,7 @@ const v15Blocks: Block[] = [
 /** A closed block row says what it holds, like "Catering & Banquets: Our kitchen, at your venue · /#events". */
 const sectionBlocks: Block[] = v15Blocks.map((block) => ({
   ...block,
+  fields: [showSwitch(SECTION_OFF), ...block.fields],
   admin: {
     ...block.admin,
     components: {
@@ -287,6 +299,7 @@ const tabs: Tab[] = [
     name: 'hero',
     label: 'Hero',
     fields: [
+      showSwitch('Off: the page starts with the first section. The hero’s content is kept.'),
       {
         name: 'media',
         label: 'Image or video',

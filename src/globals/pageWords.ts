@@ -83,6 +83,8 @@ export const PAGE_WORDS = {
     dateMissing: 'Pick the event date.',
     dateTooEarly: 'Pick today or a later date.',
     occasionMissing: 'Pick the occasion.',
+    // REQ-093 (Q176a): an enquiry sent from an open tab after the form was switched off
+    formOff: 'We aren’t taking enquiries here right now. Please call us.',
   },
   team: { item: 'Photo', photosName: 'People behind the scenes at GrinTable' },
 } as const
@@ -119,6 +121,7 @@ const LABELS: Record<string, string> = {
   dateMissing: 'No event date',
   dateTooEarly: 'An event date in the past',
   occasionMissing: 'No occasion',
+  formOff: 'An enquiry sent after the form was switched off',
   tooMany: 'After too many enquiries',
 }
 

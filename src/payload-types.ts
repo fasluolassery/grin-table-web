@@ -925,6 +925,10 @@ export interface HomePage {
   id: string;
   hero: {
     /**
+     * Off: the page starts with the first section. The hero’s content is kept.
+     */
+    show?: boolean | null;
+    /**
      * One image, or one video that plays muted on a loop (Q107a).
      */
     media?: (string | null) | Media;
@@ -1008,6 +1012,10 @@ export interface HomePage {
  */
 export interface DishesBlock {
   /**
+   * Off: the section and every link to it are left out of the page. Its content is kept.
+   */
+  show?: boolean | null;
+  /**
    * Links jump to it as /#dishes. Lowercase letters, numbers and dashes.
    */
   anchor: string;
@@ -1028,6 +1036,10 @@ export interface DishesBlock {
  * via the `definition` "RestaurantBlock".
  */
 export interface RestaurantBlock {
+  /**
+   * Off: the section and every link to it are left out of the page. Its content is kept.
+   */
+  show?: boolean | null;
   /**
    * Links jump to it as /#restaurant. Lowercase letters, numbers and dashes.
    */
@@ -1066,6 +1078,10 @@ export interface RestaurantBlock {
  * via the `definition` "EventsBlock".
  */
 export interface EventsBlock {
+  /**
+   * Off: the section and every link to it are left out of the page. Its content is kept.
+   */
+  show?: boolean | null;
   /**
    * Links jump to it as /#events. Lowercase letters, numbers and dashes.
    */
@@ -1116,6 +1132,10 @@ export interface EventsBlock {
  */
 export interface EnquiryBlock {
   /**
+   * Off: the section and every link to it are left out of the page. Its content is kept.
+   */
+  show?: boolean | null;
+  /**
    * Links jump to it as /#enquiry. Lowercase letters, numbers and dashes.
    */
   anchor: string;
@@ -1155,6 +1175,7 @@ export interface EnquiryBlock {
     dateMissing: string;
     dateTooEarly: string;
     occasionMissing: string;
+    formOff: string;
   };
   id?: string | null;
   blockName?: string | null;
@@ -1165,6 +1186,10 @@ export interface EnquiryBlock {
  * via the `definition` "TeamBlock".
  */
 export interface TeamBlock {
+  /**
+   * Off: the section and every link to it are left out of the page. Its content is kept.
+   */
+  show?: boolean | null;
   /**
    * Links jump to it as /#team. Lowercase letters, numbers and dashes.
    */
@@ -1188,6 +1213,10 @@ export interface TeamBlock {
  * via the `definition` "CareersBlock".
  */
 export interface CareersBlock {
+  /**
+   * Off: the section and every link to it are left out of the page. Its content is kept.
+   */
+  show?: boolean | null;
   /**
    * Links jump to it as /#careers. Lowercase letters, numbers and dashes.
    */
@@ -1262,6 +1291,7 @@ export interface HomePageSelect<T extends boolean = true> {
   hero?:
     | T
     | {
+        show?: T;
         media?: T;
         still?: T;
         phoneMedia?: T;
@@ -1336,6 +1366,7 @@ export interface HomePageSelect<T extends boolean = true> {
  * via the `definition` "DishesBlock_select".
  */
 export interface DishesBlockSelect<T extends boolean = true> {
+  show?: T;
   anchor?: T;
   label?: T;
   heading?: T;
@@ -1352,6 +1383,7 @@ export interface DishesBlockSelect<T extends boolean = true> {
  * via the `definition` "RestaurantBlock_select".
  */
 export interface RestaurantBlockSelect<T extends boolean = true> {
+  show?: T;
   anchor?: T;
   label?: T;
   heading?: T;
@@ -1376,6 +1408,7 @@ export interface RestaurantBlockSelect<T extends boolean = true> {
  * via the `definition` "EventsBlock_select".
  */
 export interface EventsBlockSelect<T extends boolean = true> {
+  show?: T;
   anchor?: T;
   label?: T;
   heading?: T;
@@ -1418,6 +1451,7 @@ export interface EventsBlockSelect<T extends boolean = true> {
  * via the `definition` "EnquiryBlock_select".
  */
 export interface EnquiryBlockSelect<T extends boolean = true> {
+  show?: T;
   anchor?: T;
   heading?: T;
   intro?: T;
@@ -1457,6 +1491,7 @@ export interface EnquiryBlockSelect<T extends boolean = true> {
         dateMissing?: T;
         dateTooEarly?: T;
         occasionMissing?: T;
+        formOff?: T;
       };
   id?: T;
   blockName?: T;
@@ -1466,6 +1501,7 @@ export interface EnquiryBlockSelect<T extends boolean = true> {
  * via the `definition` "TeamBlock_select".
  */
 export interface TeamBlockSelect<T extends boolean = true> {
+  show?: T;
   anchor?: T;
   label?: T;
   heading?: T;
@@ -1484,6 +1520,7 @@ export interface TeamBlockSelect<T extends boolean = true> {
  * via the `definition` "CareersBlock_select".
  */
 export interface CareersBlockSelect<T extends boolean = true> {
+  show?: T;
   anchor?: T;
   label?: T;
   heading?: T;

@@ -6,9 +6,9 @@
 import config from '@/payload.config'
 import type { HomePage, Media, User } from '@/payload-types'
 import { seedHomePage, V14_HOME_PAGE } from '@/seed/homePage'
-import { blockOf } from '@/lib/blocks'
+import { blockOf, hiddenAnchors, leadsToHidden, shown } from '@/lib/blocks'
 import sharp from 'sharp'
-import { getPayload, type Payload, type RequiredDataFromCollectionSlug } from 'payload'
+import { getPayload, type Field, type Payload, type RequiredDataFromCollectionSlug } from 'payload'
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
 import { TINY_MP4 } from './fixtures'
@@ -408,5 +408,47 @@ describe('REQ-097: sections are blocks', () => {
         `${collection} ${id}`,
       ).rejects.toThrow('Home page')
     }
+  })
+})
+
+describe('REQ-093: each section can be switched off', () => {
+  it('REQ-093: the hero and every kind of block have a "Show on page" switch, on unless turned off', async () => {
+    const fields = payload.globals.config.find((g) => g.slug === 'home-page')!.fields
+    const tabs = (fields[0] as { tabs: { name?: string; fields: Field[] }[] }).tabs
+    const hero = tabs.find((t) => t.name === 'hero')!.fields
+    const sections = tabs.flatMap((t) => t.fields).find((f) => 'name' in f && f.name === 'sections')
+    const blocks = (sections as { blocks: { slug: string; fields: Field[] }[] }).blocks
+    expect(blocks.length).toBe(6)
+    const parts: [string, Field[]][] = [
+      ['hero', hero],
+      ...blocks.map((b): [string, Field[]] => [b.slug, b.fields]),
+    ]
+    for (const [where, list] of parts) {
+      const show = list.find((f) => 'name' in f && f.name === 'show') as object | undefined
+      expect(show, where).toMatchObject({ type: 'checkbox', defaultValue: true })
+    }
+    // A block saved before the switch existed counts as on.
+    expect(shown({})).toBe(true)
+    expect(shown({ show: false })).toBe(false)
+    expect(shown(undefined)).toBe(false)
+  })
+
+  it('REQ-093: a switched-off block keeps its content and reads back as off', async () => {
+    await save(
+      editor,
+      page((p) => Object.assign(of(p, 'team'), { show: false })),
+    )
+    const read = await payload.findGlobal({ slug: 'home-page' })
+    expect(of(read, 'team').show).toBe(false)
+    expect(of(read, 'team').heading).toBe(of(V14_HOME_PAGE, 'team').heading)
+    expect([...hiddenAnchors(read)]).toEqual(['team'])
+  })
+
+  it('REQ-093: links to a switched-off section are recognised, others are not', () => {
+    const hidden = new Set(['team'])
+    for (const link of ['/#team', '#team', ' /#team '])
+      expect(leadsToHidden(link, hidden), link).toBe(true)
+    for (const link of ['/#dishes', '/team', 'tel:+919526448899', '/#team-2', '', null])
+      expect(leadsToHidden(link, hidden), String(link)).toBe(false)
   })
 })

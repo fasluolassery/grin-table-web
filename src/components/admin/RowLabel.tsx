@@ -40,6 +40,10 @@ export function RowLabel({ kind, fallback }: { kind: RowKind; fallback: string }
   const { data, rowNumber } = useRowLabel<Record<string, unknown>>()
   const text = summary(kind, data ?? {})
   // REQ-097: a section block also says which kind it is, like "Catering & Banquets: …"
-  if (kind === 'section') return <span>{text ? `${fallback}: ${text}` : fallback}</span>
+  if (kind === 'section') {
+    const title = text ? `${fallback}: ${text}` : fallback
+    // REQ-093 (Q177a): a switched-off block says so
+    return <span>{data?.show === false ? `Hidden · ${title}` : title}</span>
+  }
   return <span>{text || `${fallback} ${String((rowNumber ?? 0) + 1).padStart(2, '0')}`}</span>
 }

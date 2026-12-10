@@ -1,4 +1,5 @@
 import type { HomePage as Page } from '@/payload-types'
+import { shown } from '@/lib/blocks'
 import { getSite, type Site } from '@/site/data'
 import { Dishes } from '@/site/sections/Dishes'
 import { Enquiry } from '@/site/sections/Enquiry'
@@ -27,13 +28,13 @@ function Section({ site, block }: { site: Site; block: Block }) {
   }
 }
 
-/** ADR-0060, ADR-0061: the hero, then the sections in the editors' order. */
+/** ADR-0060, ADR-0061: the hero, then the sections in the editors' order; switched-off ones left out (REQ-093). */
 export default async function HomePage() {
   const site = await getSite()
   return (
     <>
-      <Hero site={site} />
-      {site.page.sections?.map((block) => (
+      {shown(site.page.hero) && <Hero site={site} />}
+      {site.page.sections?.filter(shown).map((block) => (
         <Section key={block.id} site={site} block={block} />
       ))}
     </>

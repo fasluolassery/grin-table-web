@@ -33,6 +33,7 @@ export type EnquiryWords = DateWords & {
   thanks: string
   sendFailed: string
   tooMany: string
+  formOff: string
 }
 
 type Props = {
@@ -160,6 +161,7 @@ export function EnquiryForm({
         return
       }
       if (res.status === 429) return setStatus(words.tooMany)
+      if (res.status === 403) return setStatus(words.formOff) // REQ-093: switched off meanwhile
       // A field the server turned down: show its message next to that field.
       const json = (await res.json().catch(() => null)) as {
         errors?: { data?: { errors?: { path: string; message: string }[] } }[]

@@ -2,6 +2,7 @@ import config from '@payload-config'
 import { getPayload } from 'payload'
 import { cache } from 'react'
 
+import { hiddenAnchors, leadsToHidden } from '@/lib/blocks'
 import type { Location, Media } from '@/payload-types'
 
 /** ADR-0060: everything the page frame shows, read from the CMS in one go. */
@@ -19,6 +20,13 @@ export const getSite = cache(async () => {
       depth: 1,
     }),
   ])
+  // REQ-093 (Q175a): links to a section switched off are left out wherever they are.
+  const hidden = hiddenAnchors(page)
+  const keep = (b: { link?: string | null } | null | undefined) => !leadsToHidden(b?.link, hidden)
+  header.links = header.links?.filter(keep)
+  if (!keep(header.button)) header.button = undefined
+  if (page.hero && !keep(page.hero.primaryButton)) page.hero.primaryButton = undefined
+  if (page.hero && !keep(page.hero.secondaryButton)) page.hero.secondaryButton = undefined
   return { header, details, page, location: locations.docs[0] as Location | undefined }
 })
 

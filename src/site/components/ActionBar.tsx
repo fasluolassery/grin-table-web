@@ -15,15 +15,17 @@ export function ActionBar({ label, directions, call }: Props) {
   useEffect(() => {
     const heroButton = document.querySelector('[data-hero-cta]')
     const form = document.querySelector('[data-enquiry]')
-    if (!heroButton || !('IntersectionObserver' in window)) return
-    let heroGone = false
+    if (!('IntersectionObserver' in window)) return
+    // REQ-093: with the hero or its button switched off, the bar shows from the start.
+    let heroGone = !heroButton
     let inForm = false
     const update = () => setVisible(heroGone && !inForm)
+    update()
     const watchHero = new IntersectionObserver(([e]) => {
       heroGone = !e.isIntersecting && e.boundingClientRect.top < 0
       update()
     })
-    watchHero.observe(heroButton)
+    if (heroButton) watchHero.observe(heroButton)
     const watchForm = new IntersectionObserver(
       ([e]) => {
         inForm = e.isIntersecting

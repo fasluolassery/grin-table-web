@@ -5,6 +5,7 @@
  */
 import { ENQUIRIES_PER_HOUR, TRAP_FIELD, fingerprint } from '@/collections/Enquiries'
 import config from '@/payload.config'
+import { PAGE_WORDS } from '@/globals/pageWords'
 import { V14_HOME_PAGE } from '@/seed/homePage'
 import type { Enquiry, User } from '@/payload-types'
 import { getPayload, type Payload, type RequiredDataFromCollectionSlug } from 'payload'
@@ -85,6 +86,12 @@ const fieldError = async (attempt: Promise<unknown>) => {
 
 const as = (user: User) => ({ overrideAccess: false, user })
 
+const setPage = (sections: unknown[]) =>
+  payload.updateGlobal({
+    slug: 'home-page',
+    data: { ...structuredClone(V14_HOME_PAGE), sections } as never,
+  })
+
 beforeAll(async () => {
   payload = await getPayload({ config: await config })
 })
@@ -94,6 +101,8 @@ beforeEach(async () => {
     await payload.db.deleteMany({ collection, where: {} })
   }
   lists = await resetLists(payload)
+  // v15's page, with its enquiry form on (REQ-093: visitors can send only then)
+  await setPage(structuredClone(V14_HOME_PAGE.sections))
   admin = await newUser({ role: 'admin' })
   editor = await newUser({ role: 'editor' })
 })
@@ -353,5 +362,33 @@ describe('REQ-091: the server’s enquiry messages are editable words', () => {
     } finally {
       await wording({})
     }
+  })
+})
+
+describe('REQ-093: no form on the page, no enquiries from visitors', () => {
+  it('REQ-093: with the form switched off, a visitor is turned away in the editors’ words', async () => {
+    await setPage(withBlock('enquiry', { show: false, words: { formOff: 'Custom: closed' } }))
+    const error = await send(catering()).then(
+      () => null,
+      (e: { status?: number; message?: string }) => e,
+    )
+    expect(error?.status).toBe(403)
+    expect(error?.message).toBe('Custom: closed')
+  })
+
+  it('REQ-093: with no form block at all, a visitor is turned away too', async () => {
+    await setPage(V14_HOME_PAGE.sections!.filter((b) => b.blockType !== 'enquiry'))
+    await expect(send(catering())).rejects.toThrow(PAGE_WORDS.enquiry.formOff)
+  })
+
+  it('REQ-093: staff can still log an enquiry by hand, and the form switched back on takes them again', async () => {
+    await setPage(withBlock('enquiry', { show: false }))
+    await payload.create({
+      collection: 'enquiries',
+      data: catering() as RequiredDataFromCollectionSlug<'enquiries'>,
+      ...as(editor),
+    })
+    await setPage(withBlock('enquiry', { show: true }))
+    expect((await send(banquet())).status).toBe('new')
   })
 })
