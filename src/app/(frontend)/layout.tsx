@@ -83,11 +83,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
         {emblem && <Veil emblem={emblem} />}
         <Header
           links={(header.links ?? []).map(({ label, link }) => ({ label, link }))}
-          button={
-            header.button?.label && header.button.link
-              ? (header.button as { label: string; link: string })
-              : null
-          }
+          button={header.buttons?.[0] ?? null}
           logo={image(details.logo?.onLight)}
           compactOnDark={image(details.logo?.compactOnDark)}
           compactOnLight={image(details.logo?.compactOnLight)}

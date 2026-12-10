@@ -472,3 +472,31 @@
     opacity: 1;
   }
 }
+
+/* REQ-094: the header button's other styles. Filled stays tomato over the photo and on
+   the solid header; a text link takes the menu's colour, with no box. */
+.site-header .header-cta.btn-primary,
+.site-header.is-scrolled .header-cta.btn-primary {
+  background: var(--gt-tomato-500);
+  border-color: var(--gt-tomato-500);
+  color: var(--gt-jungle-900);
+}
+.site-header .header-cta.btn-primary:hover,
+.site-header.is-scrolled .header-cta.btn-primary:hover {
+  background: var(--btn-primary-bg-hover);
+  border-color: var(--btn-primary-bg-hover);
+  color: var(--gt-jungle-900);
+}
+.site-header .header-cta--text,
+.site-header .header-cta--text:hover,
+.site-header.is-scrolled .header-cta--text,
+.site-header.is-scrolled .header-cta--text:hover {
+  background: transparent;
+  border-color: transparent;
+}
+.site-header .header-cta--text:hover {
+  color: var(--nav-fg);
+}
+.site-header.is-scrolled .header-cta--text:hover {
+  color: var(--nav-solid-fg);
+}

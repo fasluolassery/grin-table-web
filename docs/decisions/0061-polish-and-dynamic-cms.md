@@ -28,6 +28,7 @@ Owner's choices, 10 Dec 2026:
   - **Q176 (a): with no enquiry form on the page, visitors can't send enquiries.** The server refuses with an editable message ("formOff"). Signed-in staff can still log one by hand.
   - **Q177 (a): a switched-off block's closed row starts with "Hidden ·".** Its content is kept, and its photos and videos stay protected from deletion.
 - **Q165 (a): every button spot is a list** (hero, careers, header). Each button has a label, a link and a style: filled, outline or text link. Each spot has a maximum, so the design can't break; the numbers are proposed in its pull request.
+  - **Q178 (a): the maximums are hero 2, careers 2 and header 1.** A second header button doesn't fit next to the menu on laptops. On phones the header's button shows in the menu, full width. A new button is filled until another style is chosen.
 - **Q166 (a): the enquiry form is a hybrid.**
   - The core fields stay, because the admin filters and sorts by them: type, event date, guests, occasion, venue, name and mobile. Each can be required or optional, and its words and error messages are editable.
   - Editors can add extra questions: short text, long text, number, dropdown or date. Each can be required; its answers are saved with the enquiry and shown in the admin.

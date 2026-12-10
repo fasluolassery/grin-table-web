@@ -53,3 +53,16 @@
     width: 100%;
   }
 }
+
+/* REQ-094: careers can have up to two buttons, side by side (full width on phones). */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-8);
+}
+@media (max-width: 720px) {
+  .cr-v10 .btn-row {
+    width: 100%;
+  }
+}

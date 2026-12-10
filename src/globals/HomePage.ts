@@ -9,7 +9,7 @@ import type {
 import { upload } from 'payload/shared'
 
 import { anyone, signedIn } from '@/access'
-import { buttonField } from '@/fields/button'
+import { buttonsField } from '@/fields/button'
 import { VIDEO_TYPES } from '@/fields/uploads'
 
 import { closedGroup, closedRows } from '@/fields/closed'
@@ -244,7 +244,7 @@ const v15Blocks: Block[] = [
       label(),
       heading(),
       paragraph('text', 'Text'),
-      buttonField({ name: 'button', label: 'Button' }),
+      buttonsField({ maxRows: 2, description: 'Up to two, side by side. No row: no button.' }),
     ],
   },
 ]
@@ -325,13 +325,11 @@ const tabs: Tab[] = [
       }),
       { ...heading('headline', 'Headline') },
       paragraph('intro', 'Intro line'),
-      {
-        type: 'row',
-        fields: [
-          buttonField({ name: 'primaryButton', label: 'First button' }),
-          buttonField({ name: 'secondaryButton', label: 'Second button' }),
-        ],
-      },
+      buttonsField({
+        maxRows: 2,
+        description:
+          'Up to two, under the intro. The first one also decides when the phone bar appears.',
+      }),
     ],
   },
   {

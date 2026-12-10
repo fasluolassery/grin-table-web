@@ -2,7 +2,7 @@ import type { CareersBlock, Media, TeamBlock } from '@/payload-types'
 
 import { Carousel } from '../components/Carousel'
 import { getPublished, media, type Site } from '../data'
-import { pageLink } from '../format'
+import { SiteButton } from '../components/SiteButton'
 import { CardPhoto } from './Dishes'
 
 /**
@@ -45,12 +45,12 @@ export async function Team({ site, block }: { site: Site; block: TeamBlock }) {
   )
 }
 
-/** 6. Careers: a short invitation and, when both are set, a button. */
+/** 6. Careers: a short invitation and its buttons (REQ-094). */
 export function Careers({ block }: { block: CareersBlock }) {
   const section = block
   const id = block.anchor
   if (!section?.heading) return null
-  const button = section.button
+  const buttons = section.buttons ?? []
   return (
     <section className="careers cr" id={id} aria-labelledby={`${id}-title`}>
       <div className="wrap cr-v10">
@@ -61,10 +61,12 @@ export function Careers({ block }: { block: CareersBlock }) {
           </h2>
           <p className="careers-invite">{section.text}</p>
         </div>
-        {button?.label && button.link && (
-          <a className="btn btn-primary btn-lg" href={pageLink(button.link)}>
-            {button.label}
-          </a>
+        {buttons.length > 0 && (
+          <div className="btn-row">
+            {buttons.map((button) => (
+              <SiteButton key={button.id} button={button} className="btn-lg" />
+            ))}
+          </div>
         )}
       </div>
     </section>

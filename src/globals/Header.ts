@@ -1,7 +1,7 @@
 import type { Field, GlobalConfig } from 'payload'
 
 import { anyone, signedIn } from '@/access'
-import { BUTTON_LABEL_MAX, buttonField } from '@/fields/button'
+import { BUTTON_LABEL_MAX, buttonsField } from '@/fields/button'
 import { siteLink } from '@/fields/validators'
 import { closedRows } from '@/fields/closed'
 
@@ -49,11 +49,12 @@ export const headerFields: Field[] = [
       },
     ],
   },
-  buttonField({
-    name: 'button',
+  // REQ-094 (Q178a): one, since a second doesn't fit next to the menu on laptops
+  buttonsField({
     label: 'Highlighted button',
+    maxRows: 1,
     description:
-      'The button at the end of the header, for example "Enquire". Leave both empty to hide it.',
+      'At the end of the header, for example "Enquire". On phones it shows in the menu, full width. No row: no button.',
   }),
 ]
 
