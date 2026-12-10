@@ -112,7 +112,7 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-102 | 0061 | #125 | | | Planned |
 | REQ-103 | 0061 | #126 | | | Planned |
 | REQ-104 | 0061 | #137 | #138 | `home-page.int.spec.ts` › REQ-104; `polish.int.spec.ts` › REQ-096; Manual: screenshots at 1440 and 390 in the PR | Done |
-| REQ-105 | 0061 | #142 | | | Planned |
+| REQ-105 | 0061 | #142 | | `structured-data.int.spec.ts` › REQ-105; Manual: the JSON-LD on the page with a test name, checked in the PR | Planned |
 | REQ-106 | 0061 | #143 | | | Planned |
 | REQ-107 | 0061 | #144 | | | Planned |
 | REQ-108 | 0061 | #145 | | | Planned |

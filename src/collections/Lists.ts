@@ -111,10 +111,23 @@ export const BanquetOccasions = enquiryList(
   'banquetOccasion',
 )
 
+/** REQ-105 (Q226a): what the restaurant serves, told to search engines. Starts empty (Q228). */
+export const Cuisines = list({
+  slug: 'cuisines',
+  singular: 'Cuisine',
+  plural: 'Cuisines',
+  description: 'What the restaurant serves, for Google. Picked on Site details.',
+  guard: {
+    thing: 'cuisine',
+    usedByGlobals: [{ global: 'site-details', field: 'cuisines', label: 'Site details' }],
+  },
+})
+
 export const LISTS = [
   BranchLinkPlatforms,
   SocialPlatforms,
   GuestRanges,
   CateringOccasions,
   BanquetOccasions,
+  Cuisines,
 ]

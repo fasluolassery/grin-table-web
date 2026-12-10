@@ -23,7 +23,9 @@ const readAs = (user: User | null, draft: boolean) =>
 
 const page = (headline: string) => {
   const p = structuredClone(V14_HOME_PAGE) as unknown as Partial<HomePage>
-  p.hero = { ...p.hero!, headline }
+  // No photos: other test files may have deleted the ones a leftover page points at.
+  p.hero = { ...p.hero!, headline, media: null, still: null, phoneMedia: null, phoneStill: null }
+  p.seo = { ...p.seo!, shareImage: null }
   return p
 }
 

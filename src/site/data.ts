@@ -36,6 +36,19 @@ export const getSite = cache(async () => {
 
 export type Site = Awaited<ReturnType<typeof getSite>>
 
+/** REQ-105 (Q225a): every open location, for search engines. */
+export const getOpenLocations = cache(async () => {
+  const payload = await getPayload({ config })
+  const { docs } = await payload.find({
+    collection: 'locations',
+    where: { status: { equals: 'open' } },
+    sort: '_order',
+    limit: 50,
+    depth: 0,
+  })
+  return docs
+})
+
 /** An uploaded file, or nothing when the slot is empty or not loaded. */
 export const media = (value: unknown): Media | null =>
   value && typeof value === 'object' && 'url' in value ? (value as Media) : null

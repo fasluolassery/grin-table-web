@@ -9,11 +9,12 @@ import { Header } from '@/site/components/Header'
 import { PageMotion } from '@/site/components/PageMotion'
 import { PreviewRefresh } from '@/site/components/PreviewRefresh'
 import { Veil } from '@/site/components/Veil'
-import { getSite, media } from '@/site/data'
+import { getOpenLocations, getSite, media } from '@/site/data'
 import { heroLook, shown } from '@/lib/blocks'
 import { earlyScript } from '@/site/earlyScript'
 import { hoursLines, telLink } from '@/site/format'
-import { canIndex, requestHost, siteUrl } from '@/lib/seo'
+import { baseFor, canIndex, requestHost } from '@/lib/seo'
+import { jsonLd, structuredData } from '@/lib/structuredData'
 import { isPreview } from '@/site/preview'
 import { BAR_COLOUR } from '@/site/theme'
 
@@ -62,7 +63,7 @@ export async function generateMetadata(): Promise<Metadata> {
   // REQ-099 (Q223a): indexed only on the real address, and never in preview.
   const host = requestHost(await headers())
   const index = canIndex(host) && !(await isPreview())
-  const base = siteUrl() ?? new URL(`http://${host || 'localhost'}`)
+  const base = baseFor(host)
   const share = media(seo?.shareImage) ?? media(page.hero?.still) ?? media(page.hero?.media)
   const emblem = media(details.logo?.emblem)
   return {
@@ -95,11 +96,28 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
     return m ? { url: m.url!, alt: m.alt } : null
   }
   const phone = location?.phones?.[0]
+  // REQ-105: what search engines read about the restaurant, from the CMS only.
+  const base = baseFor(requestHost(await headers()))
+  const absolute = (value: unknown) => {
+    const m = media(value)
+    return m?.url && m.mimeType?.startsWith('image/') ? new URL(m.url, base).href : null
+  }
+  const seo = page.seo
+  const graph = structuredData({
+    details,
+    locations: await getOpenLocations(),
+    base,
+    logo: absolute(details.logo?.onLight),
+    image: absolute(seo?.shareImage) ?? absolute(page.hero?.still) ?? absolute(page.hero?.media),
+  })
 
   return (
     <html lang="en-IN" className={`${text.variable} ${display.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: earlyScript(Boolean(emblem)) }} />
+        {graph.length > 0 && (
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(graph) }} />
+        )}
       </head>
       <body>
         {preview && <PreviewRefresh />}

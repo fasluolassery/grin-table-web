@@ -33,6 +33,39 @@ export const siteDetailsFields: Field[] = [
         'Shown in the footer, for example "© 2026 Grin Table by Castle Restaurants". The year is added automatically.',
     }, // ADR-0045 Q85
   },
+  // REQ-105 (Q221a, Q225a–Q227a): for search engines. Each is used only when filled in.
+  {
+    name: 'restaurantName',
+    label: 'Restaurant name',
+    type: 'text',
+    maxLength: 60,
+    admin: {
+      description:
+        'The name Google shows for the restaurant, spelled as on the Google Business Profile. Empty: no restaurant details are sent to search engines.',
+    },
+  },
+  {
+    type: 'row',
+    fields: [
+      {
+        name: 'cuisines',
+        type: 'relationship',
+        relationTo: 'cuisines', // ADR-0042
+        hasMany: true,
+        validate: existsIn('cuisines', 'Cuisines'),
+        admin: { description: 'Optional. For Google. Edit the choices under Lists › Cuisines.' },
+      },
+      {
+        name: 'priceRange',
+        label: 'Price range',
+        type: 'text',
+        maxLength: 30,
+        admin: {
+          description: 'Optional. For Google, for example ₹₹ or ₹500–₹1,000 per person.',
+        },
+      },
+    ],
+  },
   closedGroup({
     name: 'logo',
     label: 'Logo',
