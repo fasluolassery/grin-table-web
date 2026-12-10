@@ -1141,6 +1141,16 @@ export interface EventsBlock {
   banquets: {
     heading: string;
     text: string;
+    /**
+     * Short facts, for example "Menus: Set and custom menus".
+     */
+    facts?:
+      | {
+          label: string;
+          value: string;
+          id?: string | null;
+        }[]
+      | null;
   };
   photosHeading: string;
   /**
@@ -1498,6 +1508,13 @@ export interface EventsBlockSelect<T extends boolean = true> {
     | {
         heading?: T;
         text?: T;
+        facts?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              id?: T;
+            };
       };
   photosHeading?: T;
   galleryCategory?: T;

@@ -81,3 +81,10 @@
     padding-bottom: calc(108px + env(safe-area-inset-bottom));
   }
 }
+
+/* REQ-096 (U5): on phones, Visit and Hours each get the full width. */
+@media (max-width: 720px) {
+  .footer-col--wide {
+    grid-column: 1 / -1;
+  }
+}

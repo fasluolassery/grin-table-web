@@ -24,7 +24,7 @@ export function Footer({ site }: { site: Site }) {
           {logo && <img src={logo.url!} alt={logo.alt} loading="lazy" />}
         </div>
         {location?.address && (
-          <div className="footer-col">
+          <div className="footer-col footer-col--wide">
             <h2 className="footer-h">{words.footerVisit}</h2>
             <p>{lines(location.address)}</p>
             {location.mapUrl && (
@@ -37,9 +37,9 @@ export function Footer({ site }: { site: Site }) {
           </div>
         )}
         {location?.hours?.length ? (
-          <div className="footer-col">
+          <div className="footer-col footer-col--wide">
             <h2 className="footer-h">{words.footerHours}</h2>
-            {hoursLines(location, words).map((row, i) => (
+            {hoursLines(location, words, words.midnight).map((row, i) => (
               <p key={i}>
                 {row.days}
                 <br />

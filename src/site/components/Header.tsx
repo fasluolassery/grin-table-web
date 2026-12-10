@@ -14,6 +14,13 @@ type Props = {
   compactOnDark: Image | null
   compactOnLight: Image | null
   words: { homeLink: string; menuName: string; openMenu: string; closeMenu: string }
+  /** REQ-096 (U6): the phone menu ends with the hours, a call link and directions. */
+  contact: {
+    hoursTitle: string
+    hours: { days: string; times: string }[]
+    call: { label: string; href: string; text: string } | null
+    directions: { label: string; href: string } | null
+  }
   /** The page opens with a hero photo, so the header starts see-through over it. */
   overHero: boolean
 }
@@ -27,6 +34,7 @@ export function Header({
   compactOnLight,
   words,
   overHero,
+  contact,
 }: Props) {
   const [open, setOpen] = useState(false)
   // REQ-093: with no hero photo to sit over, the header is solid from the start.
@@ -150,6 +158,32 @@ export function Header({
             {button.label}
           </a>
         )}
+        <div className="menu-contact">
+          {contact.hours.length > 0 && (
+            <div>
+              <p className="menu-contact-h">{contact.hoursTitle}</p>
+              {contact.hours.map((row, i) => (
+                <p key={i}>
+                  {row.days}, {row.times}
+                </p>
+              ))}
+            </div>
+          )}
+          {contact.call && (
+            <a className="menu-contact-link" href={contact.call.href}>
+              {contact.call.label} {contact.call.text}
+            </a>
+          )}
+          {contact.directions && (
+            <a
+              className="menu-contact-link"
+              href={contact.directions.href}
+              rel="noopener noreferrer"
+            >
+              {contact.directions.label} <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
       </div>
     </header>
   )

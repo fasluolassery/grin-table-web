@@ -12,6 +12,8 @@ type Props = {
   poster?: string
   label: string
   hint: string
+  /** REQ-096 (U1): the play button's words, like "Play video". */
+  playLabel: string
 }
 
 /** 61.4 -> "1:01". */
@@ -19,13 +21,16 @@ const length = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`
 
 /**
- * An event video with sound (REQ-088): the browser's controls, never autoplay; pressing
+ * An event video with sound (REQ-088): never autoplay; a play button, then the browser's
+ * controls (REQ-096 U1); pressing
  * play pauses the others, and it pauses as soon as it leaves view. The caption shows its
  * length once the browser has read it: "1:01 · press play for sound".
  */
-export function EventVideo({ id, title, src, poster, label, hint }: Props) {
+export function EventVideo({ id, title, src, poster, label, hint, playLabel }: Props) {
   const video = useRef<HTMLVideoElement>(null)
   const [seconds, setSeconds] = useState<number | null>(null)
+  // REQ-096 (U1): the still and a branded play button first; the browser's controls once it plays.
+  const [started, setStarted] = useState(false)
   useEffect(() => {
     const v = video.current
     if (!v) return
@@ -34,7 +39,10 @@ export function EventVideo({ id, title, src, poster, label, hint }: Props) {
     const onMeta = () => Number.isFinite(v.duration) && setSeconds(v.duration)
     onMeta()
     v.addEventListener('loadedmetadata', onMeta)
-    const onPlay = () => all.forEach((o) => o !== v && !o.paused && o.pause())
+    const onPlay = () => {
+      setStarted(true)
+      all.forEach((o) => o !== v && !o.paused && o.pause())
+    }
     v.addEventListener('play', onPlay)
     const watch =
       'IntersectionObserver' in window
@@ -55,7 +63,7 @@ export function EventVideo({ id, title, src, poster, label, hint }: Props) {
       <div className="evv-frame">
         <video
           ref={video}
-          controls
+          controls={started}
           playsInline
           preload="metadata"
           poster={poster}
@@ -63,6 +71,16 @@ export function EventVideo({ id, title, src, poster, label, hint }: Props) {
         >
           <source src={src} type="video/mp4" />
         </video>
+        {!started && (
+          <button
+            className="evv-play"
+            type="button"
+            aria-label={`${playLabel}: ${title}`}
+            onClick={() => void video.current?.play()}
+          >
+            <span className="evv-play-ico" aria-hidden="true" />
+          </button>
+        )}
       </div>
       <figcaption className="evv-cap">
         <h3 className="evv-title" id={`evv-${id}`}>

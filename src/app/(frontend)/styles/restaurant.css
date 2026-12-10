@@ -294,3 +294,20 @@
     object-fit: contain;
   }
 }
+
+/* REQ-096 (U7): the Restaurant section lines up with the others' edges. */
+.rs-intro,
+.rs-grid {
+  max-width: none;
+}
+/* REQ-096 (U4): on phones the kitchen video is full width, 4:5 like the cards' frame. */
+@media (max-width: 720px) {
+  .rs-grid > .rs-vid,
+  .rs-vid {
+    width: 100%;
+    aspect-ratio: 4/5;
+  }
+  .rs-vid video {
+    object-fit: cover;
+  }
+}

@@ -39,6 +39,16 @@ Owner's choices, 10 Dec 2026:
   - **Q183 (a): at most six extra questions.** A dropdown needs two choices or more. Answers are checked by kind on the server too, with editable messages.
 - **Q167 (c): phone and laptop differences are design work,** done in the UI review: the phone hides some things or gets its own improvements, and the laptop gets others. No per-device switches in the CMS.
 - **Q168 (a): a UI review first.** Claude reviews the page on phone and laptop and lists suggestions with screenshots. The owner picks which to build, and adds their own one or two.
+  - **Q184: the owner picked all eight of Claude's review items (U1–U8)** on 10 Dec:
+    - U1, event videos: a branded play button over the still; the browser's controls only once a video plays;
+    - U2, the footer's hours say "midnight", like the restaurant section;
+    - U3, the Banquets column gets its own optional facts, filled in by editors;
+    - U4, phones: the kitchen video is full width, 4:5;
+    - U5, phones: the footer's Visit and Hours each take the full width;
+    - U6, phones: the menu ends with the hours, a call link and directions;
+    - U7, laptops: the Restaurant section lines up with the other sections' edges;
+    - U8, laptops: the event videos are 4:5 instead of 9:16, so the section is shorter.
+  - **U9 (content):** the repeated team photo (the same chef from another angle) was unpublished, not deleted. The owner's own one or two changes come later.
 - **Section switches:** each Home page section gets a show/hide switch (REQ-093), part of the owner's "dynamic" ask.
 - **Later, one at a time (S1 to S7):** each gets its own questions when it starts.
   - **S1:** sections as blocks: reorder, add or remove sections.

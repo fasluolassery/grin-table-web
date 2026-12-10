@@ -240,6 +240,27 @@ const extraQuestions: Field = {
   ],
 }
 
+/** A column's short facts (REQ-062; REQ-096 U3: Banquets too). */
+const factsField: Field = {
+  name: 'facts',
+  type: 'array',
+  maxRows: 4,
+  labels: { singular: 'Fact', plural: 'Facts' },
+  admin: {
+    description: 'Short facts, for example "Menus: Set and custom menus".',
+    ...closedRows('fact', 'Fact'),
+  },
+  fields: [
+    {
+      type: 'row',
+      fields: [
+        { name: 'label', type: 'text', required: true, maxLength: 20 },
+        { name: 'value', type: 'text', required: true, maxLength: 60 },
+      ],
+    },
+  ],
+}
+
 /** REQ-097: v15's sections (Q172a), each a block that can be added, removed and moved. */
 const v15Blocks: Block[] = [
   {
@@ -285,32 +306,18 @@ const v15Blocks: Block[] = [
         fields: [
           heading('heading', 'Catering heading'),
           paragraph('text', 'Catering text'),
-          {
-            name: 'facts',
-            type: 'array',
-            maxRows: 4,
-            labels: { singular: 'Fact', plural: 'Facts' },
-            admin: {
-              description: 'Short facts, for example "Menus: Set and custom menus".',
-              ...closedRows('fact', 'Fact'),
-            },
-            fields: [
-              {
-                type: 'row',
-                fields: [
-                  { name: 'label', type: 'text', required: true, maxLength: 20 },
-                  { name: 'value', type: 'text', required: true, maxLength: 60 },
-                ],
-              },
-            ],
-          },
+          factsField,
         ],
       }),
       closedGroup({
         name: 'banquets',
         label: 'Banquets column',
         type: 'group',
-        fields: [heading('heading', 'Banquets heading'), paragraph('text', 'Banquets text')],
+        fields: [
+          heading('heading', 'Banquets heading'),
+          paragraph('text', 'Banquets text'),
+          factsField, // REQ-096 (U3)
+        ],
       }),
       heading('photosHeading', 'Heading above the event photos'),
       galleryCategory,

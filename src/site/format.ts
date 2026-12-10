@@ -9,7 +9,7 @@ export const clock = (time: string) => {
 
 /**
  * One line per hours row: the days, then "11:30 am to 12:00 am". Given a word for
- * midnight (Q154a, the Restaurant section), a 00:00 closing reads "11:30 am to midnight".
+ * midnight (Q154a; REQ-096 U2: everywhere hours show), a 00:00 closing reads "11:30 am to midnight".
  */
 export const hoursLines = (
   location: Location | undefined,
