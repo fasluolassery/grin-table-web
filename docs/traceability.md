@@ -99,5 +99,17 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-089 | 0060 | #103 | #104 | `home-page.int.spec.ts` › REQ-089 | Done |
 | REQ-090 | 0060 | #95 | #107 | `v14-media.int.spec.ts` › REQ-090 | Done |
 | REQ-091 | 0060 | #110 | #111 | `enquiries.int.spec.ts` › REQ-091 | Done |
+| REQ-092 | 0061 | #115 | | | Planned |
+| REQ-093 | 0061 | #116 | | | Planned |
+| REQ-094 | 0061 | #117 | | | Planned |
+| REQ-095 | 0061 | #118 | | | Planned |
+| REQ-096 | 0061 | #119 | | | Planned |
+| REQ-097 | 0061 | #120 | | | Planned |
+| REQ-098 | 0061 | #121 | | | Planned |
+| REQ-099 | 0061 | #122 | | | Planned |
+| REQ-100 | 0061 | #123 | | | Planned |
+| REQ-101 | 0061 | #124 | | | Planned |
+| REQ-102 | 0061 | #125 | | | Planned |
+| REQ-103 | 0061 | #126 | | | Planned |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.

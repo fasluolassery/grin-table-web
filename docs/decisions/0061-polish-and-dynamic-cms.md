@@ -1,0 +1,56 @@
+---
+status: Accepted
+date: 2026-12-10
+deciders: fasluolassery
+requirements: [REQ-092, REQ-093, REQ-094, REQ-095, REQ-096, REQ-097, REQ-098, REQ-099, REQ-100, REQ-101, REQ-102, REQ-103]
+issue: "#114"
+---
+
+# ADR-0061: UI polish and a fully dynamic CMS and page
+
+## Context
+
+- The public page matches Jafer's v15 and reads everything it shows from the CMS (ADR-0060).
+- On 10 Dec 2026 the owner asked for more before hosting (which stays parked, ADR-0011):
+  - the CMS should feel tidy, with lists and groups starting closed;
+  - the page should be properly dynamic: an added button or link shows up, each section can be hidden, and the enquiry form's fields can be added and removed, with their errors;
+  - phone and laptop each get their own improvements;
+  - more polish, and an enterprise-grade build overall.
+
+## Decision
+
+Owner's choices, 10 Dec 2026:
+
+- **Q164 (a): everything starts closed in the CMS.** Every list row, and every group in Home page settings and Site details, starts closed; groups get a click-to-open header. The fields themselves don't change.
+- **Q165 (a): every button spot is a list** (hero, careers, header). Each button has a label, a link and a style: filled, outline or text link. Each spot has a maximum, so the design can't break; the numbers are proposed in its pull request.
+- **Q166 (a): the enquiry form is a hybrid.**
+  - The core fields stay, because the admin filters and sorts by them: type, event date, guests, occasion, venue, name and mobile. Each can be required or optional, and its words and error messages are editable.
+  - Editors can add extra questions: short text, long text, number, dropdown or date. Each can be required; its answers are saved with the enquiry and shown in the admin.
+- **Q167 (c): phone and laptop differences are design work,** done in the UI review: the phone hides some things or gets its own improvements, and the laptop gets others. No per-device switches in the CMS.
+- **Q168 (a): a UI review first.** Claude reviews the page on phone and laptop and lists suggestions with screenshots. The owner picks which to build, and adds their own one or two.
+- **Section switches:** each Home page section gets a show/hide switch (REQ-093), part of the owner's "dynamic" ask.
+- **Later, one at a time (S1 to S7):** each gets its own questions when it starts.
+  - **S1:** sections as blocks: reorder, add or remove sections.
+  - **S2:** live preview of unpublished changes, replacing the parked draft preview.
+  - **S3:** well-built SEO: on-page, technical and off-page, and proper CMS fields for it. It gets its own plan.
+  - **S4:** branded 404 and error pages.
+  - **S5:** browser, accessibility and speed checks in CI. This changes ADR-0060 Q142b (no browser tests).
+  - **S6:** a privacy page, editable in the CMS, since the enquiry form collects names and phone numbers.
+  - **S7:** link checks: the CMS warns when a link points to a hidden or missing section.
+- **The usual way:** one step per pull request, with green CI, the owner deciding each choice, and hosting last.
+
+## Order
+
+1. CMS tidy (#115)
+2. Section switches (#116)
+3. Buttons as lists (#117)
+4. Enquiry form fields (#118)
+5. UI review and polish (#119)
+6. Then S1 to S7 (#120 to #126), in an order the owner sets.
+
+## Consequences
+
+- Good: editors control what shows, without a developer.
+- Good: the plan and its order are written down, so each step can be checked against it.
+- Cost: S1 (blocks) would rework how sections are stored. Section switches and button lists are built so they can move into blocks later.
+- Cost: S5 adds a browser to CI, so CI takes longer.

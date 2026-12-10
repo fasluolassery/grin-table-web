@@ -96,5 +96,17 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-089 | Home page settings has a Search & sharing tab: page title (required, up to 70 characters) and description (required, up to 200), and optional link-preview title, description and image (images only; a file it uses cannot be deleted). The page uses them, falling back to the title, description and hero image; a one-off command fills v15's wording. | ADR-0060 Q149 | Done |
 | REQ-090 | Home page settings' Restaurant and Catering & Banquets tabs each pick a gallery category; the section's carousel shows that category's published photos ticked "Show on home page", in the editors' order. A category the home page uses cannot be deleted. The v14 import ticks its photos and sets the two pickers. | ADR-0060 Q151, Q152 | Done |
 | REQ-091 | The enquiry checks' messages are editable enquiry words in Home page settings: the form's missing-answer message, and the server's messages for a mobile that isn't Indian, a missing or past event date and a missing occasion; the form shows the server's message next to its field. | ADR-0060 Q156, Q159 | Done |
+| REQ-092 | In the CMS, every list row and every group in Home page settings and Site details starts closed; groups open with a click. No field changes. | ADR-0061 Q164 | Planned |
+| REQ-093 | Each Home page section has a show/hide switch; a hidden section is left out of the page. | ADR-0061 | Planned |
+| REQ-094 | Every button spot (hero, careers, header) is a list of buttons, each with a label, a link and a style (filled, outline or text link), up to a maximum per spot; the page shows them in order. | ADR-0061 Q165 | Planned |
+| REQ-095 | The enquiry form's core fields (type, event date, guests, occasion, venue, name, mobile) can each be required or optional, with editable words and errors; editors can add extra questions (short text, long text, number, dropdown, date), each optionally required, whose answers are saved with the enquiry and shown in the admin. | ADR-0061 Q166 | Planned |
+| REQ-096 | The page gets the design changes the owner picks from a review on phone and laptop, plus their own; phone and laptop can differ. | ADR-0061 Q167, Q168 | Planned |
+| REQ-097 | Later (S1): Home page sections are blocks that editors can reorder, add and remove. Details decided when it starts. | ADR-0061 S1 | Planned |
+| REQ-098 | Later (S2): editors can preview unpublished changes on the page. Details decided when it starts. | ADR-0061 S2 | Planned |
+| REQ-099 | Later (S3): well-built SEO: on-page, technical and off-page, with proper CMS fields. Its own plan when it starts. | ADR-0061 S3 | Planned |
+| REQ-100 | Later (S4): branded 404 and error pages. Details decided when it starts. | ADR-0061 S4 | Planned |
+| REQ-101 | Later (S5): browser, accessibility and speed checks run in CI. Details decided when it starts. | ADR-0061 S5 | Planned |
+| REQ-102 | Later (S6): a privacy page, editable in the CMS. Details decided when it starts. | ADR-0061 S6 | Planned |
+| REQ-103 | Later (S7): the CMS warns when a link points to a hidden or missing section. Details decided when it starts. | ADR-0061 S7 | Planned |
 
 Content: partly unparked by ADR-0031 (Team, Careers, Catering, Banquet packages, Enquiries, Gallery) and ADR-0034 (Site details, Blog / News). Dishes, reviews (ADR-0030) and the home layout stay parked.
