@@ -22,7 +22,11 @@ export const addImageSizes = async (payload: Payload) => {
   })
   let added = 0
   for (const doc of docs) {
-    if (doc.sizes?.w560?.filename || !doc.filename || !doc.mimeType) continue
+    // REQ-107 (Q234a): also when a size was added later (w1600), for photos wide enough.
+    const missing = IMAGE_SIZES.some(
+      (s) => (doc.width ?? 0) >= s.width && !doc.sizes?.[s.name]?.filename,
+    )
+    if (!missing || !doc.filename || !doc.mimeType) continue
     const data = await readFile(path.join(staticDir, doc.filename))
     await payload.update({
       collection: 'media',
