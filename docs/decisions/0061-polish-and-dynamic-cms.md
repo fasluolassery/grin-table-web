@@ -147,6 +147,11 @@ Owner's choices, 10 Dec 2026:
   - Q246 (a): a plain-English starting draft, written only from what the site does, checked in the code: the enquiry form's fields, the one-way connection code for the hourly limit, no visitor cookies or browser storage, fonts served by the site, and only links (no embeds) to Google Maps and Instagram. Nothing deletes enquiries by itself, so the draft says they are kept until staff delete them; a set keeping period is the client's call. It stays a draft until the owner or the client publishes it; until then `/privacy` answers 404.
   - Q247 (b): the footer link only; no line at the form.
   - Q248 (a): the page is a heading, a short summary and a list of parts, each a heading and its text, where a blank line starts a new paragraph. No rich-text editor: nothing new to install, and every part comes out in the brand style.
+- **S7, link checks** (#126, REQ-103), the owner's choices on 10 Dec:
+  - Q249 (a): a link on this site is checked. A warning shows for a section link (`/#…`) with no section of that link name, or one switched off (the hero is `#top`); for `/privacy` while unpublished; and for any other address on this site, which has no page. Outside links and phone links are not checked.
+  - Q250 (a): the warning shows under the field as the editor types, naming what is wrong and what to check. Saving still works: the editor may be about to add the section.
+  - Q251 (a): every link field has it: the header's links and button, the hero's buttons and the careers buttons.
+  - The examples in the link fields' help said `/careers`, which has no page; they now say `/#careers`.
 
 ## Order
 

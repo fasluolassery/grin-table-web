@@ -1,7 +1,7 @@
 import type { Field } from 'payload'
 
 import { closedRows } from './closed'
-import { siteLink } from './validators'
+import { LINK_CHECK, siteLink } from './validators'
 
 export const BUTTON_LABEL_MAX = 30
 
@@ -54,7 +54,10 @@ export const buttonsField = ({
           type: 'text',
           required: true,
           validate: siteLink,
-          admin: { description: 'A page on this site, like /#events, https://…, or tel:…' },
+          admin: {
+            description: 'A page on this site, like /#events, https://…, or tel:…',
+            components: { afterInput: [LINK_CHECK] }, // REQ-103
+          },
         },
         {
           name: 'style',

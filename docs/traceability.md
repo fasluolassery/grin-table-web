@@ -110,7 +110,7 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-100 | 0061 | #123 | #161 | `status-pages.int.spec.ts` › REQ-100; Manual: the three pages on a production build, phone and laptop, in the PR | Done |
 | REQ-101 | 0061 | #124 | #163 | `home.e2e.spec.ts` › REQ-101; `enquiry.e2e.spec.ts` › REQ-101; `status-pages.e2e.spec.ts` › REQ-101; Manual: the Browser checks job in CI, and rules broken on purpose, in the PR | Done |
 | REQ-102 | 0061 | #125 | | `privacy.int.spec.ts` › REQ-102; `privacy.e2e.spec.ts` › REQ-102; Manual: the page on a phone, in the PR | Planned |
-| REQ-103 | 0061 | #126 | | | Planned |
+| REQ-103 | 0061 | #126 | | `link-checks.int.spec.ts` › REQ-103; Manual: the warning in the Header admin, typed on a scratch database, in the PR | Planned |
 | REQ-104 | 0061 | #137 | #138 | `home-page.int.spec.ts` › REQ-104; `polish.int.spec.ts` › REQ-096; Manual: screenshots at 1440 and 390 in the PR | Done |
 | REQ-105 | 0061 | #142 | #148 | `structured-data.int.spec.ts` › REQ-105; Manual: the JSON-LD on the page with a test name, checked in the PR | Done |
 | REQ-106 | 0061 | #143 | #152 | `search-tools.int.spec.ts` › REQ-106; Manual: the preview in the CMS and the card, screenshots in the PR | Done |
