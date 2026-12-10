@@ -24,6 +24,10 @@ type Props = {
   }
   /** The page opens with a hero photo, so the header starts see-through over it. */
   overHero: boolean
+  /** The dark fade behind the menu, there to read it over a photo. */
+  scrim: boolean
+  /** The phone browser's bar colour when the menu is closed (Q200). */
+  barColour: string
 }
 
 /** v15's header: logo, menu, Enquire button; compact once past the hero; phone menu. */
@@ -35,6 +39,8 @@ export function Header({
   compactOnLight,
   words,
   overHero,
+  scrim,
+  barColour,
   contact,
 }: Props) {
   const [open, setOpen] = useState(false)
@@ -46,8 +52,8 @@ export function Header({
   // REQ-096 Q200: while the menu is open, the phone browser's bar turns the menu's green.
   useEffect(() => {
     const bar = document.querySelector('meta[name="theme-color"]')
-    bar?.setAttribute('content', open ? BAR_COLOUR.menu : BAR_COLOUR.page)
-  }, [open])
+    bar?.setAttribute('content', open ? BAR_COLOUR.menu : barColour)
+  }, [open, barColour])
   useEffect(() => {
     if (!overHero) return
     const update = () => {
@@ -102,7 +108,10 @@ export function Header({
   ))
 
   return (
-    <header className={`site-header${open || pastHero ? ' is-scrolled' : ''}`} data-header>
+    <header
+      className={`site-header${open || pastHero ? ' is-scrolled' : ''}${scrim ? '' : ' no-scrim'}`}
+      data-header
+    >
       <div className="wrap header-inner">
         <a className="brand" href="#top" aria-label={words.homeLink}>
           {logo && <img src={logo.url} alt={logo.alt} className="brand-full" />}

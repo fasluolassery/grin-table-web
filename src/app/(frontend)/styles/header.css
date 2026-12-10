@@ -530,3 +530,8 @@
   text-underline-offset: 4px;
   text-decoration-color: rgb(255 255 255 / 0.4);
 }
+
+/* REQ-104: over a plain green hero there is no photo to darken behind the menu. */
+.site-header.no-scrim::before {
+  display: none;
+}

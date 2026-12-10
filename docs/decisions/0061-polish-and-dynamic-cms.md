@@ -76,6 +76,13 @@ Owner's choices, 10 Dec 2026:
     - Q207 (a): the hero is cropped around the photo's focal point, set in the CMS like the card photos; no crop value stays in code for photos. The previous photo keeps its crop (50% across, 74% down) as its focal point.
     - Q194, settled: the owner kept the previous photo, upscaled 2× locally with Real-ESRGAN (run by the owner) to 2880×1920 after a side-by-side check of the sign's lettering;
     - Q208 (c): the fade starts two-thirds down (was halfway), and the photo's focal point is on its sign (28% across, 86% down: the owner wanted the sign a little below the middle on laptops), so the name stays readable on laptop and phone.
+- **The client's design request** (voice notes in Malayalam, passed on by the owner on 10 Dec): no photo in the hero, a plain hero on a bold colour, then one big photo of the facade, then the other sections. REQ-104:
+  - Q209 (a): the hero is dark green, the footer's colour, with the headline in peach;
+  - Q210 (a): the big photo runs edge to edge on laptops;
+  - Q211 (a): on phones it is square, so it stays big; cropped around its focal point;
+  - Q212: which facade photo is open; the whole building at dusk (the 2400px shoot photo) is used until the owner picks;
+  - Q213 (a): the hero's photo is optional and its background (cream or dark green) is set in the CMS; the big photo is a new "Big photo" section, added, moved or hidden like the others, with an optional link name. Over a plain hero the header has no dark fade behind it, and the phone browser's bar starts dark green.
+  - The owner's follow-up: the plain hero fills the whole first screen, so the big photo starts below it, not peeking in at the bottom.
 - **Section switches:** each Home page section gets a show/hide switch (REQ-093), part of the owner's "dynamic" ask.
 - **Later, one at a time (S1 to S7):** each gets its own questions when it starts.
   - **S1:** sections as blocks: reorder, add or remove sections.

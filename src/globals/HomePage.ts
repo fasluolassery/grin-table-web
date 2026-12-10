@@ -112,6 +112,12 @@ const stillImage = (
   admin: { description },
 })
 
+/** REQ-104 (Q209a): a plain hero's background. Logic values: the page's CSS draws each one. */
+export const HERO_BACKGROUNDS = [
+  { label: 'Cream', value: 'cream' },
+  { label: 'Dark green', value: 'green' },
+] as const
+
 /** REQ-093 (Q174a, Q177a): every section, the hero included, can be switched off. */
 const showSwitch = (description: string): Field => ({
   name: 'show',
@@ -128,13 +134,14 @@ export const ANCHOR_PATTERN = /^[a-z][a-z0-9-]*$/
 /** Ids the page already uses for itself. */
 const RESERVED_ANCHORS = ['top', 'main']
 
-const anchor = (example: string): Field => ({
+const anchor = (example: string, { required = true } = {}): Field => ({
   name: 'anchor',
   label: 'Link name',
   type: 'text',
-  required: true,
+  required,
   maxLength: 30,
   validate: (value: unknown) => {
+    if (!required && (value === null || value === undefined || value === '')) return true
     if (typeof value !== 'string' || !value) return 'Add a link name.'
     if (!ANCHOR_PATTERN.test(value))
       return 'Use lowercase letters, numbers and dashes, starting with a letter.'
@@ -142,7 +149,7 @@ const anchor = (example: string): Field => ({
     return true
   },
   admin: {
-    description: `Links jump to it as /#${example}. Lowercase letters, numbers and dashes.`,
+    description: `${required ? '' : 'Optional. '}Links jump to it as /#${example}. Lowercase letters, numbers and dashes.`,
   },
 })
 
@@ -345,6 +352,27 @@ const v15Blocks: Block[] = [
     fields: [anchor('team'), label(), heading(), paragraph('intro', 'Intro'), wordsGroup('team')],
   },
   {
+    // REQ-104 (ADR-0061 Q210a, Q213a): one big photo across the page, like the facade
+    slug: 'photo',
+    interfaceName: 'PhotoBlock',
+    labels: { singular: 'Big photo', plural: 'Big photos' },
+    fields: [
+      anchor('facade', { required: false }),
+      {
+        name: 'photo',
+        label: 'Photo',
+        type: 'upload',
+        relationTo: 'media',
+        required: true,
+        filterOptions: { mimeType: { contains: 'image/' } },
+        admin: {
+          description:
+            'Full width on laptops, taller on phones. Cropped around its focal point: open the photo and click what must stay in view.',
+        },
+      },
+    ],
+  },
+  {
     slug: 'careers',
     interfaceName: 'CareersBlock',
     labels: { singular: 'Careers', plural: 'Careers' },
@@ -410,13 +438,24 @@ const tabs: Tab[] = [
     fields: [
       showSwitch('Off: the page starts with the first section. The hero’s content is kept.'),
       {
+        // REQ-104 (ADR-0061 Q209a, Q213a)
+        name: 'background',
+        label: 'Background',
+        type: 'select',
+        defaultValue: 'cream',
+        options: [...HERO_BACKGROUNDS],
+        admin: {
+          description: 'Shows when the hero has no image or video. Dark green matches the footer.',
+        },
+      },
+      {
         name: 'media',
         label: 'Image or video',
         type: 'upload',
         relationTo: 'media',
         admin: {
           description:
-            'One image, or one video that plays muted on a loop (Q107a). An image is cropped around its focal point: open the image and click what must stay in view (Q207a).',
+            'Optional: with none, the hero is plain on its background (Q213a). One image, or one video that plays muted on a loop (Q107a). An image is cropped around its focal point: open the image and click what must stay in view (Q207a).',
         },
       },
       stillImage('media', 'Needed when the hero is a video.'),

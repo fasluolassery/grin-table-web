@@ -1,6 +1,8 @@
 import type { Media } from '@/payload-types'
 
 import { HeroVideo } from '../components/HeroVideo'
+import { heroLook } from '@/lib/blocks'
+
 import { media, type Site } from '../data'
 import { SiteButton } from '../components/SiteButton'
 import { focusOf, isVideo, srcSet } from '../images'
@@ -63,7 +65,7 @@ function HeroFile({
   )
 }
 
-/** 1. Hero (REQ-061, REQ-075): v15's photo, headline, intro and two buttons. */
+/** 1. Hero (REQ-061, REQ-075): v15's photo, headline, intro and two buttons; or plain (REQ-104). */
 export function Hero({ site }: { site: Site }) {
   const hero = site.page.hero
   if (!hero?.headline) return null
@@ -99,8 +101,11 @@ export function Hero({ site }: { site: Site }) {
   }
 
   const buttons = hero.buttons ?? []
+  // REQ-104 (Q213a): with no photo, the hero is plain on its background.
+  const look = heroLook(hero)
+  const kind = photo ? '' : ` hero--plain${look.green ? ' hero--green' : ''}`
   return (
-    <section className="hero" id="top" aria-labelledby="hero-title">
+    <section className={`hero${kind}`} id="top" aria-labelledby="hero-title">
       {photo && <figure className="hero-photo">{photo}</figure>}
       <div className="wrap hero-inner">
         <h1 className="hero-title" id="hero-title" data-enter>

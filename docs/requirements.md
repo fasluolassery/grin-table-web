@@ -108,5 +108,6 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-101 | Later (S5): browser, accessibility and speed checks run in CI. Details decided when it starts. | ADR-0061 S5 | Planned |
 | REQ-102 | Later (S6): a privacy page, editable in the CMS. Details decided when it starts. | ADR-0061 S6 | Planned |
 | REQ-103 | Later (S7): the CMS warns when a link points to a hidden or missing section. Details decided when it starts. | ADR-0061 S7 | Planned |
+| REQ-104 | The hero's photo is optional: with none, the hero is plain on a background set in the CMS (cream or the footer's dark green), and the header sits over a green one. A "Big photo" section shows one image edge to edge on laptops and square on phones, cropped around its focal point; it can be added, moved and hidden like the other sections, and its photo cannot be deleted while in use. | ADR-0061 Q209–Q213 | Planned |
 
 Content: partly unparked by ADR-0031 (Team, Careers, Catering, Banquet packages, Enquiries, Gallery) and ADR-0034 (Site details, Blog / News). Dishes, reviews (ADR-0030) and the home layout stay parked.
