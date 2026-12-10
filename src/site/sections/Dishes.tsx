@@ -8,6 +8,9 @@ import { srcSet } from '../images'
 export function CardPhoto({ file, sizes, eager }: { file: Media; sizes: string; eager?: boolean }) {
   return (
     <img
+      className="photo"
+      // REQ-096 Q203: the early script marks it "is-in" once loaded, before React runs.
+      suppressHydrationWarning
       src={file.sizes?.w560?.url ?? file.url!}
       srcSet={srcSet(file)}
       sizes={sizes}

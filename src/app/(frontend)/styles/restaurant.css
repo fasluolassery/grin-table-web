@@ -168,9 +168,10 @@
 .vid-toggle:hover {
   background: rgb(0 34 36 / 0.85);
 }
+.vid-toggle {
+  --ring: #fff;
+}
 .vid-toggle:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
   box-shadow: 0 0 0 5px var(--gt-jungle-900);
 }
 .vid-ico {

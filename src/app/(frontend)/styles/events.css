@@ -94,9 +94,8 @@
   object-fit: cover;
   background: #000;
 }
-.evv-frame video:focus-visible {
-  outline: 2px solid var(--gt-jungle-600);
-  outline-offset: -4px;
+.evv-frame video {
+  --ring-offset: -4px;
 }
 .evv-cap {
   padding-top: var(--space-4);
@@ -151,9 +150,9 @@
 .evv-play:hover::before {
   background: rgb(0 34 36 / 0.85);
 }
-.evv-play:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: -6px;
+.evv-play {
+  --ring: #fff;
+  --ring-offset: -6px;
 }
 .evv-play-ico {
   grid-area: 1 / 1;

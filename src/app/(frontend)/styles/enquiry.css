@@ -87,10 +87,11 @@ select {
 .phone-wrap input {
   min-width: 0;
 }
+.field {
+  --ring-offset: 0;
+}
 .field input:focus-visible,
 .field select:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 0;
   border-color: var(--color-focus);
 }
 .field input:user-invalid,
@@ -264,7 +265,7 @@ main .phone-link {
   color: #fff;
 }
 .seg-opt input:focus-visible + span {
-  outline: 2px solid var(--color-focus);
+  outline: 2px solid var(--ring, var(--color-focus));
   outline-offset: 3px;
 }
 .enq-panel {
@@ -364,7 +365,5 @@ main .phone-link {
   resize: vertical;
 }
 .field textarea:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 0;
   border-color: var(--color-focus);
 }

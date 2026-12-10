@@ -58,6 +58,20 @@ Owner's choices, 10 Dec 2026:
     - Q191: declined, the Team heading stays centred on purpose;
     - Q192 (a): the space between sections is tighter: one spacing value, from 112–176px to 80–128px;
     - Q193 (a): all of this goes into the same PR as U1–U8.
+  - **A polish pass, so the page feels like one app** (10 Dec):
+    - Q194: the hero photo is soft because it is a tight crop of a 2400px photo. The owner pointed to the shoot photos in `mockup/assets`; the pick is still open;
+    - Q195 (a): the photo's fade into the page is eased (12 steps), not a straight line;
+    - Q196 (a): a thin brand scrollbar, in CSS only; phones keep their own;
+    - Q197 (a): on laptops, dropdowns open an on-brand list like the date picker's, where the browser supports styling it; elsewhere, and on phones, the browser's own;
+    - Q198 (a): one focus ring everywhere; places set only its colour and offset;
+    - Q199: declined, text selection keeps the browser's colour;
+    - Q200 (a): the phone browser's bar is the page's cream, and the menu's green while the menu is open;
+    - Q201 (a): autofilled fields stay cream;
+    - Q202 (a): no grey flash on tap; buttons and links show their own pressed state;
+    - Q203 (a): photos fade in over their peach frame;
+    - Q204: the branded 404 stays with S4 (#123), built with the error pages;
+    - Q205: one set of motion timings is parked as the last step before hosting;
+    - Q206 (a): #133 merged; this is a second PR under #119.
 - **Section switches:** each Home page section gets a show/hide switch (REQ-093), part of the owner's "dynamic" ask.
 - **Later, one at a time (S1 to S7):** each gets its own questions when it starts.
   - **S1:** sections as blocks: reorder, add or remove sections.

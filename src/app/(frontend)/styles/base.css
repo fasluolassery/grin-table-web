@@ -70,8 +70,9 @@ button {
   top: 16px;
 }
 :focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 3px;
+  /* REQ-096 Q198: one focus ring everywhere; places set only its colour and offset. */
+  outline: 2px solid var(--ring, var(--color-focus));
+  outline-offset: var(--ring-offset, 3px);
 }
 .wrap {
   width: 100%;

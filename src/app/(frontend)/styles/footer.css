@@ -1,6 +1,6 @@
 /* Footer. From Jafer's v15 (9 Dec 2026), rules v15 uses only (ADR-0060 Q136a). */
-.site-footer :focus-visible {
-  outline-color: var(--color-focus-on-brand);
+.site-footer {
+  --ring: var(--color-focus-on-brand);
 }
 .site-footer {
   position: relative;

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { pageLink } from '../format'
+import { BAR_COLOUR } from '../theme'
 import { type Button, SiteButton } from './SiteButton'
 
 type Image = { url: string; alt: string }
@@ -42,6 +43,11 @@ export function Header({
   const toggle = useRef<HTMLButtonElement>(null)
   const menu = useRef<HTMLDivElement>(null)
 
+  // REQ-096 Q200: while the menu is open, the phone browser's bar turns the menu's green.
+  useEffect(() => {
+    const bar = document.querySelector('meta[name="theme-color"]')
+    bar?.setAttribute('content', open ? BAR_COLOUR.menu : BAR_COLOUR.page)
+  }, [open])
   useEffect(() => {
     if (!overHero) return
     const update = () => {

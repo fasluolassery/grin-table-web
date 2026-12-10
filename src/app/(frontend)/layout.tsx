@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import type { ReactNode } from 'react'
 
@@ -11,6 +11,7 @@ import { getSite, media } from '@/site/data'
 import { shown } from '@/lib/blocks'
 import { earlyScript } from '@/site/earlyScript'
 import { hoursLines, telLink } from '@/site/format'
+import { BAR_COLOUR } from '@/site/theme'
 
 // ADR-0060 Q136a: Jafer's v15 styles, one file per section, in this order.
 import './styles/tokens.css'
@@ -27,6 +28,7 @@ import './styles/team.css'
 import './styles/careers.css'
 import './styles/footer.css'
 import './styles/action-bar.css'
+import './styles/polish.css'
 
 // REQ-086 (Q141a): the exact files v15 gets from Google (see fonts/README.md), served by the site.
 const text = localFont({
@@ -39,6 +41,9 @@ const display = localFont({
   weight: '400',
   variable: '--font-marcellus',
 })
+
+/** REQ-096 Q200: the phone browser's bar matches the page. */
+export const viewport: Viewport = { themeColor: BAR_COLOUR.page }
 
 /** REQ-089: the title, description and link preview from Search & sharing. */
 export async function generateMetadata(): Promise<Metadata> {
