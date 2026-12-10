@@ -9,6 +9,7 @@ import { seedHomePage, V14_HOME_PAGE } from '@/seed/homePage'
 import { blockOf, heroLook, hiddenAnchors, leadsToHidden, shown } from '@/lib/blocks'
 import sharp from 'sharp'
 import { DAYS } from '@/collections/Locations'
+import { AUTOSAVE_MS } from '@/lib/preview'
 import { hoursLines } from '@/site/format'
 import { getPayload, type Field, type Payload, type RequiredDataFromCollectionSlug } from 'payload'
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
@@ -54,7 +55,13 @@ const page = (changes: (p: typeof V14_HOME_PAGE) => void = () => {}) => {
   return p as unknown as Partial<HomePage>
 }
 const save = (user: User | null, data: Partial<HomePage>) =>
-  payload.updateGlobal({ slug: 'home-page', data, overrideAccess: false, user })
+  // REQ-098: an editor's save that goes live is a Publish.
+  payload.updateGlobal({
+    slug: 'home-page',
+    data: { ...data, _status: 'published' },
+    overrideAccess: false,
+    user,
+  })
 
 /** The message Payload gives for one field (its summary names only the field). */
 const fieldError = async (attempt: Promise<unknown>) => {
@@ -165,7 +172,7 @@ describe('REQ-060: the home page text, one tab per section', () => {
     await expect(save(editor, careers([{ label: 'Call us', link: 'call me' }]))).rejects.toThrow()
   })
 
-  it('REQ-060: no drafts; each save is kept in the version history', async () => {
+  it('REQ-060: each save is kept in the version history (drafts since REQ-098)', async () => {
     await save(editor, page())
     await save(
       editor,
@@ -174,7 +181,7 @@ describe('REQ-060: the home page text, one tab per section', () => {
     const { docs } = await payload.findGlobalVersions({ slug: 'home-page' })
     expect(docs.length).toBeGreaterThanOrEqual(2)
     expect(payload.globals.config.find((g) => g.slug === 'home-page')?.versions).toMatchObject({
-      drafts: false,
+      drafts: { autosave: { interval: AUTOSAVE_MS } },
     })
   })
 })

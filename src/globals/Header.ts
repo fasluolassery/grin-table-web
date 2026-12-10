@@ -1,13 +1,14 @@
 import type { Field, GlobalConfig } from 'payload'
 
-import { anyone, signedIn } from '@/access'
+import { publishedOrSignedIn, signedIn } from '@/access'
 import { BUTTON_LABEL_MAX, buttonsField } from '@/fields/button'
 import { siteLink } from '@/fields/validators'
 import { closedRows } from '@/fields/closed'
+import { withPreview } from '@/lib/preview'
 
 /** ADR-0044. Exported for the REQ-004 test. */
 export const headerAccess = {
-  read: anyone, // REQ-046
+  read: publishedOrSignedIn, // REQ-046; REQ-098: visitors never read a draft
   update: signedIn, // REQ-046
   readVersions: signedIn, // REQ-046
 } satisfies GlobalConfig['access']
@@ -58,12 +59,12 @@ export const headerFields: Field[] = [
   }),
 ]
 
-/** ADR-0044: no drafts, version history kept, like Site details. */
+/** ADR-0044; REQ-098 (Q214a): drafts that save themselves, previewed beside the form. */
 export const Header: GlobalConfig = {
   slug: 'header',
   label: 'Header',
-  admin: { group: 'Site' },
+  admin: { group: 'Site', ...withPreview.admin },
   access: { ...headerAccess },
-  versions: true,
+  versions: { ...withPreview.versions },
   fields: [...headerFields],
 }

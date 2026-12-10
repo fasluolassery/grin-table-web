@@ -30,7 +30,7 @@ const wordsOf = (page: HomePage, section: WordSection): Words =>
 const save = (data: object) =>
   payload.updateGlobal({
     slug: 'home-page',
-    data: { ...structuredClone(V14_HOME_PAGE), ...data } as Partial<HomePage>,
+    data: { ...structuredClone(V14_HOME_PAGE), ...data, _status: 'published' } as Partial<HomePage>,
   })
 
 const fieldError = async (attempt: Promise<unknown>) => {

@@ -83,6 +83,12 @@ Owner's choices, 10 Dec 2026:
   - Q212: which facade photo is open; the whole building at dusk (the 2400px shoot photo) is used until the owner picks;
   - Q213 (a): the hero's photo is optional and its background (cream or dark green) is set in the CMS; the big photo is a new "Big photo" section, added, moved or hidden like the others, with an optional link name. Over a plain hero the header has no dark fade behind it, and the phone browser's bar starts dark green.
   - The owner's follow-up: the plain hero fills the whole first screen, so the big photo starts below it, not peeking in at the bottom.
+- **S2, live preview** (#121, REQ-098), the owner's choices on 10 Dec:
+  - Q214 (a): the Home page and Header get drafts, with Save draft and Publish, like the item lists. This replaces ADR-0050's and ADR-0044's "no drafts"; their version history stays. Visitors only ever read published content: their read rule is now "published, or signed in", the rule the item lists already use. Without it, anyone could ask the API for the draft.
+  - Q215 (a): a preview panel beside the form, with phone, tablet and laptop sizes, plus a Preview button that opens the page in a new tab. Preview turns on only for a signed-in admin or editor, and the page checks the sign-in on every request, so a leftover preview cookie shows nothing unpublished.
+  - Q216 (a): drafts save themselves about once a second, and the panel refreshes each time.
+  - Q217 (a): in preview, draft dishes, team members, gallery photos and event videos show too; their own edit screens have the panel as well.
+  - Content saved before drafts has no published mark, so `src/seed/publish-legacy.run.ts` marks it published, once per database. It never touches a page that was already published, or its pending draft. Run it on any database that existed before this change, the hosted one included.
 - **Section switches:** each Home page section gets a show/hide switch (REQ-093), part of the owner's "dynamic" ask.
 - **Later, one at a time (S1 to S7):** each gets its own questions when it starts.
   - **S1:** sections as blocks: reorder, add or remove sections.

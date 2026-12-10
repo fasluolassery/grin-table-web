@@ -6,11 +6,13 @@ import { ActionBar } from '@/site/components/ActionBar'
 import { Footer } from '@/site/components/Footer'
 import { Header } from '@/site/components/Header'
 import { PageMotion } from '@/site/components/PageMotion'
+import { PreviewRefresh } from '@/site/components/PreviewRefresh'
 import { Veil } from '@/site/components/Veil'
 import { getSite, media } from '@/site/data'
 import { heroLook, shown } from '@/lib/blocks'
 import { earlyScript } from '@/site/earlyScript'
 import { hoursLines, telLink } from '@/site/format'
+import { isPreview } from '@/site/preview'
 import { BAR_COLOUR } from '@/site/theme'
 
 // ADR-0060 Q136a: Jafer's v15 styles, one file per section, in this order.
@@ -73,6 +75,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function SiteLayout({ children }: { children: ReactNode }) {
   const site = await getSite()
+  const preview = await isPreview() // REQ-098
   const { header, details, page, location } = site
   const words = page.shared!
   const emblem = media(details.logo?.emblem)
@@ -88,6 +91,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: earlyScript(Boolean(emblem)) }} />
       </head>
       <body>
+        {preview && <PreviewRefresh />}
         <a className="skip-link" href="#main">
           {words.skipLink}
         </a>

@@ -38,7 +38,13 @@ const upload = (data: Buffer, mimetype: string, name: string) =>
 type HeaderInput = Partial<Pick<Header, 'links' | 'buttons'>>
 
 const save = (user: User | null, data: HeaderInput) =>
-  payload.updateGlobal({ slug: 'header', data, overrideAccess: false, user })
+  // REQ-098: an editor's save that goes live is a Publish.
+  payload.updateGlobal({
+    slug: 'header',
+    data: { ...data, _status: 'published' },
+    overrideAccess: false,
+    user,
+  })
 
 const link = (label: string, to: string) => ({ label, link: to })
 const button = (label: string | null, to: string | null, style = 'outline') =>
@@ -54,7 +60,7 @@ beforeEach(async () => {
   }
   await payload.updateGlobal({
     slug: 'header',
-    data: { links: [], buttons: [] },
+    data: { links: [], buttons: [], _status: 'published' },
   })
   await payload.updateGlobal({
     slug: 'site-details',

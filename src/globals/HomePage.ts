@@ -8,18 +8,19 @@ import type {
 } from 'payload'
 import { upload } from 'payload/shared'
 
-import { anyone, signedIn } from '@/access'
+import { publishedOrSignedIn, signedIn } from '@/access'
 import { buttonsField } from '@/fields/button'
 import { VIDEO_TYPES } from '@/fields/uploads'
 
 import { closedGroup, closedRows } from '@/fields/closed'
 import { ANSWER_MAX, MAX_QUESTIONS, QUESTION_KINDS } from '@/lib/enquiryForm'
+import { withPreview } from '@/lib/preview'
 
 import { wordFields, wordsGroup } from './pageWords'
 
 /** ADR-0050. Exported for the REQ-004 test. */
 export const homePageAccess = {
-  read: anyone, // REQ-060
+  read: publishedOrSignedIn, // REQ-060; REQ-098: visitors never read a draft
   update: signedIn, // REQ-060
   readVersions: signedIn, // REQ-060
 } satisfies GlobalConfig['access']
@@ -546,12 +547,12 @@ const tabs: Tab[] = [
 
 export const homePageFields: Field[] = [{ type: 'tabs', tabs }]
 
-/** ADR-0050: no drafts, version history kept, like Site details and Header. */
+/** ADR-0050; REQ-098 (Q214a): drafts that save themselves, previewed beside the form. */
 export const HomePage: GlobalConfig = {
   slug: 'home-page',
   label: 'Home page',
-  admin: { group: 'Site' },
+  admin: { group: 'Site', ...withPreview.admin },
   access: { ...homePageAccess },
-  versions: true,
+  versions: { ...withPreview.versions },
   fields: [...homePageFields],
 }

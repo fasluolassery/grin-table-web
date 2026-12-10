@@ -152,7 +152,8 @@ export const importV14Media = async (
     changed = true
   }
   if (changed) data.sections = sections
-  if (Object.keys(data).length) await payload.updateGlobal({ slug: 'home-page', data })
+  if (Object.keys(data).length)
+    await payload.updateGlobal({ slug: 'home-page', data: { ...data, _status: 'published' } })
 
   return result
 }

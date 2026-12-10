@@ -32,6 +32,8 @@ export const seedHeader = async (payload: Payload): Promise<Result> => {
     data.buttons = V14_HEADER.buttons.map((b) => ({ ...b }))
     result.button = 'added'
   }
-  if (Object.keys(data).length) await payload.updateGlobal({ slug: 'header', data })
+  // REQ-098: what the seed writes goes live.
+  if (Object.keys(data).length)
+    await payload.updateGlobal({ slug: 'header', data: { ...data, _status: 'published' } })
   return result
 }

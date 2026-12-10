@@ -147,3 +147,27 @@ a:not(.btn):active {
     transition: none;
   }
 }
+
+/* REQ-098: in preview, a thin bar at the very bottom says drafts are showing. */
+.preview-bar {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  bottom: 12px;
+  translate: -50% 0;
+  margin: 0;
+  padding: 8px 14px;
+  background: var(--gt-jungle-900);
+  color: var(--gt-cream-100);
+  font-size: 13px;
+  box-shadow: var(--shadow-lift);
+  --ring: var(--color-focus-on-brand);
+}
+.preview-bar a {
+  color: var(--gt-peach-300);
+}
+@media (max-width: 720px) {
+  .preview-bar {
+    bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+}
