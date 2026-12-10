@@ -8,9 +8,9 @@ The details below are the ones the website uses, read from the CMS on 10 Dec 202
 
 | Detail          | Exactly as written                                                                                  |
 | --------------- | --------------------------------------------------------------------------------------------------- |
-| Restaurant name | **Not set yet.** Pick one spelling ("Grin Table" or "GrinTable") and use only that one. Then enter it in the CMS: Site details › Restaurant name. |
+| Restaurant name | Grin Table (with a space; the owner's choice, 10 Dec 2026) |
 | Address         | Central Plaza, Bypass Road, Perinthalmanna, Kerala 679322                                           |
-| Phone           | **Pick one style.** The site has `095264 48899` and `+91 95624 48877`. Suggested: `+91 95264 48899` and `+91 95624 48877`. |
+| Phone | +91 95264 48899 and +91 95624 48877 (this style everywhere) |
 | Hours           | Every day, 11:30 am to midnight                                                                     |
 | Map pin         | https://maps.app.goo.gl/SGS6vVzbXVXqYn8y5 (10.9845429, 76.2217693)                                  |
 | Website         | The site's real address, once it is live                                                            |

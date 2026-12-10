@@ -44,10 +44,14 @@ export const INSTAGRAM = {
 /** ADR-0045 Q85: "by Castle Restaurants" is printed on the logo (client/grin-table-data.md, confirmed). */
 export const COMPANY_NAME = 'Castle Restaurants'
 
+/** REQ-105 (Q229a): the name Google shows, spelled with a space; the owner's choice on 10 Dec 2026. */
+export const RESTAURANT_NAME = 'Grin Table'
+
 type Result = {
   location: 'added' | 'skipped'
   socialLinks: 'added' | 'skipped'
   companyName: 'added' | 'skipped'
+  restaurantName: 'added' | 'skipped'
   hours: 'added' | 'skipped'
 }
 
@@ -60,6 +64,7 @@ export const seedSiteDetails = async (payload: Payload): Promise<Result> => {
     location: 'skipped',
     socialLinks: 'skipped',
     companyName: 'skipped',
+    restaurantName: 'skipped',
     hours: 'skipped',
   }
 
@@ -110,6 +115,11 @@ export const seedSiteDetails = async (payload: Payload): Promise<Result> => {
   if (!details.companyName?.trim()) {
     await payload.updateGlobal({ slug: 'site-details', data: { companyName: COMPANY_NAME } })
     result.companyName = 'added'
+  }
+
+  if (!details.restaurantName?.trim()) {
+    await payload.updateGlobal({ slug: 'site-details', data: { restaurantName: RESTAURANT_NAME } })
+    result.restaurantName = 'added'
   }
 
   return result

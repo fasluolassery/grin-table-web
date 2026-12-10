@@ -115,7 +115,7 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-105 | 0061 | #142 | #148 | `structured-data.int.spec.ts` › REQ-105; Manual: the JSON-LD on the page with a test name, checked in the PR | Done |
 | REQ-106 | 0061 | #143 | #152 | `search-tools.int.spec.ts` › REQ-106; Manual: the preview in the CMS and the card, screenshots in the PR | Done |
 | REQ-107 | 0061 | #144 | #154, #157 | `onpage.int.spec.ts` › REQ-107; Manual: Lighthouse on a production build, scores in the PR | Done |
-| REQ-108 | 0061 | #145 | | Manual: `docs/seo-off-page.md` against the CMS details, in the PR | Planned |
+| REQ-108 | 0061 | #145 | #159 | Manual: `docs/seo-off-page.md` against the CMS details, in the PR | Done |
 | REQ-109 | 0061 | #149 | #150 | `address.int.spec.ts` › REQ-109; Manual: the footer and the Restaurant section after the split, checked in the PR | Done |
 | REQ-110 | 0061 | #155 | #156 | Manual: the Lighthouse job in CI, and a raised bar failing it locally, in the PR | Done |
 

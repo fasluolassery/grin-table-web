@@ -5,7 +5,14 @@
  */
 import config from '@/payload.config'
 import type { Location, User } from '@/payload-types'
-import { COMPANY_NAME, HOURS, INSTAGRAM, PERINTHALMANNA, seedSiteDetails } from '@/seed/siteDetails'
+import {
+  COMPANY_NAME,
+  HOURS,
+  RESTAURANT_NAME,
+  INSTAGRAM,
+  PERINTHALMANNA,
+  seedSiteDetails,
+} from '@/seed/siteDetails'
 import {
   createLocalReq,
   getPayload,
@@ -112,7 +119,10 @@ beforeEach(async () => {
   }
   lists = await resetLists(payload)
   await payload.db.deleteVersions({ collection: 'locations', where: {} })
-  await payload.updateGlobal({ slug: 'site-details', data: { socialLinks: [], companyName: null } })
+  await payload.updateGlobal({
+    slug: 'site-details',
+    data: { socialLinks: [], companyName: null, restaurantName: null },
+  })
   admin = await newUser({ role: 'admin' })
   editor = await newUser({ role: 'editor' })
 })
@@ -383,8 +393,12 @@ describe('REQ-034: filling in the confirmed details', () => {
       location: 'added',
       socialLinks: 'added',
       companyName: 'added',
+      restaurantName: 'added',
       hours: 'added',
     })
+    expect((await payload.findGlobal({ slug: 'site-details' })).restaurantName).toBe(
+      RESTAURANT_NAME,
+    )
     const [l] = (await publicLocations()).docs
     expect(l).toMatchObject({
       name: 'Perinthalmanna',
@@ -418,6 +432,7 @@ describe('REQ-034: filling in the confirmed details', () => {
       location: 'skipped',
       socialLinks: 'skipped',
       companyName: 'skipped',
+      restaurantName: 'skipped',
       hours: 'skipped',
     })
     expect((await publicLocations()).docs.map((d) => d.name)).toEqual(['Perinthalmanna HQ'])
