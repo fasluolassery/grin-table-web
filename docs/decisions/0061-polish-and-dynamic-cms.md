@@ -75,7 +75,7 @@ Owner's choices, 10 Dec 2026:
     - Q194 (b), then undone: the lit-sign photo was tried as the hero, but the owner prefers the previous photo. It only exists at 1440×960, so it is to be upscaled locally (Real-ESRGAN) if the owner approves running it;
     - Q207 (a): the hero is cropped around the photo's focal point, set in the CMS like the card photos; no crop value stays in code for photos. The previous photo keeps its crop (50% across, 74% down) as its focal point.
     - Q194, settled: the owner kept the previous photo, upscaled 2× locally with Real-ESRGAN (run by the owner) to 2880×1920 after a side-by-side check of the sign's lettering;
-    - Q208 (c): the fade starts two-thirds down (was halfway), and the photo's focal point is on its sign (28% across, 96% down), so the name stays readable on laptop and phone.
+    - Q208 (c): the fade starts two-thirds down (was halfway), and the photo's focal point is on its sign (28% across, 86% down: the owner wanted the sign a little below the middle on laptops), so the name stays readable on laptop and phone.
 - **Section switches:** each Home page section gets a show/hide switch (REQ-093), part of the owner's "dynamic" ask.
 - **Later, one at a time (S1 to S7):** each gets its own questions when it starts.
   - **S1:** sections as blocks: reorder, add or remove sections.
