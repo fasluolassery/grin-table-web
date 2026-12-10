@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import config from '@/payload.config'
 import { LINK_CHECK } from '@/fields/validators'
-import { linkProblem, linkTargets } from '@/lib/linkCheck'
+import { FILLED_FROM, linkProblem, linkTargets } from '@/lib/linkCheck'
 import type { Field } from 'payload'
 
 const targets = linkTargets(
@@ -97,6 +97,42 @@ describe('REQ-103: where the warning shows (Q250a, Q251a)', () => {
       const after = (field as { admin?: { components?: { afterInput?: unknown[] } } }).admin
         ?.components?.afterInput
       expect(after, at).toContain(LINK_CHECK)
+    }
+  })
+})
+
+describe('REQ-103: a section with nothing to show (Q252a)', () => {
+  const home = {
+    hero: { show: true },
+    sections: [
+      { anchor: 'dishes', show: true, blockType: 'dishes' },
+      { anchor: 'team', show: true, blockType: 'team' },
+      { anchor: 'careers', show: true, blockType: 'careers' },
+    ],
+  }
+
+  it('REQ-103: dishes or team with nothing published: the link goes nowhere, and says where to publish', () => {
+    const t = linkTargets(home, {}, { dishes: 0, team: 0 })
+    expect(linkProblem('/#dishes', t)).toMatch(
+      /no published signature dishes.*Menu › Signature dishes/,
+    )
+    expect(linkProblem('/#team', t)).toMatch(
+      /no published team members.*Publish one in Team Members\./,
+    )
+    expect(linkProblem('/#careers', t)).toBeNull()
+  })
+
+  it('REQ-103: with one published, or counts unknown, no warning', () => {
+    expect(linkProblem('/#team', linkTargets(home, {}, { dishes: 1, team: 3 }))).toBeNull()
+    expect(linkProblem('/#team', linkTargets(home, {}))).toBeNull()
+  })
+
+  it('REQ-103: the lists named are the ones the sections draw from', async () => {
+    const { readFileSync } = await import('node:fs')
+    for (const [block, { collection }] of Object.entries(FILLED_FROM)) {
+      const file = block === 'dishes' ? 'Dishes' : 'Team'
+      const source = readFileSync(`src/site/sections/${file}.tsx`, 'utf8')
+      expect(source, block).toContain(`getPublished('${collection}')`)
     }
   })
 })
