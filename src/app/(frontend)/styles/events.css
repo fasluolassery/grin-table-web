@@ -108,8 +108,7 @@
   margin: 0;
 }
 @media (min-width: 901px) {
-  .cx-vids .rv-bar,
-  .cx-vids .rv-progress {
+  .cx-vids .rv-bar {
     display: none;
   }
   .rv-track--vids {

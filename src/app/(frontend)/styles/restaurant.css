@@ -246,7 +246,7 @@
   .rs-grid {
     --cx-h: clamp(320px, 36vw, 540px);
     grid-template-columns: auto minmax(0, 1fr);
-    grid-template-rows: auto auto auto;
+    grid-template-rows: auto auto;
     column-gap: var(--v9-gap);
     align-items: start;
   }
@@ -266,9 +266,6 @@
   }
   .rs-grid > .rv-wrap > .rv-track {
     grid-row: 2;
-  }
-  .rs-grid > .rv-wrap > .rv-progress {
-    grid-row: 3;
   }
   .rs-grid > .rs-vid {
     grid-column: 1;

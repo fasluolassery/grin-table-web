@@ -21,7 +21,8 @@ type Props = {
 
 /**
  * REQ-088: v15's carousel. Swipe or scroll the track; arrows and the arrow, Home and End
- * keys move one slide; the counter and progress bar follow.
+ * keys move one slide. REQ-096 (Q186a-Q188a): no visible counter or progress bar; the
+ * count is still read aloud, and on phones the arrows hide, since phones swipe.
  */
 export function Carousel({
   name,
@@ -37,7 +38,6 @@ export function Carousel({
   const [index, setIndex] = useState(0)
   const [atStart, setAtStart] = useState(true)
   const [atEnd, setAtEnd] = useState(children.length <= 1)
-  const [progress, setProgress] = useState(1)
   const total = children.length
 
   const slides = () => [...(track.current?.children ?? [])] as HTMLElement[]
@@ -64,7 +64,6 @@ export function Carousel({
     setIndex(el.scrollLeft >= max - 2 ? total - 1 : current())
     setAtStart(el.scrollLeft <= 2)
     setAtEnd(el.scrollLeft >= max - 2)
-    setProgress(max > 0 ? 0.12 + (0.88 * el.scrollLeft) / max : 1)
   }, [current, total])
 
   useEffect(() => {
@@ -120,10 +119,10 @@ export function Carousel({
       aria-roledescription={words.carousel}
       aria-label={name}
     >
+      <p className="visually-hidden" aria-live="polite">
+        {item} {index + 1} {words.of} {total}
+      </p>
       <div className="rv-bar">
-        <p className="rv-count" aria-live="polite">
-          {item} {index + 1} {words.of} {total}
-        </p>
         <div className="rv-ctrl">
           <button
             className="rv-btn"
@@ -159,9 +158,6 @@ export function Carousel({
       >
         {children}
       </ul>
-      <div className="rv-progress" aria-hidden="true">
-        <span style={{ transform: `scaleX(${progress.toFixed(3)})` }} />
-      </div>
     </div>
   )
 }

@@ -81,7 +81,7 @@
 :root {
   --v7-rule: rgb(0 69 71 / 0.22);
   --v7-rule-strong: rgb(0 69 71 / 0.42);
-  --v7-section: clamp(112px, 11vw, 176px);
+  --v7-section: clamp(80px, 8vw, 128px); /* REQ-096 Q192a: tighter, once counters and bars went */
   --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
 }
 :root {
