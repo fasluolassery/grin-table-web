@@ -5,6 +5,7 @@
  */
 import { ENQUIRIES_PER_HOUR, TRAP_FIELD, fingerprint } from '@/collections/Enquiries'
 import config from '@/payload.config'
+import { V14_HOME_PAGE } from '@/seed/homePage'
 import type { Enquiry, User } from '@/payload-types'
 import { getPayload, type Payload, type RequiredDataFromCollectionSlug } from 'payload'
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
@@ -315,6 +316,36 @@ describe('REQ-072: spam protection', () => {
         data: catering() as RequiredDataFromCollectionSlug<'enquiries'>,
         ...as(editor),
       })
+    }
+  })
+})
+
+describe('REQ-091: the server’s enquiry messages are editable words', () => {
+  const wording = (words: Record<string, string>) =>
+    payload.updateGlobal({
+      slug: 'home-page',
+      data: {
+        ...structuredClone(V14_HOME_PAGE),
+        enquiry: { ...V14_HOME_PAGE.enquiry, words },
+      } as never,
+    })
+
+  it('REQ-091: the mobile, date and occasion messages use the editors’ wording', async () => {
+    await wording({
+      mobileInvalid: 'Custom: mobile',
+      dateTooEarly: 'Custom: too early',
+      occasionMissing: 'Custom: occasion',
+    })
+    try {
+      expect(await fieldError(send(catering({ mobile: '12345' })))).toContain('Custom: mobile')
+      expect(await fieldError(send(catering({ eventDate: day(-3) })))).toContain(
+        'Custom: too early',
+      )
+      expect(await fieldError(send(catering({ cateringOccasion: null })))).toContain(
+        'Custom: occasion',
+      )
+    } finally {
+      await wording({})
     }
   })
 })

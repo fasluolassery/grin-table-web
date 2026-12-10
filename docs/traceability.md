@@ -98,5 +98,6 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-088 | 0060 | #92 | | Manual: compared side by side with v15 | Planned |
 | REQ-089 | 0060 | #103 | | `home-page.int.spec.ts` › REQ-089 | Planned |
 | REQ-090 | 0060 | #95 | | `v14-media.int.spec.ts` › REQ-090 | Planned |
+| REQ-091 | 0060 | #110 | | `enquiries.int.spec.ts` › REQ-091 | Planned |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.

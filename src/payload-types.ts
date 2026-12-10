@@ -1125,6 +1125,10 @@ export interface HomePage {
       thanks: string;
       sendFailed: string;
       tooMany: string;
+      mobileInvalid: string;
+      dateMissing: string;
+      dateTooEarly: string;
+      occasionMissing: string;
     };
   };
   team: {
@@ -1383,6 +1387,10 @@ export interface HomePageSelect<T extends boolean = true> {
               thanks?: T;
               sendFailed?: T;
               tooMany?: T;
+              mobileInvalid?: T;
+              dateMissing?: T;
+              dateTooEarly?: T;
+              occasionMissing?: T;
             };
       };
   team?:

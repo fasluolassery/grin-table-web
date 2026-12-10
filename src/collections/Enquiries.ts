@@ -15,6 +15,7 @@ import { text } from 'payload/shared'
 
 import { adminOnly, anyone, nobody, signedIn } from '@/access'
 import { existsIn } from '@/fields/validators'
+import { PAGE_WORDS } from '@/globals/pageWords'
 import { TRAP_FIELD } from '@/lib/enquiryForm'
 
 /** ADR-0054 Q113a. Fixed in code: the admin filters by these. */
@@ -45,13 +46,28 @@ export const enquiriesAccess = {
 /** The visitor's answers are kept as sent: nobody edits them afterwards. REQ-069. */
 const asSent: { update: FieldAccess } = { update: nobody }
 
+type EnquiryWords = (typeof PAGE_WORDS)['enquiry']
+
+/**
+ * REQ-091 (Q159a): the enquiry words from Home page settings, read once per request, so
+ * the server's messages are the editors' wording too.
+ */
+const wordsFor = async (req: PayloadRequest): Promise<EnquiryWords> => {
+  const cached = req.context.enquiryWords as EnquiryWords | undefined
+  if (cached) return cached
+  const page = await req.payload.findGlobal({ slug: 'home-page', depth: 0, req })
+  const words = { ...PAGE_WORDS.enquiry, ...(page.enquiry?.words ?? {}) } as EnquiryWords
+  req.context.enquiryWords = words
+  return words
+}
+
 /** Q118a: an Indian mobile, +91 and 10 digits starting 6 to 9. Spaces and dashes are fine. */
 export const INDIAN_MOBILE_PATTERN = /^(?:\+?91|0)?[6-9]\d{9}$/
 const indianMobile: TextFieldSingleValidation = async (value, options) => {
   const base = await text(value, options)
   if (base !== true) return base
   if (!value || INDIAN_MOBILE_PATTERN.test(value.replace(/[\s-]/g, ''))) return true
-  return 'Enter a 10-digit Indian mobile number, for example 95264 48899.'
+  return (await wordsFor(options.req)).mobileInvalid
 }
 
 /** Today's date in India, as YYYY-MM-DD. */
@@ -59,11 +75,11 @@ const todayInIndia = (now = new Date()) =>
   new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(now)
 
 /** Q119a: on a new enquiry, the event is today or later (India time). */
-const todayOrLater: DateFieldValidation = (value, { operation, required }) => {
-  if (!value) return required ? 'Pick the event date.' : true
+const todayOrLater: DateFieldValidation = async (value, { operation, required, req }) => {
+  if (!value) return required ? (await wordsFor(req)).dateMissing : true
   if (operation !== 'create') return true
   const day = todayInIndia(new Date(value))
-  return day >= todayInIndia() ? true : 'Pick today or a later date.'
+  return day >= todayInIndia() ? true : (await wordsFor(req)).dateTooEarly
 }
 
 /** Required only for its own type of enquiry, and must be an item from its list. */
@@ -72,7 +88,7 @@ const forType =
   (): RelationshipFieldValidation =>
   async (value, options) => {
     const data = options.data as { type?: string }
-    if (data?.type === type && !value) return 'Pick the occasion.'
+    if (data?.type === type && !value) return (await wordsFor(options.req)).occasionMissing
     return existsIn(list, label)(value, options)
   }
 
