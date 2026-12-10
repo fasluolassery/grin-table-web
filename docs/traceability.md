@@ -108,7 +108,7 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-098 | 0061 | #121 | #140 | `preview.int.spec.ts` › REQ-098; Manual: the live preview panel in the CMS, checked in the PR | Done |
 | REQ-099 | 0061 | #122 | #146 | `seo.int.spec.ts` › REQ-099; Manual: robots.txt, sitemap.xml and the robots tag on a build with SITE_URL set, checked in the PR | Done |
 | REQ-100 | 0061 | #123 | #161 | `status-pages.int.spec.ts` › REQ-100; Manual: the three pages on a production build, phone and laptop, in the PR | Done |
-| REQ-101 | 0061 | #124 | | | Planned |
+| REQ-101 | 0061 | #124 | | `home.e2e.spec.ts` › REQ-101; `enquiry.e2e.spec.ts` › REQ-101; `status-pages.e2e.spec.ts` › REQ-101; Manual: the Browser checks job in CI, and rules broken on purpose, in the PR | Planned |
 | REQ-102 | 0061 | #125 | | | Planned |
 | REQ-103 | 0061 | #126 | | | Planned |
 | REQ-104 | 0061 | #137 | #138 | `home-page.int.spec.ts` › REQ-104; `polish.int.spec.ts` › REQ-096; Manual: screenshots at 1440 and 390 in the PR | Done |

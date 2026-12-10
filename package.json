@@ -11,6 +11,7 @@
     "lint": "cross-env NODE_OPTIONS=--no-deprecation eslint .",
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "check:traceability": "tsx scripts/check-traceability.ts",
+    "test:e2e": "playwright test",
     "seed:header": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/header.run.ts",
     "seed:home-page": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/home-page.run.ts",
     "seed:v14-media": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/v14-media.run.ts",
@@ -44,9 +45,11 @@
     "sharp": "0.35.6"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@lhci/cli": "0.17.0",
+    "@playwright/test": "1.65.2",
     "@testing-library/react": "16.3.0",
     "@types/jsdom": "^28.0.3",
     "@types/node": "26.6.11",

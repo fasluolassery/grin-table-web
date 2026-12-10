@@ -1,0 +1,21 @@
+# Browser checks (REQ-101)
+
+Playwright drives Chromium on a production build, at a phone size and a laptop size, with
+reduced motion. Each page also gets an axe accessibility scan; any serious or critical issue
+fails (ADR-0061, Q240a–Q244a). CI runs them in the "Browser checks" job.
+
+To run them locally, use a scratch database, never the real one. The enquiry test sends an
+enquiry, and `test-content.run.ts` refuses any database whose name lacks "e2e".
+
+```sh
+export DATABASE_URL=mongodb://127.0.0.1:27018/grin-table-e2e SITE_URL=http://localhost:3200
+for seed in lists gallery-categories site-details header home-page; do
+  pnpm payload run "src/seed/$seed.run.ts"
+done
+pnpm payload run tests/e2e/test-content.run.ts
+pnpm build && pnpm test:e2e
+```
+
+Playwright starts the server on port 3200 (or reuses one already there). To use a Chromium
+already on the machine, set `PW_CHROMIUM` to its path; otherwise run
+`pnpm exec playwright install chromium` once.

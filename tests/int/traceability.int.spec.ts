@@ -122,11 +122,13 @@ describe('REQ-058: CI checks that requirements, traceability and tests agree', (
     const root = path.resolve(__dirname, '../..')
     const requirements = readFileSync(path.join(root, 'docs/requirements.md'), 'utf8')
     const traceability = readFileSync(path.join(root, 'docs/traceability.md'), 'utf8')
-    const dir = path.join(root, 'tests/int')
+    // REQ-101: browser checks (tests/e2e) count as tests too, as in check:traceability.
     const testFiles = Object.fromEntries(
-      readdirSync(dir)
-        .filter((f) => f.endsWith('.spec.ts'))
-        .map((f) => [f, readFileSync(path.join(dir, f), 'utf8')]),
+      ['tests/int', 'tests/e2e'].flatMap((d) =>
+        readdirSync(path.join(root, d))
+          .filter((f) => f.endsWith('.spec.ts'))
+          .map((f) => [f, readFileSync(path.join(root, d, f), 'utf8')]),
+      ),
     )
     expect(parseRequirements(requirements).length).toBeGreaterThan(50)
     expect(parseTraceability(traceability).length).toBe(parseRequirements(requirements).length)

@@ -135,6 +135,13 @@ Owner's choices, 10 Dec 2026:
   - Q238 (a): when part of a page fails, "Something went wrong" in the same look, with "Try again" and "Back to home", using the CMS words.
   - Q239 (a): if the page frame itself fails, for example with the database down, a stand-alone page in the brand colours. It can't read the CMS, so it uses the words each field starts with.
   - Found while building: the header and footer links were written for the home page only ("#dishes"), so off it they led nowhere. Off the home page they now lead home ("/#dishes"); the logo leads to "/", and the header is solid when no hero is on the page.
+- **S5, browser and accessibility checks** (#124, REQ-101), the owner's choices on 10 Dec:
+  - Q240 (a): browser tests for a few journeys, each on a phone and a laptop: the home page loads with no console errors; the phone menu opens, keeps focus inside and closes; the carousel moves; the enquiry form shows what to fix, then sends; "page not found" answers 404 and its links lead home.
+  - Q241 (a): an axe scan of the home page, "page not found" and the open phone menu. Any serious or critical issue fails.
+  - Q242 (a): speed stays reported only (REQ-110): the CI database has the starting content, not the real photos.
+  - Q243 (a): Chromium only.
+  - Q244 (a): its own "Browser checks" job, beside Lighthouse.
+  - The starting content has no photos, so the job adds four test dishes with plain test images, so there is a carousel to check. That script refuses any database whose name lacks "e2e".
 
 ## Order
 
