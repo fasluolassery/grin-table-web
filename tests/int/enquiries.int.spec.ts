@@ -12,6 +12,12 @@ import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
 import { type ListIds, resetLists } from './lists.helper'
 
+/** v15's section blocks, with one block's fields changed. */
+const withBlock = (type: string, changes: object) =>
+  structuredClone(V14_HOME_PAGE.sections).map((b) =>
+    b.blockType === type ? { ...b, ...changes } : b,
+  )
+
 let payload: Payload
 let n = 0
 let admin: User
@@ -326,7 +332,7 @@ describe('REQ-091: the server’s enquiry messages are editable words', () => {
       slug: 'home-page',
       data: {
         ...structuredClone(V14_HOME_PAGE),
-        enquiry: { ...V14_HOME_PAGE.enquiry, words },
+        sections: withBlock('enquiry', { words }),
       } as never,
     })
 

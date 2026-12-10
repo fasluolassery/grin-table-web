@@ -951,144 +951,7 @@ export interface HomePage {
       link?: string | null;
     };
   };
-  dishes: {
-    /**
-     * The small line above the heading, for example "From the kitchen".
-     */
-    label: string;
-    heading: string;
-    words: {
-      item: string;
-    };
-  };
-  restaurant: {
-    /**
-     * The small line above the heading, for example "From the kitchen".
-     */
-    label: string;
-    heading: string;
-    intro: string;
-    /**
-     * Optional. Plays muted on a loop.
-     */
-    video?: (string | null) | Media;
-    /**
-     * Needed when there is a kitchen video.
-     */
-    still?: (string | null) | Media;
-    /**
-     * Its published photos ticked "Show on home page" fill this section’s carousel. Empty: no photos.
-     */
-    galleryCategory?: (string | null) | GalleryCategory;
-    words: {
-      item: string;
-      photosName: string;
-      open: string;
-      findUs: string;
-      follow: string;
-    };
-  };
-  events: {
-    /**
-     * The small line above the heading, for example "From the kitchen".
-     */
-    label: string;
-    heading: string;
-    catering: {
-      heading: string;
-      text: string;
-      /**
-       * Short facts, for example "Menus: Set and custom menus".
-       */
-      facts?:
-        | {
-            label: string;
-            value: string;
-            id?: string | null;
-          }[]
-        | null;
-    };
-    banquets: {
-      heading: string;
-      text: string;
-    };
-    photosHeading: string;
-    /**
-     * Its published photos ticked "Show on home page" fill this section’s carousel. Empty: no photos.
-     */
-    galleryCategory?: (string | null) | GalleryCategory;
-    words: {
-      videoItem: string;
-      videosName: string;
-      withSound: string;
-      playForSound: string;
-      photoItem: string;
-      photosName: string;
-    };
-  };
-  enquiry: {
-    heading: string;
-    intro: string;
-    words: {
-      typeQuestion: string;
-      catering: string;
-      banquet: string;
-      showingCatering: string;
-      showingBanquet: string;
-      eventDate: string;
-      datePlaceholder: string;
-      openCalendar: string;
-      chooseDate: string;
-      previousMonth: string;
-      nextMonth: string;
-      dateError: string;
-      guests: string;
-      choose: string;
-      occasion: string;
-      venue: string;
-      optional: string;
-      name: string;
-      mobile: string;
-      mobilePlaceholder: string;
-      submitCatering: string;
-      submitBanquet: string;
-      callPrompt: string;
-      missing: string;
-      checkOne: string;
-      checkMany: string;
-      thanks: string;
-      sendFailed: string;
-      tooMany: string;
-      mobileInvalid: string;
-      dateMissing: string;
-      dateTooEarly: string;
-      occasionMissing: string;
-    };
-  };
-  team: {
-    /**
-     * The small line above the heading, for example "From the kitchen".
-     */
-    label: string;
-    heading: string;
-    intro: string;
-    words: {
-      item: string;
-      photosName: string;
-    };
-  };
-  careers: {
-    /**
-     * The small line above the heading, for example "From the kitchen".
-     */
-    label: string;
-    heading: string;
-    text: string;
-    button?: {
-      label?: string | null;
-      link?: string | null;
-    };
-  };
+  sections?: (DishesBlock | RestaurantBlock | EventsBlock | EnquiryBlock | TeamBlock | CareersBlock)[] | null;
   seo: {
     /**
      * The browser tab and the headline in search results.
@@ -1138,6 +1001,210 @@ export interface HomePage {
   };
   updatedAt?: string | null;
   createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DishesBlock".
+ */
+export interface DishesBlock {
+  /**
+   * Links jump to it as /#dishes. Lowercase letters, numbers and dashes.
+   */
+  anchor: string;
+  /**
+   * The small line above the heading, for example "From the kitchen".
+   */
+  label: string;
+  heading: string;
+  words: {
+    item: string;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'dishes';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RestaurantBlock".
+ */
+export interface RestaurantBlock {
+  /**
+   * Links jump to it as /#restaurant. Lowercase letters, numbers and dashes.
+   */
+  anchor: string;
+  /**
+   * The small line above the heading, for example "From the kitchen".
+   */
+  label: string;
+  heading: string;
+  intro: string;
+  /**
+   * Optional. Plays muted on a loop.
+   */
+  video?: (string | null) | Media;
+  /**
+   * Needed when there is a kitchen video.
+   */
+  still?: (string | null) | Media;
+  /**
+   * Its published photos ticked "Show on home page" fill this section’s carousel. Empty: no photos.
+   */
+  galleryCategory?: (string | null) | GalleryCategory;
+  words: {
+    item: string;
+    photosName: string;
+    open: string;
+    findUs: string;
+    follow: string;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'restaurant';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "EventsBlock".
+ */
+export interface EventsBlock {
+  /**
+   * Links jump to it as /#events. Lowercase letters, numbers and dashes.
+   */
+  anchor: string;
+  /**
+   * The small line above the heading, for example "From the kitchen".
+   */
+  label: string;
+  heading: string;
+  catering: {
+    heading: string;
+    text: string;
+    /**
+     * Short facts, for example "Menus: Set and custom menus".
+     */
+    facts?:
+      | {
+          label: string;
+          value: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  banquets: {
+    heading: string;
+    text: string;
+  };
+  photosHeading: string;
+  /**
+   * Its published photos ticked "Show on home page" fill this section’s carousel. Empty: no photos.
+   */
+  galleryCategory?: (string | null) | GalleryCategory;
+  words: {
+    videoItem: string;
+    videosName: string;
+    withSound: string;
+    playForSound: string;
+    photoItem: string;
+    photosName: string;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'events';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "EnquiryBlock".
+ */
+export interface EnquiryBlock {
+  /**
+   * Links jump to it as /#enquiry. Lowercase letters, numbers and dashes.
+   */
+  anchor: string;
+  heading: string;
+  intro: string;
+  words: {
+    typeQuestion: string;
+    catering: string;
+    banquet: string;
+    showingCatering: string;
+    showingBanquet: string;
+    eventDate: string;
+    datePlaceholder: string;
+    openCalendar: string;
+    chooseDate: string;
+    previousMonth: string;
+    nextMonth: string;
+    dateError: string;
+    guests: string;
+    choose: string;
+    occasion: string;
+    venue: string;
+    optional: string;
+    name: string;
+    mobile: string;
+    mobilePlaceholder: string;
+    submitCatering: string;
+    submitBanquet: string;
+    callPrompt: string;
+    missing: string;
+    checkOne: string;
+    checkMany: string;
+    thanks: string;
+    sendFailed: string;
+    tooMany: string;
+    mobileInvalid: string;
+    dateMissing: string;
+    dateTooEarly: string;
+    occasionMissing: string;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'enquiry';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TeamBlock".
+ */
+export interface TeamBlock {
+  /**
+   * Links jump to it as /#team. Lowercase letters, numbers and dashes.
+   */
+  anchor: string;
+  /**
+   * The small line above the heading, for example "From the kitchen".
+   */
+  label: string;
+  heading: string;
+  intro: string;
+  words: {
+    item: string;
+    photosName: string;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'team';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CareersBlock".
+ */
+export interface CareersBlock {
+  /**
+   * Links jump to it as /#careers. Lowercase letters, numbers and dashes.
+   */
+  anchor: string;
+  /**
+   * The small line above the heading, for example "From the kitchen".
+   */
+  label: string;
+  heading: string;
+  text: string;
+  button?: {
+    label?: string | null;
+    link?: string | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'careers';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1214,141 +1281,15 @@ export interface HomePageSelect<T extends boolean = true> {
               link?: T;
             };
       };
-  dishes?:
+  sections?:
     | T
     | {
-        label?: T;
-        heading?: T;
-        words?:
-          | T
-          | {
-              item?: T;
-            };
-      };
-  restaurant?:
-    | T
-    | {
-        label?: T;
-        heading?: T;
-        intro?: T;
-        video?: T;
-        still?: T;
-        galleryCategory?: T;
-        words?:
-          | T
-          | {
-              item?: T;
-              photosName?: T;
-              open?: T;
-              findUs?: T;
-              follow?: T;
-            };
-      };
-  events?:
-    | T
-    | {
-        label?: T;
-        heading?: T;
-        catering?:
-          | T
-          | {
-              heading?: T;
-              text?: T;
-              facts?:
-                | T
-                | {
-                    label?: T;
-                    value?: T;
-                    id?: T;
-                  };
-            };
-        banquets?:
-          | T
-          | {
-              heading?: T;
-              text?: T;
-            };
-        photosHeading?: T;
-        galleryCategory?: T;
-        words?:
-          | T
-          | {
-              videoItem?: T;
-              videosName?: T;
-              withSound?: T;
-              playForSound?: T;
-              photoItem?: T;
-              photosName?: T;
-            };
-      };
-  enquiry?:
-    | T
-    | {
-        heading?: T;
-        intro?: T;
-        words?:
-          | T
-          | {
-              typeQuestion?: T;
-              catering?: T;
-              banquet?: T;
-              showingCatering?: T;
-              showingBanquet?: T;
-              eventDate?: T;
-              datePlaceholder?: T;
-              openCalendar?: T;
-              chooseDate?: T;
-              previousMonth?: T;
-              nextMonth?: T;
-              dateError?: T;
-              guests?: T;
-              choose?: T;
-              occasion?: T;
-              venue?: T;
-              optional?: T;
-              name?: T;
-              mobile?: T;
-              mobilePlaceholder?: T;
-              submitCatering?: T;
-              submitBanquet?: T;
-              callPrompt?: T;
-              missing?: T;
-              checkOne?: T;
-              checkMany?: T;
-              thanks?: T;
-              sendFailed?: T;
-              tooMany?: T;
-              mobileInvalid?: T;
-              dateMissing?: T;
-              dateTooEarly?: T;
-              occasionMissing?: T;
-            };
-      };
-  team?:
-    | T
-    | {
-        label?: T;
-        heading?: T;
-        intro?: T;
-        words?:
-          | T
-          | {
-              item?: T;
-              photosName?: T;
-            };
-      };
-  careers?:
-    | T
-    | {
-        label?: T;
-        heading?: T;
-        text?: T;
-        button?:
-          | T
-          | {
-              label?: T;
-              link?: T;
-            };
+        dishes?: T | DishesBlockSelect<T>;
+        restaurant?: T | RestaurantBlockSelect<T>;
+        events?: T | EventsBlockSelect<T>;
+        enquiry?: T | EnquiryBlockSelect<T>;
+        team?: T | TeamBlockSelect<T>;
+        careers?: T | CareersBlockSelect<T>;
       };
   seo?:
     | T
@@ -1389,6 +1330,172 @@ export interface HomePageSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DishesBlock_select".
+ */
+export interface DishesBlockSelect<T extends boolean = true> {
+  anchor?: T;
+  label?: T;
+  heading?: T;
+  words?:
+    | T
+    | {
+        item?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RestaurantBlock_select".
+ */
+export interface RestaurantBlockSelect<T extends boolean = true> {
+  anchor?: T;
+  label?: T;
+  heading?: T;
+  intro?: T;
+  video?: T;
+  still?: T;
+  galleryCategory?: T;
+  words?:
+    | T
+    | {
+        item?: T;
+        photosName?: T;
+        open?: T;
+        findUs?: T;
+        follow?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "EventsBlock_select".
+ */
+export interface EventsBlockSelect<T extends boolean = true> {
+  anchor?: T;
+  label?: T;
+  heading?: T;
+  catering?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+        facts?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              id?: T;
+            };
+      };
+  banquets?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+      };
+  photosHeading?: T;
+  galleryCategory?: T;
+  words?:
+    | T
+    | {
+        videoItem?: T;
+        videosName?: T;
+        withSound?: T;
+        playForSound?: T;
+        photoItem?: T;
+        photosName?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "EnquiryBlock_select".
+ */
+export interface EnquiryBlockSelect<T extends boolean = true> {
+  anchor?: T;
+  heading?: T;
+  intro?: T;
+  words?:
+    | T
+    | {
+        typeQuestion?: T;
+        catering?: T;
+        banquet?: T;
+        showingCatering?: T;
+        showingBanquet?: T;
+        eventDate?: T;
+        datePlaceholder?: T;
+        openCalendar?: T;
+        chooseDate?: T;
+        previousMonth?: T;
+        nextMonth?: T;
+        dateError?: T;
+        guests?: T;
+        choose?: T;
+        occasion?: T;
+        venue?: T;
+        optional?: T;
+        name?: T;
+        mobile?: T;
+        mobilePlaceholder?: T;
+        submitCatering?: T;
+        submitBanquet?: T;
+        callPrompt?: T;
+        missing?: T;
+        checkOne?: T;
+        checkMany?: T;
+        thanks?: T;
+        sendFailed?: T;
+        tooMany?: T;
+        mobileInvalid?: T;
+        dateMissing?: T;
+        dateTooEarly?: T;
+        occasionMissing?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TeamBlock_select".
+ */
+export interface TeamBlockSelect<T extends boolean = true> {
+  anchor?: T;
+  label?: T;
+  heading?: T;
+  intro?: T;
+  words?:
+    | T
+    | {
+        item?: T;
+        photosName?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CareersBlock_select".
+ */
+export interface CareersBlockSelect<T extends boolean = true> {
+  anchor?: T;
+  label?: T;
+  heading?: T;
+  text?: T;
+  button?:
+    | T
+    | {
+        label?: T;
+        link?: T;
+      };
+  id?: T;
+  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

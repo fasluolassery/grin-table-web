@@ -33,7 +33,8 @@ export const blockDeleteWhenInUse = blockDeleteWhenUsed({
   usedByGlobals: [
     {
       global: 'home-page',
-      field: ['restaurant.galleryCategory', 'events.galleryCategory'], // REQ-090
+      array: 'sections', // REQ-097: any section block's picker
+      field: 'galleryCategory', // REQ-090
       label: 'Home page',
     },
   ],

@@ -3,7 +3,7 @@
 import { useRowLabel } from '@payloadcms/ui'
 
 /** What a list row holds, so a closed row still says what's in it (REQ-092). */
-export type RowKind = 'link' | 'web' | 'hours' | 'fact'
+export type RowKind = 'link' | 'web' | 'hours' | 'fact' | 'section'
 
 const host = (url: unknown) => {
   try {
@@ -19,6 +19,8 @@ const summary = (kind: RowKind, row: Record<string, unknown>) => {
       return [row.label, row.link].filter(Boolean).join(' → ')
     case 'web':
       return host(row.url)
+    case 'section': // REQ-097: a section block's heading and where links jump to it
+      return [row.heading, row.anchor && `/#${String(row.anchor)}`].filter(Boolean).join(' · ')
     case 'fact':
       return [row.label, row.value].filter(Boolean).join(': ')
     case 'hours': {
@@ -37,5 +39,7 @@ const summary = (kind: RowKind, row: Record<string, unknown>) => {
 export function RowLabel({ kind, fallback }: { kind: RowKind; fallback: string }) {
   const { data, rowNumber } = useRowLabel<Record<string, unknown>>()
   const text = summary(kind, data ?? {})
+  // REQ-097: a section block also says which kind it is, like "Catering & Banquets: …"
+  if (kind === 'section') return <span>{text ? `${fallback}: ${text}` : fallback}</span>
   return <span>{text || `${fallback} ${String((rowNumber ?? 0) + 1).padStart(2, '0')}`}</span>
 }

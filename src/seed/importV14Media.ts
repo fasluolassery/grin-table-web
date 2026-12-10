@@ -2,6 +2,8 @@ import path from 'node:path'
 
 import type { Payload } from 'payload'
 
+import type { HomePage } from '@/payload-types'
+
 import { V14_MEDIA, type V14File } from './v14Media'
 
 type Media = typeof V14_MEDIA
@@ -109,49 +111,48 @@ export const importV14Media = async (
   }
 
   const page = await payload.findGlobal({ slug: 'home-page', depth: 0 })
-  // REQ-090 (Q151a): point the two sections at v14's categories, if not set yet.
-  if (page.hero?.headline && (!page.restaurant?.galleryCategory || !page.events?.galleryCategory)) {
-    const idOf = async (name: string) =>
-      (
-        await payload.find({
-          collection: 'gallery-categories',
-          where: { name: { equals: name } },
-          limit: 1,
-          depth: 0,
-        })
-      ).docs[0]?.id
-    const restaurant =
-      page.restaurant?.galleryCategory || (await idOf(GALLERY_CATEGORIES.restaurant))
-    const events = page.events?.galleryCategory || (await idOf(GALLERY_CATEGORIES.events))
-    await payload.updateGlobal({
-      slug: 'home-page',
-      data: {
-        restaurant: { ...page.restaurant, galleryCategory: restaurant ?? null },
-        events: { ...page.events, galleryCategory: events ?? null },
-      } as object,
-    })
-    Object.assign(page, await payload.findGlobal({ slug: 'home-page', depth: 0 }))
-  }
-  if (!page.hero?.headline) {
+  const sections = page.sections ?? []
+  // REQ-097: the first block of each kind is the one v14's media belongs to.
+  const restaurant = sections.find((b) => b.blockType === 'restaurant')
+  const events = sections.find((b) => b.blockType === 'events')
+  if (!page.hero?.headline || !sections.length) {
     result.hero = result.kitchen = 'no home page text'
-  } else {
-    const data: { hero?: object; restaurant?: object } = {}
-    result.hero = 'skipped'
-    if (!page.hero.media) {
-      data.hero = { ...page.hero, media: await upload(media.hero) }
-      result.hero = 'added'
-    }
-    result.kitchen = 'skipped'
-    if (!page.restaurant?.video) {
-      data.restaurant = {
-        ...page.restaurant,
-        video: await upload(media.kitchen.video),
-        still: await upload(media.kitchen.still),
-      }
-      result.kitchen = 'added'
-    }
-    if (Object.keys(data).length) await payload.updateGlobal({ slug: 'home-page', data })
+    return result
   }
+  let changed = false
+  // REQ-090 (Q151a): point the two sections at v14's categories, if not set yet.
+  const categoryId = async (name: string) =>
+    (
+      await payload.find({
+        collection: 'gallery-categories',
+        where: { name: { equals: name } },
+        limit: 1,
+        depth: 0,
+      })
+    ).docs[0]?.id ?? null
+  if (restaurant && !restaurant.galleryCategory) {
+    restaurant.galleryCategory = await categoryId(GALLERY_CATEGORIES.restaurant)
+    changed = true
+  }
+  if (events && !events.galleryCategory) {
+    events.galleryCategory = await categoryId(GALLERY_CATEGORIES.events)
+    changed = true
+  }
+  const data: Partial<Pick<HomePage, 'hero' | 'sections'>> = {}
+  result.hero = 'skipped'
+  if (!page.hero.media) {
+    data.hero = { ...page.hero, media: await upload(media.hero) }
+    result.hero = 'added'
+  }
+  result.kitchen = 'skipped'
+  if (restaurant && !restaurant.video) {
+    restaurant.video = await upload(media.kitchen.video)
+    restaurant.still = await upload(media.kitchen.still)
+    result.kitchen = 'added'
+    changed = true
+  }
+  if (changed) data.sections = sections
+  if (Object.keys(data).length) await payload.updateGlobal({ slug: 'home-page', data })
 
   return result
 }

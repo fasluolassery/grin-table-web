@@ -16,6 +16,7 @@ import { text } from 'payload/shared'
 import { adminOnly, anyone, nobody, signedIn } from '@/access'
 import { existsIn } from '@/fields/validators'
 import { PAGE_WORDS } from '@/globals/pageWords'
+import { blockOf } from '@/lib/blocks'
 import { TRAP_FIELD } from '@/lib/enquiryForm'
 
 /** ADR-0054 Q113a. Fixed in code: the admin filters by these. */
@@ -56,7 +57,9 @@ const wordsFor = async (req: PayloadRequest): Promise<EnquiryWords> => {
   const cached = req.context.enquiryWords as EnquiryWords | undefined
   if (cached) return cached
   const page = await req.payload.findGlobal({ slug: 'home-page', depth: 0, req })
-  const words = { ...PAGE_WORDS.enquiry, ...(page.enquiry?.words ?? {}) } as EnquiryWords
+  // REQ-097: the page has one enquiry form block (or none, then v15's words).
+  const form = blockOf(page, 'enquiry')
+  const words = { ...PAGE_WORDS.enquiry, ...(form?.words ?? {}) } as EnquiryWords
   req.context.enquiryWords = words
   return words
 }

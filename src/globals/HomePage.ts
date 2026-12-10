@@ -1,12 +1,20 @@
-import type { Field, GlobalConfig, PayloadRequest, Tab, UploadFieldSingleValidation } from 'payload'
+import type {
+  Block,
+  Field,
+  GlobalConfig,
+  PayloadRequest,
+  Tab,
+  UploadFieldSingleValidation,
+} from 'payload'
 import { upload } from 'payload/shared'
 
 import { anyone, signedIn } from '@/access'
 import { buttonField } from '@/fields/button'
 import { VIDEO_TYPES } from '@/fields/uploads'
 
-import { wordFields, wordsGroup } from './pageWords'
 import { closedGroup, closedRows } from '@/fields/closed'
+
+import { wordFields, wordsGroup } from './pageWords'
 
 /** ADR-0050. Exported for the REQ-004 test. */
 export const homePageAccess = {
@@ -103,55 +111,43 @@ const stillImage = (
   admin: { description },
 })
 
-/** REQ-060 to REQ-062. One tab per v14 section (Q108a). Exported for the REQ-004 test. */
-const tabs: Tab[] = [
+/** The id a section's links jump to, like /#restaurant (REQ-097, ADR-0061 Q171a). */
+export const ANCHOR_PATTERN = /^[a-z][a-z0-9-]*$/
+/** Ids the page already uses for itself. */
+const RESERVED_ANCHORS = ['top', 'main']
+
+const anchor = (example: string): Field => ({
+  name: 'anchor',
+  label: 'Link name',
+  type: 'text',
+  required: true,
+  maxLength: 30,
+  validate: (value: unknown) => {
+    if (typeof value !== 'string' || !value) return 'Add a link name.'
+    if (!ANCHOR_PATTERN.test(value))
+      return 'Use lowercase letters, numbers and dashes, starting with a letter.'
+    if (RESERVED_ANCHORS.includes(value)) return `"${value}" is used by the page itself.`
+    return true
+  },
+  admin: {
+    description: `Links jump to it as /#${example}. Lowercase letters, numbers and dashes.`,
+  },
+})
+
+/** REQ-097: v15's sections (Q172a), each a block that can be added, removed and moved. */
+const v15Blocks: Block[] = [
   {
-    name: 'hero',
-    label: 'Hero',
-    fields: [
-      {
-        name: 'media',
-        label: 'Image or video',
-        type: 'upload',
-        relationTo: 'media',
-        admin: { description: 'One image, or one video that plays muted on a loop (Q107a).' },
-      },
-      stillImage('media', 'Needed when the hero is a video.'),
-      {
-        // REQ-075 (ADR-0057 Q123.1a, Q123.2a)
-        name: 'phoneMedia',
-        label: 'Image or video for phones',
-        type: 'upload',
-        relationTo: 'media',
-        admin: {
-          description:
-            'Optional. A portrait version for phones. When empty, phones show the one above.',
-        },
-      },
-      stillImage('phoneMedia', 'Needed when the phone version is a video.', {
-        name: 'phoneStill',
-        label: 'Still image for phones',
-      }),
-      { ...heading('headline', 'Headline') },
-      paragraph('intro', 'Intro line'),
-      {
-        type: 'row',
-        fields: [
-          buttonField({ name: 'primaryButton', label: 'First button' }),
-          buttonField({ name: 'secondaryButton', label: 'Second button' }),
-        ],
-      },
-    ],
+    slug: 'dishes',
+    interfaceName: 'DishesBlock',
+    labels: { singular: 'Signature dishes', plural: 'Signature dishes' },
+    fields: [anchor('dishes'), label(), heading(), wordsGroup('dishes')],
   },
   {
-    name: 'dishes',
-    label: 'Signature dishes',
-    fields: [label(), heading(), wordsGroup('dishes')],
-  },
-  {
-    name: 'restaurant',
-    label: 'The Restaurant',
+    slug: 'restaurant',
+    interfaceName: 'RestaurantBlock',
+    labels: { singular: 'The Restaurant', plural: 'The Restaurant' },
     fields: [
+      anchor('restaurant'),
       label(),
       heading(),
       paragraph('intro', 'Intro'),
@@ -169,9 +165,11 @@ const tabs: Tab[] = [
     ],
   },
   {
-    name: 'events',
-    label: 'Catering & Banquets',
+    slug: 'events',
+    interfaceName: 'EventsBlock',
+    labels: { singular: 'Catering & Banquets', plural: 'Catering & Banquets' },
     fields: [
+      anchor('events'),
       label(),
       heading(),
       closedGroup({
@@ -214,24 +212,121 @@ const tabs: Tab[] = [
     ],
   },
   {
-    name: 'enquiry',
-    label: 'Enquiry form',
-    fields: [heading(), paragraph('intro', 'Intro'), wordsGroup('enquiry')],
+    // Q173a: its own block, so it can go anywhere
+    slug: 'enquiry',
+    interfaceName: 'EnquiryBlock',
+    labels: { singular: 'Enquiry form', plural: 'Enquiry forms' },
+    fields: [anchor('enquiry'), heading(), paragraph('intro', 'Intro'), wordsGroup('enquiry')],
   },
   {
-    name: 'team',
-    label: 'Team',
-    fields: [label(), heading(), paragraph('intro', 'Intro'), wordsGroup('team')],
+    slug: 'team',
+    interfaceName: 'TeamBlock',
+    labels: { singular: 'Team', plural: 'Team' },
+    fields: [anchor('team'), label(), heading(), paragraph('intro', 'Intro'), wordsGroup('team')],
   },
   {
-    name: 'careers',
-    label: 'Careers',
+    slug: 'careers',
+    interfaceName: 'CareersBlock',
+    labels: { singular: 'Careers', plural: 'Careers' },
     fields: [
+      anchor('careers'),
       label(),
       heading(),
       paragraph('text', 'Text'),
       buttonField({ name: 'button', label: 'Button' }),
     ],
+  },
+]
+
+/** A closed block row says what it holds, like "Catering & Banquets: Our kitchen, at your venue · /#events". */
+const sectionBlocks: Block[] = v15Blocks.map((block) => ({
+  ...block,
+  admin: {
+    ...block.admin,
+    components: {
+      Label: {
+        path: '@/components/admin/RowLabel#RowLabel',
+        clientProps: { kind: 'section', fallback: block.labels?.singular },
+      },
+    },
+  },
+}))
+
+type SectionRow = { blockType?: string; anchor?: string }
+
+/**
+ * REQ-097: link names are unique, so each link jumps to one section; and there is one
+ * enquiry form, since the server reads its words for its own messages.
+ */
+const sectionsRules = (rows: unknown): string | true => {
+  const list = (Array.isArray(rows) ? rows : []) as SectionRow[]
+  const seen = new Set<string>()
+  for (const row of list) {
+    if (!row.anchor) continue
+    if (seen.has(row.anchor))
+      return `Two sections use the link name "${row.anchor}". Give each its own.`
+    seen.add(row.anchor)
+  }
+  if (list.filter((r) => r.blockType === 'enquiry').length > 1)
+    return 'The page can have one enquiry form.'
+  return true
+}
+
+const sectionsField: Field = {
+  name: 'sections',
+  label: 'Sections',
+  type: 'blocks',
+  blocks: sectionBlocks,
+  validate: sectionsRules,
+  admin: { initCollapsed: true },
+}
+
+/** REQ-060 to REQ-062, REQ-097. The hero, the sections, search and shared words. */
+const tabs: Tab[] = [
+  {
+    name: 'hero',
+    label: 'Hero',
+    fields: [
+      {
+        name: 'media',
+        label: 'Image or video',
+        type: 'upload',
+        relationTo: 'media',
+        admin: { description: 'One image, or one video that plays muted on a loop (Q107a).' },
+      },
+      stillImage('media', 'Needed when the hero is a video.'),
+      {
+        // REQ-075 (ADR-0057 Q123.1a, Q123.2a)
+        name: 'phoneMedia',
+        label: 'Image or video for phones',
+        type: 'upload',
+        relationTo: 'media',
+        admin: {
+          description:
+            'Optional. A portrait version for phones. When empty, phones show the one above.',
+        },
+      },
+      stillImage('phoneMedia', 'Needed when the phone version is a video.', {
+        name: 'phoneStill',
+        label: 'Still image for phones',
+      }),
+      { ...heading('headline', 'Headline') },
+      paragraph('intro', 'Intro line'),
+      {
+        type: 'row',
+        fields: [
+          buttonField({ name: 'primaryButton', label: 'First button' }),
+          buttonField({ name: 'secondaryButton', label: 'Second button' }),
+        ],
+      },
+    ],
+  },
+  {
+    // REQ-097 (ADR-0061 S1, Q170a): everything below the hero, as blocks
+    label: 'Sections',
+    description:
+      'Everything below the hero, in this order. Drag to reorder; add or remove sections.',
+    fields: [sectionsField],
   },
   {
     // REQ-089 (ADR-0060 Q149a): what search results and link previews show

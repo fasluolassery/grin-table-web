@@ -36,6 +36,8 @@ export type EnquiryWords = DateWords & {
 }
 
 type Props = {
+  /** The form's link name (REQ-097), so links like /#enquiry jump to it. */
+  id: string
   heading: string
   intro: string
   words: EnquiryWords
@@ -71,6 +73,7 @@ const Req = () => (
  * lists; v15's checks run first, then the server's errors show next to their field.
  */
 export function EnquiryForm({
+  id,
   heading,
   intro,
   words,
@@ -194,7 +197,8 @@ export function EnquiryForm({
     <form
       ref={form}
       className="enq"
-      id="enquiry"
+      id={id}
+      data-enquiry
       aria-labelledby="enq-title"
       noValidate
       onSubmit={onSubmit}

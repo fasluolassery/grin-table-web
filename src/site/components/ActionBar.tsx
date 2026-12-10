@@ -14,7 +14,7 @@ export function ActionBar({ label, directions, call }: Props) {
 
   useEffect(() => {
     const heroButton = document.querySelector('[data-hero-cta]')
-    const form = document.getElementById('enquiry')
+    const form = document.querySelector('[data-enquiry]')
     if (!heroButton || !('IntersectionObserver' in window)) return
     let heroGone = false
     let inForm = false

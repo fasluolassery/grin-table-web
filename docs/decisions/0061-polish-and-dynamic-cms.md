@@ -31,6 +31,11 @@ Owner's choices, 10 Dec 2026:
 - **Section switches:** each Home page section gets a show/hide switch (REQ-093), part of the owner's "dynamic" ask.
 - **Later, one at a time (S1 to S7):** each gets its own questions when it starts.
   - **S1:** sections as blocks: reorder, add or remove sections.
+    - **Q170 (a): the hero stays fixed** at the top, in its own tab. Everything below it is a block.
+    - **Q171 (a): a kind of section can appear more than once.** Each block has an editable link name, like `restaurant`, which header links jump to (`/#restaurant`). Two blocks can't share a link name, and `top` and `main` are kept for the page itself.
+    - **Q172 (a): v15's sections only for now:** Signature dishes, The Restaurant, Catering & Banquets, Enquiry form, Team and Careers. Generic blocks come later, once we know what's wanted.
+    - **Q173 (a): the enquiry form is its own block,** so it can go anywhere. Right after Catering & Banquets it joins that section, exactly as in v15. The page has at most one, since the server uses its words for its own messages.
+    - The existing Home page content moves into blocks in v15's order, once per database, so the page looks the same.
   - **S2:** live preview of unpublished changes, replacing the parked draft preview.
   - **S3:** well-built SEO: on-page, technical and off-page, and proper CMS fields for it. It gets its own plan.
   - **S4:** branded 404 and error pages.

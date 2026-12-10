@@ -1,21 +1,41 @@
-import { getSite } from '@/site/data'
+import type { HomePage as Page } from '@/payload-types'
+import { getSite, type Site } from '@/site/data'
 import { Dishes } from '@/site/sections/Dishes'
+import { Enquiry } from '@/site/sections/Enquiry'
 import { Events } from '@/site/sections/Events'
 import { Hero } from '@/site/sections/Hero'
 import { Restaurant } from '@/site/sections/Restaurant'
 import { Careers, Team } from '@/site/sections/Team'
 
-/** ADR-0060: the home page, in v15's order. */
+type Block = NonNullable<Page['sections']>[number]
+
+/** REQ-097: each block, drawn by its own section. */
+function Section({ site, block }: { site: Site; block: Block }) {
+  switch (block.blockType) {
+    case 'dishes':
+      return <Dishes site={site} block={block} />
+    case 'restaurant':
+      return <Restaurant site={site} block={block} />
+    case 'events':
+      return <Events site={site} block={block} />
+    case 'enquiry':
+      return <Enquiry site={site} block={block} />
+    case 'team':
+      return <Team site={site} block={block} />
+    case 'careers':
+      return <Careers block={block} />
+  }
+}
+
+/** ADR-0060, ADR-0061: the hero, then the sections in the editors' order. */
 export default async function HomePage() {
   const site = await getSite()
   return (
     <>
       <Hero site={site} />
-      <Dishes site={site} />
-      <Restaurant site={site} />
-      <Events site={site} />
-      <Team site={site} />
-      <Careers site={site} />
+      {site.page.sections?.map((block) => (
+        <Section key={block.id} site={site} block={block} />
+      ))}
     </>
   )
 }
