@@ -127,6 +127,7 @@ Owner's choices, 10 Dec 2026:
 - **S3.5, off-page** (#145, REQ-108), the owner's choices on 10 Dec:
   - Q235 (a): the checklist is `docs/seo-off-page.md`, plus a private doc the owner can share with the client when they choose.
   - Q236 (a): it gives the exact details the website uses, read from the CMS, to copy into every listing. Writing them out showed three things to settle: the restaurant name's spelling (229a, still empty), two phone styles on the site (`095264 48899` and `+91 95624 48877`), and the Zomato link spelling the town "perintalmanna".
+  - Settled by the owner on 10 Dec: the name is **Grin Table**, with a space; phones are written `+91 95264 48899` style. Both are set in the CMS, and the seed fills the name into an empty database. The Zomato spelling is for the client to check on the listing.
 - **S5 brought forward in part: Lighthouse in CI** (REQ-110, #155), the owner's choice on 10 Dec:
   - Q233 (a): a Lighthouse job on every pull request and push to main, for a phone and a laptop. SEO, accessibility or good practice below 95 fails it. Speed is only reported: the CI database holds the starting content without photos, and CI machines vary. Reports stay with the run for 14 days. `@lhci/cli` (Apache-2.0), free; nothing is uploaded outside GitHub. The rest of S5 (browser and accessibility checks) is still to plan.
 
