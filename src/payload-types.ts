@@ -856,9 +856,6 @@ export interface SiteDetail {
    * Shown in the footer, for example "© 2026 Grin Table by Castle Restaurants". The year is added automatically.
    */
   companyName?: string | null;
-  /**
-   * SVG or PNG. All are optional.
-   */
   logo?: {
     /**
      * Usually the dark-coloured logo.
@@ -913,9 +910,6 @@ export interface Header {
         id?: string | null;
       }[]
     | null;
-  /**
-   * The button at the end of the header, for example "Enquire". Leave both empty to hide it.
-   */
   button?: {
     label?: string | null;
     link?: string | null;
@@ -948,16 +942,10 @@ export interface HomePage {
     phoneStill?: (string | null) | Media;
     headline: string;
     intro: string;
-    /**
-     * Leave both empty to hide it.
-     */
     primaryButton?: {
       label?: string | null;
       link?: string | null;
     };
-    /**
-     * Leave both empty to hide it.
-     */
     secondaryButton?: {
       label?: string | null;
       link?: string | null;
@@ -1096,9 +1084,6 @@ export interface HomePage {
     label: string;
     heading: string;
     text: string;
-    /**
-     * Leave both empty to hide it.
-     */
     button?: {
       label?: string | null;
       link?: string | null;

@@ -1,6 +1,7 @@
 import type { Field, TextFieldSingleValidation } from 'payload'
 import { text } from 'payload/shared'
 
+import { closedGroup } from './closed'
 import { siteLink } from './validators'
 
 export const BUTTON_LABEL_MAX = 30
@@ -25,29 +26,30 @@ export const buttonField = ({
   name: string
   label: string
   description?: string
-}): Field => ({
-  name,
-  label,
-  type: 'group',
-  admin: { description: description ?? 'Leave both empty to hide it.' },
-  fields: [
-    {
-      type: 'row',
-      fields: [
-        {
-          name: 'label',
-          label: 'Words',
-          type: 'text',
-          maxLength: BUTTON_LABEL_MAX,
-          validate: bothOrNeither('link', 'Add the words for the button, or clear its link.'),
-        },
-        {
-          name: 'link',
-          label: 'Goes to',
-          type: 'text',
-          validate: bothOrNeither('label', 'Add where the button goes, or clear its words.'),
-        },
-      ],
-    },
-  ],
-})
+}): Field =>
+  closedGroup({
+    name,
+    label,
+    type: 'group',
+    admin: { description: description ?? 'Leave both empty to hide it.' },
+    fields: [
+      {
+        type: 'row',
+        fields: [
+          {
+            name: 'label',
+            label: 'Words',
+            type: 'text',
+            maxLength: BUTTON_LABEL_MAX,
+            validate: bothOrNeither('link', 'Add the words for the button, or clear its link.'),
+          },
+          {
+            name: 'link',
+            label: 'Goes to',
+            type: 'text',
+            validate: bothOrNeither('label', 'Add where the button goes, or clear its words.'),
+          },
+        ],
+      },
+    ],
+  })

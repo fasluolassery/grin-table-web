@@ -1,4 +1,5 @@
 import type { Field, GlobalConfig } from 'payload'
+import { closedGroup, closedRows } from '@/fields/closed'
 
 import { anyone, signedIn } from '@/access'
 import { ICON_MIME_TYPES } from '@/fields/icon'
@@ -32,7 +33,7 @@ export const siteDetailsFields: Field[] = [
         'Shown in the footer, for example "© 2026 Grin Table by Castle Restaurants". The year is added automatically.',
     }, // ADR-0045 Q85
   },
-  {
+  closedGroup({
     name: 'logo',
     label: 'Logo',
     type: 'group',
@@ -71,13 +72,14 @@ export const siteDetailsFields: Field[] = [
         ],
       },
     ],
-  },
+  }),
   {
     name: 'socialLinks',
     label: 'Social links',
     type: 'array',
     maxRows: 6,
     admin: {
+      ...closedRows('web', 'Social link'),
       description: 'Brand-wide. Each branch’s Zomato, Swiggy or Google page goes on its location.',
     },
     fields: [

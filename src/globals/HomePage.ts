@@ -6,6 +6,7 @@ import { buttonField } from '@/fields/button'
 import { VIDEO_TYPES } from '@/fields/uploads'
 
 import { wordFields, wordsGroup } from './pageWords'
+import { closedGroup, closedRows } from '@/fields/closed'
 
 /** ADR-0050. Exported for the REQ-004 test. */
 export const homePageAccess = {
@@ -173,8 +174,9 @@ const tabs: Tab[] = [
     fields: [
       label(),
       heading(),
-      {
+      closedGroup({
         name: 'catering',
+        label: 'Catering column',
         type: 'group',
         fields: [
           heading('heading', 'Catering heading'),
@@ -184,7 +186,10 @@ const tabs: Tab[] = [
             type: 'array',
             maxRows: 4,
             labels: { singular: 'Fact', plural: 'Facts' },
-            admin: { description: 'Short facts, for example "Menus: Set and custom menus".' },
+            admin: {
+              description: 'Short facts, for example "Menus: Set and custom menus".',
+              ...closedRows('fact', 'Fact'),
+            },
             fields: [
               {
                 type: 'row',
@@ -196,12 +201,13 @@ const tabs: Tab[] = [
             ],
           },
         ],
-      },
-      {
+      }),
+      closedGroup({
         name: 'banquets',
+        label: 'Banquets column',
         type: 'group',
         fields: [heading('heading', 'Banquets heading'), paragraph('text', 'Banquets text')],
-      },
+      }),
       heading('photosHeading', 'Heading above the event photos'),
       galleryCategory,
       wordsGroup('events'),
