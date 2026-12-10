@@ -10,7 +10,7 @@ import { Header } from '@/site/components/Header'
 import { PageMotion } from '@/site/components/PageMotion'
 import { PreviewRefresh } from '@/site/components/PreviewRefresh'
 import { Veil } from '@/site/components/Veil'
-import { getOpenLocations, getSite, media } from '@/site/data'
+import { getOpenLocations, getPrivacy, getSite, media } from '@/site/data'
 import { heroLook, shown } from '@/lib/blocks'
 import { earlyScript } from '@/site/earlyScript'
 import { hoursLines, telLink } from '@/site/format'
@@ -36,6 +36,7 @@ import './styles/big-photo.css'
 import './styles/footer.css'
 import './styles/action-bar.css'
 import './styles/status.css'
+import './styles/privacy.css'
 import './styles/polish.css'
 
 // REQ-086 (Q141a): the exact files v15 gets from Google (see fonts/README.md), served by the site.
@@ -166,7 +167,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
             {children}
           </FrameWords>
         </main>
-        <Footer site={site} />
+        <Footer site={site} privacy={Boolean(await getPrivacy())} />
         <ActionBar
           label={words.quickActions}
           directions={location?.mapUrl ? { label: words.directions, href: location.mapUrl } : null}

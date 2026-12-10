@@ -56,11 +56,28 @@ export const robotsFor = (host: string, site = siteUrl()): MetadataRoute.Robots 
     : { rules: { userAgent: '*', disallow: '/' } }
 
 /** The site is one page; its date is when the home page was last published. */
+/** REQ-102 (ADR-0061 S6, Q245a): the privacy page's address. */
+export const PRIVACY_PATH = '/privacy'
+
 export const sitemapFor = (
   host: string,
   lastModified: string | undefined,
   site = siteUrl(),
+  // REQ-102: the privacy page, once published.
+  privacy?: { lastModified?: string },
 ): MetadataRoute.Sitemap =>
   canIndex(host, site)
-    ? [{ url: new URL('/', site!).href, lastModified, changeFrequency: 'weekly', priority: 1 }]
+    ? [
+        { url: new URL('/', site!).href, lastModified, changeFrequency: 'weekly', priority: 1 },
+        ...(privacy
+          ? [
+              {
+                url: new URL(PRIVACY_PATH, site!).href,
+                lastModified: privacy.lastModified,
+                changeFrequency: 'yearly' as const,
+                priority: 0.3,
+              },
+            ]
+          : []),
+      ]
     : []

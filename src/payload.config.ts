@@ -17,6 +17,7 @@ import { LISTS } from './collections/Lists'
 import { MAX_VIDEO_BYTES } from './fields/uploads'
 import { Header } from './globals/Header'
 import { HomePage } from './globals/HomePage'
+import { PrivacyPage } from './globals/PrivacyPage'
 import { SiteDetails } from './globals/SiteDetails'
 import { refreshSiteOnChange, refreshSiteOnSave } from './hooks/refreshSite'
 
@@ -58,7 +59,7 @@ export default buildConfig({
     Locations,
     ...LISTS,
   ].map(refreshSiteOnChange),
-  globals: [SiteDetails, Header, HomePage].map(refreshSiteOnSave),
+  globals: [SiteDetails, Header, HomePage, PrivacyPage].map(refreshSiteOnSave),
   // ADR-0047 Q93a: refuse anything over the largest allowed file (videos) before it's read.
   upload: { limits: { fileSize: MAX_VIDEO_BYTES } },
   graphQL: { disable: true }, // REQ-078 (ADR-0058 Q127a): the frontend reads the regular API

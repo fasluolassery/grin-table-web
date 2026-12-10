@@ -35,6 +35,8 @@ export const PAGE_WORDS = {
     errorTitle: 'Something went wrong',
     errorText: 'Sorry, this page didn’t load. Please try again.',
     tryAgain: 'Try again',
+    // REQ-102 (Q245a): the footer's link to the privacy page, once it is published. NEW
+    privacyLink: 'Privacy',
   },
   dishes: { item: 'Dish' },
   restaurant: {

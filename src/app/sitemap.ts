@@ -9,5 +9,12 @@ import { requestHost, sitemapFor } from '@/lib/seo'
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const payload = await getPayload({ config })
   const page = await payload.findGlobal({ slug: 'home-page', depth: 0 }) // published only
-  return sitemapFor(requestHost(await headers()), page.updatedAt ?? undefined)
+  const privacy = await payload.findGlobal({ slug: 'privacy-page', depth: 0 })
+  const shown = privacy.title && privacy.parts?.length
+  return sitemapFor(
+    requestHost(await headers()),
+    page.updatedAt ?? undefined,
+    undefined,
+    shown ? { lastModified: privacy.updatedAt ?? undefined } : undefined,
+  )
 }

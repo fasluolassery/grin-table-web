@@ -142,6 +142,11 @@ Owner's choices, 10 Dec 2026:
   - Q243 (a): Chromium only.
   - Q244 (a): its own "Browser checks" job, beside Lighthouse.
   - The starting content has no photos, so the job adds four test dishes with plain test images, so there is a carousel to check. That script refuses any database whose name lacks "e2e".
+- **S6, privacy page** (#125, REQ-102), the owner's choices on 10 Dec:
+  - Q245 (a): a `/privacy` page inside the site's header and footer, edited in the CMS as "Privacy page", linked from the footer once published.
+  - Q246 (a): a plain-English starting draft, written only from what the site does, checked in the code: the enquiry form's fields, the one-way connection code for the hourly limit, no visitor cookies or browser storage, fonts served by the site, and only links (no embeds) to Google Maps and Instagram. Nothing deletes enquiries by itself, so the draft says they are kept until staff delete them; a set keeping period is the client's call. It stays a draft until the owner or the client publishes it; until then `/privacy` answers 404.
+  - Q247 (b): the footer link only; no line at the form.
+  - Q248 (a): the page is a heading, a short summary and a list of parts, each a heading and its text, where a blank line starts a new paragraph. No rich-text editor: nothing new to install, and every part comes out in the brand style.
 
 ## Order
 
