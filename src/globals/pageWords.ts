@@ -66,18 +66,23 @@ export const PAGE_WORDS = {
     occasion: 'Occasion',
     venue: 'Venue or area',
     optional: '(optional)',
-    name: 'Your name',
+    name: 'Name',
     mobile: 'Mobile',
     mobilePlaceholder: '10-digit mobile',
     submitCatering: 'Enquire for Catering',
     submitBanquet: 'Enquire for Banquet Booking',
     callPrompt: 'Prefer to call?',
-    missing: 'Please add the {field}.',
+    missing: 'Please add {field}.',
     checkOne: 'Please check one field.',
     checkMany: 'Please check {count} fields.',
     thanks: 'Thank you. Our events team will call you back.', // NEW
     sendFailed: 'Sorry, it didn’t send. Please try again, or call us.', // NEW
     tooMany: 'Too many enquiries from this connection. Please call us instead.', // NEW
+    // REQ-091 (Q159a): the server's checks, also shown next to their field.
+    mobileInvalid: 'Enter a 10-digit Indian mobile number, for example 95264 48899.',
+    dateMissing: 'Pick the event date.',
+    dateTooEarly: 'Pick today or a later date.',
+    occasionMissing: 'Pick the occasion.',
   },
   team: { item: 'Photo', photosName: 'People behind the scenes at GrinTable' },
 } as const
@@ -105,11 +110,15 @@ const LABELS: Record<string, string> = {
   banquet: 'Banquet choice',
   showingCatering: 'Read aloud when Catering is chosen',
   showingBanquet: 'Read aloud when Banquet is chosen',
-  missing: 'Missing answer ({field} becomes the question, e.g. "event date")',
+  missing: 'Missing answer ({field} becomes the question, e.g. "Please add event date.")',
   checkOne: 'One answer to fix',
   checkMany: 'Several answers to fix ({count} becomes the number)',
   thanks: 'After sending',
   sendFailed: 'If sending fails',
+  mobileInvalid: 'A mobile number that isn’t a 10-digit Indian mobile',
+  dateMissing: 'No event date',
+  dateTooEarly: 'An event date in the past',
+  occasionMissing: 'No occasion',
   tooMany: 'After too many enquiries',
 }
 

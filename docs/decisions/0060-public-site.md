@@ -2,7 +2,7 @@
 status: Accepted
 date: 2026-12-09
 deciders: fasluolassery
-requirements: [REQ-079, REQ-080, REQ-081, REQ-082, REQ-083, REQ-084, REQ-085, REQ-086, REQ-087, REQ-088, REQ-089, REQ-090]
+requirements: [REQ-079, REQ-080, REQ-081, REQ-082, REQ-083, REQ-084, REQ-085, REQ-086, REQ-087, REQ-088, REQ-089, REQ-090, REQ-091]
 issue: "#89"
 ---
 
@@ -43,6 +43,8 @@ Later choices, 9 Dec 2026, after the page frame (#102):
 - **Q153 (a): Find us shows the location's full address,** one source that is always right, rather than a separate short line.
 - **Q154 (a): the Restaurant section writes a 00:00 closing as "midnight",** an editable shared word, as v15 does there; the footer keeps "12:00 am", as v15's does.
 - **Q155 (a): an event video's length is read from the file by the browser as it loads** ("1:01 · press play for sound"); nothing is stored, so it can never be out of date.
+- **Q156 (a): the missing-answer message reads "Please add {field}."** and the name label "Name", instead of v15's "Please add the your name."
+- **Q159 (a): the server's enquiry messages are editable words** (REQ-091), read from Home page settings, so no visible sentence is typed into the code.
 
 ## Consequences
 
