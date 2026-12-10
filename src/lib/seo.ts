@@ -23,6 +23,10 @@ export const requestHost = (headers: Pick<Headers, 'get'>) =>
 export const canIndex = (host: string, site = siteUrl()) =>
   Boolean(site && host && host.toLowerCase() === site.host.toLowerCase())
 
+/** The address pages are linked under: the real one, or this request's own. */
+export const baseFor = (host: string, site = siteUrl()) =>
+  site ?? new URL(`http://${host || 'localhost'}`)
+
 /** Never crawled: the CMS, its API, and the preview switch. */
 export const PRIVATE_PATHS = ['/admin', '/api', '/preview']
 

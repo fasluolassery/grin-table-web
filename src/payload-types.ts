@@ -81,6 +81,7 @@ export interface Config {
     'guest-ranges': GuestRange;
     'catering-occasions': CateringOccasion;
     'banquet-occasions': BanquetOccasion;
+    cuisines: Cuisine;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -102,6 +103,7 @@ export interface Config {
     'guest-ranges': GuestRangesSelect<false> | GuestRangesSelect<true>;
     'catering-occasions': CateringOccasionsSelect<false> | CateringOccasionsSelect<true>;
     'banquet-occasions': BanquetOccasionsSelect<false> | BanquetOccasionsSelect<true>;
+    cuisines: CuisinesSelect<false> | CuisinesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -464,6 +466,19 @@ export interface SocialPlatform {
   createdAt: string;
 }
 /**
+ * What the restaurant serves, for Google. Picked on Site details.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cuisines".
+ */
+export interface Cuisine {
+  id: string;
+  _order?: string | null;
+  name: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -542,6 +557,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'banquet-occasions';
         value: string | BanquetOccasion;
+      } | null)
+    | ({
+        relationTo: 'cuisines';
+        value: string | Cuisine;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -825,6 +844,16 @@ export interface BanquetOccasionsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cuisines_select".
+ */
+export interface CuisinesSelect<T extends boolean = true> {
+  _order?: T;
+  name?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -873,6 +902,18 @@ export interface SiteDetail {
    * Shown in the footer, for example "© 2026 Grin Table by Castle Restaurants". The year is added automatically.
    */
   companyName?: string | null;
+  /**
+   * The name Google shows for the restaurant, spelled as on the Google Business Profile. Empty: no restaurant details are sent to search engines.
+   */
+  restaurantName?: string | null;
+  /**
+   * Optional. For Google. Edit the choices under Lists › Cuisines.
+   */
+  cuisines?: (string | Cuisine)[] | null;
+  /**
+   * Optional. For Google, for example ₹₹ or ₹500–₹1,000 per person.
+   */
+  priceRange?: string | null;
   logo?: {
     /**
      * Usually the dark-coloured logo.
@@ -1349,6 +1390,9 @@ export interface CareersBlock {
  */
 export interface SiteDetailsSelect<T extends boolean = true> {
   companyName?: T;
+  restaurantName?: T;
+  cuisines?: T;
+  priceRange?: T;
   logo?:
     | T
     | {
