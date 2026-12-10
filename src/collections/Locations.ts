@@ -11,6 +11,7 @@ import {
   webAddress,
   webAddressWhenOpen,
 } from '@/fields/validators'
+import { closedRows } from '@/fields/closed'
 
 /**
  * ADR-0040. Admins and editors manage locations (Q62); no drafts, so the public reads
@@ -109,6 +110,7 @@ export const locationFields: Field[] = [
     labels: { singular: 'Hours row', plural: 'Hours rows' },
     admin: {
       ...showWhenOpen,
+      ...closedRows('hours', 'Hours row'),
       description: 'Optional until confirmed. For example: every day, 07:00 to 00:00.',
     },
     fields: [
@@ -148,6 +150,7 @@ export const locationFields: Field[] = [
     maxRows: 6,
     admin: {
       ...showWhenOpen,
+      ...closedRows('web', 'Branch link'),
       description: 'Optional. This branch’s Zomato, Swiggy or Google page.',
     },
     fields: [

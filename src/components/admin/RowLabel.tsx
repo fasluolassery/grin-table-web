@@ -1,0 +1,41 @@
+'use client'
+
+import { useRowLabel } from '@payloadcms/ui'
+
+/** What a list row holds, so a closed row still says what's in it (REQ-092). */
+export type RowKind = 'link' | 'web' | 'hours' | 'fact'
+
+const host = (url: unknown) => {
+  try {
+    return typeof url === 'string' && url ? new URL(url).host.replace(/^www\./, '') : ''
+  } catch {
+    return String(url ?? '')
+  }
+}
+
+const summary = (kind: RowKind, row: Record<string, unknown>) => {
+  switch (kind) {
+    case 'link':
+      return [row.label, row.link].filter(Boolean).join(' → ')
+    case 'web':
+      return host(row.url)
+    case 'fact':
+      return [row.label, row.value].filter(Boolean).join(': ')
+    case 'hours': {
+      const days = Array.isArray(row.days) ? (row.days as string[]) : []
+      const when =
+        days.length === 7
+          ? 'Every day'
+          : days.map((d) => d.charAt(0).toUpperCase() + d.slice(1)).join(', ')
+      const times = row.opens && row.closes ? `${row.opens} to ${row.closes}` : ''
+      return [when, times].filter(Boolean).join(', ')
+    }
+  }
+}
+
+/** A list row's title: a short summary of the row, or "<fallback> <number>" while it's empty. */
+export function RowLabel({ kind, fallback }: { kind: RowKind; fallback: string }) {
+  const { data, rowNumber } = useRowLabel<Record<string, unknown>>()
+  const text = summary(kind, data ?? {})
+  return <span>{text || `${fallback} ${String((rowNumber ?? 0) + 1).padStart(2, '0')}`}</span>
+}

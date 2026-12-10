@@ -3,6 +3,7 @@ import type { Field, GlobalConfig } from 'payload'
 import { anyone, signedIn } from '@/access'
 import { BUTTON_LABEL_MAX, buttonField } from '@/fields/button'
 import { siteLink } from '@/fields/validators'
+import { closedRows } from '@/fields/closed'
 
 /** ADR-0044. Exported for the REQ-004 test. */
 export const headerAccess = {
@@ -21,7 +22,7 @@ export const headerFields: Field[] = [
     admin: {
       description:
         'Shown in this order, in the header and in the footer’s Explore list. Drag to reorder.', // ADR-0045 Q84
-      initCollapsed: true,
+      ...closedRows('link', 'Link'),
     },
     fields: [
       {

@@ -41,16 +41,19 @@ Owner's choices, 10 Dec 2026:
 
 ## Order
 
+- **Q169 (a): sections as blocks (S1) come right after the CMS tidy,** so the section switches and button lists are built once, inside the blocks.
+
 1. CMS tidy (#115)
-2. Section switches (#116)
-3. Buttons as lists (#117)
-4. Enquiry form fields (#118)
-5. UI review and polish (#119)
-6. Then S1 to S7 (#120 to #126), in an order the owner sets.
+2. Sections as blocks, S1 (#120)
+3. Section switches (#116)
+4. Buttons as lists (#117)
+5. Enquiry form fields (#118)
+6. UI review and polish (#119)
+7. Then S2 to S7 (#121 to #126), in an order the owner sets.
 
 ## Consequences
 
 - Good: editors control what shows, without a developer.
 - Good: the plan and its order are written down, so each step can be checked against it.
-- Cost: S1 (blocks) would rework how sections are stored. Section switches and button lists are built so they can move into blocks later.
+- Cost: blocks (S1) change how sections are stored, so they come before the switches and buttons (Q169a).
 - Cost: S5 adds a browser to CI, so CI takes longer.
