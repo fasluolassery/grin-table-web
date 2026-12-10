@@ -47,3 +47,5 @@ node_modules/
 
 # written by `next dev` (agent hints for this Next version); regenerated on every dev run
 AGENTS.md
+lighthouse/
+.lighthouseci/

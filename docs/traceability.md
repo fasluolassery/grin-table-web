@@ -117,5 +117,6 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-107 | 0061 | #144 | | `onpage.int.spec.ts` › REQ-107; Manual: Lighthouse on a production build, scores in the PR | Planned |
 | REQ-108 | 0061 | #145 | | | Planned |
 | REQ-109 | 0061 | #149 | #150 | `address.int.spec.ts` › REQ-109; Manual: the footer and the Restaurant section after the split, checked in the PR | Done |
+| REQ-110 | 0061 | #155 | | Manual: the Lighthouse job in CI, and a raised bar failing it locally, in the PR | Planned |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.

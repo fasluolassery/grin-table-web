@@ -123,6 +123,8 @@ Owner's choices, 10 Dec 2026:
   - Q231 (a): the veil stays, but its emblem is fully visible from the first frame and settles in by scale alone. With the fade from nothing, browsers recorded no main paint, so neither Lighthouse nor Google could time the page.
   - Q232 (a): with that fix, the audit is recorded and S3.4 closes. Headings, link text and image alt text were already right.
   - Found while measuring: Payload's config asks every page for a colour-scheme hint (`Critical-CH`), which makes Chrome load each page twice, about 0.6 s on a phone. It is now asked for on `/admin` only, where the CMS's dark mode uses it. Phone speed went from 84 to 92.
+- **S5 brought forward in part: Lighthouse in CI** (REQ-110, #155), the owner's choice on 10 Dec:
+  - Q233 (a): a Lighthouse job on every pull request and push to main, for a phone and a laptop. SEO, accessibility or good practice below 95 fails it. Speed is only reported: the CI database holds the starting content without photos, and CI machines vary. Reports stay with the run for 14 days. `@lhci/cli` (Apache-2.0), free; nothing is uploaded outside GitHub. The rest of S5 (browser and accessibility checks) is still to plan.
 
 ## Order
 
