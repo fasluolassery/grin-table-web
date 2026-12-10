@@ -103,7 +103,7 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-093 | 0061 | #116 | #130 | `home-page.int.spec.ts` › REQ-093; `enquiries.int.spec.ts` › REQ-093 | Done |
 | REQ-094 | 0061 | #117 | #131 | `home-page.int.spec.ts` › REQ-094; `header.int.spec.ts` › REQ-094 | Done |
 | REQ-095 | 0061 | #118 | #132 | `enquiries.int.spec.ts` › REQ-095 | Done |
-| REQ-096 | 0061 | #119 | #133 | `home-page.int.spec.ts` › REQ-096; `polish.int.spec.ts` › REQ-096; Manual: screenshots at 1440 and 390 in the PR | Planned |
+| REQ-096 | 0061 | #119 | #133–#136 | `home-page.int.spec.ts` › REQ-096; `polish.int.spec.ts` › REQ-096; Manual: screenshots at 1440 and 390 in the PR | Done |
 | REQ-097 | 0061 | #120 | | `home-page.int.spec.ts` › REQ-097 | Planned |
 | REQ-098 | 0061 | #121 | | | Planned |
 | REQ-099 | 0061 | #122 | | | Planned |
@@ -111,6 +111,6 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-101 | 0061 | #124 | | | Planned |
 | REQ-102 | 0061 | #125 | | | Planned |
 | REQ-103 | 0061 | #126 | | | Planned |
-| REQ-104 | 0061 | #137 | | `home-page.int.spec.ts` › REQ-104; `polish.int.spec.ts` › REQ-096; Manual: screenshots at 1440 and 390 in the PR | Planned |
+| REQ-104 | 0061 | #137 | #138 | `home-page.int.spec.ts` › REQ-104; `polish.int.spec.ts` › REQ-096; Manual: screenshots at 1440 and 390 in the PR | Done |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.
