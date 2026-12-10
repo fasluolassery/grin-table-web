@@ -34,3 +34,20 @@ describe('REQ-096: the hero is cropped around the focal point (Q207a)', () => {
     expect(hero).toMatch(/objectPosition: focusOf\(file\)/)
   })
 })
+
+describe('REQ-096: the hero fade leaves the photo clear (Q195a, Q208c)', () => {
+  const css = readFileSync('src/app/(frontend)/styles/hero.css', 'utf8')
+  const stops = [...css.matchAll(/rgb\(0 0 0 \/ ([\d.]+)\) ([\d.]+)%/g)].map(([, a, at]) => ({
+    alpha: Number(a),
+    at: Number(at),
+  }))
+
+  it('REQ-096: the photo is fully shown down to two-thirds, then fades out by the bottom', () => {
+    expect(stops.find((s) => s.alpha < 1)?.at).toBeGreaterThanOrEqual(66)
+    expect(stops.at(-1)).toEqual({ alpha: 0, at: 100 })
+  })
+
+  it('REQ-096: the fade is eased, in many small steps, not one straight line', () => {
+    expect(stops.length).toBeGreaterThanOrEqual(10)
+  })
+})
