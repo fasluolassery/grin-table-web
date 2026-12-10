@@ -32,8 +32,12 @@ export const telLink = (phone: string) => {
   return `tel:${/^0\d{10}$/.test(digits) ? '+91' + digits.slice(1) : digits}`
 }
 
-/** A link the editor typed: "/#dishes" on the home page becomes "#dishes" (no reload). */
-export const pageLink = (link: string) => (link.startsWith('/#') ? link.slice(1) : link)
+/**
+ * A link the editor typed: "/#dishes" on the home page becomes "#dishes" (no reload). On any
+ * other page, such as "page not found" (REQ-100), it stays "/#dishes", so it leads home.
+ */
+export const pageLink = (link: string, onHome = true) =>
+  onHome && link.startsWith('/#') ? link.slice(1) : link
 
 /** "https://www.instagram.com/grintable_restaurant/" -> "@grintable_restaurant". */
 export const handleOf = (url: string) => {

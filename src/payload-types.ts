@@ -1115,6 +1115,12 @@ export interface HomePage {
     quickActions: string;
     directions: string;
     call: string;
+    notFoundTitle: string;
+    notFoundText: string;
+    backHome: string;
+    errorTitle: string;
+    errorText: string;
+    tryAgain: string;
   };
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
@@ -1542,6 +1548,12 @@ export interface HomePageSelect<T extends boolean = true> {
         quickActions?: T;
         directions?: T;
         call?: T;
+        notFoundTitle?: T;
+        notFoundText?: T;
+        backHome?: T;
+        errorTitle?: T;
+        errorText?: T;
+        tryAgain?: T;
       };
   _status?: T;
   updatedAt?: T;

@@ -1,5 +1,6 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { pageLink } from '../format'
@@ -38,11 +39,14 @@ export function Header({
   compactOnDark,
   compactOnLight,
   words,
-  overHero,
+  overHero: overHeroOnHome,
   scrim,
   barColour,
   contact,
 }: Props) {
+  // REQ-100: the header also frames "page not found"; there, links lead home and it is solid.
+  const onHome = usePathname() === '/'
+  const overHero = overHeroOnHome && onHome
   const [open, setOpen] = useState(false)
   // REQ-093: with no hero photo to sit over, the header is solid from the start.
   const [pastHero, setPastHero] = useState(!overHero)
@@ -57,6 +61,8 @@ export function Header({
   useEffect(() => {
     if (!overHero) return
     const update = () => {
+      // REQ-100: "something went wrong" in place of the home page has no hero to sit over.
+      if (!document.querySelector('section.hero')) return setPastHero(true)
       const hero = document.querySelector('.hero-photo')
       setPastHero(hero ? hero.getBoundingClientRect().top <= -80 : window.scrollY > 80)
     }
@@ -103,7 +109,7 @@ export function Header({
 
   const items = links.map((l) => (
     <li key={l.link + l.label}>
-      <a href={pageLink(l.link)}>{l.label}</a>
+      <a href={pageLink(l.link, onHome)}>{l.label}</a>
     </li>
   ))
 
@@ -113,7 +119,7 @@ export function Header({
       data-header
     >
       <div className="wrap header-inner">
-        <a className="brand" href="#top" aria-label={words.homeLink}>
+        <a className="brand" href={onHome ? '#top' : '/'} aria-label={words.homeLink}>
           {logo && <img src={logo.url} alt={logo.alt} className="brand-full" />}
           {(compactOnDark || compactOnLight) && (
             <span className="brand-marks">
@@ -144,6 +150,7 @@ export function Header({
             <SiteButton
               button={button}
               className="btn-sm header-cta"
+              onHome={onHome}
               textClassName="header-cta header-cta--text"
             />
           )}
@@ -169,7 +176,7 @@ export function Header({
       >
         <ul>{items}</ul>
         {button && (
-          <a className="btn btn-primary btn-block" href={pageLink(button.link)}>
+          <a className="btn btn-primary btn-block" href={pageLink(button.link, onHome)}>
             {button.label}
           </a>
         )}

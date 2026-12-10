@@ -1,8 +1,9 @@
 import { Fragment } from 'react'
 
-import { hoursLines, pageLink, telLink } from '../format'
+import { hoursLines, telLink } from '../format'
 import { addressLines } from '@/lib/address'
 import { media, type Site } from '../data'
+import { PageLink } from './PageLink'
 
 /** v15's footer: logo, Visit, Hours, Explore (the header's links), Contact, copyright. */
 export function Footer({ site }: { site: Site }) {
@@ -55,7 +56,7 @@ export function Footer({ site }: { site: Site }) {
             <ul className="footer-links">
               {header.links.map((l) => (
                 <li key={l.id}>
-                  <a href={pageLink(l.link)}>{l.label}</a>
+                  <PageLink link={l.link}>{l.label}</PageLink>
                 </li>
               ))}
             </ul>

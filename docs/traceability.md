@@ -107,7 +107,7 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-097 | 0061 | #120 | | `home-page.int.spec.ts` › REQ-097 | Planned |
 | REQ-098 | 0061 | #121 | #140 | `preview.int.spec.ts` › REQ-098; Manual: the live preview panel in the CMS, checked in the PR | Done |
 | REQ-099 | 0061 | #122 | #146 | `seo.int.spec.ts` › REQ-099; Manual: robots.txt, sitemap.xml and the robots tag on a build with SITE_URL set, checked in the PR | Done |
-| REQ-100 | 0061 | #123 | | | Planned |
+| REQ-100 | 0061 | #123 | | `status-pages.int.spec.ts` › REQ-100; Manual: the three pages on a production build, phone and laptop, in the PR | Planned |
 | REQ-101 | 0061 | #124 | | | Planned |
 | REQ-102 | 0061 | #125 | | | Planned |
 | REQ-103 | 0061 | #126 | | | Planned |
