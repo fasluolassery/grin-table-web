@@ -80,7 +80,7 @@ Owner's choices, 10 Dec 2026:
   - Q209 (a): the hero is dark green, the footer's colour, with the headline in peach;
   - Q210 (a): the big photo runs edge to edge on laptops;
   - Q211 (a): on phones it is square, so it stays big; cropped around its focal point;
-  - Q212: which facade photo is open; the whole building at dusk (the 2400px shoot photo) is used until the owner picks;
+  - Q212 (a, for now): the whole building at dusk (the 2400px shoot photo), confirmed by the owner on 10 Dec; it can be swapped in the CMS;
   - Q213 (a): the hero's photo is optional and its background (cream or dark green) is set in the CMS; the big photo is a new "Big photo" section, added, moved or hidden like the others, with an optional link name. Over a plain hero the header has no dark fade behind it, and the phone browser's bar starts dark green.
   - The owner's follow-up: the plain hero fills the whole first screen, so the big photo starts below it, not peeking in at the bottom.
 - **S2, live preview** (#121, REQ-098), the owner's choices on 10 Dec:
