@@ -956,7 +956,7 @@ export interface HomePage {
      */
     show?: boolean | null;
     /**
-     * One image, or one video that plays muted on a loop (Q107a).
+     * One image, or one video that plays muted on a loop (Q107a). An image is cropped around its focal point: open the image and click what must stay in view (Q207a).
      */
     media?: (string | null) | Media;
     /**

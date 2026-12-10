@@ -414,7 +414,10 @@ const tabs: Tab[] = [
         label: 'Image or video',
         type: 'upload',
         relationTo: 'media',
-        admin: { description: 'One image, or one video that plays muted on a loop (Q107a).' },
+        admin: {
+          description:
+            'One image, or one video that plays muted on a loop (Q107a). An image is cropped around its focal point: open the image and click what must stay in view (Q207a).',
+        },
       },
       stillImage('media', 'Needed when the hero is a video.'),
       {

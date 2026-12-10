@@ -10,4 +10,11 @@ export const srcSet = (file: Media) =>
     .filter(Boolean)
     .join(', ') || undefined
 
+/**
+ * Where a photo is cropped around: the focal point editors set on it (REQ-065), or its
+ * centre. Card photos use it, and the hero too (REQ-096 Q207a).
+ */
+export const focusOf = (file: Pick<Media, 'focalX' | 'focalY'>) =>
+  `${file.focalX ?? 50}% ${file.focalY ?? 50}%`
+
 export const isVideo = (file: Media | null) => Boolean(file?.mimeType?.startsWith('video/'))
