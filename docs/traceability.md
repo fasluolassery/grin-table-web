@@ -103,7 +103,7 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-093 | 0061 | #116 | #130 | `home-page.int.spec.ts` › REQ-093; `enquiries.int.spec.ts` › REQ-093 | Done |
 | REQ-094 | 0061 | #117 | #131 | `home-page.int.spec.ts` › REQ-094; `header.int.spec.ts` › REQ-094 | Done |
 | REQ-095 | 0061 | #118 | #132 | `enquiries.int.spec.ts` › REQ-095 | Done |
-| REQ-096 | 0061 | #119 | | `home-page.int.spec.ts` › REQ-096; Manual: screenshots at 1440 and 390 in the PR | Planned |
+| REQ-096 | 0061 | #119 | #133 | `home-page.int.spec.ts` › REQ-096; `polish.int.spec.ts` › REQ-096; Manual: screenshots at 1440 and 390 in the PR | Planned |
 | REQ-097 | 0061 | #120 | | `home-page.int.spec.ts` › REQ-097 | Planned |
 | REQ-098 | 0061 | #121 | | | Planned |
 | REQ-099 | 0061 | #122 | | | Planned |

@@ -56,6 +56,7 @@
   --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 150ms;
   --dur-base: 220ms;
+  --dur-photo: 480ms; /* REQ-096 Q203: photos fading in */
   --btn-h: 52px;
   --btn-pad-x: 28px;
   --btn-primary-bg: var(--color-accent);

@@ -1,6 +1,6 @@
 /* Phone quick-action bar. From Jafer's v15 (9 Dec 2026), rules v15 uses only (ADR-0060 Q136a). */
-.action-bar :focus-visible {
-  outline-color: var(--color-focus-on-brand);
+.action-bar {
+  --ring: var(--color-focus-on-brand);
 }
 .btn-ghost-dark {
   border-color: var(--gt-cream-100);

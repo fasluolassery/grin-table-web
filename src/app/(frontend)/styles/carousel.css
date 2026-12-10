@@ -42,10 +42,6 @@
   background: var(--gt-jungle-600);
   color: var(--gt-ivory-50);
 }
-.rv-btn:focus-visible {
-  outline: 2px solid var(--gt-jungle-600);
-  outline-offset: 3px;
-}
 .rv-btn[aria-disabled='true'] {
   opacity: 0.38;
   cursor: default;
@@ -68,9 +64,8 @@
 .rv-track::-webkit-scrollbar {
   display: none;
 }
-.rv-track:focus-visible {
-  outline: 2px solid var(--gt-jungle-600);
-  outline-offset: 4px;
+.rv-track {
+  --ring-offset: 4px;
 }
 .rv-card {
   flex: 0 0 calc((100% - 2 * var(--v9-gap)) / 3);

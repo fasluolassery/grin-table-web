@@ -1,0 +1,23 @@
+import { readFileSync } from 'node:fs'
+
+import { describe, expect, it } from 'vitest'
+
+import { earlyScript } from '@/site/earlyScript'
+import { BAR_COLOUR } from '@/site/theme'
+
+const tokens = readFileSync('src/app/(frontend)/styles/tokens.css', 'utf8')
+const token = (name: string) =>
+  tokens.match(new RegExp(`--${name}:\\s*(#[0-9a-f]{6})`, 'i'))?.[1]?.toLowerCase()
+
+describe('REQ-096: the details that make the page feel like one app', () => {
+  it("REQ-096: the phone browser's bar uses the page's cream and the menu's green (Q200)", () => {
+    expect(BAR_COLOUR.page).toBe(token('gt-ivory-50'))
+    expect(BAR_COLOUR.menu).toBe(token('gt-jungle-600'))
+  })
+
+  it('REQ-096: photos are marked once they load or fail, so none stays hidden (Q203)', () => {
+    const script = earlyScript(false)
+    expect(script).toContain("['load','error']")
+    expect(script).toContain("classList.add('is-in')")
+  })
+})

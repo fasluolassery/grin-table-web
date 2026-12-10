@@ -1,6 +1,6 @@
 /* Header, menu and phone menu. From Jafer's v15 (9 Dec 2026), rules v15 uses only (ADR-0060 Q136a). */
-.mobile-menu :focus-visible {
-  outline-color: var(--color-focus-on-brand);
+.mobile-menu {
+  --ring: var(--color-focus-on-brand);
 }
 .btn-outline {
   border-color: var(--color-fg);
@@ -381,12 +381,12 @@
 .site-header .primary-nav a:focus-visible,
 .site-header .header-cta:focus-visible,
 .site-header .brand:focus-visible,
-.site-header .menu-toggle:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
+.site-header .menu-toggle {
+  --ring: currentColor;
 }
-.site-header:not(.is-scrolled) .header-cta:focus-visible {
-  outline-color: var(--gt-peach-300);
+/* Over the hero photo the ring is peach, as on the other dark places. */
+.site-header:not(.is-scrolled) {
+  --ring: var(--color-focus-on-brand);
 }
 .brand-marks {
   display: grid;
