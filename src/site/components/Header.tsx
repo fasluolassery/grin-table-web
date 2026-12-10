@@ -12,16 +12,28 @@ type Props = {
   compactOnDark: Image | null
   compactOnLight: Image | null
   words: { homeLink: string; menuName: string; openMenu: string; closeMenu: string }
+  /** The page opens with a hero photo, so the header starts see-through over it. */
+  overHero: boolean
 }
 
 /** v15's header: logo, menu, Enquire button; compact once past the hero; phone menu. */
-export function Header({ links, button, logo, compactOnDark, compactOnLight, words }: Props) {
+export function Header({
+  links,
+  button,
+  logo,
+  compactOnDark,
+  compactOnLight,
+  words,
+  overHero,
+}: Props) {
   const [open, setOpen] = useState(false)
-  const [pastHero, setPastHero] = useState(false)
+  // REQ-093: with no hero photo to sit over, the header is solid from the start.
+  const [pastHero, setPastHero] = useState(!overHero)
   const toggle = useRef<HTMLButtonElement>(null)
   const menu = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    if (!overHero) return
     const update = () => {
       const hero = document.querySelector('.hero-photo')
       setPastHero(hero ? hero.getBoundingClientRect().top <= -80 : window.scrollY > 80)
@@ -33,7 +45,7 @@ export function Header({ links, button, logo, compactOnDark, compactOnLight, wor
       removeEventListener('scroll', update)
       removeEventListener('resize', update)
     }
-  }, [])
+  }, [overHero])
 
   const setMenu = useCallback((next: boolean) => {
     setOpen(next)

@@ -22,6 +22,11 @@ issue: "#114"
 Owner's choices, 10 Dec 2026:
 
 - **Q164 (a): everything starts closed in the CMS.** Every list row, and every group in Home page settings and Site details, starts closed; groups get a click-to-open header. The fields themselves don't change.
+- **Section switches (REQ-093):**
+  - **Q174 (a): the hero and every block have a "Show on page" switch,** on by default. With the hero off, the page starts at the first section, and the header is solid from the start.
+  - **Q175 (a): links to a switched-off section are left out by the page itself:** menu, footer, header button and hero buttons. Switching it back on brings them back. Warnings in the CMS come with S7.
+  - **Q176 (a): with no enquiry form on the page, visitors can't send enquiries.** The server refuses with an editable message ("formOff"). Signed-in staff can still log one by hand.
+  - **Q177 (a): a switched-off block's closed row starts with "Hidden ·".** Its content is kept, and its photos and videos stay protected from deletion.
 - **Q165 (a): every button spot is a list** (hero, careers, header). Each button has a label, a link and a style: filled, outline or text link. Each spot has a maximum, so the design can't break; the numbers are proposed in its pull request.
 - **Q166 (a): the enquiry form is a hybrid.**
   - The core fields stay, because the admin filters and sorts by them: type, event date, guests, occasion, venue, name and mobile. Each can be required or optional, and its words and error messages are editable.

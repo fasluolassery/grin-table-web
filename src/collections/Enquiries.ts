@@ -16,7 +16,7 @@ import { text } from 'payload/shared'
 import { adminOnly, anyone, nobody, signedIn } from '@/access'
 import { existsIn } from '@/fields/validators'
 import { PAGE_WORDS } from '@/globals/pageWords'
-import { blockOf } from '@/lib/blocks'
+import { blockOf, shown } from '@/lib/blocks'
 import { TRAP_FIELD } from '@/lib/enquiryForm'
 
 /** ADR-0054 Q113a. Fixed in code: the admin filters by these. */
@@ -53,16 +53,20 @@ type EnquiryWords = (typeof PAGE_WORDS)['enquiry']
  * REQ-091 (Q159a): the enquiry words from Home page settings, read once per request, so
  * the server's messages are the editors' wording too.
  */
-const wordsFor = async (req: PayloadRequest): Promise<EnquiryWords> => {
-  const cached = req.context.enquiryWords as EnquiryWords | undefined
+const formFor = async (req: PayloadRequest) => {
+  const cached = req.context.enquiryForm as { words: EnquiryWords; open: boolean } | undefined
   if (cached) return cached
   const page = await req.payload.findGlobal({ slug: 'home-page', depth: 0, req })
   // REQ-097: the page has one enquiry form block (or none, then v15's words).
   const form = blockOf(page, 'enquiry')
-  const words = { ...PAGE_WORDS.enquiry, ...(form?.words ?? {}) } as EnquiryWords
-  req.context.enquiryWords = words
-  return words
+  const found = {
+    words: { ...PAGE_WORDS.enquiry, ...(form?.words ?? {}) } as EnquiryWords,
+    open: shown(form), // REQ-093: on the page and switched on
+  }
+  req.context.enquiryForm = found
+  return found
 }
+const wordsFor = async (req: PayloadRequest) => (await formFor(req)).words
 
 /** Q118a: an Indian mobile, +91 and 10 digits starting 6 to 9. Spaces and dashes are fine. */
 export const INDIAN_MOBILE_PATTERN = /^(?:\+?91|0)?[6-9]\d{9}$/
@@ -199,13 +203,16 @@ export const fingerprint = (connection: string) =>
     .update(`${process.env.PAYLOAD_SECRET ?? ''}:${connection}`)
     .digest('hex')
 
-/** REQ-071 (Q113a, Q120a): the trap field and the hourly limit, for visitors only. */
+/** REQ-071 (Q113a, Q120a), REQ-093: the trap field, the hourly limit and a closed form, for visitors only. */
 const stopSpam: CollectionBeforeOperationHook = async ({ args, operation, req }) => {
   if (operation !== 'create' || req.user) return args
   const data = (args.data ?? {}) as Record<string, unknown>
   if (typeof data[TRAP_FIELD] === 'string' && data[TRAP_FIELD].trim()) {
     throw new APIError('Your enquiry could not be sent.', 400)
   }
+  // REQ-093 (Q176a): no form on the page, no enquiries from visitors. Staff can still log one.
+  const form = await formFor(req)
+  if (!form.open) throw new APIError(form.words.formOff, 403)
   const source = fingerprint(connectionOf(req))
   const { totalDocs } = await req.payload.count({
     collection: 'enquiries',

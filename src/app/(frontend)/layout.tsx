@@ -8,6 +8,7 @@ import { Header } from '@/site/components/Header'
 import { PageMotion } from '@/site/components/PageMotion'
 import { Veil } from '@/site/components/Veil'
 import { getSite, media } from '@/site/data'
+import { shown } from '@/lib/blocks'
 import { earlyScript } from '@/site/earlyScript'
 import { telLink } from '@/site/format'
 
@@ -91,6 +92,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
           compactOnDark={image(details.logo?.compactOnDark)}
           compactOnLight={image(details.logo?.compactOnLight)}
           words={words}
+          overHero={shown(page.hero) && Boolean(media(page.hero?.media))}
         />
         <div className="header-spacer" aria-hidden="true" />
         <main id="main">{children}</main>

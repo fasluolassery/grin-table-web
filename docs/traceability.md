@@ -100,7 +100,7 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-090 | 0060 | #95 | #107 | `v14-media.int.spec.ts` › REQ-090 | Done |
 | REQ-091 | 0060 | #110 | #111 | `enquiries.int.spec.ts` › REQ-091 | Done |
 | REQ-092 | 0061 | #115 | #128 | `cms-tidy.int.spec.ts` › REQ-092 | Done |
-| REQ-093 | 0061 | #116 | | | Planned |
+| REQ-093 | 0061 | #116 | | `home-page.int.spec.ts` › REQ-093; `enquiries.int.spec.ts` › REQ-093 | Planned |
 | REQ-094 | 0061 | #117 | | | Planned |
 | REQ-095 | 0061 | #118 | | | Planned |
 | REQ-096 | 0061 | #119 | | | Planned |
