@@ -10,12 +10,19 @@ import config from '@/payload.config'
 import type { Media } from '@/payload-types'
 import { importV14Media } from '@/seed/importV14Media'
 import { seedHomePage } from '@/seed/homePage'
+import { blockOf } from '@/lib/blocks'
 import { V14_MEDIA } from '@/seed/v14Media'
 import sharp from 'sharp'
 import { getPayload, type Payload } from 'payload'
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
 import { TINY_MP4 } from './fixtures'
+
+/** REQ-097: a section block of one kind, from a page or from v15's words. */
+const of = <B extends { blockType: string }, T extends B['blockType']>(
+  p: { sections?: B[] | null },
+  type: T,
+) => blockOf(p, type)!
 
 let payload: Payload
 let dir: string
@@ -148,8 +155,8 @@ describe("REQ-073: importing v14's photos and videos", () => {
 
     const page = await payload.findGlobal({ slug: 'home-page' })
     expect((page.hero?.media as Media).alt).toBe('The entrance at dusk')
-    expect((page.restaurant?.video as Media).mimeType).toBe('video/mp4')
-    expect((page.restaurant?.still as Media).alt).toBe('The open kitchen (still)')
+    expect((of(page, 'restaurant').video as Media).mimeType).toBe('video/mp4')
+    expect((of(page, 'restaurant').still as Media).alt).toBe('The open kitchen (still)')
     // The page's words are kept.
     expect(page.hero?.headline).toBe('Every meal is a memory.')
   })
@@ -201,8 +208,8 @@ describe('REQ-090: the import points the sections at v14’s photos', () => {
     const photos = await payload.find({ collection: 'gallery-photos' })
     expect(photos.docs.every((p) => p.showOnHome)).toBe(true)
     const page = await payload.findGlobal({ slug: 'home-page' })
-    expect((page.restaurant?.galleryCategory as { name: string }).name).toBe('The Restaurant')
-    expect((page.events?.galleryCategory as { name: string }).name).toBe('Events')
+    expect((of(page, 'restaurant').galleryCategory as { name: string }).name).toBe('The Restaurant')
+    expect((of(page, 'events').galleryCategory as { name: string }).name).toBe('Events')
   })
 
   it('REQ-090: a category the home page uses cannot be deleted', async () => {

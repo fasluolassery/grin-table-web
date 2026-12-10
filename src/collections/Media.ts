@@ -72,12 +72,12 @@ const blockDeleteWhenFileUsed = blockDeleteWhenUsed({
         'hero.still',
         'hero.phoneMedia',
         'hero.phoneStill',
-        'restaurant.video',
-        'restaurant.still',
         'seo.shareImage', // REQ-089
       ],
       label: 'Home page',
     },
+    // REQ-097: a section block's kitchen video and its still
+    { global: 'home-page', array: 'sections', field: ['video', 'still'], label: 'Home page' },
   ],
 })
 

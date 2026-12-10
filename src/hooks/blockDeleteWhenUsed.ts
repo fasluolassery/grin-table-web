@@ -115,7 +115,7 @@ export const blockDeleteWhenUsed =
       const rows = use.array ? ((at(doc, use.array) ?? []) as unknown[]) : [doc]
       if (rows.some((row) => fields.some((f) => same(at(row, f), id)))) {
         total += 2 // reads as plural: "Site details use…"
-        parts.push(use.label)
+        if (!parts.includes(use.label)) parts.push(use.label) // one global, named once
       }
     }
     if (parts.length === 0) return

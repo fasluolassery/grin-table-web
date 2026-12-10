@@ -1,4 +1,4 @@
-import type { Media } from '@/payload-types'
+import type { DishesBlock, Media } from '@/payload-types'
 
 import { Carousel } from '../components/Carousel'
 import { getPublished, media, type Site } from '../data'
@@ -22,18 +22,19 @@ export function CardPhoto({ file, sizes, eager }: { file: Media; sizes: string; 
 }
 
 /** 2. Signature dishes (REQ-064, REQ-065): the heading and a carousel of dish photos. */
-export async function Dishes({ site }: { site: Site }) {
-  const section = site.page.dishes
+export async function Dishes({ site, block }: { site: Site; block: DishesBlock }) {
+  const section = block
+  const id = block.anchor
   const dishes = (await getPublished('signature-dishes'))
     .map((dish) => media(dish.photo))
     .filter((photo): photo is Media => Boolean(photo))
   if (!section?.heading || dishes.length === 0) return null
   return (
-    <section className="dishes dx" id="dishes" aria-labelledby="dishes-title">
+    <section className="dishes dx" id={id} aria-labelledby={`${id}-title`}>
       <div className="wrap">
         <header className="section-head section-head--center">
           <p className="label">{section.label}</p>
-          <h2 id="dishes-title" className="h2">
+          <h2 id={`${id}-title`} className="h2">
             {section.heading}
           </h2>
         </header>
@@ -43,7 +44,7 @@ export async function Dishes({ site }: { site: Site }) {
           words={site.page.shared!}
           wrapClass="rv-wrap--wide"
           trackClass="rv-track--media r45"
-          trackId="dishes-track"
+          trackId={`${id}-track`}
         >
           {dishes.map((photo, i) => (
             <li key={photo.id} className="rv-card cx-slide">

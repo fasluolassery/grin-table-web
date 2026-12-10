@@ -5,16 +5,27 @@ import config from '@/payload.config'
 import { PAGE_WORDS, type WordSection } from '@/globals/pageWords'
 import type { HomePage } from '@/payload-types'
 import { V14_HOME_PAGE } from '@/seed/homePage'
+import { blockOf } from '@/lib/blocks'
 import { getPayload, type Field, type Payload } from 'payload'
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
+
+/** v15's section blocks, with one block's fields changed. */
+const withBlock = (type: string, changes: object) =>
+  structuredClone(V14_HOME_PAGE.sections).map((b) =>
+    b.blockType === type ? { ...b, ...changes } : b,
+  )
+
+/** REQ-097: a section block of one kind, from a page or from v15's words. */
+const of = <B extends { blockType: string }, T extends B['blockType']>(
+  p: { sections?: B[] | null },
+  type: T,
+) => blockOf(p, type)!
 
 let payload: Payload
 
 type Words = Record<string, string>
 const wordsOf = (page: HomePage, section: WordSection): Words =>
-  (section === 'shared'
-    ? page.shared
-    : (page[section] as { words?: Words } | undefined)?.words) as Words
+  (section === 'shared' ? page.shared : blockOf(page, section)?.words) as Words
 
 const save = (data: object) =>
   payload.updateGlobal({
@@ -37,6 +48,10 @@ const findField = (fields: Field[], path: string[]): Field | undefined => {
     if ('name' in field && field.name === path[0]) {
       if (path.length === 1) return field
       if ('fields' in field) return findField(field.fields, path.slice(1))
+      if (field.type === 'blocks') {
+        const block = field.blocks.find((b) => b.slug === path[1])
+        return block && findField(block.fields, path.slice(2))
+      }
     }
     if (field.type === 'tabs') {
       for (const tab of field.tabs) {
@@ -75,7 +90,7 @@ describe('REQ-081: the page’s built-in words are editable', () => {
     const fields = payload.globals.config.find((g) => g.slug === 'home-page')!.fields
     for (const [section, words] of Object.entries(PAGE_WORDS)) {
       for (const name of Object.keys(words)) {
-        const path = section === 'shared' ? [section, name] : [section, 'words', name]
+        const path = section === 'shared' ? [section, name] : ['sections', section, 'words', name]
         const field = findField(fields, path)
         expect(field, path.join('.')).toBeDefined()
         expect(field && 'required' in field && field.required, path.join('.')).toBe(true)
@@ -86,22 +101,21 @@ describe('REQ-081: the page’s built-in words are editable', () => {
 
   it('REQ-081: a page that was never saved, or saved before the words existed, reads v15’s wording', async () => {
     const fresh = await payload.findGlobal({ slug: 'home-page' })
-    for (const section of Object.keys(PAGE_WORDS) as WordSection[]) {
-      expect(wordsOf(fresh, section)).toMatchObject(PAGE_WORDS[section])
-    }
-    await save({}) // a save without the words fills them in
+    expect(fresh.shared).toMatchObject(PAGE_WORDS.shared)
+    await save({}) // a save without the words fills them in, in every section block
     const saved = await payload.findGlobal({ slug: 'home-page' })
-    expect(saved.shared).toMatchObject(PAGE_WORDS.shared)
-    expect(saved.enquiry?.words).toMatchObject(PAGE_WORDS.enquiry)
+    for (const section of Object.keys(PAGE_WORDS) as WordSection[]) {
+      expect(wordsOf(saved, section), section).toMatchObject(PAGE_WORDS[section])
+    }
   })
 
   it('REQ-081: an edited word is kept', async () => {
     await save({
-      dishes: { ...V14_HOME_PAGE.dishes, words: { item: 'Plate' } },
+      sections: withBlock('dishes', { words: { item: 'Plate' } }),
       shared: { ...PAGE_WORDS.shared, next: 'Onward' },
     })
     const page = await payload.findGlobal({ slug: 'home-page' })
-    expect(page.dishes?.words?.item).toBe('Plate')
+    expect(of(page, 'dishes').words?.item).toBe('Plate')
     expect(page.shared?.next).toBe('Onward')
     expect(page.shared?.previous).toBe('Previous')
   })
@@ -117,7 +131,7 @@ describe('REQ-081: the page’s built-in words are editable', () => {
 
   it('REQ-081: a message must keep its {field} or {count}', async () => {
     const enquiry = (words: object) => ({
-      enquiry: { ...V14_HOME_PAGE.enquiry, words: { ...PAGE_WORDS.enquiry, ...words } },
+      sections: withBlock('enquiry', { words: { ...PAGE_WORDS.enquiry, ...words } }),
     })
     expect(await fieldError(save(enquiry({ missing: 'Please fill this in.' })))).toBe(
       'Keep {field}: the page fills it in.',

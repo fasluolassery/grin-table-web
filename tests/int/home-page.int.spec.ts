@@ -6,11 +6,18 @@
 import config from '@/payload.config'
 import type { HomePage, Media, User } from '@/payload-types'
 import { seedHomePage, V14_HOME_PAGE } from '@/seed/homePage'
+import { blockOf } from '@/lib/blocks'
 import sharp from 'sharp'
 import { getPayload, type Payload, type RequiredDataFromCollectionSlug } from 'payload'
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
 import { TINY_MP4 } from './fixtures'
+
+/** REQ-097: a section block of one kind, from a page or from v15's words. */
+const of = <B extends { blockType: string }, T extends B['blockType']>(
+  p: { sections?: B[] | null },
+  type: T,
+) => blockOf(p, type)!
 
 let payload: Payload
 let n = 0
@@ -61,7 +68,7 @@ const hero = (media: Media | null, still: Media | null) =>
   page((p) => Object.assign(p.hero, { media: media?.id ?? null, still: still?.id ?? null }))
 const kitchen = (videoFile: Media | null, still: Media | null) =>
   page((p) =>
-    Object.assign(p.restaurant, { video: videoFile?.id ?? null, still: still?.id ?? null }),
+    Object.assign(of(p, 'restaurant'), { video: videoFile?.id ?? null, still: still?.id ?? null }),
   )
 
 /** Start each test with no home page at all, as on a fresh database. */
@@ -95,7 +102,7 @@ describe('REQ-060: the home page text, one tab per section', () => {
     await save(editor, page())
     const read = await payload.findGlobal({ slug: 'home-page', overrideAccess: false })
     expect(read.hero?.headline).toBe('Every meal is a memory.')
-    expect(read.events?.catering?.facts?.map((f) => f.value)).toEqual([
+    expect(of(read, 'events').catering?.facts?.map((f) => f.value)).toEqual([
       'Set and custom menus',
       'Perinthalmanna',
     ])
@@ -116,7 +123,7 @@ describe('REQ-060: the home page text, one tab per section', () => {
         save(
           editor,
           page((p) => {
-            ;(p[section] as Record<string, unknown>)[field] = ''
+            ;((section === 'hero' ? p.hero : of(p, section)) as Record<string, unknown>)[field] = ''
           }),
         ),
         `${section}.${field}`,
@@ -128,19 +135,19 @@ describe('REQ-060: the home page text, one tab per section', () => {
     await expect(
       save(
         editor,
-        page((p) => (p.dishes.label = 'x'.repeat(41))),
+        page((p) => (of(p, 'dishes').label = 'x'.repeat(41))),
       ),
     ).rejects.toThrow()
     await expect(
       save(
         editor,
-        page((p) => (p.team.heading = 'x'.repeat(81))),
+        page((p) => (of(p, 'team').heading = 'x'.repeat(81))),
       ),
     ).rejects.toThrow()
     await expect(
       save(
         editor,
-        page((p) => (p.team.intro = 'x'.repeat(301))),
+        page((p) => (of(p, 'team').intro = 'x'.repeat(301))),
       ),
     ).rejects.toThrow()
   })
@@ -150,22 +157,22 @@ describe('REQ-060: the home page text, one tab per section', () => {
       await fieldError(
         save(
           editor,
-          page((p) => (p.careers.button = { label: 'Call us', link: '' })),
+          page((p) => (of(p, 'careers').button = { label: 'Call us', link: '' })),
         ),
       ),
     ).toContain('Add where the button goes, or clear its words.')
     await save(
       editor,
-      page((p) => (p.careers.button = { label: '', link: '' })),
+      page((p) => (of(p, 'careers').button = { label: '', link: '' })),
     )
     await save(
       editor,
-      page((p) => (p.careers.button.link = 'tel:+919526448899')),
+      page((p) => (of(p, 'careers').button!.link = 'tel:+919526448899')),
     )
     await expect(
       save(
         editor,
-        page((p) => (p.careers.button.link = 'call me')),
+        page((p) => (of(p, 'careers').button!.link = 'call me')),
       ),
     ).rejects.toThrow()
   })
@@ -174,7 +181,7 @@ describe('REQ-060: the home page text, one tab per section', () => {
     await save(editor, page())
     await save(
       editor,
-      page((p) => (p.team.heading = 'Our people')),
+      page((p) => (of(p, 'team').heading = 'Our people')),
     )
     const { docs } = await payload.findGlobalVersions({ slug: 'home-page' })
     expect(docs.length).toBeGreaterThanOrEqual(2)
@@ -271,18 +278,18 @@ describe("REQ-063: filling the home page with v14's words", () => {
     const { added } = await seedHomePage(payload)
     expect(added).toEqual(Object.keys(V14_HOME_PAGE))
     const read = await payload.findGlobal({ slug: 'home-page' })
-    expect(read.careers?.button).toMatchObject(V14_HOME_PAGE.careers.button)
-    expect(read.events?.banquets?.heading).toBe(V14_HOME_PAGE.events.banquets.heading)
+    expect(of(read, 'careers').button).toMatchObject(of(V14_HOME_PAGE, 'careers').button!)
+    expect(of(read, 'events').banquets?.heading).toBe(of(V14_HOME_PAGE, 'events').banquets!.heading)
   })
 
   it("REQ-063: an editor's words are left alone", async () => {
     await save(
       editor,
-      page((p) => (p.team.heading = 'Our people')),
+      page((p) => (of(p, 'team').heading = 'Our people')),
     )
     expect((await seedHomePage(payload)).added).toEqual([])
     const read = await payload.findGlobal({ slug: 'home-page' })
-    expect(read.team?.heading).toBe('Our people')
+    expect(of(read, 'team').heading).toBe('Our people')
   })
 })
 
@@ -320,5 +327,86 @@ describe('REQ-089: search and link-preview settings', () => {
     await seedHomePage(payload)
     const read = await payload.findGlobal({ slug: 'home-page' })
     expect(read.seo).toMatchObject(V14_HOME_PAGE.seo)
+  })
+})
+
+describe('REQ-097: sections are blocks', () => {
+  const kinds = (p: Partial<HomePage> | HomePage) => p.sections?.map((b) => b.blockType)
+  const withSections = (change: (s: NonNullable<HomePage['sections']>) => unknown[]) =>
+    page((p) => {
+      p.sections = change(p.sections as NonNullable<HomePage['sections']>) as typeof p.sections
+    })
+
+  it('REQ-097: editors reorder, remove and repeat sections; the page keeps their order', async () => {
+    await save(
+      editor,
+      withSections((s) => [s[5], s[1], { ...s[1], anchor: 'outdoors', heading: 'Outdoors' }, s[0]]),
+    )
+    const read = await payload.findGlobal({ slug: 'home-page' })
+    expect(kinds(read)).toEqual(['careers', 'restaurant', 'restaurant', 'dishes'])
+    expect(read.sections?.map((b) => b.anchor)).toEqual([
+      'careers',
+      'restaurant',
+      'outdoors',
+      'dishes',
+    ])
+  })
+
+  it('REQ-097: each link name is unique, well formed and not one the page uses', async () => {
+    const named = (anchor: string) =>
+      withSections((s) => [...s, { ...s[0], id: undefined, anchor }])
+    expect(await fieldError(save(editor, named('dishes')))).toBe(
+      'Two sections use the link name "dishes". Give each its own.',
+    )
+    expect(await fieldError(save(editor, named('Our Dishes')))).toBe(
+      'Use lowercase letters, numbers and dashes, starting with a letter.',
+    )
+    expect(await fieldError(save(editor, named('top')))).toBe('"top" is used by the page itself.')
+    await save(editor, named('more-dishes'))
+  })
+
+  it('REQ-097: the page has at most one enquiry form', async () => {
+    const twoForms = withSections((s) => [
+      ...s,
+      { ...of(V14_HOME_PAGE, 'enquiry'), anchor: 'enquiry-2' },
+    ])
+    expect(await fieldError(save(editor, twoForms))).toBe('The page can have one enquiry form.')
+  })
+
+  it('REQ-097: a photo category or kitchen video used by any section cannot be deleted', async () => {
+    await payload.db.deleteMany({
+      collection: 'gallery-categories',
+      where: { name: { equals: 'Outdoors' } },
+    })
+    const category = await payload.create({
+      collection: 'gallery-categories',
+      data: { name: 'Outdoors' },
+      overrideAccess: true,
+    })
+    const clip = await video()
+    const still = await image()
+    await save(
+      editor,
+      withSections((s) => [
+        ...s,
+        {
+          ...of(V14_HOME_PAGE, 'restaurant'),
+          anchor: 'outdoors',
+          galleryCategory: category.id,
+          video: clip.id,
+          still: still.id,
+        },
+      ]),
+    )
+    for (const [collection, id] of [
+      ['gallery-categories', category.id],
+      ['media', clip.id],
+      ['media', still.id],
+    ] as const) {
+      await expect(
+        payload.delete({ collection, id, overrideAccess: false, user: editor }),
+        `${collection} ${id}`,
+      ).rejects.toThrow('Home page')
+    }
   })
 })

@@ -264,7 +264,7 @@
   .rs-grid > .rv-wrap > .rv-bar {
     grid-row: 1;
   }
-  .rs-grid > .rv-wrap > #restaurant-track {
+  .rs-grid > .rv-wrap > .rv-track {
     grid-row: 2;
   }
   .rs-grid > .rv-wrap > .rv-progress {

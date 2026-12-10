@@ -1,39 +1,35 @@
 import { Carousel } from '../components/Carousel'
-import { EnquiryForm } from '../components/EnquiryForm'
 import { EventVideo } from '../components/EventVideo'
-import { getGalleryPhotos, getList, getPublished, media, type Site } from '../data'
-import { telLink } from '../format'
+import type { EventsBlock } from '@/payload-types'
+
+import { getGalleryPhotos, getPublished, media, type Site } from '../data'
 import { CardPhoto } from './Dishes'
 
 /**
- * 4. Catering & Banquets (REQ-062, REQ-090): the two columns, the event videos, then the
- * event photos, then the enquiry form (REQ-087).
+ * Catering & Banquets (REQ-062, REQ-090): the two columns, the event videos, then the
+ * event photos. The enquiry form is its own block (Q173a).
  */
-export async function Events({ site }: { site: Site }) {
-  const section = site.page.events
+export async function Events({ site, block }: { site: Site; block: EventsBlock }) {
+  const section = block
+  const id = block.anchor
   if (!section?.heading) return null
   const words = section.words
   const shared = site.page.shared!
-  const [videos, photos, guests, cateringOccasions, banquetOccasions] = await Promise.all([
+  const [videos, photos] = await Promise.all([
     getPublished('event-videos'),
     getGalleryPhotos(section.galleryCategory),
-    getList('guest-ranges'),
-    getList('catering-occasions'),
-    getList('banquet-occasions'),
   ])
-  const enquiry = site.page.enquiry
-  const phone = site.location?.phones?.[0]
   const playable = videos.flatMap((v) => {
     const file = media(v.video)
-    return file ? [{ id: String(v.id), title: v.title, file, poster: media(v.poster) }] : []
+    return file ? [{ id: `${id}-${v.id}`, title: v.title, file, poster: media(v.poster) }] : []
   })
 
   return (
-    <section className="events ev" id="events" aria-labelledby="events-title">
+    <section className="events ev" id={id} aria-labelledby={`${id}-title`}>
       <div className="wrap">
         <header className="ev-head">
           <p className="label">{section.label}</p>
-          <h2 id="events-title" className="h2">
+          <h2 id={`${id}-title`} className="h2">
             {section.heading}
           </h2>
         </header>
@@ -64,7 +60,7 @@ export async function Events({ site }: { site: Site }) {
             words={shared}
             wrapClass="rv-wrap--wide cx-vids"
             trackClass="rv-track--vids"
-            trackId="events-videos"
+            trackId={`${id}-videos`}
             trackFocusable={false}
           >
             {playable.map((v) => (
@@ -90,7 +86,7 @@ export async function Events({ site }: { site: Site }) {
               words={shared}
               wrapClass="rv-wrap--wide"
               trackClass="rv-track--media r45"
-              trackId="events-track"
+              trackId={`${id}-track`}
             >
               {photos.map((photo) => (
                 <li key={photo.id} className="rv-card cx-slide">
@@ -99,17 +95,6 @@ export async function Events({ site }: { site: Site }) {
               ))}
             </Carousel>
           </>
-        )}
-        {enquiry?.heading && (
-          <EnquiryForm
-            heading={enquiry.heading}
-            intro={enquiry.intro}
-            words={enquiry.words}
-            guests={guests}
-            cateringOccasions={cateringOccasions}
-            banquetOccasions={banquetOccasions}
-            phone={phone ? { text: phone, href: telLink(phone) } : undefined}
-          />
         )}
       </div>
     </section>

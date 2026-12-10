@@ -333,3 +333,15 @@ main .phone-link {
     transition: none;
   }
 }
+
+/* REQ-097 (ADR-0061 Q173a): the form is its own block. Right after a Catering & Banquets
+   section it joins it, exactly as in v15: no gap or rule between them, and the photos'
+   bottom margin stays inside the peach background. */
+.ev:has(+ .ev-form) {
+  display: flow-root;
+  padding-bottom: 0;
+}
+.ev + .ev-form {
+  padding-top: 0;
+  border-top: 0;
+}

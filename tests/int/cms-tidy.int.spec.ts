@@ -44,7 +44,9 @@ const walk = (fields: Field[], path: string, insideClosed: boolean, out: Found[]
       })
       walk(f.fields, here, true, out)
     } else if (f.type === 'blocks') {
+      // A block row is titled by its kind, like "Catering & Banquets" (REQ-097).
       out.push({ path: here, kind: 'list', closed: Boolean(f.admin?.initCollapsed), titled: true })
+      for (const block of f.blocks) walk(block.fields, `${here}.${block.slug}`, false, out)
     }
   }
 }

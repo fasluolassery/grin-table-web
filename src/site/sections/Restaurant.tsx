@@ -1,3 +1,5 @@
+import type { RestaurantBlock } from '@/payload-types'
+
 import { Carousel } from '../components/Carousel'
 import { LoopVideo } from '../components/LoopVideo'
 import { getGalleryPhotos, media, type Site } from '../data'
@@ -9,9 +11,10 @@ import { CardPhoto } from './Dishes'
  * the kitchen video, the restaurant photos, and a link to the first social account.
  * The Google rating is left out with reviews (Q144a).
  */
-export async function Restaurant({ site }: { site: Site }) {
+export async function Restaurant({ site, block }: { site: Site; block: RestaurantBlock }) {
   const { page, location, details } = site
-  const section = page.restaurant
+  const section = block
+  const id = block.anchor
   if (!section?.heading) return null
   const words = section.words!
   const photos = await getGalleryPhotos(section.galleryCategory)
@@ -22,12 +25,12 @@ export async function Restaurant({ site }: { site: Site }) {
   const social = details.socialLinks?.[0]
 
   return (
-    <section className="gallery rs" id="restaurant" aria-labelledby="restaurant-title">
+    <section className="gallery rs" id={id} aria-labelledby={`${id}-title`}>
       <div className="wrap">
         <div className="rs-intro rs-intro--v10">
           <div className="rs-intro-main">
             <p className="label">{section.label}</p>
-            <h2 id="restaurant-title" className="h2">
+            <h2 id={`${id}-title`} className="h2">
               {section.heading}
             </h2>
             <p className="lead">{section.intro}</p>
@@ -71,7 +74,7 @@ export async function Restaurant({ site }: { site: Site }) {
                 words={page.shared!}
                 wrapClass="rv-wrap--wide"
                 trackClass="rv-track--media r45"
-                trackId="restaurant-track"
+                trackId={`${id}-track`}
               >
                 {photos.map((photo) => (
                   <li key={photo.id} className="rv-card cx-slide">
