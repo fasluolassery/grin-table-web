@@ -278,11 +278,21 @@ export interface Enquiry {
   type: 'catering' | 'banquet';
   name: string;
   mobile: string;
-  eventDate: string;
-  guests: string | GuestRange;
+  eventDate?: string | null;
+  guests?: (string | null) | GuestRange;
   cateringOccasion?: (string | null) | CateringOccasion;
   venue?: string | null;
   banquetOccasion?: (string | null) | BanquetOccasion;
+  /**
+   * Answers to the form’s extra questions, each with the question as it was worded when sent.
+   */
+  answers?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
   source?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -692,6 +702,13 @@ export interface EnquiriesSelect<T extends boolean = true> {
   cateringOccasion?: T;
   venue?: T;
   banquetOccasion?: T;
+  answers?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
   source?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1157,6 +1174,30 @@ export interface EnquiryBlock {
   anchor: string;
   heading: string;
   intro: string;
+  required?: {
+    eventDate?: boolean | null;
+    guests?: boolean | null;
+    occasion?: boolean | null;
+    venue?: boolean | null;
+  };
+  /**
+   * Up to 6, after venue and before name. Each enquiry keeps a question's words as they were when it was sent.
+   */
+  questions?:
+    | {
+        question: string;
+        kind: 'short' | 'long' | 'number' | 'dropdown' | 'date';
+        forms: ('catering' | 'banquet')[];
+        required?: boolean | null;
+        options?:
+          | {
+              option: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
   words: {
     typeQuestion: string;
     catering: string;
@@ -1192,6 +1233,9 @@ export interface EnquiryBlock {
     dateTooEarly: string;
     occasionMissing: string;
     formOff: string;
+    questionMissing: string;
+    numberInvalid: string;
+    answerInvalid: string;
   };
   id?: string | null;
   blockName?: string | null;
@@ -1479,6 +1523,29 @@ export interface EnquiryBlockSelect<T extends boolean = true> {
   anchor?: T;
   heading?: T;
   intro?: T;
+  required?:
+    | T
+    | {
+        eventDate?: T;
+        guests?: T;
+        occasion?: T;
+        venue?: T;
+      };
+  questions?:
+    | T
+    | {
+        question?: T;
+        kind?: T;
+        forms?: T;
+        required?: T;
+        options?:
+          | T
+          | {
+              option?: T;
+              id?: T;
+            };
+        id?: T;
+      };
   words?:
     | T
     | {
@@ -1516,6 +1583,9 @@ export interface EnquiryBlockSelect<T extends boolean = true> {
         dateTooEarly?: T;
         occasionMissing?: T;
         formOff?: T;
+        questionMissing?: T;
+        numberInvalid?: T;
+        answerInvalid?: T;
       };
   id?: T;
   blockName?: T;

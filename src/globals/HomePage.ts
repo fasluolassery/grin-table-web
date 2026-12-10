@@ -13,6 +13,7 @@ import { buttonsField } from '@/fields/button'
 import { VIDEO_TYPES } from '@/fields/uploads'
 
 import { closedGroup, closedRows } from '@/fields/closed'
+import { ANSWER_MAX, MAX_QUESTIONS, QUESTION_KINDS } from '@/lib/enquiryForm'
 
 import { wordFields, wordsGroup } from './pageWords'
 
@@ -145,6 +146,100 @@ const anchor = (example: string): Field => ({
   },
 })
 
+/** REQ-095 (Q179a): the core answers that can be optional. Type, name and mobile always are required. */
+const requiredAnswers = closedGroup({
+  name: 'required',
+  label: 'Required answers',
+  type: 'group',
+  admin: {
+    description:
+      'Which answers a visitor must give. Type, name and mobile are always required, so the team can call back.',
+  },
+  fields: [
+    {
+      type: 'row',
+      fields: [
+        { name: 'eventDate', label: 'Event date', type: 'checkbox', defaultValue: true },
+        { name: 'guests', label: 'Guests', type: 'checkbox', defaultValue: true },
+        { name: 'occasion', label: 'Occasion', type: 'checkbox', defaultValue: true },
+        { name: 'venue', label: 'Venue or area (catering)', type: 'checkbox', defaultValue: false },
+      ],
+    },
+  ],
+})
+
+/** REQ-095 (Q180a to Q183a): questions editors add, shown after venue and before name. */
+const extraQuestions: Field = {
+  name: 'questions',
+  label: 'Extra questions',
+  type: 'array',
+  maxRows: MAX_QUESTIONS,
+  labels: { singular: 'Question', plural: 'Questions' },
+  admin: {
+    description: `Up to ${MAX_QUESTIONS}, after venue and before name. Each enquiry keeps a question's words as they were when it was sent.`,
+    ...closedRows('question', 'Question'),
+  },
+  fields: [
+    {
+      type: 'row',
+      fields: [
+        { name: 'question', label: 'Question', type: 'text', required: true, maxLength: 80 },
+        {
+          name: 'kind',
+          label: 'Answer',
+          type: 'select',
+          required: true,
+          defaultValue: 'short',
+          options: QUESTION_KINDS.map((k) => ({ ...k })),
+        },
+      ],
+    },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'forms',
+          label: 'On the form for',
+          type: 'select',
+          hasMany: true,
+          required: true,
+          defaultValue: ['catering', 'banquet'],
+          options: [
+            { label: 'Catering', value: 'catering' },
+            { label: 'Banquet booking', value: 'banquet' },
+          ],
+        },
+        { name: 'required', label: 'Required', type: 'checkbox', defaultValue: false },
+      ],
+    },
+    {
+      name: 'options',
+      label: 'Choices',
+      type: 'array',
+      maxRows: 12,
+      labels: { singular: 'Choice', plural: 'Choices' },
+      validate: (rows: unknown, { siblingData }: { siblingData: unknown }) =>
+        (siblingData as { kind?: string })?.kind === 'dropdown' &&
+        (Array.isArray(rows) ? rows.length : 0) < 2
+          ? 'A dropdown needs at least two choices.'
+          : true,
+      admin: {
+        condition: (_, sibling) => sibling?.kind === 'dropdown',
+        ...closedRows('option', 'Choice'),
+      },
+      fields: [
+        {
+          name: 'option',
+          label: 'Choice',
+          type: 'text',
+          required: true,
+          maxLength: ANSWER_MAX.dropdown,
+        },
+      ],
+    },
+  ],
+}
+
 /** REQ-097: v15's sections (Q172a), each a block that can be added, removed and moved. */
 const v15Blocks: Block[] = [
   {
@@ -227,7 +322,14 @@ const v15Blocks: Block[] = [
     slug: 'enquiry',
     interfaceName: 'EnquiryBlock',
     labels: { singular: 'Enquiry form', plural: 'Enquiry forms' },
-    fields: [anchor('enquiry'), heading(), paragraph('intro', 'Intro'), wordsGroup('enquiry')],
+    fields: [
+      anchor('enquiry'),
+      heading(),
+      paragraph('intro', 'Intro'),
+      requiredAnswers,
+      extraQuestions,
+      wordsGroup('enquiry'),
+    ],
   },
   {
     slug: 'team',

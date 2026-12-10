@@ -2,7 +2,7 @@
 
 import { type FormEvent, useRef, useState } from 'react'
 
-import { TRAP_FIELD } from '@/lib/enquiryForm'
+import { ANSWER_MAX, EXTRA_FIELD, type QuestionKind, TRAP_FIELD } from '@/lib/enquiryForm'
 
 import { DateField, type DateWords, parseDate } from './DateField'
 
@@ -34,6 +34,26 @@ export type EnquiryWords = DateWords & {
   sendFailed: string
   tooMany: string
   formOff: string
+  questionMissing: string
+  numberInvalid: string
+}
+
+/** REQ-095: which core answers are required (Q179a). */
+export type RequiredAnswers = {
+  eventDate: boolean
+  guests: boolean
+  occasion: boolean
+  venue: boolean
+}
+
+/** REQ-095: an extra question, as the editors set it. */
+export type Question = {
+  id: string
+  question: string
+  kind: QuestionKind
+  forms: Type[]
+  required: boolean
+  options: string[]
 }
 
 type Props = {
@@ -45,6 +65,8 @@ type Props = {
   guests: Option[]
   cateringOccasions: Option[]
   banquetOccasions: Option[]
+  required: RequiredAnswers
+  questions: Question[]
   phone?: { text: string; href: string }
 }
 
@@ -69,6 +91,83 @@ const Req = () => (
   </span>
 )
 
+/** REQ-095: a star for a required answer, "(optional)" otherwise, as in v15. */
+const Mark = ({ on, words }: { on: boolean; words: { optional: string } }) =>
+  on ? <Req /> : <span className="opt">{words.optional}</span>
+
+type ErrProps = {
+  'aria-describedby': string
+  'aria-invalid': true | undefined
+  onInput: () => void
+}
+
+/**
+ * REQ-095 (Q180a, Q181a): one extra question, drawn by its kind. Questions for the other
+ * type stay in place but hidden and switched off, like v15's two panels.
+ */
+function ExtraQuestion({
+  q,
+  off,
+  words,
+  choose,
+  err,
+  errLine,
+}: {
+  q: Question
+  off: boolean
+  words: { optional: string }
+  choose: string
+  err: (id: string) => ErrProps
+  errLine: (id: string) => React.ReactNode
+}) {
+  const id = `x-${q.id}`
+  const common = { id, name: id, required: q.required, disabled: off, ...err(id) }
+  let input: React.ReactNode
+  switch (q.kind) {
+    case 'long':
+      input = <textarea rows={4} maxLength={ANSWER_MAX.long} {...common} />
+      break
+    case 'number':
+      input = (
+        <input
+          type="text"
+          inputMode="decimal"
+          pattern="[0-9]+([.][0-9]+)?"
+          maxLength={ANSWER_MAX.number}
+          data-kind="number"
+          {...common}
+        />
+      )
+      break
+    case 'dropdown':
+      input = (
+        <select {...common}>
+          <option value="">{choose}</option>
+          {q.options.map((o) => (
+            <option key={o} value={o}>
+              {o}
+            </option>
+          ))}
+        </select>
+      )
+      break
+    case 'date':
+      input = <input type="date" {...common} />
+      break
+    default:
+      input = <input type="text" maxLength={ANSWER_MAX.short} {...common} />
+  }
+  return (
+    <div className={`field${q.kind === 'long' ? ' field--wide' : ''}`} hidden={off}>
+      <label htmlFor={id}>
+        {q.question} <Mark on={q.required} words={words} />
+      </label>
+      {input}
+      {errLine(id)}
+    </div>
+  )
+}
+
 /**
  * REQ-087: v15's enquiry form, sending to /api/enquiries. The choices come from the CMS
  * lists; v15's checks run first, then the server's errors show next to their field.
@@ -81,6 +180,8 @@ export function EnquiryForm({
   guests,
   cateringOccasions,
   banquetOccasions,
+  required,
+  questions,
   phone,
 }: Props) {
   const form = useRef<HTMLFormElement>(null)
@@ -90,6 +191,8 @@ export function EnquiryForm({
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [status, setStatus] = useState('')
   const [sending, setSending] = useState(false)
+  /** REQ-095 (Q180a): the extra questions on this type's form. */
+  const mine = questions.filter((q) => q.forms.includes(type))
 
   const clear = (id: string) =>
     setErrors((all) => {
@@ -118,15 +221,22 @@ export function EnquiryForm({
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const f = e.currentTarget
-    // v15's checks: every required field that is shown, then the browser's own rules.
+    // v15's checks: every required field that is shown, then the browser's own rules
+    // for anything filled in (REQ-095: optional fields too).
     const found: Record<string, string> = {}
-    f.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[required]').forEach((el) => {
-      if (el.disabled) return
+    f.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+      '.field input, .field select, .field textarea',
+    ).forEach((el) => {
+      if (el.disabled || !el.id) return
       const label = f.querySelector(`label[for="${el.id}"]`)?.firstChild?.textContent?.trim()
-      if (!el.value.trim())
-        found[el.id] = words.missing.replace('{field}', (label ?? '').toLowerCase())
-      else if (el.id === 'e-date' && !parseDate(el.value)) found[el.id] = words.dateError
-      else if (!el.checkValidity()) found[el.id] = el.validationMessage
+      if (!el.value.trim()) {
+        if (!el.required) return
+        found[el.id] = el.id.startsWith('x-')
+          ? words.questionMissing
+          : words.missing.replace('{field}', (label ?? '').toLowerCase())
+      } else if (el.id === 'e-date' && !parseDate(el.value)) found[el.id] = words.dateError
+      else if (!el.checkValidity())
+        found[el.id] = el.dataset.kind === 'number' ? words.numberInvalid : el.validationMessage
     })
     if (Object.keys(found).length) return showProblems(found)
 
@@ -134,16 +244,19 @@ export function EnquiryForm({
     const field = (name: string) => String(data.get(name) ?? '').trim()
     const body: Record<string, unknown> = {
       type,
-      eventDate: indiaNoon(parseDate(date)!),
-      guests: field('guests'),
       name: field('name'),
       mobile: `+91 ${field('phone')}`,
       [TRAP_FIELD]: field(TRAP_FIELD),
     }
-    if (type === 'catering') {
-      body.cateringOccasion = field('occasion')
-      if (field('venue')) body.venue = field('venue')
-    } else body.banquetOccasion = field('occasion')
+    // REQ-095: optional answers left empty are simply not sent.
+    if (date.trim()) body.eventDate = indiaNoon(parseDate(date)!)
+    if (field('guests')) body.guests = field('guests')
+    const occasion = field('occasion')
+    if (occasion) body[type === 'catering' ? 'cateringOccasion' : 'banquetOccasion'] = occasion
+    if (type === 'catering' && field('venue')) body.venue = field('venue')
+    body[EXTRA_FIELD] = Object.fromEntries(
+      mine.flatMap((q) => (field(`x-${q.id}`) ? [[q.id, field(`x-${q.id}`)]] : [])),
+    )
 
     setSending(true)
     setStatus('')
@@ -168,7 +281,11 @@ export function EnquiryForm({
       } | null
       const fromServer: Record<string, string> = {}
       for (const { path, message } of json?.errors?.[0]?.data?.errors ?? []) {
-        if (FIELD_OF[path]) fromServer[FIELD_OF[path]] = message
+        // REQ-095: an extra question's error comes back as extra.<its id>
+        const id = path.startsWith(`${EXTRA_FIELD}.`)
+          ? `x-${path.slice(EXTRA_FIELD.length + 1)}`
+          : FIELD_OF[path]
+        if (id) fromServer[id] = message
       }
       if (Object.keys(fromServer).length) showProblems(fromServer)
       else setStatus(words.sendFailed)
@@ -235,7 +352,7 @@ export function EnquiryForm({
       <div className="enq-grid">
         <div className="field">
           <label htmlFor="e-date">
-            {words.eventDate} <Req />
+            {words.eventDate} <Mark on={required.eventDate} words={words} />
           </label>
           <DateField
             id="e-date"
@@ -251,14 +368,15 @@ export function EnquiryForm({
             }
             errorId="e-date-err"
             invalid={'e-date' in errors}
+            required={required.eventDate}
           />
           {errLine('e-date')}
         </div>
         <div className="field">
           <label htmlFor="e-guests">
-            {words.guests} <Req />
+            {words.guests} <Mark on={required.guests} words={words} />
           </label>
-          <select id="e-guests" name="guests" required {...err('e-guests')}>
+          <select id="e-guests" name="guests" required={required.guests} {...err('e-guests')}>
             {options(guests)}
           </select>
           {errLine('e-guests')}
@@ -268,12 +386,12 @@ export function EnquiryForm({
         <div className="enq-grid">
           <div className="field">
             <label htmlFor="c-occasion">
-              {words.occasion} <Req />
+              {words.occasion} <Mark on={required.occasion} words={words} />
             </label>
             <select
               id="c-occasion"
               name="occasion"
-              required
+              required={required.occasion}
               disabled={type !== 'catering'}
               {...err('c-occasion')}
             >
@@ -283,7 +401,7 @@ export function EnquiryForm({
           </div>
           <div className="field">
             <label htmlFor="c-venue">
-              {words.venue} <span className="opt">{words.optional}</span>
+              {words.venue} <Mark on={required.venue} words={words} />
             </label>
             <input
               id="c-venue"
@@ -291,6 +409,7 @@ export function EnquiryForm({
               type="text"
               autoComplete="off"
               maxLength={120}
+              required={required.venue}
               disabled={type !== 'catering'}
               {...err('c-venue')}
             />
@@ -302,12 +421,12 @@ export function EnquiryForm({
         <div className="enq-grid">
           <div className="field">
             <label htmlFor="b-occasion">
-              {words.occasion} <Req />
+              {words.occasion} <Mark on={required.occasion} words={words} />
             </label>
             <select
               id="b-occasion"
               name="occasion"
-              required
+              required={required.occasion}
               disabled={type !== 'banquet'}
               {...err('b-occasion')}
             >
@@ -317,6 +436,21 @@ export function EnquiryForm({
           </div>
         </div>
       </div>
+      {questions.length > 0 && (
+        <div className="enq-grid">
+          {questions.map((q) => (
+            <ExtraQuestion
+              key={q.id}
+              q={q}
+              off={!q.forms.includes(type)}
+              words={words}
+              choose={words.choose}
+              err={err}
+              errLine={errLine}
+            />
+          ))}
+        </div>
+      )}
       <div className="enq-grid">
         <div className="field">
           <label htmlFor="e-name">

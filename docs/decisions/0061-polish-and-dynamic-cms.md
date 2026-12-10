@@ -32,6 +32,11 @@ Owner's choices, 10 Dec 2026:
 - **Q166 (a): the enquiry form is a hybrid.**
   - The core fields stay, because the admin filters and sorts by them: type, event date, guests, occasion, venue, name and mobile. Each can be required or optional, and its words and error messages are editable.
   - Editors can add extra questions: short text, long text, number, dropdown or date. Each can be required; its answers are saved with the enquiry and shown in the admin.
+  - **Q179 (a): type, name and mobile are always required,** so the team can call back. Event date, guests, occasion and venue can each be required or optional; v15's form is the starting point (venue optional).
+  - **Q180 (a): each extra question picks its form:** Catering, Banquet, or both.
+  - **Q181 (a): extra questions sit after venue and before name and mobile,** so contact details stay last.
+  - **Q182 (a): each enquiry keeps a question's words as they were when it was sent,** next to the answer. Editing or deleting a question never changes past enquiries.
+  - **Q183 (a): at most six extra questions.** A dropdown needs two choices or more. Answers are checked by kind on the server too, with editable messages.
 - **Q167 (c): phone and laptop differences are design work,** done in the UI review: the phone hides some things or gets its own improvements, and the laptop gets others. No per-device switches in the CMS.
 - **Q168 (a): a UI review first.** Claude reviews the page on phone and laptop and lists suggestions with screenshots. The owner picks which to build, and adds their own one or two.
 - **Section switches:** each Home page section gets a show/hide switch (REQ-093), part of the owner's "dynamic" ask.
