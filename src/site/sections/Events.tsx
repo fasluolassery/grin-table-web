@@ -5,6 +5,25 @@ import type { EventsBlock } from '@/payload-types'
 import { getGalleryPhotos, getPublished, media, type Site } from '../data'
 import { CardPhoto } from './Dishes'
 
+/** A column's short facts, like "Menus: Set and custom menus" (REQ-096 U3: both columns). */
+function Facts({
+  facts,
+}: {
+  facts?: { id?: string | null; label: string; value: string }[] | null
+}) {
+  if (!facts?.length) return null
+  return (
+    <ul className="facts">
+      {facts.map((fact) => (
+        <li key={fact.id}>
+          <span className="facts-k">{fact.label}</span>
+          <span>{fact.value}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 /**
  * Catering & Banquets (REQ-062, REQ-090): the two columns, the event videos, then the
  * event photos. The enquiry form is its own block (Q173a).
@@ -37,20 +56,12 @@ export async function Events({ site, block }: { site: Site; block: EventsBlock }
           <div className="ev-col">
             <h3 className="ev-h">{section.catering.heading}</h3>
             <p className="lead">{section.catering.text}</p>
-            {section.catering.facts?.length ? (
-              <ul className="facts">
-                {section.catering.facts.map((fact) => (
-                  <li key={fact.id}>
-                    <span className="facts-k">{fact.label}</span>
-                    <span>{fact.value}</span>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
+            <Facts facts={section.catering.facts} />
           </div>
           <div className="ev-col">
             <h3 className="ev-h">{section.banquets.heading}</h3>
             <p className="lead">{section.banquets.text}</p>
+            <Facts facts={section.banquets.facts} />
           </div>
         </div>
         {playable.length > 0 && (
@@ -72,6 +83,7 @@ export async function Events({ site, block }: { site: Site; block: EventsBlock }
                   poster={v.poster?.url ?? undefined}
                   label={`${v.title}, ${words.withSound}`}
                   hint={words.playForSound}
+                  playLabel={shared.playVideo}
                 />
               </li>
             ))}

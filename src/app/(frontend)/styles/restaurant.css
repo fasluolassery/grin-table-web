@@ -246,7 +246,7 @@
   .rs-grid {
     --cx-h: clamp(320px, 36vw, 540px);
     grid-template-columns: auto minmax(0, 1fr);
-    grid-template-rows: auto auto auto;
+    grid-template-rows: auto auto;
     column-gap: var(--v9-gap);
     align-items: start;
   }
@@ -266,9 +266,6 @@
   }
   .rs-grid > .rv-wrap > .rv-track {
     grid-row: 2;
-  }
-  .rs-grid > .rv-wrap > .rv-progress {
-    grid-row: 3;
   }
   .rs-grid > .rs-vid {
     grid-column: 1;
@@ -292,5 +289,22 @@
   }
   .rs-vid video {
     object-fit: contain;
+  }
+}
+
+/* REQ-096 (U7): the Restaurant section lines up with the others' edges. */
+.rs-intro,
+.rs-grid {
+  max-width: none;
+}
+/* REQ-096 (U4): on phones the kitchen video is full width, 4:5 like the cards' frame. */
+@media (max-width: 720px) {
+  .rs-grid > .rs-vid,
+  .rs-vid {
+    width: 100%;
+    aspect-ratio: 4/5;
+  }
+  .rs-vid video {
+    object-fit: cover;
   }
 }

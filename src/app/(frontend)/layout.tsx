@@ -10,7 +10,7 @@ import { Veil } from '@/site/components/Veil'
 import { getSite, media } from '@/site/data'
 import { shown } from '@/lib/blocks'
 import { earlyScript } from '@/site/earlyScript'
-import { telLink } from '@/site/format'
+import { hoursLines, telLink } from '@/site/format'
 
 // ADR-0060 Q136a: Jafer's v15 styles, one file per section, in this order.
 import './styles/tokens.css'
@@ -88,6 +88,14 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
           compactOnDark={image(details.logo?.compactOnDark)}
           compactOnLight={image(details.logo?.compactOnLight)}
           words={words}
+          contact={{
+            hoursTitle: words.footerHours,
+            hours: hoursLines(location, words, words.midnight),
+            call: phone ? { label: words.call, href: telLink(phone), text: phone } : null,
+            directions: location?.mapUrl
+              ? { label: words.getDirections, href: location.mapUrl }
+              : null,
+          }}
           overHero={shown(page.hero) && Boolean(media(page.hero?.media))}
         />
         <div className="header-spacer" aria-hidden="true" />

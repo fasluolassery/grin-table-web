@@ -500,3 +500,33 @@
 .site-header.is-scrolled .header-cta--text:hover {
   color: var(--nav-solid-fg);
 }
+
+/* REQ-096 (U6): the phone menu ends with the hours, a call link and directions. */
+.menu-contact {
+  margin-top: auto;
+  padding-top: 24px;
+  border-top: 1px solid rgb(255 255 255 / 0.18);
+  display: grid;
+  gap: 12px;
+  font-size: 1rem;
+}
+.menu-contact p {
+  margin: 0;
+}
+.mobile-menu .menu-contact-h {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gt-peach-300);
+  margin-bottom: 4px;
+}
+.mobile-menu a.menu-contact-link {
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  padding: 10px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgb(255 255 255 / 0.4);
+}
