@@ -8,6 +8,8 @@ issue: "#28"
 
 # ADR-0033: Team members collection
 
+> **Changed by [ADR-0060](0060-public-site.md) Q157, Q158:** a team member is now just a photo; name, role, bio, team and featured were removed.
+
 > **Partly changed by [ADR-0042](0042-editable-dropdown-lists.md):** dropdown options are editable lists, not fixed in code.
 
 ## Context and problem

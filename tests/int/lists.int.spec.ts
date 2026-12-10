@@ -124,7 +124,7 @@ describe('REQ-042: every data dropdown is an editable list', () => {
   it('REQ-042: names are required and unique within a list', async () => {
     await expect(
       payload.create({
-        collection: 'teams',
+        collection: 'guest-ranges',
         data: { name: '' },
         overrideAccess: false,
         user: editor,
@@ -132,37 +132,49 @@ describe('REQ-042: every data dropdown is an editable list', () => {
     ).rejects.toThrow()
     await expect(
       payload.create({
-        collection: 'teams',
-        data: { name: 'Kitchen' },
+        collection: 'guest-ranges',
+        data: { name: '20 to 50' },
         overrideAccess: false,
         user: editor,
       }),
     ).rejects.toThrow()
-    const slug = payload.collections.teams.config.flattenedFields.find((f) => f.name === 'name')
+    const slug = payload.collections['guest-ranges'].config.flattenedFields.find(
+      (f) => f.name === 'name',
+    )
     expect(slug && 'unique' in slug && slug.unique).toBe(true)
   })
 
   it('REQ-042: an editor can drag list items into order', async () => {
-    const { Kitchen, Management } = lists.teams
-    const res = await reorder(editor, 'teams', Management, Kitchen)
+    const ranges = lists['guest-ranges']
+    const res = await reorder(editor, 'guest-ranges', ranges['200 or more'], ranges['20 to 50'])
     expect(res.status).toBe(200)
-    expect(await namesIn('teams')).toEqual(['Management', 'Kitchen', 'Service'])
+    expect(await namesIn('guest-ranges')).toEqual([
+      '200 or more',
+      '20 to 50',
+      '50 to 100',
+      '100 to 200',
+    ])
   })
 
   it('REQ-042: a renamed item shows its new name wherever it is used', async () => {
-    const member = await payload.create({
-      collection: 'team-members',
-      data: { name: 'A', role: 'Cook', photo: image.id, team: lists.teams.Kitchen },
+    const zomato = lists['branch-link-platforms'].Zomato
+    const location = await payload.create({
+      collection: 'locations',
+      data: {
+        name: 'Kochi',
+        status: 'coming-soon',
+        links: [{ platform: zomato, url: 'https://zomato.com/x' }],
+      },
     })
     await payload.update({
-      collection: 'teams',
-      id: lists.teams.Kitchen,
-      data: { name: 'Culinary' },
+      collection: 'branch-link-platforms',
+      id: zomato,
+      data: { name: 'Zomato Gold' },
       overrideAccess: false,
       user: editor,
     })
-    const again = await payload.findByID({ collection: 'team-members', id: member.id })
-    expect((again.team as { name: string }).name).toBe('Culinary')
+    const again = await payload.findByID({ collection: 'locations', id: location.id })
+    expect((again.links?.[0]?.platform as { name: string }).name).toBe('Zomato Gold')
   })
 
   it('REQ-042: a field only accepts an item from its own list', async () => {
@@ -188,19 +200,6 @@ describe('REQ-042: every data dropdown is an editable list', () => {
 })
 
 describe('REQ-043: a list item in use cannot be deleted', () => {
-  it('REQ-043: Teams: blocked while a team member uses it', async () => {
-    const kitchen = lists.teams.Kitchen
-    await payload.create({
-      collection: 'team-members',
-      data: { name: 'A', role: 'Cook', photo: image.id, team: kitchen },
-    })
-    await expect(remove(editor, 'teams', kitchen)).rejects.toThrow(
-      '1 team member uses this team. Move them to another team first.',
-    )
-    // An unused item can still be deleted.
-    await remove(editor, 'teams', lists.teams.Service)
-  })
-
   it('REQ-043: Branch link platforms: blocked while a location links to it', async () => {
     await payload.create({
       collection: 'locations',
@@ -260,13 +259,8 @@ describe('REQ-044: platforms can have an icon', () => {
     }
   })
 
-  it('REQ-044: Teams and the enquiry lists have no icon field', () => {
-    for (const collection of [
-      'teams',
-      'guest-ranges',
-      'catering-occasions',
-      'banquet-occasions',
-    ] as const) {
+  it('REQ-044: the enquiry lists have no icon field', () => {
+    for (const collection of ['guest-ranges', 'catering-occasions', 'banquet-occasions'] as const) {
       const names = payload.collections[collection].config.flattenedFields.map((f) => f.name)
       expect(names, collection).not.toContain('icon')
     }
@@ -287,14 +281,19 @@ describe("REQ-045: filling the lists with today's values", () => {
 
   it('REQ-045: a list that already has items is left alone', async () => {
     await payload.update({
-      collection: 'teams',
-      id: lists.teams.Kitchen,
-      data: { name: 'Culinary' },
+      collection: 'guest-ranges',
+      id: lists['guest-ranges']['20 to 50'],
+      data: { name: '20 to 40' },
     })
     await payload.db.deleteMany({ collection: 'social-platforms', where: {} })
     const result = await seedLists(payload)
-    expect(result.teams).toBe('skipped')
+    expect(result['guest-ranges']).toBe('skipped')
     expect(result['social-platforms']).toBe('added')
-    expect(await namesIn('teams')).toEqual(['Culinary', 'Service', 'Management'])
+    expect(await namesIn('guest-ranges')).toEqual([
+      '20 to 40',
+      '50 to 100',
+      '100 to 200',
+      '200 or more',
+    ])
   })
 })

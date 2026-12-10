@@ -44,6 +44,8 @@ Later choices, 9 Dec 2026, after the page frame (#102):
 - **Q154 (a): the Restaurant section writes a 00:00 closing as "midnight",** an editable shared word, as v15 does there; the footer keeps "12:00 am", as v15's does.
 - **Q155 (a): an event video's length is read from the file by the browser as it loads** ("1:01 · press play for sound"); nothing is stored, so it can never be out of date.
 - **Q156 (a): the missing-answer message reads "Please add {field}."** and the name label "Name", instead of v15's "Please add the your name."
+- **Q157 (a): the team carousel shows every published team member,** in the editors' order; the unused Featured tick is removed.
+- **Q158 (a): team members are photos only, as in v15,** and with no leftovers: name, role, bio and team are removed, and so is the Teams list, which only the team field used (REQ-017, REQ-042). Local data had none of them filled in.
 - **Q159 (a): the server's enquiry messages are editable words** (REQ-091), read from Home page settings, so no visible sentence is typed into the code.
 
 ## Consequences

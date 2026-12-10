@@ -2,7 +2,6 @@ import type { CollectionSlug, Payload } from 'payload'
 
 /** ADR-0042: today's values, as the starting content of each list. */
 export const STARTING_LISTS = {
-  teams: ['Kitchen', 'Service', 'Management'],
   'branch-link-platforms': ['Zomato', 'Swiggy', 'Google'],
   'social-platforms': ['Instagram', 'Facebook', 'YouTube'],
   // ADR-0054 Q117a: v14's enquiry form, read on 9 Dec 2026.

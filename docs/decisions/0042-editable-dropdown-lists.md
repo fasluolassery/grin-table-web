@@ -8,6 +8,8 @@ issue: "#48"
 
 # ADR-0042: No hardcoded data in dropdowns
 
+> **Changed by [ADR-0060](0060-public-site.md) Q158:** the Teams list was removed with the team field that used it.
+
 ## Context and problem
 
 While testing the admin on 8 Dec 2026, the owner found dropdowns whose options were written in code, and said: "I do not want any hardcoded data." Five dropdowns held data (labels the code doesn't depend on); three held logic (values the code acts on).
