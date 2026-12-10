@@ -14,7 +14,7 @@ export const V14_HEADER = {
     { label: 'Careers', link: '/#careers' },
   ],
   // v14 removed reservations; the button opens the enquiry form.
-  button: { label: 'Enquire', link: '/#enquiry' },
+  buttons: [{ label: 'Enquire', link: '/#enquiry', style: 'outline' }],
 } as const
 
 type Result = { links: 'added' | 'skipped'; button: 'added' | 'skipped' }
@@ -28,8 +28,8 @@ export const seedHeader = async (payload: Payload): Promise<Result> => {
     data.links = V14_HEADER.links.map((l) => ({ ...l }))
     result.links = 'added'
   }
-  if (!header.button?.label && !header.button?.link) {
-    data.button = { ...V14_HEADER.button }
+  if (!header.buttons?.length) {
+    data.buttons = V14_HEADER.buttons.map((b) => ({ ...b }))
     result.button = 'added'
   }
   if (Object.keys(data).length) await payload.updateGlobal({ slug: 'header', data })

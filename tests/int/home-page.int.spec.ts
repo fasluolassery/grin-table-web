@@ -153,28 +153,14 @@ describe('REQ-060: the home page text, one tab per section', () => {
   })
 
   it('REQ-060: a button needs both its words and a link; a phone link is allowed', async () => {
-    expect(
-      await fieldError(
-        save(
-          editor,
-          page((p) => (of(p, 'careers').button = { label: 'Call us', link: '' })),
-        ),
-      ),
-    ).toContain('Add where the button goes, or clear its words.')
-    await save(
-      editor,
-      page((p) => (of(p, 'careers').button = { label: '', link: '' })),
+    const careers = (buttons: unknown[]) =>
+      page((p) => (of(p, 'careers').buttons = buttons as never))
+    expect(await fieldError(save(editor, careers([{ label: 'Call us', link: '' }])))).toMatch(
+      /required/i,
     )
-    await save(
-      editor,
-      page((p) => (of(p, 'careers').button!.link = 'tel:+919526448899')),
-    )
-    await expect(
-      save(
-        editor,
-        page((p) => (of(p, 'careers').button!.link = 'call me')),
-      ),
-    ).rejects.toThrow()
+    await save(editor, careers([]))
+    await save(editor, careers([{ label: 'Call us', link: 'tel:+919526448899' }]))
+    await expect(save(editor, careers([{ label: 'Call us', link: 'call me' }]))).rejects.toThrow()
   })
 
   it('REQ-060: no drafts; each save is kept in the version history', async () => {
@@ -278,7 +264,7 @@ describe("REQ-063: filling the home page with v14's words", () => {
     const { added } = await seedHomePage(payload)
     expect(added).toEqual(Object.keys(V14_HOME_PAGE))
     const read = await payload.findGlobal({ slug: 'home-page' })
-    expect(of(read, 'careers').button).toMatchObject(of(V14_HOME_PAGE, 'careers').button!)
+    expect(of(read, 'careers').buttons).toMatchObject(of(V14_HOME_PAGE, 'careers').buttons!)
     expect(of(read, 'events').banquets?.heading).toBe(of(V14_HOME_PAGE, 'events').banquets!.heading)
   })
 
@@ -450,5 +436,53 @@ describe('REQ-093: each section can be switched off', () => {
       expect(leadsToHidden(link, hidden), link).toBe(true)
     for (const link of ['/#dishes', '/team', 'tel:+919526448899', '/#team-2', '', null])
       expect(leadsToHidden(link, hidden), String(link)).toBe(false)
+  })
+})
+
+describe('REQ-094: every button spot is a list', () => {
+  const b = (label: string, style = 'filled') => ({ label, link: '/#dishes', style })
+
+  it('REQ-094: the hero and careers take up to two buttons each, in the editors’ order and styles', async () => {
+    await save(
+      editor,
+      page((p) => {
+        p.hero.buttons = [b('First', 'outline'), b('Second', 'text')] as never
+        of(p, 'careers').buttons = [b('One'), b('Two', 'outline')] as never
+      }),
+    )
+    const read = await payload.findGlobal({ slug: 'home-page' })
+    expect(read.hero?.buttons?.map((x) => [x.label, x.style])).toEqual([
+      ['First', 'outline'],
+      ['Second', 'text'],
+    ])
+    expect(of(read, 'careers').buttons?.map((x) => x.style)).toEqual(['filled', 'outline'])
+    await expect(
+      save(
+        editor,
+        page((p) => (p.hero.buttons = [b('1'), b('2'), b('3')] as never)),
+      ),
+    ).rejects.toThrow()
+    await expect(
+      save(
+        editor,
+        page((p) => (of(p, 'careers').buttons = [b('1'), b('2'), b('3')] as never)),
+      ),
+    ).rejects.toThrow()
+  })
+
+  it('REQ-094: a new button is filled unless another style is chosen; others are refused', async () => {
+    await save(
+      editor,
+      page((p) => (p.hero.buttons = [{ label: 'Menu', link: '/#dishes' }] as never)),
+    )
+    expect((await payload.findGlobal({ slug: 'home-page' })).hero?.buttons?.[0]?.style).toBe(
+      'filled',
+    )
+    await expect(
+      save(
+        editor,
+        page((p) => (p.hero.buttons = [b('Menu', 'huge')] as never)),
+      ),
+    ).rejects.toThrow()
   })
 })

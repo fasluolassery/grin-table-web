@@ -24,9 +24,10 @@ export const getSite = cache(async () => {
   const hidden = hiddenAnchors(page)
   const keep = (b: { link?: string | null } | null | undefined) => !leadsToHidden(b?.link, hidden)
   header.links = header.links?.filter(keep)
-  if (!keep(header.button)) header.button = undefined
-  if (page.hero && !keep(page.hero.primaryButton)) page.hero.primaryButton = undefined
-  if (page.hero && !keep(page.hero.secondaryButton)) page.hero.secondaryButton = undefined
+  header.buttons = header.buttons?.filter(keep)
+  if (page.hero) page.hero.buttons = page.hero.buttons?.filter(keep)
+  for (const block of page.sections ?? [])
+    if (block.blockType === 'careers') block.buttons = block.buttons?.filter(keep)
   return { header, details, page, location: locations.docs[0] as Location | undefined }
 })
 

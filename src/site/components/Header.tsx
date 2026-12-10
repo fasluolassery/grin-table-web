@@ -3,11 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { pageLink } from '../format'
+import { type Button, SiteButton } from './SiteButton'
 
 type Image = { url: string; alt: string }
 type Props = {
   links: { label: string; link: string }[]
-  button: { label: string; link: string } | null
+  /** REQ-094: the header's one button, in its chosen style. */
+  button: Button | null
   logo: Image | null
   compactOnDark: Image | null
   compactOnLight: Image | null
@@ -116,9 +118,11 @@ export function Header({
             <ul>{items}</ul>
           </nav>
           {button && (
-            <a className="btn btn-outline btn-sm header-cta" href={pageLink(button.link)}>
-              {button.label}
-            </a>
+            <SiteButton
+              button={button}
+              className="btn-sm header-cta"
+              textClassName="header-cta header-cta--text"
+            />
           )}
         </div>
         <button

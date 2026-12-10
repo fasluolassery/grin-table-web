@@ -309,3 +309,15 @@ h1 {
     display: none;
   }
 }
+
+/* REQ-094: an outline button in the hero, the same size as the filled one. */
+.btn-hero.btn-outline {
+  background: transparent;
+  border-color: currentColor;
+  color: var(--gt-jungle-900);
+}
+.btn-hero.btn-outline:hover {
+  background: var(--gt-jungle-900);
+  border-color: var(--gt-jungle-900);
+  color: var(--gt-ivory-50, #fff);
+}

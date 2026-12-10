@@ -910,10 +910,20 @@ export interface Header {
         id?: string | null;
       }[]
     | null;
-  button?: {
-    label?: string | null;
-    link?: string | null;
-  };
+  /**
+   * At the end of the header, for example "Enquire". On phones it shows in the menu, full width. No row: no button.
+   */
+  buttons?:
+    | {
+        label: string;
+        /**
+         * A page on this site, like /#events, https://…, or tel:…
+         */
+        link: string;
+        style: 'filled' | 'outline' | 'text';
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -946,14 +956,20 @@ export interface HomePage {
     phoneStill?: (string | null) | Media;
     headline: string;
     intro: string;
-    primaryButton?: {
-      label?: string | null;
-      link?: string | null;
-    };
-    secondaryButton?: {
-      label?: string | null;
-      link?: string | null;
-    };
+    /**
+     * Up to two, under the intro. The first one also decides when the phone bar appears.
+     */
+    buttons?:
+      | {
+          label: string;
+          /**
+           * A page on this site, like /#events, https://…, or tel:…
+           */
+          link: string;
+          style: 'filled' | 'outline' | 'text';
+          id?: string | null;
+        }[]
+      | null;
   };
   sections?: (DishesBlock | RestaurantBlock | EventsBlock | EnquiryBlock | TeamBlock | CareersBlock)[] | null;
   seo: {
@@ -1227,10 +1243,20 @@ export interface CareersBlock {
   label: string;
   heading: string;
   text: string;
-  button?: {
-    label?: string | null;
-    link?: string | null;
-  };
+  /**
+   * Up to two, side by side. No row: no button.
+   */
+  buttons?:
+    | {
+        label: string;
+        /**
+         * A page on this site, like /#events, https://…, or tel:…
+         */
+        link: string;
+        style: 'filled' | 'outline' | 'text';
+        id?: string | null;
+      }[]
+    | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'careers';
@@ -1273,11 +1299,13 @@ export interface HeaderSelect<T extends boolean = true> {
         link?: T;
         id?: T;
       };
-  button?:
+  buttons?:
     | T
     | {
         label?: T;
         link?: T;
+        style?: T;
+        id?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -1298,17 +1326,13 @@ export interface HomePageSelect<T extends boolean = true> {
         phoneStill?: T;
         headline?: T;
         intro?: T;
-        primaryButton?:
+        buttons?:
           | T
           | {
               label?: T;
               link?: T;
-            };
-        secondaryButton?:
-          | T
-          | {
-              label?: T;
-              link?: T;
+              style?: T;
+              id?: T;
             };
       };
   sections?:
@@ -1525,11 +1549,13 @@ export interface CareersBlockSelect<T extends boolean = true> {
   label?: T;
   heading?: T;
   text?: T;
-  button?:
+  buttons?:
     | T
     | {
         label?: T;
         link?: T;
+        style?: T;
+        id?: T;
       };
   id?: T;
   blockName?: T;

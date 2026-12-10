@@ -2,7 +2,7 @@ import type { Media } from '@/payload-types'
 
 import { HeroVideo } from '../components/HeroVideo'
 import { media, type Site } from '../data'
-import { pageLink } from '../format'
+import { SiteButton } from '../components/SiteButton'
 import { isVideo, srcSet } from '../images'
 
 const PHONE = '(max-width: 720px)'
@@ -96,8 +96,7 @@ export function Hero({ site }: { site: Site }) {
     photo = <HeroFile file={main} still={still} />
   }
 
-  const first = hero.primaryButton
-  const second = hero.secondaryButton
+  const buttons = hero.buttons ?? []
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
       {photo && <figure className="hero-photo">{photo}</figure>}
@@ -108,17 +107,15 @@ export function Hero({ site }: { site: Site }) {
         <p className="hero-lead" data-enter>
           {hero.intro}
         </p>
-        {(first?.label || second?.label) && (
+        {buttons.length > 0 && (
           <div className="hero-actions" data-enter>
-            {first?.label && first.link && (
-              <a className="btn btn-primary btn-hero" href={pageLink(first.link)} data-hero-cta>
-                {first.label}
-              </a>
-            )}
-            {second?.label && second.link && (
-              <a className="text-link" href={pageLink(second.link)}>
-                {second.label} <span aria-hidden="true">→</span>
-              </a>
+            {buttons.map((button, i) =>
+              i === 0 ? (
+                // The first button: the phone bar appears once it scrolls away.
+                <SiteButton key={button.id} button={button} className="btn-hero" data-hero-cta />
+              ) : (
+                <SiteButton key={button.id} button={button} className="btn-hero" />
+              ),
             )}
           </div>
         )}

@@ -35,12 +35,14 @@ const upload = (data: Buffer, mimetype: string, name: string) =>
     overrideAccess: true,
   })
 
-type HeaderInput = Partial<Pick<Header, 'links' | 'button'>>
+type HeaderInput = Partial<Pick<Header, 'links' | 'buttons'>>
 
 const save = (user: User | null, data: HeaderInput) =>
   payload.updateGlobal({ slug: 'header', data, overrideAccess: false, user })
 
 const link = (label: string, to: string) => ({ label, link: to })
+const button = (label: string | null, to: string | null, style = 'outline') =>
+  ({ label, link: to, style }) as NonNullable<Header['buttons']>[number]
 
 beforeAll(async () => {
   payload = await getPayload({ config: await config })
@@ -52,7 +54,7 @@ beforeEach(async () => {
   }
   await payload.updateGlobal({
     slug: 'header',
-    data: { links: [], button: { label: null, link: null } },
+    data: { links: [], buttons: [] },
   })
   await payload.updateGlobal({
     slug: 'site-details',
@@ -111,22 +113,33 @@ describe('REQ-046: header links', () => {
 })
 
 describe('REQ-047: the highlighted button', () => {
-  it('REQ-047: an editor sets its words and where it goes', async () => {
-    const h = await save(editor, { button: { label: 'Reserve a table', link: '/#reserve' } })
-    expect(h.button).toMatchObject({ label: 'Reserve a table', link: '/#reserve' })
+  it('REQ-047: an editor sets its words, where it goes and its style', async () => {
+    const h = await save(editor, { buttons: [button('Reserve a table', '/#reserve')] })
+    expect(h.buttons?.[0]).toMatchObject({
+      label: 'Reserve a table',
+      link: '/#reserve',
+      style: 'outline',
+    })
   })
 
-  it('REQ-047: it can be left empty (hidden), but not half filled', async () => {
-    await save(editor, { button: { label: null, link: null } })
-    await expect(save(editor, { button: { label: 'Reserve', link: null } })).rejects.toThrow()
-    await expect(save(editor, { button: { label: null, link: '/#reserve' } })).rejects.toThrow()
+  it('REQ-047: no row hides it; a row needs both its words and a link', async () => {
+    await save(editor, { buttons: [] })
+    await expect(save(editor, { buttons: [button('Reserve', null)] })).rejects.toThrow()
+    await expect(save(editor, { buttons: [button(null, '/#reserve')] })).rejects.toThrow()
   })
 
   it('REQ-047: its link must be well formed and its words at most 30 characters', async () => {
-    await expect(save(editor, { button: { label: 'Reserve', link: 'reserve' } })).rejects.toThrow()
+    await expect(save(editor, { buttons: [button('Reserve', 'reserve')] })).rejects.toThrow()
+    await expect(save(editor, { buttons: [button('x'.repeat(31), '/#reserve')] })).rejects.toThrow()
+  })
+
+  it('REQ-094: the header holds at most one button, in one of the three styles', async () => {
     await expect(
-      save(editor, { button: { label: 'x'.repeat(31), link: '/#reserve' } }),
+      save(editor, { buttons: [button('A', '/#a'), button('B', '/#b')] }),
     ).rejects.toThrow()
+    await expect(save(editor, { buttons: [button('A', '/#a', 'huge')] })).rejects.toThrow()
+    for (const style of ['filled', 'outline', 'text'])
+      await save(editor, { buttons: [button('A', '/#a', style)] })
   })
 })
 
@@ -182,7 +195,7 @@ describe("REQ-049: filling the header with v14's values", () => {
     expect(h.links?.map((l) => [l.label, l.link])).toEqual(
       V14_HEADER.links.map((l) => [l.label, l.link]),
     )
-    expect(h.button).toMatchObject(V14_HEADER.button)
+    expect(h.buttons).toMatchObject(V14_HEADER.buttons)
   })
 
   it('REQ-049: never overwrites what an editor changed', async () => {
@@ -190,8 +203,8 @@ describe("REQ-049: filling the header with v14's values", () => {
     expect(await seedHeader(payload)).toEqual({ links: 'skipped', button: 'added' })
     const h = await payload.findGlobal({ slug: 'header' })
     expect(h.links?.map((l) => l.label)).toEqual(['Our story'])
-    await save(editor, { button: { label: 'Book', link: '/book' } })
+    await save(editor, { buttons: [button('Book', '/book')] })
     expect(await seedHeader(payload)).toEqual({ links: 'skipped', button: 'skipped' })
-    expect((await payload.findGlobal({ slug: 'header' })).button?.label).toBe('Book')
+    expect((await payload.findGlobal({ slug: 'header' })).buttons?.[0]?.label).toBe('Book')
   })
 })

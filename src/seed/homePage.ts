@@ -12,8 +12,11 @@ export const V14_HOME_PAGE = {
     headline: 'Every meal is a memory.',
     intro:
       'Malabar specials, Arabic grills, North Indian curries and South Indian classics, served at the largest table in Malabar.',
-    primaryButton: { label: 'See the menu', link: '/#dishes' },
-    secondaryButton: { label: 'Catering & banquets', link: '/#events' },
+    // REQ-094: v15's two, a filled button and a text link
+    buttons: [
+      { label: 'See the menu', link: '/#dishes', style: 'filled' },
+      { label: 'Catering & banquets', link: '/#events', style: 'text' },
+    ],
   },
   // REQ-097 (ADR-0061 S1): v15's sections, as blocks in v15's order
   sections: [
@@ -70,7 +73,7 @@ export const V14_HOME_PAGE = {
       label: 'Careers',
       heading: 'Work at GrinTable',
       text: 'If you would like to work with us, call and we will tell you what is open.',
-      button: { label: 'Work with GrinTable', link: 'tel:+919526448899' },
+      buttons: [{ label: 'Work with GrinTable', link: 'tel:+919526448899', style: 'filled' }],
     },
   ] satisfies NewBlock[] as NewBlock[],
   // REQ-089: v15's page title, description and link preview (Q149a)

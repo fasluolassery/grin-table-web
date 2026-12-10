@@ -1,55 +1,70 @@
-import type { Field, TextFieldSingleValidation } from 'payload'
-import { text } from 'payload/shared'
+import type { Field } from 'payload'
 
-import { closedGroup } from './closed'
+import { closedRows } from './closed'
 import { siteLink } from './validators'
 
 export const BUTTON_LABEL_MAX = 30
 
-/** REQ-047: a button shows only when it has both words and a link. */
-const bothOrNeither =
-  (other: 'label' | 'link', message: string): TextFieldSingleValidation =>
-  async (value, options) => {
-    const button = (options.siblingData ?? {}) as Record<string, unknown>
-    const otherValue = typeof button[other] === 'string' ? (button[other] as string).trim() : ''
-    if (!value?.trim() && otherValue) return message
-    // Keep Payload's own checks (maxLength) and, for the link, the link format.
-    return other === 'label' ? siteLink(value, options) : text(value, options)
-  }
+/**
+ * REQ-094 (ADR-0061 Q165a): how a button looks. Logic values: each maps to the page's
+ * own button styles, so they live in code.
+ */
+export const BUTTON_STYLES = [
+  { label: 'Filled', value: 'filled' },
+  { label: 'Outline', value: 'outline' },
+  { label: 'Text link', value: 'text' },
+] as const
+export type ButtonStyle = (typeof BUTTON_STYLES)[number]['value']
 
-/** A button: its words and where it goes. Leave both empty to hide it. */
-export const buttonField = ({
-  name,
-  label,
+/**
+ * REQ-094: a spot's buttons, in order: words, where it goes and a style. Each spot has a
+ * maximum, so the design can't break (Q178a). No rows: no buttons.
+ */
+export const buttonsField = ({
+  name = 'buttons',
+  label = 'Buttons',
+  maxRows,
   description,
 }: {
-  name: string
-  label: string
-  description?: string
-}): Field =>
-  closedGroup({
-    name,
-    label,
-    type: 'group',
-    admin: { description: description ?? 'Leave both empty to hide it.' },
-    fields: [
-      {
-        type: 'row',
-        fields: [
-          {
-            name: 'label',
-            label: 'Words',
-            type: 'text',
-            maxLength: BUTTON_LABEL_MAX,
-            validate: bothOrNeither('link', 'Add the words for the button, or clear its link.'),
-          },
-          {
-            name: 'link',
-            label: 'Goes to',
-            type: 'text',
-            validate: bothOrNeither('label', 'Add where the button goes, or clear its words.'),
-          },
-        ],
-      },
-    ],
-  })
+  name?: string
+  label?: string
+  maxRows: number
+  description: string
+}): Field => ({
+  name,
+  label,
+  type: 'array',
+  maxRows,
+  labels: { singular: 'Button', plural: 'Buttons' },
+  admin: { description, ...closedRows('button', 'Button') },
+  fields: [
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'label',
+          label: 'Words',
+          type: 'text',
+          required: true,
+          maxLength: BUTTON_LABEL_MAX,
+        },
+        {
+          name: 'link',
+          label: 'Goes to',
+          type: 'text',
+          required: true,
+          validate: siteLink,
+          admin: { description: 'A page on this site, like /#events, https://…, or tel:…' },
+        },
+        {
+          name: 'style',
+          label: 'Style',
+          type: 'select',
+          required: true,
+          defaultValue: 'filled',
+          options: BUTTON_STYLES.map((s) => ({ ...s })),
+        },
+      ],
+    },
+  ],
+})

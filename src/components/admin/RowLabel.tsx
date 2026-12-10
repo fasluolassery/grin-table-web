@@ -3,7 +3,7 @@
 import { useRowLabel } from '@payloadcms/ui'
 
 /** What a list row holds, so a closed row still says what's in it (REQ-092). */
-export type RowKind = 'link' | 'web' | 'hours' | 'fact' | 'section'
+export type RowKind = 'link' | 'button' | 'web' | 'hours' | 'fact' | 'section'
 
 const host = (url: unknown) => {
   try {
@@ -17,6 +17,11 @@ const summary = (kind: RowKind, row: Record<string, unknown>) => {
   switch (kind) {
     case 'link':
       return [row.label, row.link].filter(Boolean).join(' → ')
+    case 'button': {
+      // REQ-094: "See the menu → /#dishes · Filled"
+      const style = { filled: 'Filled', outline: 'Outline', text: 'Text link' }[String(row.style)]
+      return [[row.label, row.link].filter(Boolean).join(' → '), style].filter(Boolean).join(' · ')
+    }
     case 'web':
       return host(row.url)
     case 'section': // REQ-097: a section block's heading and where links jump to it
