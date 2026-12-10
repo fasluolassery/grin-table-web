@@ -106,11 +106,15 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-096 | 0061 | #119 | #133–#136 | `home-page.int.spec.ts` › REQ-096; `polish.int.spec.ts` › REQ-096; Manual: screenshots at 1440 and 390 in the PR | Done |
 | REQ-097 | 0061 | #120 | | `home-page.int.spec.ts` › REQ-097 | Planned |
 | REQ-098 | 0061 | #121 | #140 | `preview.int.spec.ts` › REQ-098; Manual: the live preview panel in the CMS, checked in the PR | Done |
-| REQ-099 | 0061 | #122 | | | Planned |
+| REQ-099 | 0061 | #122 | | `seo.int.spec.ts` › REQ-099; Manual: robots.txt, sitemap.xml and the robots tag on a build with SITE_URL set, checked in the PR | Planned |
 | REQ-100 | 0061 | #123 | | | Planned |
 | REQ-101 | 0061 | #124 | | | Planned |
 | REQ-102 | 0061 | #125 | | | Planned |
 | REQ-103 | 0061 | #126 | | | Planned |
 | REQ-104 | 0061 | #137 | #138 | `home-page.int.spec.ts` › REQ-104; `polish.int.spec.ts` › REQ-096; Manual: screenshots at 1440 and 390 in the PR | Done |
+| REQ-105 | 0061 | #142 | | | Planned |
+| REQ-106 | 0061 | #143 | | | Planned |
+| REQ-107 | 0061 | #144 | | | Planned |
+| REQ-108 | 0061 | #145 | | | Planned |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.

@@ -104,6 +104,14 @@ Owner's choices, 10 Dec 2026:
   - **S6:** a privacy page, editable in the CMS, since the enquiry form collects names and phone numbers.
   - **S7:** link checks: the CMS warns when a link points to a hidden or missing section.
 - **The usual way:** one step per pull request, with green CI, the owner deciding each choice, and hosting last.
+- **S3, SEO** (#122), the owner's choices on 10 Dec:
+  - Q218 (a): five small steps: S3.1 technical (REQ-099), S3.2 structured data (REQ-105, #142), S3.3 CMS search tools (REQ-106, #143), S3.4 on-page audit (REQ-107, #144), S3.5 off-page checklist (REQ-108, #145).
+  - Q219 (a): keep our search fields, and add a Google-result preview and length meters; no SEO plugin, no data moves.
+  - Q220 (a): with no share image set, a branded 1200×630 card is made from the CMS (dark green, logo, headline).
+  - Q221 (a): Cuisines (an editable list) and Price range become optional Site details fields, filled with the client's real answers, never guessed.
+  - Q222 (b): search-engine verification codes come at hosting, not now.
+  - Q223 (a): indexing is allowed only when a request reaches the real address in `SITE_URL`, set at hosting. Everything else says noindex. No CMS switch, so nobody can turn Google off by accident.
+  - Q224 (Lighthouse scores in each S3 PR): open.
 
 ## Order
 
