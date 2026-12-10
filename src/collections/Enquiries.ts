@@ -15,6 +15,7 @@ import { text } from 'payload/shared'
 
 import { adminOnly, anyone, nobody, signedIn } from '@/access'
 import { existsIn } from '@/fields/validators'
+import { TRAP_FIELD } from '@/lib/enquiryForm'
 
 /** ADR-0054 Q113a. Fixed in code: the admin filters by these. */
 export const ENQUIRY_STATUSES = [
@@ -31,8 +32,7 @@ export const ENQUIRY_TYPES = [
 
 /** Q120a. */
 export const ENQUIRIES_PER_HOUR = 5
-/** The hidden trap field: people never see it, so only bots fill it in. */
-export const TRAP_FIELD = 'website'
+export { TRAP_FIELD }
 
 /** ADR-0054 Q113a. Exported for the REQ-004 test. */
 export const enquiriesAccess = {

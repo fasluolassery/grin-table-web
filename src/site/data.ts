@@ -63,3 +63,12 @@ export const getGalleryPhotos = cache(async (category: unknown) => {
   })
   return docs.map((d) => media(d.photo)).filter((m): m is Media => Boolean(m))
 })
+
+/** REQ-087: an enquiry choice list, in the editors' order. */
+export const getList = cache(
+  async (collection: 'guest-ranges' | 'catering-occasions' | 'banquet-occasions') => {
+    const payload = await getPayload({ config })
+    const { docs } = await payload.find({ collection, sort: '_order', limit: 100, depth: 0 })
+    return docs.map((d) => ({ id: String(d.id), name: d.name }))
+  },
+)

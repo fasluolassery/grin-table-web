@@ -169,7 +169,7 @@ select {
 .cal-day:hover:not(:disabled) {
   background: var(--gt-peach-100);
 }
-.cal-day[aria-selected='true'] {
+.cal-day[aria-pressed='true'] {
   background: var(--gt-jungle-600);
   color: var(--gt-ivory-50);
 }
