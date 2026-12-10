@@ -1069,7 +1069,7 @@ export interface HomePage {
      */
     shareDescription?: string | null;
     /**
-     * Optional. Empty: the hero image (or its still image).
+     * Optional. Empty: a branded card made from the logo and headline (shown above).
      */
     shareImage?: (string | null) | Media;
   };

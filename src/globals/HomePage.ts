@@ -15,6 +15,7 @@ import { VIDEO_TYPES } from '@/fields/uploads'
 import { closedGroup, closedRows } from '@/fields/closed'
 import { ANSWER_MAX, MAX_QUESTIONS, QUESTION_KINDS } from '@/lib/enquiryForm'
 import { withPreview } from '@/lib/preview'
+import { SHARE_CARD_PATH } from '@/lib/seo'
 
 import { wordFields, wordsGroup } from './pageWords'
 
@@ -496,6 +497,19 @@ const tabs: Tab[] = [
     name: 'seo',
     label: 'Search & sharing',
     fields: [
+      // REQ-106 (Q219a, Q220a): the result preview, length meters and share card
+      {
+        name: 'searchPreview',
+        type: 'ui',
+        admin: {
+          components: {
+            Field: {
+              path: '@/components/admin/SearchPreview#SearchPreview',
+              clientProps: { site: process.env.SITE_URL ?? '', card: SHARE_CARD_PATH },
+            },
+          },
+        },
+      },
       {
         name: 'title',
         label: 'Page title',
@@ -532,7 +546,10 @@ const tabs: Tab[] = [
         type: 'upload',
         relationTo: 'media',
         filterOptions: { mimeType: { contains: 'image/' } },
-        admin: { description: 'Optional. Empty: the hero image (or its still image).' },
+        admin: {
+          description:
+            'Optional. Empty: a branded card made from the logo and headline (shown above).',
+        },
       },
     ],
   },

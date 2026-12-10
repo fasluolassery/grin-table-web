@@ -113,7 +113,7 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-103 | 0061 | #126 | | | Planned |
 | REQ-104 | 0061 | #137 | #138 | `home-page.int.spec.ts` › REQ-104; `polish.int.spec.ts` › REQ-096; Manual: screenshots at 1440 and 390 in the PR | Done |
 | REQ-105 | 0061 | #142 | #148 | `structured-data.int.spec.ts` › REQ-105; Manual: the JSON-LD on the page with a test name, checked in the PR | Done |
-| REQ-106 | 0061 | #143 | | | Planned |
+| REQ-106 | 0061 | #143 | | `search-tools.int.spec.ts` › REQ-106; Manual: the preview in the CMS and the card, screenshots in the PR | Planned |
 | REQ-107 | 0061 | #144 | | | Planned |
 | REQ-108 | 0061 | #145 | | | Planned |
 | REQ-109 | 0061 | #149 | #150 | `address.int.spec.ts` › REQ-109; Manual: the footer and the Restaurant section after the split, checked in the PR | Done |

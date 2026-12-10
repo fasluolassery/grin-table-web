@@ -13,7 +13,7 @@ import { getOpenLocations, getSite, media } from '@/site/data'
 import { heroLook, shown } from '@/lib/blocks'
 import { earlyScript } from '@/site/earlyScript'
 import { hoursLines, telLink } from '@/site/format'
-import { baseFor, canIndex, requestHost } from '@/lib/seo'
+import { baseFor, canIndex, requestHost, shareImages } from '@/lib/seo'
 import { jsonLd, structuredData } from '@/lib/structuredData'
 import { isPreview } from '@/site/preview'
 import { BAR_COLOUR } from '@/site/theme'
@@ -64,7 +64,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = requestHost(await headers())
   const index = canIndex(host) && !(await isPreview())
   const base = baseFor(host)
-  const share = media(seo?.shareImage) ?? media(page.hero?.still) ?? media(page.hero?.media)
+  const share = media(seo?.shareImage)
   const emblem = media(details.logo?.emblem)
   return {
     metadataBase: base,
@@ -78,7 +78,8 @@ export async function generateMetadata(): Promise<Metadata> {
       type: 'website',
       url: '/',
       siteName: details.companyName || undefined,
-      images: share?.mimeType?.startsWith('image/') ? [{ url: share.url! }] : undefined,
+      // REQ-106 (Q220a): the share image, or else the branded card made from the CMS.
+      images: shareImages(share, page.hero?.headline ?? ''),
     },
     twitter: { card: 'summary_large_image' },
     icons: emblem ? [{ url: emblem.url! }] : undefined,
