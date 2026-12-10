@@ -348,7 +348,8 @@ h1 {
 .hero--plain {
   display: grid;
   align-items: center;
-  min-height: min(78svh, 720px);
+  /* The owner's call: the plain hero fills the first screen; the next section starts below it. */
+  min-height: 100svh;
 }
 .hero--plain .hero-inner {
   margin-top: 0;
@@ -372,9 +373,4 @@ h1 {
 .hero.hero--green .hero-actions .btn-outline:hover {
   background: var(--gt-cream-100);
   color: var(--gt-jungle-800);
-}
-@media (max-width: 720px) {
-  .hero--plain {
-    min-height: min(82svh, 680px);
-  }
 }

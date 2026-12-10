@@ -82,6 +82,7 @@ Owner's choices, 10 Dec 2026:
   - Q211 (a): on phones it is square, so it stays big; cropped around its focal point;
   - Q212: which facade photo is open; the whole building at dusk (the 2400px shoot photo) is used until the owner picks;
   - Q213 (a): the hero's photo is optional and its background (cream or dark green) is set in the CMS; the big photo is a new "Big photo" section, added, moved or hidden like the others, with an optional link name. Over a plain hero the header has no dark fade behind it, and the phone browser's bar starts dark green.
+  - The owner's follow-up: the plain hero fills the whole first screen, so the big photo starts below it, not peeking in at the bottom.
 - **Section switches:** each Home page section gets a show/hide switch (REQ-093), part of the owner's "dynamic" ask.
 - **Later, one at a time (S1 to S7):** each gets its own questions when it starts.
   - **S1:** sections as blocks: reorder, add or remove sections.
