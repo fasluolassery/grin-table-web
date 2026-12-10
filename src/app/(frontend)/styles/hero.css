@@ -343,3 +343,38 @@ h1 {
     rgb(0 0 0 / 0) 100%
   );
 }
+
+/* REQ-104 (Q209a, Q213a): a hero with no photo, plain on its background. */
+.hero--plain {
+  display: grid;
+  align-items: center;
+  min-height: min(78svh, 720px);
+}
+.hero--plain .hero-inner {
+  margin-top: 0;
+  padding-top: calc(var(--header-h, 88px) + var(--space-12));
+}
+.hero--green {
+  background: var(--gt-jungle-800);
+  color: var(--gt-cream-100);
+  --ring: var(--color-focus-on-brand);
+}
+.hero--green .hero-title {
+  color: var(--gt-peach-300);
+}
+.hero--green .hero-lead {
+  color: var(--gt-cream-100);
+}
+.hero.hero--green .hero-actions :is(.text-link, .btn-outline) {
+  color: var(--gt-cream-100);
+  border-color: rgb(246 238 223 / 0.5);
+}
+.hero.hero--green .hero-actions .btn-outline:hover {
+  background: var(--gt-cream-100);
+  color: var(--gt-jungle-800);
+}
+@media (max-width: 720px) {
+  .hero--plain {
+    min-height: min(82svh, 680px);
+  }
+}

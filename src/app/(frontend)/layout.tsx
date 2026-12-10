@@ -8,7 +8,7 @@ import { Header } from '@/site/components/Header'
 import { PageMotion } from '@/site/components/PageMotion'
 import { Veil } from '@/site/components/Veil'
 import { getSite, media } from '@/site/data'
-import { shown } from '@/lib/blocks'
+import { heroLook, shown } from '@/lib/blocks'
 import { earlyScript } from '@/site/earlyScript'
 import { hoursLines, telLink } from '@/site/format'
 import { BAR_COLOUR } from '@/site/theme'
@@ -26,6 +26,7 @@ import './styles/events.css'
 import './styles/enquiry.css'
 import './styles/team.css'
 import './styles/careers.css'
+import './styles/big-photo.css'
 import './styles/footer.css'
 import './styles/action-bar.css'
 import './styles/polish.css'
@@ -42,8 +43,13 @@ const display = localFont({
   variable: '--font-marcellus',
 })
 
-/** REQ-096 Q200: the phone browser's bar matches the page. */
-export const viewport: Viewport = { themeColor: BAR_COLOUR.page }
+/** REQ-096 Q200: the phone browser's bar matches the top of the page (REQ-104: a green hero). */
+export async function generateViewport(): Promise<Viewport> {
+  const { page } = await getSite()
+  return {
+    themeColor: heroLook(page.hero).green && shown(page.hero) ? BAR_COLOUR.hero : BAR_COLOUR.page,
+  }
+}
 
 /** REQ-089: the title, description and link preview from Search & sharing. */
 export async function generateMetadata(): Promise<Metadata> {
@@ -101,7 +107,12 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
               ? { label: words.getDirections, href: location.mapUrl }
               : null,
           }}
-          overHero={shown(page.hero) && Boolean(media(page.hero?.media))}
+          overHero={heroLook(page.hero).headerOver}
+          // REQ-104: over a plain hero there is no photo to darken.
+          scrim={heroLook(page.hero).photo}
+          barColour={
+            heroLook(page.hero).green && shown(page.hero) ? BAR_COLOUR.hero : BAR_COLOUR.page
+          }
         />
         <div className="header-spacer" aria-hidden="true" />
         <main id="main">{children}</main>

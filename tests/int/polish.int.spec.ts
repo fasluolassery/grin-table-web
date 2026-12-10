@@ -14,6 +14,7 @@ describe('REQ-096: the details that make the page feel like one app', () => {
   it("REQ-096: the phone browser's bar uses the page's cream and the menu's green (Q200)", () => {
     expect(BAR_COLOUR.page).toBe(token('gt-ivory-50'))
     expect(BAR_COLOUR.menu).toBe(token('gt-jungle-600'))
+    expect(BAR_COLOUR.hero).toBe(token('gt-jungle-800')) // REQ-104: a green hero
   })
 
   it('REQ-096: photos are marked once they load or fail, so none stays hidden (Q203)', () => {

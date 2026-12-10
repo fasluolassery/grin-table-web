@@ -20,10 +20,28 @@ export const shown = (part: { show?: boolean | null } | null | undefined) =>
 
 /** REQ-093 (Q175a): the link names of the sections switched off. */
 export const hiddenAnchors = (page: { sections?: Block[] | null }) =>
-  new Set((page.sections ?? []).filter((b) => !shown(b)).map((b) => b.anchor))
+  new Set(
+    (page.sections ?? [])
+      .filter((b) => !shown(b))
+      .map((b) => b.anchor)
+      .filter((a): a is string => Boolean(a)), // REQ-104: a big photo may have no link name
+  )
 
 /** Whether a link jumps to a section switched off, like "/#team" or "#team". */
 export const leadsToHidden = (link: string | null | undefined, hidden: Set<string>) => {
   const anchor = /^\/?#([^?#]+)$/.exec(link?.trim() ?? '')?.[1]
   return Boolean(anchor && hidden.has(anchor))
+}
+
+/**
+ * REQ-104 (Q209a, Q213a): how the hero looks. With an image or video it is a photo hero;
+ * without, it is plain on its background. The header sits over it, see-through, when the
+ * hero is shown and dark: a photo, or the green background.
+ */
+export const heroLook = (
+  hero: { show?: boolean | null; media?: unknown; background?: string | null } | null | undefined,
+) => {
+  const photo = Boolean(hero?.media)
+  const green = !photo && hero?.background === 'green'
+  return { photo, green, headerOver: shown(hero) && (photo || green) }
 }

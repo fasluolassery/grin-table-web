@@ -6,6 +6,7 @@ import { Enquiry } from '@/site/sections/Enquiry'
 import { Events } from '@/site/sections/Events'
 import { Hero } from '@/site/sections/Hero'
 import { Restaurant } from '@/site/sections/Restaurant'
+import { BigPhoto } from '@/site/sections/BigPhoto'
 import { Careers, Team } from '@/site/sections/Team'
 
 type Block = NonNullable<Page['sections']>[number]
@@ -25,6 +26,8 @@ function Section({ site, block }: { site: Site; block: Block }) {
       return <Team site={site} block={block} />
     case 'careers':
       return <Careers block={block} />
+    case 'photo':
+      return <BigPhoto block={block} />
   }
 }
 

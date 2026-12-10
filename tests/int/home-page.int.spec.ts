@@ -6,7 +6,7 @@
 import config from '@/payload.config'
 import type { HomePage, Media, User, Location } from '@/payload-types'
 import { seedHomePage, V14_HOME_PAGE } from '@/seed/homePage'
-import { blockOf, hiddenAnchors, leadsToHidden, shown } from '@/lib/blocks'
+import { blockOf, heroLook, hiddenAnchors, leadsToHidden, shown } from '@/lib/blocks'
 import sharp from 'sharp'
 import { DAYS } from '@/collections/Locations'
 import { hoursLines } from '@/site/format'
@@ -406,7 +406,7 @@ describe('REQ-093: each section can be switched off', () => {
     const hero = tabs.find((t) => t.name === 'hero')!.fields
     const sections = tabs.flatMap((t) => t.fields).find((f) => 'name' in f && f.name === 'sections')
     const blocks = (sections as { blocks: { slug: string; fields: Field[] }[] }).blocks
-    expect(blocks.length).toBe(6)
+    expect(blocks.length).toBe(7) // REQ-104 added the big photo
     const parts: [string, Field[]][] = [
       ['hero', hero],
       ...blocks.map((b): [string, Field[]] => [b.slug, b.fields]),
@@ -515,5 +515,55 @@ describe('REQ-096: UI review changes the CMS feeds', () => {
       { days: 'Every day', times: '11:30 am to midnight' },
     ])
     expect(hoursLines(location, words)[0].times).toBe('11:30 am to 12:00 am')
+  })
+})
+
+describe('REQ-104: a plain hero and a big photo section (Q209a–Q213a)', () => {
+  const withPhoto = (photo: Media, anchor?: string) =>
+    page((p) => {
+      ;(p.sections as unknown[]).unshift({ blockType: 'photo', photo: photo.id, anchor })
+    })
+
+  it('REQ-104: the hero needs no image, and its background is cream or dark green', async () => {
+    await save(
+      editor,
+      page((p) => Object.assign(p.hero, { media: null, background: 'green' })),
+    )
+    const read = await payload.findGlobal({ slug: 'home-page' })
+    expect(read.hero?.background).toBe('green')
+    expect(heroLook(read.hero)).toEqual({ photo: false, green: true, headerOver: true })
+    await expect(
+      save(
+        editor,
+        page((p) => Object.assign(p.hero, { background: 'purple' })),
+      ),
+    ).rejects.toThrow()
+  })
+
+  it('REQ-104: a hero with a photo shows the photo, whatever its background', () => {
+    expect(heroLook({ media: 'x', background: 'green' })).toEqual({
+      photo: true,
+      green: false,
+      headerOver: true,
+    })
+    expect(heroLook({ background: 'cream' }).headerOver).toBe(false)
+    expect(heroLook({ background: 'green', show: false }).headerOver).toBe(false)
+  })
+
+  it('REQ-104: a big photo section holds one image, with an optional link name', async () => {
+    const photo = await image()
+    await save(editor, withPhoto(photo))
+    await save(editor, withPhoto(photo, 'facade'))
+    const read = await payload.findGlobal({ slug: 'home-page', depth: 0 })
+    expect(read.sections?.[0]).toMatchObject({ blockType: 'photo', photo: photo.id })
+    await expect(save(editor, withPhoto(await video()))).rejects.toThrow() // images only
+  })
+
+  it('REQ-104: a photo used in a big photo section cannot be deleted', async () => {
+    const photo = await image()
+    await save(editor, withPhoto(photo))
+    await expect(
+      payload.delete({ collection: 'media', id: photo.id, overrideAccess: false, user: editor }),
+    ).rejects.toThrow()
   })
 })

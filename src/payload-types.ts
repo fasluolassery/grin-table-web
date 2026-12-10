@@ -956,7 +956,11 @@ export interface HomePage {
      */
     show?: boolean | null;
     /**
-     * One image, or one video that plays muted on a loop (Q107a). An image is cropped around its focal point: open the image and click what must stay in view (Q207a).
+     * Shows when the hero has no image or video. Dark green matches the footer.
+     */
+    background?: ('cream' | 'green') | null;
+    /**
+     * Optional: with none, the hero is plain on its background (Q213a). One image, or one video that plays muted on a loop (Q107a). An image is cropped around its focal point: open the image and click what must stay in view (Q207a).
      */
     media?: (string | null) | Media;
     /**
@@ -988,7 +992,8 @@ export interface HomePage {
         }[]
       | null;
   };
-  sections?: (DishesBlock | RestaurantBlock | EventsBlock | EnquiryBlock | TeamBlock | CareersBlock)[] | null;
+  sections?:
+    (DishesBlock | RestaurantBlock | EventsBlock | EnquiryBlock | TeamBlock | PhotoBlock | CareersBlock)[] | null;
   seo: {
     /**
      * The browser tab and the headline in search results.
@@ -1280,6 +1285,27 @@ export interface TeamBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PhotoBlock".
+ */
+export interface PhotoBlock {
+  /**
+   * Off: the section and every link to it are left out of the page. Its content is kept.
+   */
+  show?: boolean | null;
+  /**
+   * Optional. Links jump to it as /#facade. Lowercase letters, numbers and dashes.
+   */
+  anchor?: string | null;
+  /**
+   * Full width on laptops, taller on phones. Cropped around its focal point: open the photo and click what must stay in view.
+   */
+  photo: string | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'photo';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "CareersBlock".
  */
 export interface CareersBlock {
@@ -1374,6 +1400,7 @@ export interface HomePageSelect<T extends boolean = true> {
     | T
     | {
         show?: T;
+        background?: T;
         media?: T;
         still?: T;
         phoneMedia?: T;
@@ -1397,6 +1424,7 @@ export interface HomePageSelect<T extends boolean = true> {
         events?: T | EventsBlockSelect<T>;
         enquiry?: T | EnquiryBlockSelect<T>;
         team?: T | TeamBlockSelect<T>;
+        photo?: T | PhotoBlockSelect<T>;
         careers?: T | CareersBlockSelect<T>;
       };
   seo?:
@@ -1623,6 +1651,17 @@ export interface TeamBlockSelect<T extends boolean = true> {
         item?: T;
         photosName?: T;
       };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PhotoBlock_select".
+ */
+export interface PhotoBlockSelect<T extends boolean = true> {
+  show?: T;
+  anchor?: T;
+  photo?: T;
   id?: T;
   blockName?: T;
 }

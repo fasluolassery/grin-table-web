@@ -77,7 +77,12 @@ const blockDeleteWhenFileUsed = blockDeleteWhenUsed({
       label: 'Home page',
     },
     // REQ-097: a section block's kitchen video and its still
-    { global: 'home-page', array: 'sections', field: ['video', 'still'], label: 'Home page' },
+    {
+      global: 'home-page',
+      array: 'sections',
+      field: ['video', 'still', 'photo'], // REQ-104: a big photo
+      label: 'Home page',
+    },
   ],
 })
 
