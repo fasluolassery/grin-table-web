@@ -22,7 +22,6 @@
 .veil-emblem {
   width: clamp(132px, 13vw, 196px);
   height: auto;
-  opacity: 0;
   animation: veil-emblem 900ms var(--ease-enter) 80ms forwards;
 }
 .veil-rule {
@@ -43,13 +42,13 @@
     display: none !important;
   }
 }
+/* REQ-107 (Q231a): fully visible from the first frame, so browsers count it as the page's
+   main content when it loads; it settles in by scale alone. A fade from 0 hid it from them. */
 @keyframes veil-emblem {
   from {
-    opacity: 0;
     transform: translateY(6px) scale(0.96);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }

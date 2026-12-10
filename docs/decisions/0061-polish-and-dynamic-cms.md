@@ -119,6 +119,10 @@ Owner's choices, 10 Dec 2026:
   - Q228: no guessing. Cuisines and price range stay empty until the client gives them, and are not sent until then.
   - Q229 (a): Site details had no field for the restaurant's own name (Company name is the legal-style "… by Castle Restaurants"), so it gets an optional Restaurant name. Until it is filled in, nothing is sent to search engines.
   - Q230 (a): a location's address is in parts, street, town, state and PIN code, so Google matches it (REQ-109, #149). `src/seed/split-addresses.run.ts` splits addresses saved as one box, once per database; run it on the hosted one too. The seed's district line (Malappuram) is dropped, as the town and PIN code already place it.
+- **S3.4, on-page** (#144, REQ-107), the owner's choices on 10 Dec:
+  - Q231 (a): the veil stays, but its emblem is fully visible from the first frame and settles in by scale alone. With the fade from nothing, browsers recorded no main paint, so neither Lighthouse nor Google could time the page.
+  - Q232 (a): with that fix, the audit is recorded and S3.4 closes. Headings, link text and image alt text were already right.
+  - Found while measuring: Payload's config asks every page for a colour-scheme hint (`Critical-CH`), which makes Chrome load each page twice, about 0.6 s on a phone. It is now asked for on `/admin` only, where the CMS's dark mode uses it. Phone speed went from 84 to 92.
 
 ## Order
 
