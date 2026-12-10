@@ -2,7 +2,7 @@ import type { DishesBlock, Media } from '@/payload-types'
 
 import { Carousel } from '../components/Carousel'
 import { getPublished, media, type Site } from '../data'
-import { srcSet } from '../images'
+import { focusOf, srcSet } from '../images'
 
 /** A 4:5 card photo, cropped around the focus point set on it (REQ-065). */
 export function CardPhoto({ file, sizes, eager }: { file: Media; sizes: string; eager?: boolean }) {
@@ -19,7 +19,7 @@ export function CardPhoto({ file, sizes, eager }: { file: Media; sizes: string; 
       alt={file.alt}
       loading={eager ? undefined : 'lazy'}
       decoding="async"
-      style={{ objectPosition: `${file.focalX ?? 50}% ${file.focalY ?? 50}%` }}
+      style={{ objectPosition: focusOf(file) }}
     />
   )
 }

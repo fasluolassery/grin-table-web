@@ -59,7 +59,7 @@ Owner's choices, 10 Dec 2026:
     - Q192 (a): the space between sections is tighter: one spacing value, from 112–176px to 80–128px;
     - Q193 (a): all of this goes into the same PR as U1–U8.
   - **A polish pass, so the page feels like one app** (10 Dec):
-    - Q194: the hero photo is soft because it is a tight crop of a 2400px photo. The owner pointed to the shoot photos in `mockup/assets`; the pick is still open;
+    - Q194: the hero photo is soft because it is only 1440px wide;
     - Q195 (a): the photo's fade into the page is eased (12 steps), not a straight line;
     - Q196 (a): a thin brand scrollbar, in CSS only; phones keep their own;
     - Q197 (a): on laptops, dropdowns open an on-brand list like the date picker's, where the browser supports styling it; elsewhere, and on phones, the browser's own;
@@ -72,6 +72,8 @@ Owner's choices, 10 Dec 2026:
     - Q204: the branded 404 stays with S4 (#123), built with the error pages;
     - Q205: one set of motion timings is parked as the last step before hosting;
     - Q206 (a): #133 merged; this is a second PR under #119.
+    - Q194 (b), then undone: the lit-sign photo was tried as the hero, but the owner prefers the previous photo. It only exists at 1440×960, so it is to be upscaled locally (Real-ESRGAN) if the owner approves running it;
+    - Q207 (a): the hero is cropped around the photo's focal point, set in the CMS like the card photos; no crop value stays in code for photos. The previous photo keeps its crop (50% across, 74% down) as its focal point.
 - **Section switches:** each Home page section gets a show/hide switch (REQ-093), part of the owner's "dynamic" ask.
 - **Later, one at a time (S1 to S7):** each gets its own questions when it starts.
   - **S1:** sections as blocks: reorder, add or remove sections.

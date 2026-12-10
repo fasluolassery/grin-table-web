@@ -3,7 +3,7 @@ import type { Media } from '@/payload-types'
 import { HeroVideo } from '../components/HeroVideo'
 import { media, type Site } from '../data'
 import { SiteButton } from '../components/SiteButton'
-import { isVideo, srcSet } from '../images'
+import { focusOf, isVideo, srcSet } from '../images'
 
 const PHONE = '(max-width: 720px)'
 /** On phones the landscape photo fills a tall box, so it is drawn about 1.7 times the screen width. */
@@ -49,6 +49,8 @@ function HeroFile({
       alt={file.alt}
       fetchPriority="high"
       decoding="async"
+      // REQ-096 Q207a: cropped around the focal point set on the photo in the CMS.
+      style={{ objectPosition: focusOf(file) }}
     />
   )
   return hideOn ? (
