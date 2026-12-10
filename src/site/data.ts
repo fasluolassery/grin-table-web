@@ -36,6 +36,20 @@ export const getSite = cache(async () => {
 
 export type Site = Awaited<ReturnType<typeof getSite>>
 
+/**
+ * REQ-102 (Q245a): the privacy page, or null while it has nothing to show. Visitors get the
+ * published one only; in preview, the latest draft.
+ */
+export const getPrivacy = cache(async () => {
+  const payload = await getPayload({ config })
+  const page = await payload.findGlobal({
+    slug: 'privacy-page',
+    depth: 0,
+    draft: await isPreview(),
+  })
+  return page.title && page.parts?.length ? page : null
+})
+
 /** REQ-105 (Q225a): every open location, for search engines. */
 export const getOpenLocations = cache(async () => {
   const payload = await getPayload({ config })

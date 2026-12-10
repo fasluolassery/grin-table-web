@@ -23,10 +23,14 @@ export const safePath = (path: string | null | undefined) =>
 export const previewUrl = (path = '/') => `${PREVIEW_ROUTE}?path=${encodeURIComponent(path)}`
 
 /** What a document or global gets: autosaved drafts, the side panel and the Preview button. */
-export const withPreview = {
-  versions: { drafts: { autosave: { interval: AUTOSAVE_MS } }, max: 100 },
-  admin: {
-    livePreview: { url: previewUrl('/'), breakpoints: PREVIEW_SIZES },
-    preview: () => previewUrl('/'),
-  },
-} as const
+export const withPreviewAt = (path: string) =>
+  ({
+    versions: { drafts: { autosave: { interval: AUTOSAVE_MS } }, max: 100 },
+    admin: {
+      livePreview: { url: previewUrl(path), breakpoints: PREVIEW_SIZES },
+      preview: () => previewUrl(path),
+    },
+  }) as const
+
+/** The home page and everything on it. */
+export const withPreview = withPreviewAt('/')

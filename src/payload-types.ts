@@ -117,11 +117,13 @@ export interface Config {
     'site-details': SiteDetail;
     header: Header;
     'home-page': HomePage;
+    'privacy-page': PrivacyPage;
   };
   globalsSelect: {
     'site-details': SiteDetailsSelect<false> | SiteDetailsSelect<true>;
     header: HeaderSelect<false> | HeaderSelect<true>;
     'home-page': HomePageSelect<false> | HomePageSelect<true>;
+    'privacy-page': PrivacyPageSelect<false> | PrivacyPageSelect<true>;
   };
   locale: null;
   widgets: {
@@ -1121,6 +1123,7 @@ export interface HomePage {
     errorTitle: string;
     errorText: string;
     tryAgain: string;
+    privacyLink: string;
   };
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
@@ -1425,6 +1428,35 @@ export interface CareersBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "privacy-page".
+ */
+export interface PrivacyPage {
+  id: string;
+  /**
+   * Also the browser tab’s title.
+   */
+  title: string;
+  /**
+   * One or two sentences under the heading. Also what search engines show.
+   */
+  summary?: string | null;
+  /**
+   * Shown in this order. Drag to reorder.
+   */
+  parts: {
+    heading: string;
+    /**
+     * A blank line starts a new paragraph.
+     */
+    text: string;
+    id?: string | null;
+  }[];
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-details_select".
  */
 export interface SiteDetailsSelect<T extends boolean = true> {
@@ -1554,6 +1586,7 @@ export interface HomePageSelect<T extends boolean = true> {
         errorTitle?: T;
         errorText?: T;
         tryAgain?: T;
+        privacyLink?: T;
       };
   _status?: T;
   updatedAt?: T;
@@ -1778,6 +1811,25 @@ export interface CareersBlockSelect<T extends boolean = true> {
       };
   id?: T;
   blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "privacy-page_select".
+ */
+export interface PrivacyPageSelect<T extends boolean = true> {
+  title?: T;
+  summary?: T;
+  parts?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

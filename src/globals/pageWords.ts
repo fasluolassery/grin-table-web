@@ -49,6 +49,7 @@ const LABELS: Record<string, string> = {
   errorTitle: 'Something went wrong: heading',
   errorText: 'Something went wrong: message',
   tryAgain: 'Something went wrong: button to load the page again',
+  privacyLink: 'Footer link to the privacy page (shown once it is published)',
 }
 
 const PLACEHOLDERS = ['{field}', '{count}'] as const

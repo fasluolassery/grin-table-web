@@ -4,7 +4,16 @@ import { useRowLabel } from '@payloadcms/ui'
 
 /** What a list row holds, so a closed row still says what's in it (REQ-092). */
 export type RowKind =
-  'link' | 'button' | 'web' | 'hours' | 'fact' | 'section' | 'question' | 'option' | 'answer'
+  | 'link'
+  | 'button'
+  | 'web'
+  | 'hours'
+  | 'fact'
+  | 'section'
+  | 'question'
+  | 'option'
+  | 'answer'
+  | 'part'
 
 const host = (url: unknown) => {
   try {
@@ -42,6 +51,8 @@ const summary = (kind: RowKind, row: Record<string, unknown>) => {
       return host(row.url)
     case 'section': // REQ-097: a section block's heading and where links jump to it
       return [row.heading, row.anchor && `/#${String(row.anchor)}`].filter(Boolean).join(' · ')
+    case 'part': // REQ-102: a privacy page part's heading
+      return String(row.heading ?? '')
     case 'fact':
       return [row.label, row.value].filter(Boolean).join(': ')
     case 'hours': {

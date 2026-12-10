@@ -2,9 +2,11 @@ import config from '@payload-config'
 import { getPayload } from 'payload'
 import sharp from 'sharp'
 
+import { PRIVACY_DRAFT } from '@/seed/privacyPage'
+
 /**
  * REQ-101: the starting content has no photos, so there is no carousel to click. This adds
- * four test dishes with plain coloured test images. It refuses any database whose name lacks
+ * four test dishes with plain coloured test images, and publishes the privacy page (REQ-102). It refuses any database whose name lacks
  * "e2e", so it never writes test dishes into real content.
  */
 const name = new URL(process.env.DATABASE_URL ?? 'mongodb://x/none').pathname.slice(1)
@@ -32,4 +34,11 @@ if (existing.totalDocs === 0) {
   }
 }
 payload.logger.info(`Test dishes: ${existing.totalDocs === 0 ? 'added 4' : 'already there'}.`)
+
+// REQ-102: the privacy page's starting draft, published here so the browser checks can open it.
+await payload.updateGlobal({
+  slug: 'privacy-page',
+  data: { ...PRIVACY_DRAFT, _status: 'published' },
+})
+payload.logger.info('Privacy page: the starting draft, published.')
 process.exit(0)

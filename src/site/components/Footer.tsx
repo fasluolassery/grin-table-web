@@ -4,9 +4,10 @@ import { hoursLines, telLink } from '../format'
 import { addressLines } from '@/lib/address'
 import { media, type Site } from '../data'
 import { PageLink } from './PageLink'
+import { PRIVACY_PATH } from '@/lib/seo'
 
 /** v15's footer: logo, Visit, Hours, Explore (the header's links), Contact, copyright. */
-export function Footer({ site }: { site: Site }) {
+export function Footer({ site, privacy }: { site: Site; privacy: boolean }) {
   const { header, details, page, location } = site
   const words = page.shared!
   const logo = media(details.logo?.onDark)
@@ -79,11 +80,19 @@ export function Footer({ site }: { site: Site }) {
           ))}
         </div>
       </div>
-      {details.companyName && (
+      {(details.companyName || privacy) && (
         <div className="wrap footer-base">
-          <p>
-            © {new Date().getFullYear()} {details.companyName}
-          </p>
+          {details.companyName && (
+            <p>
+              © {new Date().getFullYear()} {details.companyName}
+            </p>
+          )}
+          {/* REQ-102 (Q245a, Q247b): the only link to the privacy page, once it is published. */}
+          {privacy && (
+            <p>
+              <a href={PRIVACY_PATH}>{words.privacyLink}</a>
+            </p>
+          )}
         </div>
       )}
     </footer>
