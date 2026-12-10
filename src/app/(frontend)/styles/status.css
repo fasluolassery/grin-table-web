@@ -1,0 +1,35 @@
+/* REQ-100 (Q237a, Q238a): "page not found" and "something went wrong", inside the frame. */
+.status-page {
+  padding: clamp(96px, 12vw, 140px) 0;
+  text-align: center;
+}
+.status-inner {
+  max-width: 640px;
+}
+.status-emblem {
+  display: block;
+  width: clamp(56px, 6vw, 72px);
+  height: clamp(56px, 6vw, 72px);
+  margin: 0 auto 28px;
+  object-fit: contain;
+}
+.status-title {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 400;
+  line-height: var(--lh-heading);
+  letter-spacing: var(--track-display);
+  color: var(--gt-jungle-600);
+}
+.status-text {
+  margin: 0 0 32px;
+  font-size: var(--fs-lead);
+  color: var(--color-fg-muted);
+}
+.status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: center;
+}

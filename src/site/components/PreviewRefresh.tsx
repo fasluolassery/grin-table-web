@@ -16,7 +16,10 @@ export function PreviewRefresh() {
     <>
       {origin && <RefreshRouteOnSave refresh={() => router.refresh()} serverURL={origin} />}
       <p className="preview-bar" role="status">
-        Preview: drafts included, not live yet. <a href="/preview/exit">Leave preview</a>
+        Preview: drafts included, not live yet.{' '}
+        {/* A route that clears the preview cookie, not a page: it needs a real request. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a href="/preview/exit">Leave preview</a>
       </p>
     </>
   )

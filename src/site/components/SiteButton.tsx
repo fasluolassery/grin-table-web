@@ -19,8 +19,9 @@ export function SiteButton({
   button,
   className,
   textClassName,
+  onHome = true,
   ...rest
-}: { button: Button; className?: string; textClassName?: string } & Record<
+}: { button: Button; className?: string; textClassName?: string; onHome?: boolean } & Record<
   `data-${string}`,
   boolean
 >) {
@@ -30,7 +31,7 @@ export function SiteButton({
       className={[LOOK[style], style === 'text' ? textClassName : className]
         .filter(Boolean)
         .join(' ')}
-      href={pageLink(button.link)}
+      href={pageLink(button.link, onHome)}
       {...rest}
     >
       {button.label}

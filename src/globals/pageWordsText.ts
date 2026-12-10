@@ -1,0 +1,98 @@
+/**
+ * REQ-081 (ADR-0060 Q143b, Q146a): the page's built-in words, editable in Home page
+ * settings. Each starts as v15's wording (Jafer's page, 9 Dec 2026); `{field}` and
+ * `{count}` are filled in by the page. Wording marked NEW has no v15 original.
+ */
+export const PAGE_WORDS = {
+  shared: {
+    skipLink: 'Skip to content',
+    homeLink: 'GrinTable, home',
+    menuName: 'Primary',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    previous: 'Previous',
+    next: 'Next',
+    of: 'of',
+    swipeHint: 'swipe or use the arrow keys',
+    carousel: 'carousel',
+    playVideo: 'Play video',
+    pauseVideo: 'Pause video',
+    everyDay: 'Every day',
+    until: 'to',
+    midnight: 'midnight',
+    footerVisit: 'Visit',
+    footerHours: 'Hours',
+    footerExplore: 'Explore',
+    footerContact: 'Contact',
+    getDirections: 'Get directions',
+    quickActions: 'Quick actions',
+    directions: 'Directions',
+    call: 'Call',
+    // REQ-100 (Q237a, Q238a): the "page not found" and "something went wrong" pages. NEW
+    notFoundTitle: 'Page not found',
+    notFoundText: 'The page you were looking for isn’t here. It may have moved.',
+    backHome: 'Back to home',
+    errorTitle: 'Something went wrong',
+    errorText: 'Sorry, this page didn’t load. Please try again.',
+    tryAgain: 'Try again',
+  },
+  dishes: { item: 'Dish' },
+  restaurant: {
+    item: 'Photo',
+    photosName: 'The Restaurant, outdoors and indoors',
+    open: 'Open',
+    findUs: 'Find us',
+    follow: 'Follow',
+  },
+  events: {
+    videoItem: 'Video',
+    videosName: 'Event videos',
+    withSound: 'full video with sound',
+    playForSound: 'press play for sound',
+    photoItem: 'Photo',
+    photosName: 'Catering and banquet photos',
+  },
+  enquiry: {
+    typeQuestion: 'I’m enquiring about',
+    catering: 'Catering',
+    banquet: 'Banquet Booking',
+    showingCatering: 'Showing catering fields',
+    showingBanquet: 'Showing banquet booking fields',
+    eventDate: 'Event date',
+    datePlaceholder: 'e.g. 3 Apr 2027',
+    openCalendar: 'Open calendar for event date',
+    chooseDate: 'Choose a date',
+    previousMonth: 'Previous month',
+    nextMonth: 'Next month',
+    dateError: 'Use a date like 3 Apr 2027',
+    guests: 'Guests',
+    choose: 'Select',
+    occasion: 'Occasion',
+    venue: 'Venue or area',
+    optional: '(optional)',
+    name: 'Name',
+    mobile: 'Mobile',
+    mobilePlaceholder: '10-digit mobile',
+    submitCatering: 'Enquire for Catering',
+    submitBanquet: 'Enquire for Banquet Booking',
+    callPrompt: 'Prefer to call?',
+    missing: 'Please add {field}.',
+    checkOne: 'Please check one field.',
+    checkMany: 'Please check {count} fields.',
+    thanks: 'Thank you. Our events team will call you back.', // NEW
+    sendFailed: 'Sorry, it didn’t send. Please try again, or call us.', // NEW
+    tooMany: 'Too many enquiries from this connection. Please call us instead.', // NEW
+    // REQ-091 (Q159a): the server's checks, also shown next to their field.
+    mobileInvalid: 'Enter a 10-digit Indian mobile number, for example 95264 48899.',
+    dateMissing: 'Pick the event date.',
+    dateTooEarly: 'Pick today or a later date.',
+    occasionMissing: 'Pick the occasion.',
+    // REQ-093 (Q176a): an enquiry sent from an open tab after the form was switched off
+    formOff: 'We aren’t taking enquiries here right now. Please call us.',
+    // REQ-095: answers to extra questions
+    questionMissing: 'Please answer this question.',
+    numberInvalid: 'Enter a number, like 120.',
+    answerInvalid: 'Please check this answer.',
+  },
+  team: { item: 'Photo', photosName: 'People behind the scenes at GrinTable' },
+} as const

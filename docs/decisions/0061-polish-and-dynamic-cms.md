@@ -130,6 +130,11 @@ Owner's choices, 10 Dec 2026:
   - Settled by the owner on 10 Dec: the name is **Grin Table**, with a space; phones are written `+91 95264 48899` style. Both are set in the CMS, and the seed fills the name into an empty database. The Zomato spelling is for the client to check on the listing.
 - **S5 brought forward in part: Lighthouse in CI** (REQ-110, #155), the owner's choice on 10 Dec:
   - Q233 (a): a Lighthouse job on every pull request and push to main, for a phone and a laptop. SEO, accessibility or good practice below 95 fails it. Speed is only reported: the CI database holds the starting content without photos, and CI machines vary. Reports stay with the run for 14 days. `@lhci/cli` (Apache-2.0), free; nothing is uploaded outside GitHub. The rest of S5 (browser and accessibility checks) is still to plan.
+- **S4, branded 404 and error pages** (#123, REQ-100), the owner's choices on 10 Dec:
+  - Q237 (a): an address with no page shows "Page not found" inside the site's own header and footer: the emblem, a heading, a line and a "Back to home" button, answering 404. The words are in Home page › Shared words.
+  - Q238 (a): when part of a page fails, "Something went wrong" in the same look, with "Try again" and "Back to home", using the CMS words.
+  - Q239 (a): if the page frame itself fails, for example with the database down, a stand-alone page in the brand colours. It can't read the CMS, so it uses the words each field starts with.
+  - Found while building: the header and footer links were written for the home page only ("#dishes"), so off it they led nowhere. Off the home page they now lead home ("/#dishes"); the logo leads to "/", and the header is solid when no hero is on the page.
 
 ## Order
 

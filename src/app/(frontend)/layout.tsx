@@ -5,6 +5,7 @@ import type { ReactNode } from 'react'
 
 import { ActionBar } from '@/site/components/ActionBar'
 import { Footer } from '@/site/components/Footer'
+import { FrameWords } from '@/site/components/FrameWords'
 import { Header } from '@/site/components/Header'
 import { PageMotion } from '@/site/components/PageMotion'
 import { PreviewRefresh } from '@/site/components/PreviewRefresh'
@@ -34,6 +35,7 @@ import './styles/careers.css'
 import './styles/big-photo.css'
 import './styles/footer.css'
 import './styles/action-bar.css'
+import './styles/status.css'
 import './styles/polish.css'
 
 // REQ-086 (Q141a): the exact files v15 gets from Google (see fonts/README.md), served by the site.
@@ -149,7 +151,21 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
           }
         />
         <div className="header-spacer" aria-hidden="true" />
-        <main id="main">{children}</main>
+        <main id="main">
+          <FrameWords
+            value={{
+              words: {
+                errorTitle: words.errorTitle,
+                errorText: words.errorText,
+                tryAgain: words.tryAgain,
+                backHome: words.backHome,
+              },
+              emblem: image(details.logo?.emblem),
+            }}
+          >
+            {children}
+          </FrameWords>
+        </main>
         <Footer site={site} />
         <ActionBar
           label={words.quickActions}
