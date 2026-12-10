@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import { headers } from 'next/headers'
 import localFont from 'next/font/local'
 import type { ReactNode } from 'react'
 
@@ -12,6 +13,7 @@ import { getSite, media } from '@/site/data'
 import { heroLook, shown } from '@/lib/blocks'
 import { earlyScript } from '@/site/earlyScript'
 import { hoursLines, telLink } from '@/site/format'
+import { canIndex, requestHost, siteUrl } from '@/lib/seo'
 import { isPreview } from '@/site/preview'
 import { BAR_COLOUR } from '@/site/theme'
 
@@ -57,15 +59,24 @@ export async function generateViewport(): Promise<Viewport> {
 export async function generateMetadata(): Promise<Metadata> {
   const { page, details } = await getSite()
   const seo = page.seo
+  // REQ-099 (Q223a): indexed only on the real address, and never in preview.
+  const host = requestHost(await headers())
+  const index = canIndex(host) && !(await isPreview())
+  const base = siteUrl() ?? new URL(`http://${host || 'localhost'}`)
   const share = media(seo?.shareImage) ?? media(page.hero?.still) ?? media(page.hero?.media)
   const emblem = media(details.logo?.emblem)
   return {
+    metadataBase: base,
+    alternates: { canonical: '/' },
+    robots: { index, follow: index },
     title: seo?.title,
     description: seo?.description,
     openGraph: {
       title: seo?.shareTitle || seo?.title,
       description: seo?.shareDescription || seo?.description || undefined,
       type: 'website',
+      url: '/',
+      siteName: details.companyName || undefined,
       images: share?.mimeType?.startsWith('image/') ? [{ url: share.url! }] : undefined,
     },
     twitter: { card: 'summary_large_image' },
