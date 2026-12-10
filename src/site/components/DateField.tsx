@@ -41,6 +41,8 @@ type Props = {
   onInvalid: (message: string | null) => void
   errorId: string
   invalid: boolean
+  /** REQ-095: editors can make the event date optional. */
+  required?: boolean
 }
 
 /** v15's date field (REQ-088): type a date, or pick one on a month grid; past days are off. */
@@ -53,6 +55,7 @@ export function DateField({
   onInvalid,
   errorId,
   invalid,
+  required = true,
 }: Props) {
   const wrap = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLInputElement>(null)
@@ -157,7 +160,7 @@ export function DateField({
         type="text"
         placeholder={words.datePlaceholder}
         autoComplete="off"
-        required
+        required={required}
         aria-describedby={errorId}
         aria-invalid={invalid || undefined}
         value={value}

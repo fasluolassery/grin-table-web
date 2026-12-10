@@ -345,3 +345,26 @@ main .phone-link {
   padding-top: 0;
   border-top: 0;
 }
+
+/* REQ-095: extra questions. A long answer spans the row; it looks like the other fields. */
+.enq .field--wide {
+  grid-column: 1 / -1;
+}
+.enq .field[hidden] {
+  display: none;
+}
+.field textarea {
+  min-height: calc(var(--field-h) * 2.5);
+  padding: 12px 14px;
+  background: var(--field-bg);
+  border: 1px solid rgb(0 69 71 / 0.55);
+  border-radius: 0;
+  width: 100%;
+  font: inherit;
+  resize: vertical;
+}
+.field textarea:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 0;
+  border-color: var(--color-focus);
+}

@@ -1,5 +1,7 @@
 import type { EnquiryBlock } from '@/payload-types'
 
+import { PAGE_WORDS } from '@/globals/pageWords'
+
 import { EnquiryForm } from '../components/EnquiryForm'
 import { getList, type Site } from '../data'
 import { telLink } from '../format'
@@ -23,7 +25,21 @@ export async function Enquiry({ site, block }: { site: Site; block: EnquiryBlock
           id={block.anchor}
           heading={block.heading}
           intro={block.intro}
-          words={block.words}
+          words={{ ...PAGE_WORDS.enquiry, ...block.words }}
+          required={{
+            eventDate: block.required?.eventDate ?? true,
+            guests: block.required?.guests ?? true,
+            occasion: block.required?.occasion ?? true,
+            venue: block.required?.venue ?? false,
+          }}
+          questions={(block.questions ?? []).map((q) => ({
+            id: q.id!,
+            question: q.question,
+            kind: q.kind,
+            forms: q.forms ?? [],
+            required: Boolean(q.required),
+            options: (q.options ?? []).map((o) => o.option),
+          }))}
           guests={guests}
           cateringOccasions={cateringOccasions}
           banquetOccasions={banquetOccasions}

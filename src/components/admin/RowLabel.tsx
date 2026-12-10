@@ -3,7 +3,8 @@
 import { useRowLabel } from '@payloadcms/ui'
 
 /** What a list row holds, so a closed row still says what's in it (REQ-092). */
-export type RowKind = 'link' | 'button' | 'web' | 'hours' | 'fact' | 'section'
+export type RowKind =
+  'link' | 'button' | 'web' | 'hours' | 'fact' | 'section' | 'question' | 'option' | 'answer'
 
 const host = (url: unknown) => {
   try {
@@ -22,6 +23,21 @@ const summary = (kind: RowKind, row: Record<string, unknown>) => {
       const style = { filled: 'Filled', outline: 'Outline', text: 'Text link' }[String(row.style)]
       return [[row.label, row.link].filter(Boolean).join(' → '), style].filter(Boolean).join(' · ')
     }
+    case 'question': {
+      // REQ-095: "How many children? · Number · required"
+      const kind = {
+        short: 'Short text',
+        long: 'Long text',
+        number: 'Number',
+        dropdown: 'Dropdown',
+        date: 'Date',
+      }[String(row.kind)]
+      return [row.question, kind, row.required ? 'required' : ''].filter(Boolean).join(' · ')
+    }
+    case 'option':
+      return String(row.option ?? '')
+    case 'answer':
+      return [row.question, row.answer].filter(Boolean).join(': ')
     case 'web':
       return host(row.url)
     case 'section': // REQ-097: a section block's heading and where links jump to it

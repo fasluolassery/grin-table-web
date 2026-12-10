@@ -6,6 +6,7 @@
 import { ENQUIRIES_PER_HOUR, TRAP_FIELD, fingerprint } from '@/collections/Enquiries'
 import config from '@/payload.config'
 import { PAGE_WORDS } from '@/globals/pageWords'
+import { blockOf } from '@/lib/blocks'
 import { V14_HOME_PAGE } from '@/seed/homePage'
 import type { Enquiry, User } from '@/payload-types'
 import { getPayload, type Payload, type RequiredDataFromCollectionSlug } from 'payload'
@@ -390,5 +391,111 @@ describe('REQ-093: no form on the page, no enquiries from visitors', () => {
     })
     await setPage(withBlock('enquiry', { show: true }))
     expect((await send(banquet())).status).toBe('new')
+  })
+})
+
+describe('REQ-095: the form’s answers, as the editors set them', () => {
+  /** v15's page with the enquiry block changed; returns the saved block (with row ids). */
+  const formWith = async (changes: object) => {
+    await setPage(withBlock('enquiry', changes))
+    return blockOf(await payload.findGlobal({ slug: 'home-page' }), 'enquiry')!
+  }
+  const problems = (attempt: Promise<unknown>) =>
+    attempt.then(
+      () => [] as { path: string; message: string }[],
+      (e: { data?: { errors?: { path: string; message: string }[] } }) => e.data?.errors ?? [],
+    )
+
+  it('REQ-095: event date, guests and occasion can be made optional; venue can be made required', async () => {
+    const without = { eventDate: null, guests: null, cateringOccasion: null }
+    expect((await problems(send(catering(without)))).length).toBe(3)
+    await formWith({ required: { eventDate: false, guests: false, occasion: false } })
+    expect((await send(catering(without))).status).toBe('new')
+    await formWith({ required: { venue: true } })
+    expect(await fieldError(send(catering({ venue: '' })))).toBe('Please add venue or area.')
+  })
+
+  it('REQ-095: type, name and mobile stay required whatever the form says', async () => {
+    await formWith({ required: { eventDate: false, guests: false, occasion: false } })
+    for (const field of ['type', 'name', 'mobile'])
+      await expect(send(catering({ [field]: null })), field).rejects.toThrow()
+  })
+
+  const QUESTIONS = [
+    { question: 'Your company', kind: 'short', forms: ['catering', 'banquet'], required: true },
+    { question: 'How many children?', kind: 'number', forms: ['catering'] },
+    {
+      question: 'Seating',
+      kind: 'dropdown',
+      forms: ['banquet'],
+      required: true,
+      options: [{ option: 'Round tables' }, { option: 'Long tables' }],
+    },
+    { question: 'Visit date', kind: 'date', forms: ['catering', 'banquet'] },
+  ]
+  const idsOf = async () =>
+    (await formWith({ questions: QUESTIONS })).questions!.map((q: { id?: string | null }) => q.id!)
+
+  it('REQ-095: a required extra question needs an answer; the error names the question', async () => {
+    const [company] = await idsOf()
+    expect(await problems(send(catering()))).toEqual([
+      { path: `extra.${company}`, message: PAGE_WORDS.enquiry.questionMissing },
+    ])
+  })
+
+  it('REQ-095: answers are checked by kind', async () => {
+    const [company, children, seating, visit] = await idsOf()
+    expect(
+      await problems(send(catering({ extra: { [company]: 'Acme', [children]: 'ten' } }))),
+    ).toEqual([{ path: `extra.${children}`, message: PAGE_WORDS.enquiry.numberInvalid }])
+    expect(
+      await problems(send(catering({ extra: { [company]: 'Acme', [visit]: 'soon' } }))),
+    ).toEqual([{ path: `extra.${visit}`, message: PAGE_WORDS.enquiry.dateError }])
+    expect(
+      await problems(send(banquet({ extra: { [company]: 'Acme', [seating]: 'Sofas' } }))),
+    ).toEqual([{ path: `extra.${seating}`, message: PAGE_WORDS.enquiry.answerInvalid }])
+    expect(await problems(send(catering({ extra: { [company]: 'x'.repeat(201) } })))).toEqual([
+      { path: `extra.${company}`, message: PAGE_WORDS.enquiry.answerInvalid },
+    ])
+  })
+
+  it('REQ-095: each form asks only its own questions; answers are saved with their questions', async () => {
+    const [company, children, seating, visit] = await idsOf()
+    const e = await send(
+      catering({
+        extra: { [company]: 'Acme', [children]: '12', [seating]: 'Sofas', [visit]: '2027-04-03' },
+      }),
+    )
+    expect(e.answers?.map((a) => [a.question, a.answer])).toEqual([
+      ['Your company', 'Acme'],
+      ['How many children?', '12'],
+      ['Visit date', '2027-04-03'],
+    ])
+    const b = await send(banquet({ extra: { [company]: 'Acme', [seating]: 'Long tables' } }))
+    expect(b.answers?.map((a) => a.answer)).toEqual(['Acme', 'Long tables'])
+  })
+
+  it('REQ-095: renaming or removing a question later leaves past enquiries as sent (Q182a)', async () => {
+    const [company] = await idsOf()
+    const e = await send(catering({ extra: { [company]: 'Acme' } }))
+    await formWith({ questions: [{ ...QUESTIONS[0], question: 'Organisation' }] })
+    await formWith({ questions: [] })
+    const read = await payload.findByID({ collection: 'enquiries', id: e.id, ...as(editor) })
+    expect(read.answers?.map((a) => [a.question, a.answer])).toEqual([['Your company', 'Acme']])
+  })
+
+  it('REQ-095: visitors can’t write answers themselves, only answer the questions', async () => {
+    const e = await send(
+      catering({ answers: [{ question: 'Discount', answer: '90%' }], extra: { made: 'up' } }),
+    )
+    expect(e.answers).toEqual([])
+  })
+
+  it('REQ-095: at most six questions; a dropdown needs two choices or more', async () => {
+    const seven = Array.from({ length: 7 }, (_, i) => ({ ...QUESTIONS[0], question: `Q${i}` }))
+    await expect(formWith({ questions: seven })).rejects.toThrow()
+    await expect(
+      formWith({ questions: [{ ...QUESTIONS[2], options: [{ option: 'Only one' }] }] }),
+    ).rejects.toThrow()
   })
 })

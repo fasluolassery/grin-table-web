@@ -85,6 +85,10 @@ export const PAGE_WORDS = {
     occasionMissing: 'Pick the occasion.',
     // REQ-093 (Q176a): an enquiry sent from an open tab after the form was switched off
     formOff: 'We aren’t taking enquiries here right now. Please call us.',
+    // REQ-095: answers to extra questions
+    questionMissing: 'Please answer this question.',
+    numberInvalid: 'Enter a number, like 120.',
+    answerInvalid: 'Please check this answer.',
   },
   team: { item: 'Photo', photosName: 'People behind the scenes at GrinTable' },
 } as const
@@ -122,6 +126,10 @@ const LABELS: Record<string, string> = {
   dateTooEarly: 'An event date in the past',
   occasionMissing: 'No occasion',
   formOff: 'An enquiry sent after the form was switched off',
+  questionMissing: 'A required extra question left empty',
+  numberInvalid: 'An extra question’s answer that isn’t a number',
+  answerInvalid:
+    'An extra question’s answer that can’t be used (too long, or not one of the choices)',
   tooMany: 'After too many enquiries',
 }
 
