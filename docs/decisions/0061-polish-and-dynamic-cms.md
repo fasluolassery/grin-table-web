@@ -152,6 +152,7 @@ Owner's choices, 10 Dec 2026:
   - Q250 (a): the warning shows under the field as the editor types, naming what is wrong and what to check. Saving still works: the editor may be about to add the section.
   - Q251 (a): every link field has it: the header's links and button, the hero's buttons and the careers buttons.
   - The examples in the link fields' help said `/careers`, which has no page; they now say `/#careers`.
+  - Q252 (a): a section switched on but with nothing to show is not drawn, so a link to it goes nowhere: it warns too. Only two sections can be empty, Signature dishes with no published dish and Team with no published team member; every other section requires its heading or photo. The warning says where to publish one.
 
 ## Order
 

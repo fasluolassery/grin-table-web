@@ -6,9 +6,26 @@ import { PRIVACY_PATH } from './seo'
  * (the hero is "top"), whether each is shown, and whether the privacy page is published.
  */
 export type LinkTargets = {
-  sections: { anchor: string; shown: boolean }[]
+  sections: { anchor: string; shown: boolean; empty?: string }[]
   privacyLive: boolean
 }
+
+/**
+ * REQ-103 (Q252a): the sections that show only with something published in a list, as the
+ * site draws them (sections/Dishes.tsx, sections/Team.tsx). Every other section requires its
+ * heading or photo before it can be saved, so it can't be empty.
+ */
+export const FILLED_FROM = {
+  dishes: {
+    collection: 'signature-dishes',
+    what: 'signature dishes',
+    where: 'Menu › Signature dishes',
+  },
+  team: { collection: 'team-members', what: 'team members', where: 'Team Members' },
+} as const
+
+/** How many published entries each of those lists has. */
+export type Published = Partial<Record<keyof typeof FILLED_FROM, number>>
 
 /** Pages this site has besides the home page. */
 const OTHER_PAGES = [PRIVACY_PATH]
@@ -36,6 +53,7 @@ export function linkProblem(link: string | null | undefined, targets: LinkTarget
     return `No section has the link name “${anchor}”, so this link goes nowhere. Check the spelling, or the section’s Link name on the Home page.`
   if (!section.shown)
     return `The section “${anchor}” is switched off, so this link is left out of the site until it is shown again.`
+  if (section.empty) return section.empty
   return null
 }
 
@@ -43,16 +61,24 @@ export function linkProblem(link: string | null | undefined, targets: LinkTarget
 export function linkTargets(
   home: {
     hero?: { show?: boolean | null } | null
-    sections?: { anchor?: string | null; show?: boolean | null }[] | null
+    sections?: { anchor?: string | null; show?: boolean | null; blockType?: string }[] | null
   },
   privacy: { title?: string | null; parts?: unknown[] | null },
+  published: Published = {},
 ): LinkTargets {
+  const empty = (blockType?: string) => {
+    const fill = FILLED_FROM[blockType as keyof typeof FILLED_FROM]
+    if (!fill || (published[blockType as keyof Published] ?? 1) > 0) return undefined
+    return `This section has no published ${fill.what} yet, so it isn’t on the page and this link goes nowhere. Publish one in ${fill.where}.`
+  }
   return {
     sections: [
       { anchor: 'top', shown: shown(home.hero) },
       ...(home.sections ?? [])
-        .filter((s): s is { anchor: string; show?: boolean | null } => Boolean(s.anchor))
-        .map((s) => ({ anchor: s.anchor, shown: shown(s) })),
+        .filter((s): s is { anchor: string; show?: boolean | null; blockType?: string } =>
+          Boolean(s.anchor),
+        )
+        .map((s) => ({ anchor: s.anchor, shown: shown(s), empty: empty(s.blockType) })),
     ],
     privacyLive: Boolean(privacy.title && privacy.parts?.length),
   }
