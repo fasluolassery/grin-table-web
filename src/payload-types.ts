@@ -76,7 +76,6 @@ export interface Config {
     'gallery-photos': GalleryPhoto;
     'gallery-categories': GalleryCategory;
     locations: Location;
-    teams: Team;
     'branch-link-platforms': BranchLinkPlatform;
     'social-platforms': SocialPlatform;
     'guest-ranges': GuestRange;
@@ -98,7 +97,6 @@ export interface Config {
     'gallery-photos': GalleryPhotosSelect<false> | GalleryPhotosSelect<true>;
     'gallery-categories': GalleryCategoriesSelect<false> | GalleryCategoriesSelect<true>;
     locations: LocationsSelect<false> | LocationsSelect<true>;
-    teams: TeamsSelect<false> | TeamsSelect<true>;
     'branch-link-platforms': BranchLinkPlatformsSelect<false> | BranchLinkPlatformsSelect<true>;
     'social-platforms': SocialPlatformsSelect<false> | SocialPlatformsSelect<true>;
     'guest-ranges': GuestRangesSelect<false> | GuestRangesSelect<true>;
@@ -226,43 +224,10 @@ export interface Media {
 export interface TeamMember {
   id: string;
   _order?: string | null;
-  /**
-   * Optional.
-   */
-  name?: string | null;
-  /**
-   * Optional. For example: Head Chef
-   */
-  role?: string | null;
   photo: string | Media;
-  /**
-   * A few sentences. Optional.
-   */
-  bio?: string | null;
-  /**
-   * Optional.
-   */
-  team?: (string | null) | Team;
-  /**
-   * Show in the home page "Behind the Team" spotlight.
-   */
-  featured?: boolean | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
-}
-/**
- * Used by team members.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "teams".
- */
-export interface Team {
-  id: string;
-  _order?: string | null;
-  name: string;
-  updatedAt: string;
-  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -549,10 +514,6 @@ export interface PayloadLockedDocument {
         value: string | Location;
       } | null)
     | ({
-        relationTo: 'teams';
-        value: string | Team;
-      } | null)
-    | ({
         relationTo: 'branch-link-platforms';
         value: string | BranchLinkPlatform;
       } | null)
@@ -687,12 +648,7 @@ export interface MediaSelect<T extends boolean = true> {
  */
 export interface TeamMembersSelect<T extends boolean = true> {
   _order?: T;
-  name?: T;
-  role?: T;
   photo?: T;
-  bio?: T;
-  team?: T;
-  featured?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -795,16 +751,6 @@ export interface LocationsSelect<T extends boolean = true> {
         url?: T;
         id?: T;
       };
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "teams_select".
- */
-export interface TeamsSelect<T extends boolean = true> {
-  _order?: T;
-  name?: T;
   updatedAt?: T;
   createdAt?: T;
 }

@@ -21,7 +21,7 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-014 | The public (not signed in) can only read **published** content; drafts are visible only to signed-in users. | ADR-0032 Q32 | Done |
 | REQ-015 | Editors and admins can save drafts, publish, and see and restore earlier versions of content. | ADR-0032 Q32 | Done |
 | REQ-016 | In collections where order matters, editors can drag items into order, and that order is what the site uses. | ADR-0032 Q34 | Done |
-| REQ-017 | Admins and editors can manage team members: a photo (required), and optionally a name, a role, a short bio (up to 500 characters), a team (from the Teams list) and a featured flag. | ADR-0033, ADR-0042, ADR-0049 Q105 | Done |
+| REQ-017 | Admins and editors can manage team members: each is a photo (required), shown in the home page's team carousel, with its description in Media read aloud. Name, role, bio, team and featured were removed (ADR-0060 Q157, Q158). | ADR-0033, ADR-0049 Q105, ADR-0060 Q157, Q158 | Done |
 | REQ-018 | Admins and editors can manage job openings: a title, a team (from the Teams list), a job type (from the Job types list) and a description (all required), plus optional "how to apply" text and an optional closing date. | ADR-0035 Q42, ADR-0042, ADR-0049 | Dropped |
 | REQ-019 | The public does not see a job opening after its closing date (it stays visible through the closing day, India time). It stays in the admin. | ADR-0035 Q44, ADR-0049 | Dropped |
 | REQ-020 | Job openings are listed newest first. | ADR-0035 Q46, ADR-0049 | Dropped |
@@ -46,7 +46,7 @@ The **Source** column says where it came from, so every requirement traces back 
 | REQ-039 | Each post has SEO fields (meta title, description and share image) that editors can fill in or generate from the title, summary and cover image. | ADR-0041 Q71, ADR-0049 | Dropped |
 | REQ-040 | The post body allows only headings (H2, H3), bold, italic, underline, bulleted and numbered lists, links, quotes and images from the media library. | ADR-0041 Q73, ADR-0049 | Dropped |
 | REQ-041 | A post can optionally name an author from Team members. | ADR-0041 Q70, ADR-0049 | Dropped |
-| REQ-042 | The options of every data dropdown (Teams, Branch link platforms, Social platforms, and the enquiry form's Guest ranges, Catering occasions and Banquet occasions; Job types and Space types were removed with ADR-0049) are editable lists: admins and editors add, rename, delete and reorder them; the public reads them. Names are unique within a list. A field accepts only an item that exists in its own list. | ADR-0042, ADR-0049, ADR-0054 | Done |
+| REQ-042 | The options of every data dropdown (Branch link platforms, Social platforms, and the enquiry form's Guest ranges, Catering occasions and Banquet occasions; Job types and Space types were removed with ADR-0049, and Teams with ADR-0060 Q158) are editable lists: admins and editors add, rename, delete and reorder them; the public reads them. Names are unique within a list. A field accepts only an item that exists in its own list. | ADR-0042, ADR-0049, ADR-0054, ADR-0060 | Done |
 | REQ-043 | A list item that content still uses cannot be deleted (including use in Site details); the message says who uses it. | ADR-0042 | Done |
 | REQ-044 | Branch link platforms and social platforms can have an optional icon (SVG or PNG only). | ADR-0042 | Done |
 | REQ-045 | A one-off command fills each empty dropdown list with its starting values, in order, and leaves lists that already have items alone. | ADR-0042 | Done |

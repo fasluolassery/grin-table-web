@@ -14,14 +14,12 @@ import {
 } from 'payload'
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
-import { type ListIds, resetLists } from './lists.helper'
-
 let payload: Payload
 let n = 0
 let admin: User
 let editor: User
 let photo: Media
-let lists: ListIds
+let otherPhoto: Media
 
 const password = 'test-password-123'
 
@@ -36,19 +34,14 @@ const newUser = (data: { role?: User['role'] }) =>
     overrideAccess: true,
   })
 
-type MemberInput = Partial<Omit<TeamMember, 'photo' | 'team'>> & {
-  photo?: number | string
-  team?: number | string
-}
+type MemberInput = { photo?: number | string }
 
 const member = (data: MemberInput = {}) =>
-  ({
-    name: `Member ${++n}`,
-    role: 'Cook',
-    photo: photo.id,
-    team: lists.teams.Kitchen,
-    ...data,
-  }) as RequiredDataFromCollectionSlug<'team-members'>
+  ({ photo: photo.id, ...data }) as RequiredDataFromCollectionSlug<'team-members'>
+
+/** The photo's id, whether the photo came back as an id or a full Media record. */
+const photoOf = (m: { photo: unknown }) =>
+  typeof m.photo === 'object' && m.photo ? (m.photo as Media).id : m.photo
 
 const create = (user: User | null, data: MemberInput = {}, draft = false) =>
   payload.create({
@@ -85,78 +78,34 @@ beforeEach(async () => {
   for (const collection of ['team-members', 'media', 'users'] as const) {
     await payload.db.deleteMany({ collection, where: {} })
   }
-  lists = await resetLists(payload)
   await payload.db.deleteVersions({ collection: 'team-members', where: {} })
   admin = await newUser({ role: 'admin' })
   editor = await newUser({ role: 'editor' })
   const png = await sharp({ create: { width: 2, height: 2, channels: 3, background: '#004547' } })
     .png()
     .toBuffer()
-  photo = await payload.create({
-    collection: 'media',
-    data: { alt: 'A team member' },
-    file: { data: png, mimetype: 'image/png', name: `face-${++n}.png`, size: png.length },
-    overrideAccess: true,
-  })
+  const upload = () =>
+    payload.create({
+      collection: 'media',
+      data: { alt: 'A team member' },
+      file: { data: png, mimetype: 'image/png', name: `face-${++n}.png`, size: png.length },
+      overrideAccess: true,
+    })
+  photo = await upload()
+  otherPhoto = await upload()
 })
 
-describe('REQ-017: team member fields and who manages them', () => {
-  it('REQ-017: an editor can add a member with every field', async () => {
-    const m = await create(editor, {
-      bio: 'Twenty years at the tandoor.',
-      team: lists.teams.Kitchen,
-      featured: true,
-    })
-    expect((m.team as { name: string }).name).toBe('Kitchen')
-    expect(m).toMatchObject({
-      role: 'Cook',
-      featured: true,
-      bio: 'Twenty years at the tandoor.',
-    })
-  })
-
-  it('REQ-017: featured defaults to false, and any number can be featured', async () => {
-    expect((await create(editor)).featured).toBe(false)
-    await create(editor, { featured: true })
-    await create(editor, { featured: true })
-    const featured = await payload.find({
-      collection: 'team-members',
-      where: { featured: { equals: true } },
-    })
-    expect(featured.totalDocs).toBe(2)
-  })
-
-  it('REQ-017: only the photo is required; name, role and team are optional', async () => {
-    const noPhoto = member() as Record<string, unknown>
-    delete noPhoto.photo
-    await expect(
-      payload.create({
-        collection: 'team-members',
-        data: noPhoto as never,
-        overrideAccess: false,
-        user: editor,
-      }),
-    ).rejects.toThrow()
-    const photoOnly = member() as Record<string, unknown>
-    for (const optional of ['name', 'role', 'team']) delete photoOnly[optional]
-    const m = await payload.create({
-      collection: 'team-members',
-      data: photoOnly as never,
-      overrideAccess: false,
-      user: editor,
-    })
-    expect(m.name ?? null).toBeNull()
-    expect(m.team ?? null).toBeNull()
-  })
-
-  it('REQ-017: team must be an item from the Teams list', async () => {
-    await expect(create(editor, { team: '000000000000000000000000' as never })).rejects.toThrow()
-    const m = await create(editor, { team: lists.teams.Service })
-    expect((m.team as { name: string }).name).toBe('Service')
-  })
-
-  it('REQ-017: the short bio is at most 500 characters', async () => {
-    await expect(create(editor, { bio: 'x'.repeat(501) })).rejects.toThrow()
+describe('REQ-017: team members are photos, and who manages them', () => {
+  it('REQ-017: a member is just a photo, which is required', async () => {
+    const m = await create(editor)
+    expect(photoOf(m)).toBe(photo.id)
+    await expect(create(editor, { photo: undefined })).rejects.toThrow()
+    // Q158a: nothing else to fill in.
+    const fields = payload.collections['team-members'].config.fields
+      .filter((f) => 'name' in f)
+      .map((f) => (f as { name: string }).name)
+    const automatic = ['updatedAt', 'createdAt']
+    expect(fields.filter((f) => !f.startsWith('_') && !automatic.includes(f))).toEqual(['photo'])
   })
 
   it('REQ-017: admins and editors can edit and delete; the public cannot add', async () => {
@@ -164,7 +113,7 @@ describe('REQ-017: team member fields and who manages them', () => {
     await payload.update({
       collection: 'team-members',
       id: m.id,
-      data: { role: 'Head Chef' },
+      data: { photo: otherPhoto.id },
       overrideAccess: false,
       user: editor,
     })
@@ -206,16 +155,16 @@ describe('REQ-014: the public sees only published content', () => {
 
 describe('REQ-015: drafts, publishing and version history', () => {
   it('REQ-015: a draft edit of a published member stays hidden until published', async () => {
-    const m = await create(editor, { role: 'Cook' })
+    const m = await create(editor)
     await payload.update({
       collection: 'team-members',
       id: m.id,
-      data: { role: 'Head Chef' },
+      data: { photo: otherPhoto.id },
       draft: true,
       overrideAccess: false,
       user: editor,
     })
-    expect((await publicFind()).docs[0].role).toBe('Cook')
+    expect(photoOf((await publicFind()).docs[0])).toBe(photo.id)
     const draft = await payload.findByID({
       collection: 'team-members',
       id: m.id,
@@ -223,15 +172,15 @@ describe('REQ-015: drafts, publishing and version history', () => {
       overrideAccess: false,
       user: editor,
     })
-    expect(draft.role).toBe('Head Chef')
+    expect(photoOf(draft)).toBe(otherPhoto.id)
   })
 
   it('REQ-015: editors see the version history and can restore an earlier version', async () => {
-    const m = await create(editor, { role: 'Cook' })
+    const m = await create(editor)
     await payload.update({
       collection: 'team-members',
       id: m.id,
-      data: { role: 'Head Chef' },
+      data: { photo: otherPhoto.id },
       overrideAccess: false,
       user: editor,
     })
@@ -243,14 +192,14 @@ describe('REQ-015: drafts, publishing and version history', () => {
       user: editor,
     })
     expect(versions.totalDocs).toBeGreaterThanOrEqual(2)
-    const first = versions.docs.find((v) => v.version.role === 'Cook')
+    const first = versions.docs.find((v) => photoOf(v.version) === photo.id)
     await payload.restoreVersion({
       collection: 'team-members',
       id: String(first!.id),
       overrideAccess: false,
       user: editor,
     })
-    expect((await publicFind()).docs[0].role).toBe('Cook')
+    expect(photoOf((await publicFind()).docs[0])).toBe(photo.id)
   })
 
   it('REQ-015: the public cannot read the version history', async () => {
@@ -263,16 +212,16 @@ describe('REQ-015: drafts, publishing and version history', () => {
 
 describe('REQ-016: drag-to-reorder', () => {
   it('REQ-016: new members are added at the end of the order', async () => {
-    const a = await create(editor, { name: 'A' })
-    const b = await create(editor, { name: 'B' })
-    const c = await create(editor, { name: 'C' })
+    const a = await create(editor)
+    const b = await create(editor)
+    const c = await create(editor)
     expect((await publicFind()).docs.map((d) => d.id)).toEqual([a.id, b.id, c.id])
   })
 
   it('REQ-016: an editor can move a member, and the site order follows', async () => {
-    const a = await create(editor, { name: 'A' })
-    const b = await create(editor, { name: 'B' })
-    const c = await create(editor, { name: 'C' })
+    const a = await create(editor)
+    const b = await create(editor)
+    const c = await create(editor)
     const target = (await payload.findByID({
       collection: 'team-members',
       id: a.id,
@@ -289,8 +238,8 @@ describe('REQ-016: drag-to-reorder', () => {
   })
 
   it('REQ-016: the public cannot reorder', async () => {
-    const a = await create(editor, { name: 'A' })
-    const b = await create(editor, { name: 'B' })
+    const a = await create(editor)
+    const b = await create(editor)
     const target = (await payload.findByID({
       collection: 'team-members',
       id: a.id,

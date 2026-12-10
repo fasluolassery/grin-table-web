@@ -56,19 +56,6 @@ const list = ({
   fields: listFields(withIcon),
 })
 
-export const Teams = list({
-  slug: 'teams',
-  singular: 'Team',
-  plural: 'Teams',
-  description: 'Used by team members.',
-  guard: {
-    thing: 'team',
-    usedBy: [
-      { collection: 'team-members', field: 'team', one: 'team member', many: 'team members' },
-    ],
-  },
-})
-
 export const BranchLinkPlatforms = list({
   slug: 'branch-link-platforms',
   singular: 'Branch link platform',
@@ -125,7 +112,6 @@ export const BanquetOccasions = enquiryList(
 )
 
 export const LISTS = [
-  Teams,
   BranchLinkPlatforms,
   SocialPlatforms,
   GuestRanges,

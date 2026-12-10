@@ -65,7 +65,7 @@ const galleryPhoto = async (photo: Media) => {
 const member = (photo: Media) =>
   payload.create({
     collection: 'team-members',
-    data: { name: `Member ${++n}`, role: 'Cook', photo: photo.id, team: lists.teams.Kitchen },
+    data: { photo: photo.id },
   })
 
 beforeAll(async () => {
