@@ -49,3 +49,5 @@ node_modules/
 AGENTS.md
 lighthouse/
 .lighthouseci/
+test-results/
+playwright-report/

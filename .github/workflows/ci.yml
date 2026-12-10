@@ -86,3 +86,42 @@ jobs:
           name: lighthouse-reports
           path: lighthouse/
           retention-days: 14
+
+  browser:
+    name: Browser checks
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:8
+        ports:
+          - 27017:27017
+    env:
+      DATABASE_URL: mongodb://127.0.0.1:27017/grin-table-e2e
+      PAYLOAD_SECRET: ci-only-not-a-secret
+      SITE_URL: http://localhost:3200
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm build
+      - name: Starting content, plus four test dishes for the carousel
+        run: |
+          for seed in lists gallery-categories site-details header home-page; do
+            pnpm payload run "src/seed/$seed.run.ts"
+          done
+          pnpm payload run tests/e2e/test-content.run.ts
+      - run: pnpm test:e2e
+      - name: Keep the report
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14

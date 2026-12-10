@@ -1,0 +1,63 @@
+import { expect, test } from '@playwright/test'
+
+import { expectNoSeriousIssues, open, watchConsole } from './helpers'
+
+test.describe('REQ-101: the home page in a browser', () => {
+  test('REQ-101: loads with no console errors and no serious accessibility issues', async ({
+    page,
+  }) => {
+    const errors = watchConsole(page)
+    const response = await open(page, '/')
+    expect(response?.status()).toBe(200)
+    await expect(page.locator('h1')).toHaveCount(1)
+    await expectNoSeriousIssues(page)
+    expect(errors).toEqual([])
+  })
+
+  test('REQ-101: the carousel moves: buttons on a laptop, a swipe on a phone', async ({
+    page,
+    isMobile,
+  }) => {
+    await open(page, '/')
+    const carousel = page.locator('#dishes [role="region"]')
+    await carousel.scrollIntoViewIfNeeded()
+    const where = carousel.locator('[aria-live="polite"]')
+    await expect(where).toHaveText(/1 of 4/)
+    if (isMobile) {
+      // Phones have no buttons; a swipe scrolls the track one photo along.
+      const track = carousel.locator('.rv-track')
+      await track.evaluate((t) => t.scrollBy({ left: t.clientWidth * 0.8 }))
+      await expect(where).toHaveText(/2 of 4/)
+      return
+    }
+    const next = carousel.getByRole('button', { name: /^Next/ })
+    const previous = carousel.getByRole('button', { name: /^Previous/ })
+    await expect(previous).toHaveAttribute('aria-disabled', 'true')
+    await next.click()
+    await expect(where).toHaveText(/2 of 4/)
+    await previous.click()
+    await expect(where).toHaveText(/1 of 4/)
+  })
+})
+
+test.describe('REQ-101: the phone menu', () => {
+  test.skip(({ isMobile }) => !isMobile, 'The menu button shows on phones only.')
+
+  test('REQ-101: opens and closes, keeps focus inside, and passes the scan', async ({ page }) => {
+    await open(page, '/')
+    const toggle = page.locator('.menu-toggle')
+    const menu = page.locator('#mobile-menu')
+    await toggle.click()
+    await expect(menu).toBeVisible()
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    // Tab past the last item comes back round to the first, not out of the menu.
+    const items = menu.locator('a, button')
+    const count = await items.count()
+    for (let i = 0; i < count + 2; i++) await page.keyboard.press('Tab')
+    expect(await menu.evaluate((m) => m.contains(document.activeElement))).toBe(true)
+    await expectNoSeriousIssues(page, '#mobile-menu')
+    await page.keyboard.press('Escape')
+    await expect(menu).toBeHidden()
+    await expect(toggle).toBeFocused()
+  })
+})
