@@ -90,7 +90,7 @@ const as = (user: User) => ({ overrideAccess: false, user })
 const setPage = (sections: unknown[]) =>
   payload.updateGlobal({
     slug: 'home-page',
-    data: { ...structuredClone(V14_HOME_PAGE), sections } as never,
+    data: { ...structuredClone(V14_HOME_PAGE), sections, _status: 'published' } as never,
   })
 
 beforeAll(async () => {
@@ -343,6 +343,7 @@ describe('REQ-091: the server’s enquiry messages are editable words', () => {
       data: {
         ...structuredClone(V14_HOME_PAGE),
         sections: withBlock('enquiry', { words }),
+        _status: 'published',
       } as never,
     })
 

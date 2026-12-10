@@ -1,3 +1,4 @@
+import { withPreview } from '@/lib/preview'
 import type { CollectionConfig, Field } from 'payload'
 
 import { publishedOrSignedIn, signedIn } from '@/access'
@@ -51,12 +52,13 @@ export const EventVideos: CollectionConfig = {
   slug: 'event-videos',
   labels: { singular: 'Event video', plural: 'Event videos' },
   admin: {
+    ...withPreview.admin, // REQ-098 (Q217a): its drafts show in the home page preview
     useAsTitle: 'title',
     group: 'Gallery',
     defaultColumns: ['poster', 'title', '_status'],
   },
   access: { ...eventVideosAccess },
-  versions: { drafts: true }, // REQ-015
+  versions: { ...withPreview.versions }, // REQ-015; REQ-098 (Q216a, Q217a): drafts save themselves
   orderable: true, // REQ-016
   fields: [...eventVideoFields],
 }

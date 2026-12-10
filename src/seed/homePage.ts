@@ -108,6 +108,8 @@ export const seedHomePage = async (payload: Payload) => {
     data.seo = { ...page.seo, ...structuredClone(V14_HOME_PAGE.seo) }
     added.push('seo')
   }
-  if (added.length) await payload.updateGlobal({ slug: 'home-page', data })
+  // REQ-098: what the seed writes goes live.
+  if (added.length)
+    await payload.updateGlobal({ slug: 'home-page', data: { ...data, _status: 'published' } })
   return { added }
 }

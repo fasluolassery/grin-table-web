@@ -1,3 +1,4 @@
+import { withPreview } from '@/lib/preview'
 import type { CollectionConfig, Field } from 'payload'
 
 import { publishedOrSignedIn, signedIn } from '@/access'
@@ -45,12 +46,13 @@ export const SignatureDishes: CollectionConfig = {
   slug: 'signature-dishes',
   labels: { singular: 'Signature dish', plural: 'Signature dishes' },
   admin: {
+    ...withPreview.admin, // REQ-098 (Q217a): its drafts show in the home page preview
     useAsTitle: 'name',
     group: 'Menu',
     defaultColumns: ['photo', 'name', '_status'],
   },
   access: { ...signatureDishesAccess },
-  versions: { drafts: true }, // REQ-015
+  versions: { ...withPreview.versions }, // REQ-015; REQ-098 (Q216a, Q217a): drafts save themselves
   orderable: true, // REQ-016
   fields: [...signatureDishFields],
 }

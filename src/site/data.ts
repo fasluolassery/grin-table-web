@@ -1,17 +1,20 @@
 import config from '@payload-config'
-import { getPayload } from 'payload'
+import { getPayload, type Where } from 'payload'
 import { cache } from 'react'
 
 import { hiddenAnchors, leadsToHidden } from '@/lib/blocks'
+import { isPreview } from '@/site/preview'
 import type { Location, Media } from '@/payload-types'
 
 /** ADR-0060: everything the page frame shows, read from the CMS in one go. */
 export const getSite = cache(async () => {
   const payload = await getPayload({ config })
+  // REQ-098: in preview, the latest drafts of the header and home page.
+  const draft = await isPreview()
   const [header, details, page, locations] = await Promise.all([
-    payload.findGlobal({ slug: 'header', depth: 1 }),
+    payload.findGlobal({ slug: 'header', depth: 1, draft }),
     payload.findGlobal({ slug: 'site-details', depth: 1 }),
-    payload.findGlobal({ slug: 'home-page', depth: 1 }),
+    payload.findGlobal({ slug: 'home-page', depth: 1, draft }),
     payload.find({
       collection: 'locations',
       where: { status: { equals: 'open' } },
@@ -37,6 +40,10 @@ export type Site = Awaited<ReturnType<typeof getSite>>
 export const media = (value: unknown): Media | null =>
   value && typeof value === 'object' && 'url' in value ? (value as Media) : null
 
+/** REQ-098 (Q217a): published items only, except in preview, where drafts show too. */
+const publishedUnlessPreview = async (): Promise<Where> =>
+  (await isPreview()) ? {} : { _status: { equals: 'published' } }
+
 /** Published items of a collection, in the order editors set (drag to order). */
 export const getPublished = cache(
   async <T extends 'signature-dishes' | 'gallery-photos' | 'event-videos' | 'team-members'>(
@@ -45,7 +52,8 @@ export const getPublished = cache(
     const payload = await getPayload({ config })
     const { docs } = await payload.find({
       collection,
-      where: { _status: { equals: 'published' } },
+      draft: await isPreview(),
+      where: await publishedUnlessPreview(),
       sort: '_order',
       limit: 200,
       depth: 1,
@@ -61,8 +69,9 @@ export const getGalleryPhotos = cache(async (category: unknown) => {
   const payload = await getPayload({ config })
   const { docs } = await payload.find({
     collection: 'gallery-photos',
+    draft: await isPreview(),
     where: {
-      _status: { equals: 'published' },
+      ...(await publishedUnlessPreview()),
       showOnHome: { equals: true },
       category: { equals: id },
     },

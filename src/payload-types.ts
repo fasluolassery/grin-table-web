@@ -941,6 +941,7 @@ export interface Header {
         id?: string | null;
       }[]
     | null;
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1041,6 +1042,7 @@ export interface HomePage {
     directions: string;
     call: string;
   };
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1387,6 +1389,7 @@ export interface HeaderSelect<T extends boolean = true> {
         style?: T;
         id?: T;
       };
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -1463,6 +1466,7 @@ export interface HomePageSelect<T extends boolean = true> {
         directions?: T;
         call?: T;
       };
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

@@ -1,3 +1,4 @@
+import { withPreview } from '@/lib/preview'
 import type { CollectionConfig, Field } from 'payload'
 
 import { publishedOrSignedIn, signedIn } from '@/access'
@@ -52,12 +53,13 @@ export const GalleryPhotos: CollectionConfig = {
   slug: 'gallery-photos',
   labels: { singular: 'Gallery photo', plural: 'Gallery photos' },
   admin: {
+    ...withPreview.admin, // REQ-098 (Q217a): its drafts show in the home page preview
     useAsTitle: 'caption',
     group: 'Gallery',
     defaultColumns: ['photo', 'caption', 'category', 'showOnHome', '_status'],
   },
   access: { ...galleryPhotosAccess },
-  versions: { drafts: true }, // REQ-015
+  versions: { ...withPreview.versions }, // REQ-015; REQ-098 (Q216a, Q217a): drafts save themselves
   orderable: true, // REQ-016
   fields: [...galleryPhotoFields],
 }
