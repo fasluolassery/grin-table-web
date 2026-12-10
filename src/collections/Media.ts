@@ -94,6 +94,8 @@ const blockDeleteWhenFileUsed = blockDeleteWhenUsed({
 export const IMAGE_SIZES = [
   { name: 'w560', width: 560, formatOptions: { format: 'webp', options: { quality: 80 } } },
   { name: 'w1000', width: 1000, formatOptions: { format: 'webp', options: { quality: 80 } } },
+  // REQ-107 (Q234a): sharp full-width photos on phones, whose screens are 2.5 to 3 times dense.
+  { name: 'w1600', width: 1600, formatOptions: { format: 'webp', options: { quality: 80 } } },
 ] as const satisfies NonNullable<UploadConfig['imageSizes']>
 
 export const Media: CollectionConfig = {

@@ -1,10 +1,13 @@
+import { IMAGE_SIZES } from '@/collections/Media'
 import type { Media } from '@/payload-types'
 
-/** REQ-085 (Q140a): the 560 and 1000 pixel copies plus the original, for the browser to pick. */
+/** REQ-085 (Q140a), REQ-107 (Q234a): every smaller copy plus the original, for the browser to pick. */
 export const srcSet = (file: Media) =>
   [
-    file.sizes?.w560?.url && `${file.sizes.w560.url} 560w`,
-    file.sizes?.w1000?.url && `${file.sizes.w1000.url} 1000w`,
+    ...IMAGE_SIZES.map(({ name, width }) => {
+      const copy = file.sizes?.[name]
+      return copy?.url && `${copy.url} ${copy.width ?? width}w`
+    }),
     file.width && `${file.url} ${file.width}w`,
   ]
     .filter(Boolean)
