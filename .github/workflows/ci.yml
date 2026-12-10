@@ -1,4 +1,4 @@
-# ADR-0003, ADR-0016, ADR-0017, ADR-0025, ADR-0037: install, lint, format, typecheck, import map, test, build.
+# ADR-0003, ADR-0016, ADR-0017, ADR-0025, ADR-0037: install, lint, format, typecheck, import map, test, build; Lighthouse (ADR-0061 S5).
 name: CI
 
 on:
@@ -43,3 +43,46 @@ jobs:
         run: pnpm check:traceability
       - run: pnpm test
       - run: pnpm build
+
+  # REQ-110 (ADR-0061 S5, Q233a): Lighthouse on the home page, phone and laptop.
+  # The database holds only the starting content (no photos), so speed is reported, not enforced;
+  # SEO, accessibility and good practice below 95 fail the check. Reports are kept with the run.
+  lighthouse:
+    name: Lighthouse
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:8
+        ports:
+          - 27017:27017
+    env:
+      DATABASE_URL: mongodb://127.0.0.1:27017/grin-table-lighthouse
+      PAYLOAD_SECRET: ci-only-not-a-secret
+      # Treated as the real address, so the page is checked as search engines will see it.
+      SITE_URL: http://localhost:3100
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Starting content
+        run: |
+          for seed in lists gallery-categories site-details header home-page; do
+            pnpm payload run "src/seed/$seed.run.ts"
+          done
+      - name: Phone
+        run: pnpm exec lhci autorun --config=lighthouserc.mobile.json
+      - name: Laptop
+        if: ${{ !cancelled() }}
+        run: pnpm exec lhci autorun --config=lighthouserc.desktop.json
+      - name: Keep the reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-reports
+          path: lighthouse/
+          retention-days: 14
