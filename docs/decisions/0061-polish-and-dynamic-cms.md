@@ -124,6 +124,9 @@ Owner's choices, 10 Dec 2026:
   - Q232 (a): with that fix, the audit is recorded and S3.4 closes. Headings, link text and image alt text were already right.
   - Found while measuring: Payload's config asks every page for a colour-scheme hint (`Critical-CH`), which makes Chrome load each page twice, about 0.6 s on a phone. It is now asked for on `/admin` only, where the CMS's dark mode uses it. Phone speed went from 84 to 92.
   - Q234 (a): photos get a third copy, 1600 pixels wide. A phone showing a photo full width needs about that, and without it took the full original (the facade photo: 332 KB, now 147 KB). `pnpm media:sizes` adds it to photos uploaded before; run it on the hosted database too.
+- **S3.5, off-page** (#145, REQ-108), the owner's choices on 10 Dec:
+  - Q235 (a): the checklist is `docs/seo-off-page.md`, plus a private doc the owner can share with the client when they choose.
+  - Q236 (a): it gives the exact details the website uses, read from the CMS, to copy into every listing. Writing them out showed three things to settle: the restaurant name's spelling (229a, still empty), two phone styles on the site (`095264 48899` and `+91 95624 48877`), and the Zomato link spelling the town "perintalmanna".
 - **S5 brought forward in part: Lighthouse in CI** (REQ-110, #155), the owner's choice on 10 Dec:
   - Q233 (a): a Lighthouse job on every pull request and push to main, for a phone and a laptop. SEO, accessibility or good practice below 95 fails it. Speed is only reported: the CI database holds the starting content without photos, and CI machines vary. Reports stay with the run for 14 days. `@lhci/cli` (Apache-2.0), free; nothing is uploaded outside GitHub. The rest of S5 (browser and accessibility checks) is still to plan.
 
