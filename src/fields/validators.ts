@@ -40,9 +40,12 @@ const SITE_PATH_PATTERN = /^\/[^\s]*$/
 const PHONE_LINK_PATTERN = /^tel:\+?[0-9]{7,15}$/
 
 /**
- * A page on this site (/careers, /#catering), a full web address, or a phone link
+ * A page on this site (/#careers, /privacy), a full web address, or a phone link
  * (tel:+919526448899). REQ-046, REQ-060.
  */
+/** REQ-103 (Q250a): the warning shown under every field that takes a link on this site. */
+export const LINK_CHECK = '@/components/admin/LinkCheck#LinkCheck'
+
 export const siteLink: TextFieldSingleValidation = async (value, options) => {
   const base = await text(value, options)
   if (base !== true) return base
@@ -53,7 +56,7 @@ export const siteLink: TextFieldSingleValidation = async (value, options) => {
     PHONE_LINK_PATTERN.test(value)
   )
     return true
-  return 'Use a page on this site (/careers or /#catering), a web address starting with https://, or a phone link like tel:+919526448899'
+  return 'Use a page on this site (/#careers or /#catering), a web address starting with https://, or a phone link like tel:+919526448899'
 }
 
 export const phone: TextFieldSingleValidation = async (value, options) => {

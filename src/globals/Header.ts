@@ -2,7 +2,7 @@ import type { Field, GlobalConfig } from 'payload'
 
 import { publishedOrSignedIn, signedIn } from '@/access'
 import { BUTTON_LABEL_MAX, buttonsField } from '@/fields/button'
-import { siteLink } from '@/fields/validators'
+import { LINK_CHECK, siteLink } from '@/fields/validators'
 import { closedRows } from '@/fields/closed'
 import { withPreview } from '@/lib/preview'
 
@@ -43,7 +43,8 @@ export const headerFields: Field[] = [
             required: true,
             validate: siteLink,
             admin: {
-              description: 'A page on this site, like /careers or /#catering, or https://…',
+              description: 'A page on this site, like /#careers or /#catering, or https://…',
+              components: { afterInput: [LINK_CHECK] }, // REQ-103
             },
           },
         ],

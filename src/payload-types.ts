@@ -997,7 +997,7 @@ export interface Header {
     | {
         label: string;
         /**
-         * A page on this site, like /careers or /#catering, or https://…
+         * A page on this site, like /#careers or /#catering, or https://…
          */
         link: string;
         id?: string | null;
