@@ -163,6 +163,11 @@ button {
   opacity: 0;
   transform: translateY(14px);
 }
+/* Q268a (REQ-116): the hero heading is often the page's largest text, and browsers count it for
+   LCP only once it is visible, so it is visible from the first paint and only slides in. */
+.js .hero-title[data-enter] {
+  opacity: 1;
+}
 .js.is-loaded [data-enter] {
   opacity: 1;
   transform: none;

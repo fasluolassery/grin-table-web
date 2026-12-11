@@ -37,6 +37,10 @@ The owner's choices on 11 Dec:
 - **Q266 (a): the limits that fail a pull request, on a phone,** Google's "good" marks: speed score at least 90, LCP within 2.5 s, CLS at most 0.1, TBT at most 200 ms, using the middle of 3 runs; and a browser test that taps the menu, buttons and form and fails if any tap takes over 200 ms to respond.
 - **Q267 (a): "the restaurant is on screen" time.** Our own measurement of when the first real photo or video is visible, within 3 s on a phone.
 
+Settled while building step 1 (11 Dec):
+
+- **Q268 (a):** CI's first run with the limits failed on LCP (2.66 s): with no hero photo, the hero heading is the largest thing on screen, and it started invisible, fading in after the page's script ran. The heading is now visible from the first paint and keeps only its slide in.
+
 ## Order
 
 One step per pull request, the usual way:
