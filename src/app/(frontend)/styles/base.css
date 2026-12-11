@@ -152,7 +152,8 @@ button {
   transform: translateY(-1px);
 }
 .btn:active {
-  transform: translateY(1px) scale(0.985);
+  /* REQ-124 (sampler 18): a pressed button shrinks a little. */
+  transform: scale(var(--motion-press-scale));
 }
 .btn-primary {
   background: var(--btn-primary-bg);

@@ -131,7 +131,7 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-121 | 0063 | #195 | | `home.e2e.spec.ts` › REQ-121; Manual: scroll a phone and a laptop | Planned |
 | REQ-122 | 0063 | #196 | | `home.e2e.spec.ts` › REQ-122; `speed.e2e.spec.ts` › REQ-118; Manual: scroll a phone and a laptop | Planned |
 | REQ-123 | 0063 | #197 | | `home.e2e.spec.ts` › REQ-123; Manual: close the menu on a phone; open the privacy page | Planned |
-| REQ-124 | 0063 | #198 | | | Planned |
+| REQ-124 | 0063 | #198 | | `home.e2e.spec.ts` › REQ-124; `motion-rules.int.spec.ts` › REQ-119; Manual: hover and press on a laptop, press on a phone | Planned |
 | REQ-125 | 0063 | #199 | | | Planned |
 | REQ-126 | 0063 | #200 | | | Planned |
 

@@ -200,3 +200,44 @@ test.describe('REQ-123: the menu closing, and page changes (sampler 7 and 10)', 
     expect(await crossFaded()).toBe(false)
   })
 })
+
+test.describe('REQ-124: hover and press (sampler 12, 16, 18)', () => {
+  test('REQ-124: outline buttons fill from the left, cards lift, a press shrinks', async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, 'Hover is for a mouse; the press is checked on a laptop too.')
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await open(page, '/')
+    const transformOf = (selector: string, pseudo?: string) =>
+      page
+        .locator(selector)
+        .first()
+        .evaluate((el, p) => getComputedStyle(el, p).transform, pseudo)
+
+    // 12: the fill sits behind the label, folded to nothing, and opens out on hover.
+    const outline = page.locator('.btn-outline').first()
+    await expect(outline).toBeVisible()
+    expect(await transformOf('.btn-outline', '::before')).toBe('matrix(0, 0, 0, 1, 0, 0)')
+    await outline.hover()
+    await expect.poll(() => transformOf('.btn-outline', '::before')).toBe('none')
+
+    // 16: a photo card lifts 4 px, with a shadow.
+    const card = page.locator('.rv-card.cx-slide').first()
+    await card.scrollIntoViewIfNeeded()
+    await expect(card).toHaveCSS('opacity', '1')
+    await card.hover()
+    await expect(card).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, -4)')
+    await expect(card).not.toHaveCSS('box-shadow', 'none')
+
+    // 18: a pressed button shrinks to 97%.
+    // Back at the top, where the header (and its outline button) shows again (REQ-121).
+    await page.mouse.move(0, 0)
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+    await expect(page.locator('.site-header')).not.toHaveClass(/is-hidden/)
+    await outline.hover()
+    await page.mouse.down()
+    await expect(outline).toHaveCSS('transform', 'matrix(0.97, 0, 0, 0.97, 0, 0)')
+    await page.mouse.up()
+  })
+})

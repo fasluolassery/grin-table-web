@@ -314,7 +314,8 @@ h1 {
   color: var(--gt-jungle-900);
 }
 .btn-hero.btn-outline:hover {
-  background: var(--gt-jungle-900);
+  --btn-fill: var(--gt-jungle-900);
+  background: transparent;
   border-color: var(--gt-jungle-900);
   color: var(--gt-ivory-50, #fff);
 }
@@ -367,6 +368,7 @@ h1 {
   border-color: rgb(246 238 223 / 0.5);
 }
 .hero.hero--green .hero-actions .btn-outline:hover {
-  background: var(--gt-cream-100);
+  --btn-fill: var(--gt-cream-100);
+  background: transparent;
   color: var(--gt-jungle-800);
 }
