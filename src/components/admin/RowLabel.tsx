@@ -14,6 +14,7 @@ export type RowKind =
   | 'option'
   | 'answer'
   | 'part'
+  | 'dish'
 
 const host = (url: unknown) => {
   try {
@@ -53,6 +54,8 @@ const summary = (kind: RowKind, row: Record<string, unknown>) => {
       return [row.heading, row.anchor && `/#${String(row.anchor)}`].filter(Boolean).join(' · ')
     case 'part': // REQ-102: a privacy page part's heading
       return String(row.heading ?? '')
+    case 'dish': // REQ-112: a dish's name
+      return String(row.name ?? '')
     case 'fact':
       return [row.label, row.value].filter(Boolean).join(': ')
     case 'hours': {

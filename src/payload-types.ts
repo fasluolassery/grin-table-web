@@ -70,7 +70,6 @@ export interface Config {
     users: User;
     media: Media;
     'team-members': TeamMember;
-    'signature-dishes': SignatureDish;
     'event-videos': EventVideo;
     enquiries: Enquiry;
     'gallery-photos': GalleryPhoto;
@@ -91,7 +90,6 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     'team-members': TeamMembersSelect<false> | TeamMembersSelect<true>;
-    'signature-dishes': SignatureDishesSelect<false> | SignatureDishesSelect<true>;
     'event-videos': EventVideosSelect<false> | EventVideosSelect<true>;
     enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
     'gallery-photos': GalleryPhotosSelect<false> | GalleryPhotosSelect<true>;
@@ -234,25 +232,6 @@ export interface Media {
 export interface TeamMember {
   id: string;
   _order?: string | null;
-  photo: string | Media;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "signature-dishes".
- */
-export interface SignatureDish {
-  id: string;
-  _order?: string | null;
-  /**
-   * For example: Mandi Platter. Also describes the photo for screen readers.
-   */
-  name: string;
-  /**
-   * Any shape. The site shows it in portrait (4:5), cropped around the focus point you set on the photo.
-   */
   photo: string | Media;
   updatedAt: string;
   createdAt: string;
@@ -465,10 +444,6 @@ export interface PayloadLockedDocument {
         value: string | TeamMember;
       } | null)
     | ({
-        relationTo: 'signature-dishes';
-        value: string | SignatureDish;
-      } | null)
-    | ({
         relationTo: 'event-videos';
         value: string | EventVideo;
       } | null)
@@ -633,18 +608,6 @@ export interface MediaSelect<T extends boolean = true> {
  */
 export interface TeamMembersSelect<T extends boolean = true> {
   _order?: T;
-  photo?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "signature-dishes_select".
- */
-export interface SignatureDishesSelect<T extends boolean = true> {
-  _order?: T;
-  name?: T;
   photo?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1083,6 +1046,22 @@ export interface DishesBlock {
    */
   label: string;
   heading: string;
+  /**
+   * In the order the carousel shows them; drag to reorder. With none, the section is left out.
+   */
+  dishes?:
+    | {
+        /**
+         * For example: Mandi Platter. Shown in this list only.
+         */
+        name: string;
+        /**
+         * Any shape. The site shows it in portrait (4:5), cropped around the focus point you set on the photo. Its alt text describes it for screen readers.
+         */
+        photo: string | Media;
+        id?: string | null;
+      }[]
+    | null;
   words: {
     item: string;
   };
@@ -1568,6 +1547,13 @@ export interface DishesBlockSelect<T extends boolean = true> {
   anchor?: T;
   label?: T;
   heading?: T;
+  dishes?:
+    | T
+    | {
+        name?: T;
+        photo?: T;
+        id?: T;
+      };
   words?:
     | T
     | {

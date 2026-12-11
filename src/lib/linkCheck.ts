@@ -12,16 +12,19 @@ export type LinkTargets = {
 
 /**
  * REQ-103 (Q252a): the sections that show only with something published in a list, as the
- * site draws them (sections/Dishes.tsx, sections/Team.tsx). Every other section requires its
- * heading or photo before it can be saved, so it can't be empty.
+ * site draws them (sections/Team.tsx). Every other section requires its heading or photo
+ * before it can be saved, so it can't be empty, except the ones in HOLDS_ITS_OWN.
  */
 export const FILLED_FROM = {
-  dishes: {
-    collection: 'signature-dishes',
-    what: 'signature dishes',
-    where: 'Menu › Signature dishes',
-  },
   team: { collection: 'team-members', what: 'team members', where: 'Team Members' },
+} as const
+
+/**
+ * REQ-112 (ADR-0062 Q257a): sections that hold their own items and are left out while they
+ * have none (sections/Dishes.tsx).
+ */
+const HOLDS_ITS_OWN = {
+  dishes: { list: 'dishes', what: 'dishes', where: 'this section’s Dishes list' },
 } as const
 
 /** How many published entries each of those lists has. */
@@ -61,12 +64,24 @@ export function linkProblem(link: string | null | undefined, targets: LinkTarget
 export function linkTargets(
   home: {
     hero?: { show?: boolean | null } | null
-    sections?: { anchor?: string | null; show?: boolean | null; blockType?: string }[] | null
+    sections?:
+      | ({ anchor?: string | null; show?: boolean | null; blockType?: string } & Record<
+          string,
+          unknown
+        >)[]
+      | null
   },
   privacy: { title?: string | null; parts?: unknown[] | null },
   published: Published = {},
 ): LinkTargets {
-  const empty = (blockType?: string) => {
+  const empty = (section: { blockType?: string } & Record<string, unknown>) => {
+    const { blockType } = section
+    const own = HOLDS_ITS_OWN[blockType as keyof typeof HOLDS_ITS_OWN]
+    if (own) {
+      const items = section[own.list]
+      if (Array.isArray(items) && items.length > 0) return undefined
+      return `This section has no ${own.what} yet, so it isn’t on the page and this link goes nowhere. Add one in ${own.where}.`
+    }
     const fill = FILLED_FROM[blockType as keyof typeof FILLED_FROM]
     if (!fill || (published[blockType as keyof Published] ?? 1) > 0) return undefined
     return `This section has no published ${fill.what} yet, so it isn’t on the page and this link goes nowhere. Publish one in ${fill.where}.`
@@ -75,10 +90,15 @@ export function linkTargets(
     sections: [
       { anchor: 'top', shown: shown(home.hero) },
       ...(home.sections ?? [])
-        .filter((s): s is { anchor: string; show?: boolean | null; blockType?: string } =>
-          Boolean(s.anchor),
+        .filter(
+          (
+            s,
+          ): s is { anchor: string; show?: boolean | null; blockType?: string } & Record<
+            string,
+            unknown
+          > => Boolean(s.anchor),
         )
-        .map((s) => ({ anchor: s.anchor, shown: shown(s), empty: empty(s.blockType) })),
+        .map((s) => ({ anchor: s.anchor, shown: shown(s), empty: empty(s) })),
     ],
     privacyLive: Boolean(privacy.title && privacy.parts?.length),
   }

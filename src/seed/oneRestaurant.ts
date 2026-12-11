@@ -1,36 +1,11 @@
-import { writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import path from 'node:path'
 
 import type { Payload } from 'payload'
 
+import { oldRecords, plain } from './oldRecords'
+
 /** The old Locations records, as MongoDB holds them (ADR-0040). */
 const OLD = ['locations', '_locations_versions'] as const
-
-type Raw = Record<string, unknown> & { _order?: string; status?: string }
-
-/** The few MongoDB calls used here. */
-type Db = {
-  listCollections: () => { toArray: () => Promise<{ name: string }[]> }
-  collection: (name: string) => {
-    find: () => { toArray: () => Promise<Raw[]> }
-    drop: () => Promise<unknown>
-  }
-}
-
-/** Plain values only: ids as strings, no row ids (Payload makes new ones). */
-const plain = (value: unknown): unknown => {
-  if (Array.isArray(value)) return value.map(plain)
-  if (value && typeof value === 'object') {
-    if ('toHexString' in value) return String(value)
-    return Object.fromEntries(
-      Object.entries(value)
-        .filter(([k]) => k !== 'id' && k !== '_id')
-        .map(([k, v]) => [k, plain(v)]),
-    )
-  }
-  return value
-}
 
 /** The fields that move from a location into Site details (REQ-111). */
 const FIELDS = [
@@ -61,14 +36,10 @@ export async function moveToOneRestaurant(
   payload: Payload,
   backupDir = tmpdir(),
 ): Promise<OneRestaurantResult> {
-  const db = (payload.db as unknown as { connection: { db: Db } }).connection.db
-  const existing = new Set((await db.listCollections().toArray()).map((c) => c.name))
   const result: OneRestaurantResult = { moved: null, backup: null, removed: [] }
-  if (!existing.has('locations')) return result
-
-  const all = await db.collection('locations').find().toArray()
-  const ordered = all.sort((a, b) => String(a._order ?? '').localeCompare(String(b._order ?? '')))
-  const main = ordered.find((l) => l.status === 'open') // coming-soon ones held only a name
+  const old = await oldRecords(payload, OLD)
+  if (!old) return result
+  const main = old.docs.find((l) => l.status === 'open') // coming-soon ones held only a name
 
   const details = await payload.findGlobal({ slug: 'site-details', depth: 0 })
   if (main && !details.address?.street?.trim()) {
@@ -86,16 +57,6 @@ export async function moveToOneRestaurant(
   const after = await payload.findGlobal({ slug: 'site-details', depth: 0 })
   if (!after.address?.street?.trim()) return result
 
-  const backup: Record<string, unknown[]> = {}
-  for (const name of OLD)
-    if (existing.has(name)) backup[name] = await db.collection(name).find().toArray()
-  const file = path.join(backupDir, `locations-backup-${Date.now()}.json`)
-  writeFileSync(file, JSON.stringify(backup, null, 2))
-  result.backup = file
-  for (const name of OLD)
-    if (existing.has(name)) {
-      await db.collection(name).drop()
-      result.removed.push(name)
-    }
-  return result
+  const { backup, removed } = await old.backUpAndRemove(backupDir, 'locations')
+  return { ...result, backup, removed }
 }

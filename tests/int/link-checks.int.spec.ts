@@ -111,26 +111,34 @@ describe('REQ-103: a section with nothing to show (Q252a)', () => {
     ],
   }
 
-  it('REQ-103: dishes or team with nothing published: the link goes nowhere, and says where to publish', () => {
-    const t = linkTargets(home, {}, { dishes: 0, team: 0 })
-    expect(linkProblem('/#dishes', t)).toMatch(
-      /no published signature dishes.*Menu › Signature dishes/,
-    )
+  it('REQ-103: team with nothing published: the link goes nowhere, and says where to publish', () => {
+    const t = linkTargets(home, {}, { team: 0 })
     expect(linkProblem('/#team', t)).toMatch(
       /no published team members.*Publish one in Team Members\./,
     )
     expect(linkProblem('/#careers', t)).toBeNull()
   })
 
+  it('REQ-112: the dishes section with no dishes of its own: the link goes nowhere', () => {
+    expect(linkProblem('/#dishes', linkTargets(home, {}))).toMatch(
+      /no dishes yet.*this section’s Dishes list/,
+    )
+    const filled = {
+      ...home,
+      sections: [{ anchor: 'dishes', show: true, blockType: 'dishes', dishes: [{ name: 'x' }] }],
+    }
+    expect(linkProblem('/#dishes', linkTargets(filled, {}))).toBeNull()
+  })
+
   it('REQ-103: with one published, or counts unknown, no warning', () => {
-    expect(linkProblem('/#team', linkTargets(home, {}, { dishes: 1, team: 3 }))).toBeNull()
+    expect(linkProblem('/#team', linkTargets(home, {}, { team: 3 }))).toBeNull()
     expect(linkProblem('/#team', linkTargets(home, {}))).toBeNull()
   })
 
   it('REQ-103: the lists named are the ones the sections draw from', async () => {
     const { readFileSync } = await import('node:fs')
     for (const [block, { collection }] of Object.entries(FILLED_FROM)) {
-      const file = block === 'dishes' ? 'Dishes' : 'Team'
+      const file = { team: 'Team' }[block]
       const source = readFileSync(`src/site/sections/${file}.tsx`, 'utf8')
       expect(source, block).toContain(`getPublished('${collection}')`)
     }

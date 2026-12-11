@@ -1,7 +1,7 @@
 import type { DishesBlock, Media } from '@/payload-types'
 
 import { Carousel } from '../components/Carousel'
-import { getPublished, media, type Site } from '../data'
+import { media, type Site } from '../data'
 import { focusOf, srcSet } from '../images'
 
 /** A 4:5 card photo, cropped around the focus point set on it (REQ-065). */
@@ -24,11 +24,14 @@ export function CardPhoto({ file, sizes, eager }: { file: Media; sizes: string; 
   )
 }
 
-/** 2. Signature dishes (REQ-064, REQ-065): the heading and a carousel of dish photos. */
-export async function Dishes({ site, block }: { site: Site; block: DishesBlock }) {
+/**
+ * 2. Signature dishes (REQ-064, REQ-065): the heading and a carousel of dish photos, from the
+ * section's own Dishes list (REQ-112).
+ */
+export function Dishes({ site, block }: { site: Site; block: DishesBlock }) {
   const section = block
   const id = block.anchor
-  const dishes = (await getPublished('signature-dishes'))
+  const dishes = (block.dishes ?? [])
     .map((dish) => media(dish.photo))
     .filter((photo): photo is Media => Boolean(photo))
   if (!section?.heading || dishes.length === 0) return null
