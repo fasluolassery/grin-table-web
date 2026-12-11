@@ -163,11 +163,17 @@ test.describe('REQ-123: the menu closing, and page changes (sampler 7 and 10)', 
     await expect(menu).toBeVisible()
     await expect(menu).toHaveCSS('opacity', '1')
     await page.locator('.menu-toggle').click()
-    // Just after closing it is still drawn, on its way out; then it is gone.
-    const closing = await menu.evaluate((el) => {
-      const s = getComputedStyle(el)
-      return { display: s.display, opacity: Number(s.opacity), transform: s.transform }
-    })
+    // Once marked closed it is still drawn for a moment, on its way out; then it is gone.
+    await expect(menu).toHaveAttribute('hidden', '')
+    const closing = await menu.evaluate(
+      (el) =>
+        new Promise<{ display: string; opacity: number; transform: string }>((done) =>
+          setTimeout(() => {
+            const s = getComputedStyle(el)
+            done({ display: s.display, opacity: Number(s.opacity), transform: s.transform })
+          }, 60),
+        ),
+    )
     expect(closing.display).not.toBe('none')
     expect(closing.opacity).toBeLessThan(1)
     expect(closing.transform).not.toBe('none')
