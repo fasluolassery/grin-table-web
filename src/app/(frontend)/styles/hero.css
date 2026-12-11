@@ -187,7 +187,7 @@ h1 {
   animation: hero-settle var(--motion-hero-settle) var(--motion-curve-curtain)
     var(--motion-hero-settle-delay) both;
 }
-/* Q272a: as the shorter veil lifts (half v15's delays). */
+/* As the veil lifts (REQ-120): the delays are in motion.css. */
 .js.has-veil.is-loaded .hero-title {
   transition-delay: var(--motion-veil-title-delay);
 }
