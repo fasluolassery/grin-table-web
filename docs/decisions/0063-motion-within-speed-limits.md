@@ -2,7 +2,7 @@
 status: Accepted
 date: 2026-12-11
 deciders: fasluolassery
-requirements: [REQ-116, REQ-117, REQ-118, REQ-119]
+requirements: [REQ-116, REQ-117, REQ-118, REQ-119, REQ-120, REQ-121, REQ-122, REQ-123, REQ-124, REQ-125, REQ-126]
 issue: "#184"
 ---
 
@@ -54,7 +54,19 @@ Settled while building step 3 (11 Dec):
 
 - **Q275 (a):** besides moving and fading, hover and focus may change colour, shadow or an underline (cheap, and small); nothing may animate the layout. The skip link, which slid in by changing its position, now slides in by moving.
 
-Step 4 (11 Dec): the sampler is at `/motion-sampler`, only when the server runs with `MOTION_SAMPLER=1`; anywhere else the address answers 404 (a browser check guards it). It shows 32 numbered options in 9 groups, on the site's real buttons, links, fields and dish photos. The owner's picks are recorded here once made.
+Step 4 (11 Dec): the sampler is at `/motion-sampler`, only when the server runs with `MOTION_SAMPLER=1`; anywhere else the address answers 404 (a browser check guards it). It shows 32 numbered options in 9 groups, on the site's real buttons, links, fields and dish photos. 
+The owner's picks (11 Dec): **2, 4, 7, 10, 12, 16, 18, 22, 23, 24, 26, 30**.
+
+- **Q276 (a):** what the site does today and the owner didn't pick stays unless a pick replaces it: the filled buttons' colour change (13), the link underline and arrow (14), the date picker's drop (8) and the header's shadow (25) stay; the press (17 → 18), the plain sections (6 → 2, 4) and the veil (29 → 30) are replaced.
+- **Q277:** the carousel's front card (26) is in, though the sampler showed it poorly.
+- **Q278 (a):** built in this order, one pull request each, each within the speed limits:
+  1. a quicker veil (30, REQ-120, #194);
+  2. the header hiding and returning (24, REQ-121, #195);
+  3. sections entering (4, 2, REQ-122, #196);
+  4. the menu closing and page changes (7, 10, REQ-123, #197);
+  5. hover and press (12, 16, 18, REQ-124, #198);
+  6. the carousel's front card (26, REQ-125, #199);
+  7. the form's error shake and sent tick (22, 23, REQ-126, #200).
 
 ## Order
 
@@ -64,7 +76,7 @@ One step per pull request, the usual way:
 2. The tap-response test and the on-screen time test (Q266, Q267, REQ-117, REQ-118).
 3. One file of motion rules (Q264, Q265, REQ-119).
 4. The sampler page; the owner picks. Their picks are recorded here, with a requirement for each group.
-5. The picked groups, one pull request each.
+5. The picked groups, one pull request each (see Q278 below).
 
 ## Consequences
 
