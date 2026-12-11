@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { getSite, media } from '@/site/data'
+import { isVideo } from '@/site/images'
 import type { Media } from '@/payload-types'
 
 import { Sampler } from './Sampler'
@@ -17,7 +18,7 @@ export const metadata: Metadata = { title: 'Motion sampler', robots: { index: fa
  */
 export default async function MotionSampler() {
   if (!samplerOn()) notFound()
-  const { page } = await getSite()
+  const { page, details } = await getSite()
   const photos: Media[] = []
   for (const block of page.sections ?? []) {
     if (block.blockType === 'dishes')
@@ -26,9 +27,22 @@ export default async function MotionSampler() {
         if (m) photos.push(m)
       }
   }
+  // Q287: the opening candidates play full screen on the real emblem, hero photo and words.
+  const emblem = media(details.logo?.emblem)
+  const main = media(page.hero?.media)
+  const still = isVideo(main) ? media(page.hero?.still) : main
+  const opening = {
+    emblem: emblem?.url ?? null,
+    photo: still ? (still.sizes?.w1600?.url ?? still.url!) : null,
+    headline: page.hero?.headline ?? '',
+    intro: page.hero?.intro ?? '',
+    // REQ-104: with no photo, the hero is plain, on green or cream.
+    green: page.hero?.background === 'green',
+  }
   return (
     <Sampler
       photos={photos.slice(0, 4).map((p) => ({ src: p.sizes?.w560?.url ?? p.url!, alt: p.alt }))}
+      opening={opening}
     />
   )
 }

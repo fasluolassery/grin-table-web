@@ -210,8 +210,110 @@ function Veil({ kind }: { kind: 'today' | 'quick' | 'emblem' | 'none' }) {
   )
 }
 
+type Opening = {
+  emblem: string | null
+  photo: string | null
+  headline: string
+  intro: string
+  green: boolean
+}
+type OpeningKind = 'today' | 'build' | 'split' | 'longer' | 'light'
+
+/**
+ * Q287: an opening candidate played full screen on the real emblem, hero photo and words, as a
+ * visitor would see it. Replay restarts it; Close or Escape leaves.
+ */
+function FullOpening({
+  n,
+  name,
+  note,
+  kind,
+  opening,
+  today,
+}: {
+  n: number
+  name: string
+  note: string
+  kind: OpeningKind
+  opening: Opening
+  today?: boolean
+}) {
+  const [run, setRun] = useState(0)
+  const [open, setOpen] = useState(false)
+  useEffect(() => {
+    if (!open) return
+    const close = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', close)
+    return () => window.removeEventListener('keydown', close)
+  }, [open])
+  return (
+    <article className="ms-demo" id={`full${n}`}>
+      <header className="ms-demo-head">
+        <span className="ms-num">{n}</span>
+        <div>
+          <h3 className="ms-name">
+            {name} {today && <span className="ms-today">on the site today</span>}
+          </h3>
+          <p className="ms-note">{note}</p>
+        </div>
+        <button
+          type="button"
+          className="btn btn-primary ms-replay"
+          onClick={() => {
+            setRun((r) => r + 1)
+            setOpen(true)
+          }}
+        >
+          Watch full screen
+        </button>
+      </header>
+      {open && (
+        <div className="ms-full" role="dialog" aria-label={`${n}: ${name}`}>
+          <div className={`ms-open ms-open--${kind}`} key={run}>
+            <div
+              className={`ms-open-page${opening.photo ? '' : ' ms-open-page--plain'}${!opening.photo && opening.green ? ' ms-open-page--green' : ''}`}
+            >
+              {opening.photo && (
+                <figure className="ms-open-photo">
+                  <img src={opening.photo} alt="" />
+                </figure>
+              )}
+              {kind === 'light' && <span className="ms-open-dim" />}
+              <div className="ms-open-text">
+                <p className="ms-open-title">{opening.headline}</p>
+                <p className="ms-open-lead">{opening.intro}</p>
+              </div>
+            </div>
+            <div className="ms-open-veil" aria-hidden="true">
+              <span className="ms-open-half ms-open-half--top" />
+              <span className="ms-open-half ms-open-half--bottom" />
+              <div className="ms-open-mark">
+                {opening.emblem ? (
+                  <img className="ms-open-emblem" src={opening.emblem} alt="" />
+                ) : (
+                  <span className="ms-veil-mark ms-open-emblem" />
+                )}
+                <span className="ms-open-rule" />
+              </div>
+            </div>
+          </div>
+          <div className="ms-full-controls">
+            <span className="ms-num">{n}</span>
+            <button type="button" className="btn btn-outline" onClick={() => setRun((r) => r + 1)}>
+              Replay
+            </button>
+            <button type="button" className="btn btn-primary" onClick={() => setOpen(false)}>
+              Close
+            </button>
+          </div>
+        </div>
+      )}
+    </article>
+  )
+}
+
 /** ADR-0063 step 4: every candidate, numbered. Hover and tap ones are tried by hand. */
-export function Sampler({ photos }: { photos: Photo[] }) {
+export function Sampler({ photos, opening }: { photos: Photo[]; opening: Opening }) {
   const cards = (cls: string) => (
     <div className={`ms-cards ${cls}`}>
       {[0, 1, 2, 3].map((i) => (
@@ -510,6 +612,47 @@ export function Sampler({ photos }: { photos: Photo[] }) {
         <Demo n={32} name="No veil" note="The page is simply there.">
           {() => <Veil kind="none" />}
         </Demo>
+      </Group>
+      <Group
+        title="A more dramatic opening (Q287)"
+        intro="Full screen, on the real emblem, hero photo and words. Each one stays within the 3 s first-screen limit on a phone; tapping or scrolling would still skip it on the site."
+      >
+        <FullOpening
+          n={30}
+          name="Quicker"
+          note="Waits 0.3 s, then lifts in 0.5 s (0.8 s). For comparison."
+          kind="today"
+          opening={opening}
+          today
+        />
+        <FullOpening
+          n={33}
+          name="Build and hold"
+          note="The emblem rises and the line draws, a beat of stillness, then the veil lifts slowly as the photo eases back and the words follow (1.7 s)."
+          kind="build"
+          opening={opening}
+        />
+        <FullOpening
+          n={34}
+          name="Curtain split"
+          note="The same build, then the line becomes a seam: the top half rises, the bottom half falls, onto the hero (1.7 s)."
+          kind="split"
+          opening={opening}
+        />
+        <FullOpening
+          n={35}
+          name="Just longer"
+          note="Today's animation, slower: waits 0.6 s, then lifts in 1 s (1.6 s)."
+          kind="longer"
+          opening={opening}
+        />
+        <FullOpening
+          n={36}
+          name="Build and hold, lights up"
+          note="Like 33, and the photo starts dim and brightens as it settles, like lights coming up (1.7 s)."
+          kind="light"
+          opening={opening}
+        />
       </Group>
     </main>
   )
