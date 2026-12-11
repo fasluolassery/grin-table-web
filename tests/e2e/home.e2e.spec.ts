@@ -85,3 +85,37 @@ test.describe('REQ-101: the phone menu', () => {
     await expect(toggle).toBeFocused()
   })
 })
+
+test.describe('REQ-121: the header hides going down, returns going up (sampler 24)', () => {
+  test('REQ-121: hides on the way down, back on the way up, held by keyboard focus', async ({
+    page,
+    isMobile,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await open(page, '/')
+    const header = page.locator('.site-header')
+    const scrollTo = async (y: number) => {
+      await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), y)
+      await page.waitForTimeout(100)
+    }
+    await expect(header).not.toHaveClass(/is-hidden/)
+    await scrollTo(600)
+    await expect(header).toHaveClass(/is-hidden/)
+    await scrollTo(500)
+    await expect(header).not.toHaveClass(/is-hidden/)
+
+    if (isMobile) {
+      // An open menu keeps the header in place, whichever way the page moves.
+      await page.locator('.menu-toggle').click()
+      await expect(header).not.toHaveClass(/is-hidden/)
+      await page.keyboard.press('Escape')
+    } else {
+      // A keyboard user in the header keeps it in view.
+      await page.locator('.primary-nav a').first().focus()
+      await page.keyboard.press('Tab')
+      await page.keyboard.press('Shift+Tab')
+      await scrollTo(900)
+      await expect(header).not.toHaveClass(/is-hidden/)
+    }
+  })
+})

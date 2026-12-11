@@ -31,6 +31,11 @@ type Props = {
   barColour: string
 }
 
+/** REQ-121: how far the page must scroll one way before the header hides or returns. */
+const HIDE_AFTER_PX = 8
+/** REQ-121: near the top of the page the header always shows. */
+const HIDE_BELOW_PX = 120
+
 /** v15's header: logo, menu, Enquire button; compact once past the hero; phone menu. */
 export function Header({
   links,
@@ -52,6 +57,30 @@ export function Header({
   const [pastHero, setPastHero] = useState(!overHero)
   const toggle = useRef<HTMLButtonElement>(null)
   const menu = useRef<HTMLDivElement>(null)
+  const header = useRef<HTMLElement>(null)
+  // REQ-121 (sampler 24): out of the way while reading down the page, back on the way up.
+  const [hidden, setHidden] = useState(false)
+
+  useEffect(() => {
+    let last = window.scrollY
+    const update = () => {
+      const y = window.scrollY
+      const moved = y - last
+      if (Math.abs(moved) < HIDE_AFTER_PX) return
+      last = y
+      // Kept while a keyboard user is in it; a clicked link keeps focus but is not in use.
+      const inUse = Boolean(header.current?.querySelector(':focus-visible'))
+      setHidden(moved > 0 && y > HIDE_BELOW_PX && !inUse)
+    }
+    const show = () => header.current?.querySelector(':focus-visible') && setHidden(false)
+    addEventListener('scroll', update, { passive: true })
+    header.current?.addEventListener('focusin', show)
+    const el = header.current
+    return () => {
+      removeEventListener('scroll', update)
+      el?.removeEventListener('focusin', show)
+    }
+  }, [])
 
   // REQ-096 Q200: while the menu is open, the phone browser's bar turns the menu's green.
   useEffect(() => {
@@ -115,7 +144,10 @@ export function Header({
 
   return (
     <header
-      className={`site-header${open || pastHero ? ' is-scrolled' : ''}${scrim ? '' : ' no-scrim'}`}
+      ref={header}
+      className={`site-header${open || pastHero ? ' is-scrolled' : ''}${scrim ? '' : ' no-scrim'}${
+        hidden && !open ? ' is-hidden' : ''
+      }`}
       data-header
     >
       <div className="wrap header-inner">
