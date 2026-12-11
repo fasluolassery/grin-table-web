@@ -11,6 +11,8 @@ const PHONE = '(max-width: 720px)'
 /** On phones the landscape photo fills a tall box, so it is drawn about 1.7 times the screen width. */
 const WIDE_SIZES = `${PHONE} 170vw, 100vw`
 const WIDE = '(min-width: 721px)'
+/** Q273a (ADR-0063): phones get at most this copy; it has more detail than a phone shows. */
+const PHONE_MAX = 1600
 /** A 1-pixel blank: where a photo is hidden, the browser loads this instead. */
 const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACw='
 
@@ -44,7 +46,7 @@ function HeroFile({
     <img
       className={className}
       src={file.url!}
-      srcSet={srcSet(file)}
+      srcSet={srcSet(file, hideOn === WIDE ? PHONE_MAX : Infinity)}
       sizes={sizes}
       width={file.width ?? undefined}
       height={file.height ?? undefined}
@@ -61,7 +63,10 @@ function HeroFile({
       {img}
     </picture>
   ) : (
-    img
+    <picture>
+      <source media={PHONE} srcSet={srcSet(file, PHONE_MAX)} sizes={sizes} />
+      {img}
+    </picture>
   )
 }
 
@@ -79,7 +84,7 @@ export function Hero({ site }: { site: Site }) {
     // Two photos: the browser downloads only the one for its screen.
     photo = (
       <picture>
-        <source media={PHONE} srcSet={srcSet(phone) ?? phone.url!} sizes="100vw" />
+        <source media={PHONE} srcSet={srcSet(phone, PHONE_MAX) ?? phone.url!} sizes="100vw" />
         <HeroFile file={main} still={null} />
       </picture>
     )

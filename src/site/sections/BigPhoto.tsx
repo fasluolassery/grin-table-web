@@ -22,6 +22,7 @@ export function BigPhoto({ block }: { block: PhotoBlock }) {
         width={file.width ?? undefined}
         height={file.height ?? undefined}
         alt={file.alt}
+        loading="lazy" // Q271a: below the first screen
         decoding="async"
         style={{ objectPosition: focusOf(file) }}
       />

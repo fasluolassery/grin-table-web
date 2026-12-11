@@ -103,4 +103,12 @@ describe('REQ-107: the browser can pick the 1600 copy (Q234a)', () => {
       .map((s) => s.split(' ')[1])
     expect(widths).toEqual(['560w', '1000w', '1600w', '2400w'])
   })
+
+  it('REQ-118: a cap leaves out wider copies and the original (Q273a: the hero on phones)', async () => {
+    const photo: Media = await upload(await jpeg(2400, 1600), 'image/jpeg', 'jpg')
+    const widths = srcSet(photo, 1600)!
+      .split(', ')
+      .map((s) => s.split(' ')[1])
+    expect(widths).toEqual(['560w', '1000w', '1600w'])
+  })
 })

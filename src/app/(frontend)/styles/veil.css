@@ -1,4 +1,5 @@
-/* Opening animation (needs the emblem). From Jafer's v15 (9 Dec 2026), rules v15 uses only (ADR-0060 Q136a). */
+/* Opening animation (needs the emblem). From Jafer's v15 (9 Dec 2026), rules v15 uses only (ADR-0060 Q136a).
+   Q272a (ADR-0063): about half v15's length, so a phone's first screen is ready within 3 s (REQ-118). */
 .veil {
   display: none;
 }
@@ -11,7 +12,7 @@
   background: var(--gt-ivory-100);
   border-bottom: 1px solid var(--v7-rule-strong);
   pointer-events: none;
-  animation: veil-lift 950ms var(--ease-curtain) 1450ms forwards;
+  animation: veil-lift 600ms var(--ease-curtain) 600ms forwards;
 }
 .veil-mark {
   display: flex;
@@ -22,7 +23,7 @@
 .veil-emblem {
   width: clamp(132px, 13vw, 196px);
   height: auto;
-  animation: veil-emblem 900ms var(--ease-enter) 80ms forwards;
+  animation: veil-emblem 520ms var(--ease-enter) 40ms forwards;
 }
 .veil-rule {
   display: block;
@@ -31,7 +32,7 @@
   background: var(--gt-jungle-600);
   transform: scaleX(0);
   transform-origin: 50% 50%;
-  animation: veil-rule 900ms var(--ease-curtain) 620ms forwards;
+  animation: veil-rule 480ms var(--ease-curtain) 180ms forwards;
 }
 .has-veil.veil-skip .veil {
   animation: veil-lift 420ms var(--ease-curtain) 0ms forwards;

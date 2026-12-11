@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react'
 
+import { useNear } from './useNear'
+
 type Props = {
   src: string
   poster?: string
@@ -21,6 +23,7 @@ export function LoopVideo({ src, poster, width, height, label, words, className 
   const figure = useRef<HTMLElement>(null)
   const userPaused = useRef(false)
   const [playing, setPlaying] = useState(false)
+  const near = useNear(figure) // Q271a: the still image loads near view
 
   const load = () => {
     const v = video.current
@@ -78,7 +81,7 @@ export function LoopVideo({ src, poster, width, height, label, words, className 
         playsInline
         loop
         preload="none"
-        poster={poster}
+        poster={near ? poster : undefined}
         width={width}
         height={height}
         aria-label={label}

@@ -42,6 +42,14 @@ Settled while building step 1 (11 Dec):
 - **Q268 (a):** CI's first run with the limits failed on LCP (2.66 s): with no hero photo, the hero heading is the largest thing on screen, and it started invisible, fading in after the page's script ran. The heading is now visible from the first paint and keeps only its slide in.
 - **Q269 (a):** the next run failed on main-thread busy time, which swung from 94 to 928 ms between runs of the same page: shared CI machines vary, and the site's own script work stays near 250 ms. CI now loads the site once before measuring and takes the middle of 5 runs; the limits are unchanged.
 
+Settled while building step 2 (11 Dec):
+
+- **Q270 (a):** the Home page's first screen had no photo or video (the hero is text only), so "on screen" means the first screen is ready: the veil has lifted, the fonts are in, and every photo and video in the first screen is drawn.
+- **Q271 (a):** the page downloaded every photo and video still at once, competing with the first screen. Photos below the first screen now load lazily, and video stills and details only near view.
+- **Q272 (a):** the veil waits 0.6 s and lifts in 0.6 s (v15: 1.45 s and 0.95 s); the hero text and header come in to match. The look stays; the sampler can still change it.
+- **Q273 (a):** a phone picked the hero photo's full-size original (about 620 KB for a 2400-pixel photo); phones now get at most the 1600 copy. This narrows Q234a for the hero on phones.
+- **Q274 (a):** on Lighthouse's slow 4G the page, stylesheet, fonts and veil alone take about 2.9 s, so the test uses a typical 4G connection (9 Mbps, 150 ms); Lighthouse's check (REQ-116) still covers slow 4G. Measured: about 1.7 s with a hero photo, and taps answered within 88 ms.
+
 ## Order
 
 One step per pull request, the usual way:

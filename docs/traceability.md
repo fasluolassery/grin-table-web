@@ -124,8 +124,8 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-114 | 0062 | #173 | #179 | `photos-videos.int.spec.ts` › REQ-114; Manual: the move on the local database, and the page before and after, in the PR | Done |
 | REQ-115 | 0062 | #174 | #180 | `menu.int.spec.ts` › REQ-115; Manual: screenshots of the menu, Settings folded and open, in the PR | Done |
 | REQ-116 | 0063 | #185 | | `speed-limits.int.spec.ts` › REQ-116; `home.e2e.spec.ts` › REQ-116; Manual: the Lighthouse job in CI, and a tighter limit failing it locally, in the PR | Planned |
-| REQ-117 | 0063 | #186 | | | Planned |
-| REQ-118 | 0063 | #186 | | | Planned |
+| REQ-117 | 0063 | #186 | | `speed.e2e.spec.ts` › REQ-117; Manual: a slowed menu button failing it, in the PR | Planned |
+| REQ-118 | 0063 | #186 | | `speed.e2e.spec.ts` › REQ-118; `media-sizes.int.spec.ts` › REQ-118; Manual: a long veil, eager photos and the full-size hero failing it, in the PR | Planned |
 | REQ-119 | 0063 | #187 | | | Planned |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.
