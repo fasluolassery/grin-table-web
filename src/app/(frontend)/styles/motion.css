@@ -32,32 +32,35 @@
   --motion-behind-scale: 0.94; /* a carousel photo not in front, on a phone (REQ-125) */
   --motion-shake-distance: 6px; /* a form field to fix (REQ-126) */
 
-  /* The opening veil (REQ-120, sampler 30), and what enters as it lifts. Everything below is
-     timed against the veil's end, two thirds of the way through Q272a's 1.2 s. */
-  --motion-veil-wait: 300ms;
-  --motion-veil-lift: 500ms;
-  --motion-veil-total: 800ms; /* wait + lift; PageMotion.tsx reads it */
+  /* The opening (REQ-127, Q287, sampler 33): the emblem and line build, a short hold, then the
+     veil lifts slowly as the hero settles back and its words follow. */
+  --motion-veil-wait: 1000ms; /* build and hold */
+  --motion-veil-lift: 700ms;
+  --motion-veil-total: 1700ms; /* wait + lift; PageMotion.tsx reads it */
   --motion-veil-skip: 420ms; /* the lift when a visitor taps or scrolls during it */
-  --motion-veil-emblem: 360ms;
-  --motion-veil-emblem-delay: 20ms;
-  --motion-veil-rule: 300ms;
-  --motion-veil-rule-delay: 100ms;
+  --motion-veil-emblem: 600ms; /* the emblem rising into place */
+  --motion-veil-emblem-delay: 0ms;
+  --motion-veil-emblem-rise: 18px;
+  --motion-veil-emblem-from: 0.9; /* its starting size */
+  --motion-veil-rule: 600ms; /* the line drawing under it */
+  --motion-veil-rule-delay: 350ms;
   --motion-veil-enter-fade: 900ms;
   --motion-veil-enter-move: 1100ms;
   --motion-veil-rise: 22px;
   --motion-veil-header: 480ms;
-  --motion-veil-header-delay: 780ms; /* as the veil ends */
+  --motion-veil-header-delay: 1650ms; /* as the veil ends */
   --motion-veil-header-skip: 360ms;
   --motion-veil-header-skip-delay: 400ms;
-  --motion-hero-settle: 2800ms; /* the hero photo easing back as the veil lifts */
-  --motion-hero-settle-delay: 430ms;
+  --motion-hero-settle: 2400ms; /* the hero (photo or plain words) easing back as the veil lifts */
+  --motion-hero-settle-delay: 1000ms;
+  --motion-hero-settle-from: 1.12; /* its starting size */
 
   /* The hero's text, one line after another */
   --motion-hero-lead-delay: 300ms;
   --motion-hero-actions-delay: 380ms;
-  --motion-veil-title-delay: 530ms;
-  --motion-veil-lead-delay: 570ms;
-  --motion-veil-actions-delay: 600ms;
+  --motion-veil-title-delay: 1200ms;
+  --motion-veil-lead-delay: 1320ms;
+  --motion-veil-actions-delay: 1420ms;
 
   /* Sections entering as the visitor reaches them (REQ-122, sampler 4 and 2) */
   --motion-lines-step: 120ms; /* label, heading, intro: one after another */
