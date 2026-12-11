@@ -135,6 +135,18 @@
 .mobile-menu[hidden] {
   display: none;
 }
+/* REQ-123 (sampler 7): closing, the menu slides up and fades before it hides. It opens at once,
+   as before: with no starting style, nothing animates on the way in. */
+.mobile-menu {
+  transition:
+    opacity var(--motion-base) var(--motion-curve-out),
+    transform var(--motion-base) var(--motion-curve-out),
+    display var(--motion-base) allow-discrete;
+}
+.mobile-menu[hidden] {
+  opacity: 0;
+  transform: translateY(calc(-1 * var(--motion-menu-rise)));
+}
 .mobile-menu a:not(.btn) {
   display: block;
   font-family: var(--font-display);
