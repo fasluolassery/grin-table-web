@@ -137,6 +137,25 @@
 .cx-slide img {
   aspect-ratio: auto;
 }
+/* REQ-124 (sampler 16): on a laptop, a photo card lifts with a shadow under the pointer. The
+   track gains room above and below for it, without moving anything around it. */
+@media (hover: hover) and (pointer: fine) {
+  .rv-track:has(> .cx-slide) {
+    padding-top: 8px;
+    padding-bottom: 28px;
+    margin-top: -8px;
+    margin-bottom: -16px;
+  }
+  .rv-card.cx-slide {
+    transition:
+      transform var(--motion-base) var(--motion-curve-out),
+      box-shadow var(--motion-base) var(--motion-curve-out);
+  }
+  .rv-card.cx-slide:hover {
+    transform: translateY(calc(-1 * var(--motion-card-lift)));
+    box-shadow: var(--shadow-card);
+  }
+}
 /* REQ-096 (Q188): phones swipe, so the arrows hide there; laptops keep them. */
 @media (max-width: 720px) {
   .rv-bar {

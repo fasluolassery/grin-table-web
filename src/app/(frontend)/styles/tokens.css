@@ -52,6 +52,7 @@
   --radius-0: 0;
   --radius-pill: 999px;
   --shadow-lift: 0 18px 40px -24px rgb(0 34 36 / 0.45);
+  --shadow-card: 0 12px 20px -12px rgb(0 34 36 / 0.45); /* REQ-124: fits the track's room */
   --btn-h: 52px;
   --btn-pad-x: 28px;
   --btn-primary-bg: var(--color-accent);
