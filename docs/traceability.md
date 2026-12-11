@@ -71,8 +71,8 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-061 | 0050 | #68 | #69 | `home-page.int.spec.ts` › REQ-061 | Done |
 | REQ-062 | 0050 | #68 | #69 | `home-page.int.spec.ts` › REQ-062 | Done |
 | REQ-063 | 0050 | #68 | #69 | `home-page.int.spec.ts` › REQ-063 | Done |
-| REQ-064 | 0051 | #70 | #71 | `signature-dishes.int.spec.ts` › REQ-064 | Done |
-| REQ-065 | 0051 | #70 | #71 | `signature-dishes.int.spec.ts` › REQ-065 | Done |
+| REQ-064 | 0051 | #70 | #71 | `dishes.int.spec.ts` › REQ-064 | Done |
+| REQ-065 | 0051 | #70 | #71 | `dishes.int.spec.ts` › REQ-065 | Done |
 | REQ-066 | 0052 | #72 | #73 | `event-videos.int.spec.ts` › REQ-066 | Done |
 | REQ-067 | 0052 | #72 | #73 | `event-videos.int.spec.ts` › REQ-067 | Done |
 | REQ-068 | 0054 | #76 | #77 | `enquiries.int.spec.ts` › REQ-068 | Done |
@@ -119,7 +119,7 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-109 | 0061 | #149 | #150 | `address.int.spec.ts` › REQ-109; `restaurant.int.spec.ts` › REQ-111 | Done |
 | REQ-110 | 0061 | #155 | #156 | Manual: the Lighthouse job in CI, and a raised bar failing it locally, in the PR | Done |
 | REQ-111 | 0062 | #170 | | `restaurant.int.spec.ts` › REQ-111; `structured-data.int.spec.ts` › REQ-111; Manual: the move on the local database, and the page before and after, in the PR | Planned |
-| REQ-112 | 0062 | #171 | | | Planned |
+| REQ-112 | 0062 | #171 | | `dishes.int.spec.ts` › REQ-112; `link-checks.int.spec.ts` › REQ-112; Manual: the move on the local database, and the page before and after, in the PR | Planned |
 | REQ-113 | 0062 | #172 | | | Planned |
 | REQ-114 | 0062 | #173 | | | Planned |
 | REQ-115 | 0062 | #174 | | | Planned |

@@ -29,12 +29,6 @@ const blockDeleteWhenFileUsed = blockDeleteWhenUsed({
     { collection: 'team-members', field: 'photo', one: 'team member', many: 'team members' },
     { collection: 'gallery-photos', field: 'photo', one: 'gallery photo', many: 'gallery photos' },
     {
-      collection: 'signature-dishes',
-      field: 'photo',
-      one: 'signature dish',
-      many: 'signature dishes',
-    },
-    {
       collection: 'event-videos',
       field: ['video', 'poster'],
       one: 'event video',
@@ -80,7 +74,7 @@ const blockDeleteWhenFileUsed = blockDeleteWhenUsed({
     {
       global: 'home-page',
       array: 'sections',
-      field: ['video', 'still', 'photo'], // REQ-104: a big photo
+      field: ['video', 'still', 'photo', 'dishes.photo'], // REQ-104: a big photo; REQ-112
       label: 'Home page',
     },
   ],

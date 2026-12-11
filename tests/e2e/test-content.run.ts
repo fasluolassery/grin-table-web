@@ -15,9 +15,14 @@ if (!name.includes('e2e')) {
 }
 
 const payload = await getPayload({ config })
-const existing = await payload.count({ collection: 'signature-dishes' })
-if (existing.totalDocs === 0) {
+// REQ-112: the dishes live in the Home page's Signature dishes section.
+const page = await payload.findGlobal({ slug: 'home-page', depth: 0 })
+const section = page.sections?.find((b) => b.blockType === 'dishes')
+if (!section) throw new Error('The Home page has no Signature dishes section: seed it first.')
+const adding = !section.dishes?.length
+if (adding) {
   const colours = ['#004547', '#ffd18b', '#ff634a', '#1f5c5e']
+  section.dishes = []
   for (const [i, background] of colours.entries()) {
     const data = await sharp({ create: { width: 800, height: 1000, channels: 3, background } })
       .png()
@@ -27,13 +32,14 @@ if (existing.totalDocs === 0) {
       data: { alt: `Test dish ${i + 1}` },
       file: { data, mimetype: 'image/png', name: `test-dish-${i + 1}.png`, size: data.length },
     })
-    await payload.create({
-      collection: 'signature-dishes',
-      data: { name: `Test dish ${i + 1}`, photo: photo.id, _status: 'published' },
-    })
+    section.dishes.push({ name: `Test dish ${i + 1}`, photo: photo.id })
   }
+  await payload.updateGlobal({
+    slug: 'home-page',
+    data: { sections: page.sections, _status: 'published' },
+  })
 }
-payload.logger.info(`Test dishes: ${existing.totalDocs === 0 ? 'added 4' : 'already there'}.`)
+payload.logger.info(`Test dishes: ${adding ? 'added 4' : 'already there'}.`)
 
 // REQ-102: the privacy page's starting draft, published here so the browser checks can open it.
 await payload.updateGlobal({

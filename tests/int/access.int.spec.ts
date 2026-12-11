@@ -17,11 +17,6 @@ import { HomePage, homePageAccess, homePageFields } from '@/globals/HomePage'
 import { SiteDetails, siteDetailsAccess, siteDetailsFields } from '@/globals/SiteDetails'
 import { Enquiries, enquiriesAccess, enquiryFields } from '@/collections/Enquiries'
 import { EventVideos, eventVideoFields, eventVideosAccess } from '@/collections/EventVideos'
-import {
-  SignatureDishes,
-  signatureDishFields,
-  signatureDishesAccess,
-} from '@/collections/SignatureDishes'
 import { TeamMembers, teamMemberFields, teamMembersAccess } from '@/collections/TeamMembers'
 import { Users, userFields, usersAccess } from '@/collections/Users'
 import type { User } from '@/payload-types'
@@ -319,7 +314,6 @@ describe('REQ-004: all access rules come from src/access', () => {
       [Users, usersAccess, userFields],
       [Media, mediaAccess, mediaFields],
       [TeamMembers, teamMembersAccess, teamMemberFields],
-      [SignatureDishes, signatureDishesAccess, signatureDishFields],
       [EventVideos, eventVideosAccess, eventVideoFields],
       [Enquiries, enquiriesAccess, enquiryFields],
       [GalleryPhotos, galleryPhotosAccess, galleryPhotoFields],

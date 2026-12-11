@@ -61,14 +61,14 @@ describe('REQ-098: live preview of unpublished changes (Q214a–Q217a)', () => {
     expect((await readAs(null, false)).hero?.headline).toBe('Draft headline')
   })
 
-  it('REQ-098: the home page, header and the four item lists save drafts by themselves and offer the preview panel', () => {
+  it('REQ-098: the home page, header and the three item lists save drafts by themselves and offer the preview panel', () => {
     const configs = [
       ...payload.globals.config.filter((g) => ['home-page', 'header'].includes(g.slug)),
-      ...['signature-dishes', 'team-members', 'gallery-photos', 'event-videos'].map(
+      ...['team-members', 'gallery-photos', 'event-videos'].map(
         (slug) => payload.collections[slug as 'team-members'].config,
       ),
     ]
-    expect(configs).toHaveLength(6)
+    expect(configs).toHaveLength(5)
     for (const c of configs) {
       expect(c.versions, c.slug).toMatchObject({ drafts: { autosave: { interval: AUTOSAVE_MS } } })
       expect(c.admin.livePreview, c.slug).toMatchObject({

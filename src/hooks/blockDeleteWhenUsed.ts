@@ -31,8 +31,17 @@ type GlobalUse = {
 const idOf = (ref: unknown) =>
   typeof ref === 'object' && ref !== null && 'id' in ref ? (ref as { id: unknown }).id : ref
 
+/** A dotted path's value; through a list, the values of every row (REQ-112: dishes.photo). */
 const at = (doc: unknown, path: string): unknown =>
-  path.split('.').reduce<unknown>((value, key) => (value as Record<string, unknown>)?.[key], doc)
+  path
+    .split('.')
+    .reduce<unknown>(
+      (value, key) =>
+        Array.isArray(value)
+          ? value.flatMap((row) => (row as Record<string, unknown>)?.[key] ?? [])
+          : (value as Record<string, unknown>)?.[key],
+      doc,
+    )
 
 const same = (ref: unknown, id: number | string) => {
   const value = idOf(ref)
@@ -105,14 +114,17 @@ export const blockDeleteWhenUsed =
       }
     }
     for (const use of usedByGlobals) {
-      const doc = await req.payload.findGlobal({
-        slug: use.global,
-        depth: 0,
-        overrideAccess: true,
-        req,
-      })
+      const read = (draft: boolean) =>
+        req.payload.findGlobal({ slug: use.global, depth: 0, draft, overrideAccess: true, req })
+      // The live page, and its newest draft, which can use it when the live page doesn't.
+      const hasDrafts = Boolean(
+        req.payload.globals.config.find((g) => g.slug === use.global)?.versions?.drafts,
+      )
+      const docs = hasDrafts ? [await read(false), await read(true)] : [await read(false)]
       const fields = Array.isArray(use.field) ? use.field : [use.field]
-      const rows = use.array ? ((at(doc, use.array) ?? []) as unknown[]) : [doc]
+      const rows = docs.flatMap((doc) =>
+        use.array ? ((at(doc, use.array) ?? []) as unknown[]) : [doc],
+      )
       if (rows.some((row) => fields.some((f) => same(at(row, f), id)))) {
         total += 2 // reads as plural: "Site details use…"
         if (!parts.includes(use.label)) parts.push(use.label) // one global, named once

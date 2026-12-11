@@ -52,7 +52,6 @@ const SAMPLE = {
 
 const empty = async () => {
   for (const collection of [
-    'signature-dishes',
     'gallery-photos',
     'gallery-categories',
     'team-members',
@@ -136,10 +135,9 @@ describe("REQ-073: importing v14's photos and videos", () => {
       hero: 'added',
       kitchen: 'added',
     })
-    const dishes = await payload.find({ collection: 'signature-dishes', sort: '_order' })
-    expect(dishes.docs.map((d) => d.name)).toEqual(['Fish Moilee', 'Prawns Kunafa'])
-    expect((dishes.docs[0].photo as Media).alt).toBe('Fish Moilee in a bowl')
-    expect(dishes.docs[0]._status).toBe('published')
+    const dishes = of(await payload.findGlobal({ slug: 'home-page' }), 'dishes').dishes ?? []
+    expect(dishes.map((d) => d.name)).toEqual(['Fish Moilee', 'Prawns Kunafa'])
+    expect((dishes[0].photo as Media).alt).toBe('Fish Moilee in a bowl')
 
     const photos = await payload.find({ collection: 'gallery-photos', sort: '_order' })
     expect(photos.docs.map((p) => (p.category as { name: string }).name)).toEqual([
@@ -180,15 +178,17 @@ describe("REQ-073: importing v14's photos and videos", () => {
       data: { alt: 'Our own photo' },
       filePath: path.join(dir, SAMPLE.dishes[0].file),
     })
-    await payload.create({
-      collection: 'signature-dishes',
-      data: { name: 'Our own dish', photo: photo.id, _status: 'published' },
+    const page = await payload.findGlobal({ slug: 'home-page', depth: 0 })
+    of(page, 'dishes').dishes = [{ name: 'Our own dish', photo: photo.id }]
+    await payload.updateGlobal({
+      slug: 'home-page',
+      data: { sections: page.sections, _status: 'published' },
     })
     const result = await importV14Media(payload, dir, SAMPLE)
     expect(result.dishes).toBe('skipped')
     expect(result.team).toBe('added')
-    const dishes = await payload.find({ collection: 'signature-dishes' })
-    expect(dishes.docs.map((d) => d.name)).toEqual(['Our own dish'])
+    const after = of(await payload.findGlobal({ slug: 'home-page' }), 'dishes').dishes ?? []
+    expect(after.map((d) => d.name)).toEqual(['Our own dish'])
   })
 
   it('REQ-073: without the gallery categories or the home page text, those parts wait', async () => {
@@ -196,6 +196,7 @@ describe("REQ-073: importing v14's photos and videos", () => {
     expect(result.gallery).toBe('no categories')
     expect(result.hero).toBe('no home page text')
     expect(result.kitchen).toBe('no home page text')
+    expect(result.dishes).toBe('no home page text')
     expect((await payload.count({ collection: 'gallery-photos' })).totalDocs).toBe(0)
   })
 })

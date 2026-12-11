@@ -30,23 +30,11 @@ export const importV14Media = async (
         filePath: path.join(dir, file),
       })
     ).id
-  const isEmpty = async (
-    collection: 'signature-dishes' | 'gallery-photos' | 'team-members' | 'event-videos',
-  ) => (await payload.count({ collection })).totalDocs === 0
+  const isEmpty = async (collection: 'gallery-photos' | 'team-members' | 'event-videos') =>
+    (await payload.count({ collection })).totalDocs === 0
   const published = { _status: 'published' } as const
 
   const result = {} as Record<Part, PartResult>
-
-  result.dishes = 'skipped'
-  if (await isEmpty('signature-dishes')) {
-    for (const dish of media.dishes) {
-      await payload.create({
-        collection: 'signature-dishes',
-        data: { name: dish.name, photo: await upload(dish), ...published },
-      })
-    }
-    result.dishes = 'added'
-  }
 
   result.gallery = 'skipped'
   if (await isEmpty('gallery-photos')) {
@@ -115,8 +103,9 @@ export const importV14Media = async (
   // REQ-097: the first block of each kind is the one v14's media belongs to.
   const restaurant = sections.find((b) => b.blockType === 'restaurant')
   const events = sections.find((b) => b.blockType === 'events')
+  const dishes = sections.find((b) => b.blockType === 'dishes')
   if (!page.hero?.headline || !sections.length) {
-    result.hero = result.kitchen = 'no home page text'
+    result.hero = result.kitchen = result.dishes = 'no home page text'
     return result
   }
   let changed = false
@@ -136,6 +125,15 @@ export const importV14Media = async (
   }
   if (events && !events.galleryCategory) {
     events.galleryCategory = await categoryId(GALLERY_CATEGORIES.events)
+    changed = true
+  }
+  // REQ-112: the Signature dishes section holds its own dishes.
+  result.dishes = 'skipped'
+  if (dishes && !dishes.dishes?.length) {
+    dishes.dishes = []
+    for (const dish of media.dishes)
+      dishes.dishes.push({ name: dish.name, photo: await upload(dish) })
+    result.dishes = 'added'
     changed = true
   }
   const data: Partial<Pick<HomePage, 'hero' | 'sections'>> = {}

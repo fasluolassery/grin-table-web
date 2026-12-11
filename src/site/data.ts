@@ -52,9 +52,7 @@ const publishedUnlessPreview = async (): Promise<Where> =>
 
 /** Published items of a collection, in the order editors set (drag to order). */
 export const getPublished = cache(
-  async <T extends 'signature-dishes' | 'gallery-photos' | 'event-videos' | 'team-members'>(
-    collection: T,
-  ) => {
+  async <T extends 'gallery-photos' | 'event-videos' | 'team-members'>(collection: T) => {
     const payload = await getPayload({ config })
     const { docs } = await payload.find({
       collection,

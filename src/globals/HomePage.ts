@@ -270,13 +270,50 @@ const factsField: Field = {
   ],
 }
 
+/**
+ * REQ-112 (ADR-0062 Q257a): the section's own dishes, a name and a photo each (REQ-064,
+ * REQ-065, Q114a), drafted and published with the Home page. None: the section is left out.
+ */
+const dishesList: Field = {
+  name: 'dishes',
+  type: 'array',
+  labels: { singular: 'Dish', plural: 'Dishes' },
+  admin: {
+    description:
+      'In the order the carousel shows them; drag to reorder. With none, the section is left out.',
+    ...closedRows('dish', 'Dish'),
+  },
+  fields: [
+    {
+      name: 'name',
+      label: 'Dish name',
+      type: 'text',
+      required: true,
+      maxLength: 60,
+      admin: { description: 'For example: Mandi Platter. Shown in this list only.' },
+    },
+    {
+      name: 'photo',
+      type: 'upload',
+      relationTo: 'media',
+      required: true,
+      // REQ-065: images only, in the picker and when saving.
+      filterOptions: { mimeType: { contains: 'image/' } },
+      admin: {
+        description:
+          'Any shape. The site shows it in portrait (4:5), cropped around the focus point you set on the photo. Its alt text describes it for screen readers.',
+      },
+    },
+  ],
+}
+
 /** REQ-097: v15's sections (Q172a), each a block that can be added, removed and moved. */
 const v15Blocks: Block[] = [
   {
     slug: 'dishes',
     interfaceName: 'DishesBlock',
     labels: { singular: 'Signature dishes', plural: 'Signature dishes' },
-    fields: [anchor('dishes'), label(), heading(), wordsGroup('dishes')],
+    fields: [anchor('dishes'), label(), heading(), dishesList, wordsGroup('dishes')],
   },
   {
     slug: 'restaurant',

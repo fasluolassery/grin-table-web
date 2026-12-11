@@ -8,7 +8,6 @@ import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Enquiries } from './collections/Enquiries'
 import { EventVideos } from './collections/EventVideos'
-import { SignatureDishes } from './collections/SignatureDishes'
 import { TeamMembers } from './collections/TeamMembers'
 import { GalleryPhotos } from './collections/GalleryPhotos'
 import { GalleryCategories } from './collections/GalleryCategories'
@@ -50,7 +49,6 @@ export default buildConfig({
     Users,
     Media,
     TeamMembers,
-    SignatureDishes,
     EventVideos,
     Enquiries,
     GalleryPhotos,
