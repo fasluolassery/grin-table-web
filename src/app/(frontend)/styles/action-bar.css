@@ -23,8 +23,8 @@
     transform: translateY(110%);
     visibility: hidden;
     transition:
-      transform 260ms var(--ease-out),
-      visibility 0s 260ms;
+      transform var(--motion-slide) var(--motion-curve-out),
+      visibility 0s var(--motion-slide);
   }
   .action-bar.is-visible {
     transform: none;

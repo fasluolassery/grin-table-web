@@ -12,7 +12,8 @@
   background: var(--gt-ivory-100);
   border-bottom: 1px solid var(--v7-rule-strong);
   pointer-events: none;
-  animation: veil-lift 600ms var(--ease-curtain) 600ms forwards;
+  animation: veil-lift var(--motion-veil-lift) var(--motion-curve-curtain) var(--motion-veil-wait)
+    forwards;
 }
 .veil-mark {
   display: flex;
@@ -23,7 +24,8 @@
 .veil-emblem {
   width: clamp(132px, 13vw, 196px);
   height: auto;
-  animation: veil-emblem 520ms var(--ease-enter) 40ms forwards;
+  animation: veil-emblem var(--motion-veil-emblem) var(--motion-curve-enter)
+    var(--motion-veil-emblem-delay) forwards;
 }
 .veil-rule {
   display: block;
@@ -32,10 +34,11 @@
   background: var(--gt-jungle-600);
   transform: scaleX(0);
   transform-origin: 50% 50%;
-  animation: veil-rule 480ms var(--ease-curtain) 180ms forwards;
+  animation: veil-rule var(--motion-veil-rule) var(--motion-curve-curtain)
+    var(--motion-veil-rule-delay) forwards;
 }
 .has-veil.veil-skip .veil {
-  animation: veil-lift 420ms var(--ease-curtain) 0ms forwards;
+  animation: veil-lift var(--motion-veil-skip) var(--motion-curve-curtain) 0ms forwards;
 }
 @media (prefers-reduced-motion: reduce) {
   .veil,

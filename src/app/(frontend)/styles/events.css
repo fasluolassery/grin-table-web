@@ -145,7 +145,7 @@
   border: 1px solid rgb(255 255 255 / 0.55);
   background: rgb(0 34 36 / 0.62);
   grid-area: 1 / 1;
-  transition: background var(--dur-base) var(--ease-out);
+  transition: background var(--motion-base) var(--motion-curve-out);
 }
 .evv-play:hover::before {
   background: rgb(0 34 36 / 0.85);

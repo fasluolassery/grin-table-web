@@ -6,14 +6,13 @@ import { useEffect } from 'react'
  * v15's page script, the parts every section relies on: `is-loaded` starts the entrance
  * animations, and any key, tap or scroll during the opening veil clears it at once.
  */
-/** Q272a: how long the opening veil lasts (veil.css: 600 ms, then a 600 ms lift). */
-const VEIL_MS = 1200
-
 export function PageMotion() {
   useEffect(() => {
     const root = document.documentElement
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-loaded')))
     if (!root.classList.contains('has-veil')) return
+    // REQ-119: the veil's length comes from motion.css, the one place timings live.
+    const VEIL_MS = parseFloat(getComputedStyle(root).getPropertyValue('--motion-veil-total')) || 0
     const t0 = performance.now()
     const events = ['keydown', 'pointerdown', 'wheel', 'touchstart', 'focusin'] as const
     const stop = () => events.forEach((ev) => removeEventListener(ev, skip, true))
