@@ -9,7 +9,7 @@ enquiry, and `test-content.run.ts` refuses any database whose name lacks "e2e".
 
 ```sh
 export DATABASE_URL=mongodb://127.0.0.1:27018/grin-table-e2e SITE_URL=http://localhost:3200
-for seed in lists gallery-categories site-details header home-page; do
+for seed in lists site-details header home-page; do
   pnpm payload run "src/seed/$seed.run.ts"
 done
 pnpm payload run tests/e2e/test-content.run.ts

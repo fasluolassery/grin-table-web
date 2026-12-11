@@ -1,8 +1,8 @@
-import type { RestaurantBlock } from '@/payload-types'
+import type { Media, RestaurantBlock } from '@/payload-types'
 
 import { Carousel } from '../components/Carousel'
 import { LoopVideo } from '../components/LoopVideo'
-import { getGalleryPhotos, media, type Site } from '../data'
+import { media, type Site } from '../data'
 import { handleOf, hoursLines } from '../format'
 import { addressLines } from '@/lib/address'
 import { CardPhoto } from './Dishes'
@@ -12,13 +12,14 @@ import { CardPhoto } from './Dishes'
  * the kitchen video, the restaurant photos, and a link to the first social account.
  * The Google rating is left out with reviews (Q144a).
  */
-export async function Restaurant({ site, block }: { site: Site; block: RestaurantBlock }) {
+export function Restaurant({ site, block }: { site: Site; block: RestaurantBlock }) {
   const { page, details } = site
   const section = block
   const id = block.anchor
   if (!section?.heading) return null
   const words = section.words!
-  const photos = await getGalleryPhotos(section.galleryCategory)
+  // REQ-114: the section's own photos
+  const photos = (section.photos ?? []).map((p) => media(p)).filter((p): p is Media => Boolean(p))
   const video = media(section.video)
   const still = media(section.still)
   const hours = hoursLines(details, page.shared!, page.shared!.midnight)

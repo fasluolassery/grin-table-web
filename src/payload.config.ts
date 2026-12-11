@@ -7,9 +7,6 @@ import sharp from 'sharp'
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Enquiries } from './collections/Enquiries'
-import { EventVideos } from './collections/EventVideos'
-import { GalleryPhotos } from './collections/GalleryPhotos'
-import { GalleryCategories } from './collections/GalleryCategories'
 import { LISTS } from './collections/Lists'
 import { MAX_VIDEO_BYTES } from './fields/uploads'
 import { Header } from './globals/Header'
@@ -44,15 +41,7 @@ export default buildConfig({
     },
   },
   // REQ-084: saving anything the page shows rebuilds it.
-  collections: [
-    Users,
-    Media,
-    EventVideos,
-    Enquiries,
-    GalleryPhotos,
-    GalleryCategories,
-    ...LISTS,
-  ].map(refreshSiteOnChange),
+  collections: [Users, Media, Enquiries, ...LISTS].map(refreshSiteOnChange),
   globals: [SiteDetails, Header, HomePage, PrivacyPage].map(refreshSiteOnSave),
   // ADR-0047 Q93a: refuse anything over the largest allowed file (videos) before it's read.
   upload: { limits: { fileSize: MAX_VIDEO_BYTES } },

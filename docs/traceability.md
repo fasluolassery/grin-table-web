@@ -21,17 +21,17 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-011 | 0019 | #5 | #6 | `access.int.spec.ts` › REQ-011 | Done |
 | REQ-012 | 0019 | #5 | #6 | `access.int.spec.ts` › REQ-012 | Done |
 | REQ-013 | 0019 | #5 | #6 | `access.int.spec.ts` › REQ-013 | Done |
-| REQ-014 | 0032, 0033 | #26, #28 | #29 | `gallery.int.spec.ts` › REQ-014 | Done |
-| REQ-015 | 0032, 0033 | #26, #28 | #29 | `gallery.int.spec.ts` › REQ-015 | Done |
-| REQ-016 | 0032, 0033 | #26, #28 | #29 | `gallery.int.spec.ts` › REQ-016 | Done |
+| REQ-014 | 0032, 0033 | #26, #28 | #29 | `drafts.int.spec.ts` › REQ-014 | Done |
+| REQ-015 | 0032, 0033 | #26, #28 | #29 | `drafts.int.spec.ts` › REQ-015 | Done |
+| REQ-016 | 0032, 0033 | #26, #28 | #29 | `drafts.int.spec.ts` › REQ-016 | Done |
 | REQ-017 | 0033, 0042 | #28 | #29 | `team.int.spec.ts` › REQ-017 | Done |
 | REQ-018 | 0035, 0042 | #34 | #35 | Removed (ADR-0049) | Dropped |
 | REQ-019 | 0035 | #34 | #35 | Removed (ADR-0049) | Dropped |
 | REQ-020 | 0035 | #34 | #35 | Removed (ADR-0049) | Dropped |
-| REQ-021 | 0036 | #36, #50 | #37, #51 | `gallery.int.spec.ts` › REQ-021 | Done |
-| REQ-022 | 0036 | #36 | #37 | `gallery.int.spec.ts` › REQ-022 | Done |
-| REQ-023 | 0036, 0053 | #36, #74 | #37, #75 | `gallery.int.spec.ts` › REQ-023 | Done |
-| REQ-024 | 0036 | #36 | #37 | `gallery.int.spec.ts` › REQ-024 | Done |
+| REQ-021 | 0036, 0062 | #36, #50 | #37, #51 | Removed (ADR-0062) | Dropped |
+| REQ-022 | 0036, 0062 | #36 | #37 | Removed (ADR-0062) | Dropped |
+| REQ-023 | 0036, 0053, 0062 | #36, #74 | #37, #75 | Removed (ADR-0062) | Dropped |
+| REQ-024 | 0036, 0062 | #36 | #37 | Removed (ADR-0062) | Dropped |
 | REQ-025 | 0038, 0042 | #40 | #41 | Removed (ADR-0049) | Dropped |
 | REQ-026 | 0038 | #40, #50 | #41, #51 | Removed (ADR-0049) | Dropped |
 | REQ-027 | 0038 | #40 | #41 | Removed (ADR-0049) | Dropped |
@@ -73,8 +73,8 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-063 | 0050 | #68 | #69 | `home-page.int.spec.ts` › REQ-063 | Done |
 | REQ-064 | 0051 | #70 | #71 | `dishes.int.spec.ts` › REQ-064 | Done |
 | REQ-065 | 0051 | #70 | #71 | `dishes.int.spec.ts` › REQ-065 | Done |
-| REQ-066 | 0052 | #72 | #73 | `event-videos.int.spec.ts` › REQ-066 | Done |
-| REQ-067 | 0052 | #72 | #73 | `event-videos.int.spec.ts` › REQ-067 | Done |
+| REQ-066 | 0052 | #72 | #73 | `photos-videos.int.spec.ts` › REQ-066 | Done |
+| REQ-067 | 0052 | #72 | #73 | `photos-videos.int.spec.ts` › REQ-067 | Done |
 | REQ-068 | 0054 | #76 | #77 | `enquiries.int.spec.ts` › REQ-068 | Done |
 | REQ-069 | 0054 | #76 | #77 | `enquiries.int.spec.ts` › REQ-069 | Done |
 | REQ-070 | 0054 | #76 | #77 | `enquiries.int.spec.ts` › REQ-070 | Done |
@@ -97,7 +97,7 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-087 | 0060 | #97 | #109, #111 | Manual: sent a catering and a banquet enquiry, and checked the errors | Done |
 | REQ-088 | 0060 | #92 | #102, #106–#109 | Manual: compared side by side with v15 | Done |
 | REQ-089 | 0060 | #103 | #104 | `home-page.int.spec.ts` › REQ-089 | Done |
-| REQ-090 | 0060 | #95 | #107 | `v14-media.int.spec.ts` › REQ-090 | Done |
+| REQ-090 | 0060, 0062 | #95 | #107 | Removed (ADR-0062) | Dropped |
 | REQ-091 | 0060 | #110 | #111 | `enquiries.int.spec.ts` › REQ-091 | Done |
 | REQ-092 | 0061 | #115 | #128 | `cms-tidy.int.spec.ts` › REQ-092 | Done |
 | REQ-093 | 0061 | #116 | #130 | `home-page.int.spec.ts` › REQ-093; `enquiries.int.spec.ts` › REQ-093 | Done |
@@ -121,7 +121,7 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-111 | 0062 | #170 | | `restaurant.int.spec.ts` › REQ-111; `structured-data.int.spec.ts` › REQ-111; Manual: the move on the local database, and the page before and after, in the PR | Planned |
 | REQ-112 | 0062 | #171 | | `dishes.int.spec.ts` › REQ-112; `link-checks.int.spec.ts` › REQ-112; Manual: the move on the local database, and the page before and after, in the PR | Planned |
 | REQ-113 | 0062 | #172 | | `team.int.spec.ts` › REQ-113; `link-checks.int.spec.ts` › REQ-113; Manual: the move on the local database, and the page before and after, in the PR | Planned |
-| REQ-114 | 0062 | #173 | | | Planned |
+| REQ-114 | 0062 | #173 | | `photos-videos.int.spec.ts` › REQ-114; Manual: the move on the local database, and the page before and after, in the PR | Planned |
 | REQ-115 | 0062 | #174 | | | Planned |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.

@@ -15,6 +15,7 @@ export type RowKind =
   | 'answer'
   | 'part'
   | 'dish'
+  | 'video'
 
 const host = (url: unknown) => {
   try {
@@ -56,6 +57,8 @@ const summary = (kind: RowKind, row: Record<string, unknown>) => {
       return String(row.heading ?? '')
     case 'dish': // REQ-112: a dish's name
       return String(row.name ?? '')
+    case 'video': // REQ-114: an event video's title
+      return String(row.title ?? '')
     case 'fact':
       return [row.label, row.value].filter(Boolean).join(': ')
     case 'hours': {

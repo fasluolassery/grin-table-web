@@ -54,17 +54,6 @@ const remove = (media: Media) =>
 const stillThere = async (media: Media) =>
   (await payload.count({ collection: 'media', where: { id: { equals: media.id } } })).totalDocs
 
-const galleryPhoto = async (photo: Media) => {
-  const category = await payload.create({
-    collection: 'gallery-categories',
-    data: { name: `Cat ${++n}` },
-  })
-  return payload.create({
-    collection: 'gallery-photos',
-    data: { photo: photo.id, category: category.id, _status: 'published' },
-  })
-}
-
 /** REQ-113: the Team section's photos, published, or saved as an unpublished draft. */
 const teamPhotos = (photos: Media[], draft = false) => {
   const page = structuredClone(V14_HOME_PAGE) as unknown as HomePage
@@ -84,10 +73,9 @@ beforeAll(async () => {
 })
 
 beforeEach(async () => {
-  for (const collection of ['gallery-photos', 'gallery-categories', 'media', 'users'] as const) {
+  for (const collection of ['media', 'users'] as const) {
     await payload.db.deleteMany({ collection, where: {} })
   }
-  await payload.db.deleteVersions({ collection: 'gallery-photos', where: {} })
   await emptyHomePage(payload)
   await teamPhotos([])
   await payload.updateGlobal({
@@ -111,8 +99,6 @@ describe('REQ-054: a file in use cannot be deleted', () => {
   it('REQ-054: counts every kind of use, including platform icons and Site details', async () => {
     const file = await image()
     await teamPhotos([file])
-    await galleryPhoto(file)
-    await galleryPhoto(file)
     await payload.update({
       collection: 'social-platforms',
       id: lists['social-platforms'].Instagram,
@@ -120,7 +106,7 @@ describe('REQ-054: a file in use cannot be deleted', () => {
     })
     await payload.updateGlobal({ slug: 'site-details', data: { logo: { onDark: file.id } } })
     await expect(remove(file)).rejects.toThrow(
-      '2 gallery photos, 1 social platform, Site details and Home page use this file. Remove it from them first.',
+      '1 social platform, Site details and Home page use this file. Remove it from them first.',
     )
   })
 

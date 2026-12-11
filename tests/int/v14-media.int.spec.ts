@@ -17,6 +17,7 @@ import { getPayload, type Payload } from 'payload'
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
 import { TINY_MP4 } from './fixtures'
+import { emptyHomePage } from './home-page.helper'
 
 /** REQ-097: a section block of one kind, from a page or from v15's words. */
 const of = <B extends { blockType: string }, T extends B['blockType']>(
@@ -51,25 +52,8 @@ const SAMPLE = {
 } as unknown as typeof V14_MEDIA
 
 const empty = async () => {
-  for (const collection of [
-    'gallery-photos',
-    'gallery-categories',
-    'event-videos',
-    'media',
-  ] as const) {
-    await payload.db.deleteMany({ collection, where: {} })
-  }
-  await payload.db.deleteVersions({ globalSlug: 'home-page', where: {} })
-  const { globals } = payload.db as unknown as {
-    globals: { deleteMany: (q: object) => Promise<unknown> }
-  }
-  await globals.deleteMany({ globalType: 'home-page' })
-}
-
-const categories = async () => {
-  for (const name of ['The Restaurant', 'Events']) {
-    await payload.create({ collection: 'gallery-categories', data: { name } })
-  }
+  await payload.db.deleteMany({ collection: 'media', where: {} })
+  await emptyHomePage(payload)
 }
 
 beforeAll(async () => {
@@ -124,7 +108,6 @@ describe("REQ-073: importing v14's photos and videos", () => {
   })
 
   it('REQ-073: fills an empty CMS: dishes, gallery, team, event videos, hero and kitchen video', async () => {
-    await categories()
     await seedHomePage(payload)
     expect(await importV14Media(payload, dir, SAMPLE)).toEqual({
       dishes: 'added',
@@ -138,19 +121,17 @@ describe("REQ-073: importing v14's photos and videos", () => {
     expect(dishes.map((d) => d.name)).toEqual(['Fish Moilee', 'Prawns Kunafa'])
     expect((dishes[0].photo as Media).alt).toBe('Fish Moilee in a bowl')
 
-    const photos = await payload.find({ collection: 'gallery-photos', sort: '_order' })
-    expect(photos.docs.map((p) => (p.category as { name: string }).name)).toEqual([
-      'The Restaurant',
-      'Events',
-    ])
-    expect(of(await payload.findGlobal({ slug: 'home-page' }), 'team').photos).toHaveLength(1)
-
-    const [video] = (await payload.find({ collection: 'event-videos' })).docs
+    const page = await payload.findGlobal({ slug: 'home-page' })
+    // REQ-114: each section holds its own photos and videos (Q152b: all of v14's are shown).
+    const alts = (photos?: unknown[] | null) => (photos ?? []).map((p) => (p as Media).alt)
+    expect(alts(of(page, 'restaurant').photos)).toEqual(['The dining hall'])
+    expect(alts(of(page, 'events').photos)).toEqual(['A banquet stage'])
+    expect(of(page, 'team').photos).toHaveLength(1)
+    const [video] = of(page, 'events').videos ?? []
     expect(video.title).toBe('Team Outing')
     expect((video.video as Media).mimeType).toBe('video/mp4')
     expect((video.poster as Media).alt).toBe('Team Outing (still)')
 
-    const page = await payload.findGlobal({ slug: 'home-page' })
     expect((page.hero?.media as Media).alt).toBe('The entrance at dusk')
     expect((of(page, 'restaurant').video as Media).mimeType).toBe('video/mp4')
     expect((of(page, 'restaurant').still as Media).alt).toBe('The open kitchen (still)')
@@ -159,7 +140,6 @@ describe("REQ-073: importing v14's photos and videos", () => {
   })
 
   it('REQ-073: running it again adds nothing', async () => {
-    await categories()
     await seedHomePage(payload)
     await importV14Media(payload, dir, SAMPLE)
     const files = (await payload.count({ collection: 'media' })).totalDocs
@@ -170,7 +150,6 @@ describe("REQ-073: importing v14's photos and videos", () => {
   })
 
   it('REQ-073: a part an editor already filled is left alone', async () => {
-    await categories()
     await seedHomePage(payload)
     const photo = await payload.create({
       collection: 'media',
@@ -190,40 +169,10 @@ describe("REQ-073: importing v14's photos and videos", () => {
     expect(after.map((d) => d.name)).toEqual(['Our own dish'])
   })
 
-  it('REQ-073: without the gallery categories or the home page text, those parts wait', async () => {
-    const result = await importV14Media(payload, dir, SAMPLE)
-    expect(result.gallery).toBe('no categories')
-    expect(result.hero).toBe('no home page text')
-    expect(result.kitchen).toBe('no home page text')
-    expect(result.dishes).toBe('no home page text')
-    expect(result.team).toBe('no home page text')
-    expect((await payload.count({ collection: 'gallery-photos' })).totalDocs).toBe(0)
-  })
-})
-
-describe('REQ-090: the import points the sections at v14’s photos', () => {
-  it('REQ-090: its photos are ticked for the home page, and the two pickers are set', async () => {
-    await categories()
-    await seedHomePage(payload)
-    await importV14Media(payload, dir, SAMPLE)
-    const photos = await payload.find({ collection: 'gallery-photos' })
-    expect(photos.docs.every((p) => p.showOnHome)).toBe(true)
-    const page = await payload.findGlobal({ slug: 'home-page' })
-    expect((of(page, 'restaurant').galleryCategory as { name: string }).name).toBe('The Restaurant')
-    expect((of(page, 'events').galleryCategory as { name: string }).name).toBe('Events')
-  })
-
-  it('REQ-090: a category the home page uses cannot be deleted', async () => {
-    await categories()
-    await seedHomePage(payload)
-    await importV14Media(payload, dir, SAMPLE)
-    await payload.db.deleteMany({ collection: 'gallery-photos', where: {} })
-    const { docs } = await payload.find({
-      collection: 'gallery-categories',
-      where: { name: { equals: 'Events' } },
-    })
-    await expect(
-      payload.delete({ collection: 'gallery-categories', id: docs[0].id }),
-    ).rejects.toThrow('Home page')
+  it('REQ-073: without the home page text, every part waits', async () => {
+    expect(Object.values(await importV14Media(payload, dir, SAMPLE))).toEqual(
+      Array(6).fill('no home page text'),
+    )
+    expect((await payload.count({ collection: 'media' })).totalDocs).toBe(0)
   })
 })

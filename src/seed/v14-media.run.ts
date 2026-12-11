@@ -1,6 +1,6 @@
 /**
  * One-off: `pnpm seed:v14-media [path to Jafer's repo]` (ADR-0055).
- * Run after seed:lists, seed:gallery-categories and seed:home-page.
+ * Run after seed:lists and seed:home-page.
  * Fills in only what is still empty.
  */
 import { existsSync } from 'node:fs'
@@ -22,7 +22,6 @@ const result = await importV14Media(payload, dir)
 const say: Record<PartResult, string> = {
   added: 'added',
   skipped: 'already filled, nothing added',
-  'no categories': 'skipped: add the "The Restaurant" and "Events" gallery categories first',
   'no home page text': 'skipped: run seed:home-page first',
 }
 for (const [part, r] of Object.entries(result)) payload.logger.info(`${part}: ${say[r]}.`)

@@ -13,7 +13,7 @@ export type Raw = Record<string, unknown> & { _order?: string; _status?: string;
 type Db = {
   listCollections: () => { toArray: () => Promise<{ name: string }[]> }
   collection: (name: string) => {
-    find: () => { toArray: () => Promise<Raw[]> }
+    find: (filter?: object) => { toArray: () => Promise<Raw[]> }
     drop: () => Promise<unknown>
   }
 }
@@ -51,4 +51,14 @@ export const plain = (value: unknown): unknown => {
     )
   }
   return value
+}
+
+/**
+ * The Home page's sections as MongoDB holds them, with fields the CMS no longer has, such as
+ * the gallery category each section picked (ADR-0053, REQ-090).
+ */
+export async function storedHomeSections(payload: Payload) {
+  const db = (payload.db as unknown as { connection: { db: Db } }).connection.db
+  const [page] = await db.collection('globals').find({ globalType: 'home-page' }).toArray()
+  return ((page?.sections ?? []) as Raw[]).map((s) => s as Raw & { blockType?: string })
 }
