@@ -24,6 +24,7 @@
 
   /* Distances */
   --motion-rise: 14px; /* content entering rises this far */
+  --motion-menu-rise: 16px; /* the phone menu, closing (REQ-123) */
 
   /* The opening veil (REQ-120, sampler 30), and what enters as it lifts. Everything below is
      timed against the veil's end, two thirds of the way through Q272a's 1.2 s. */

@@ -52,6 +52,18 @@ a:not(.btn):active {
   caret-color: var(--color-fg);
 }
 
+/* REQ-123 (sampler 10): moving between the site's pages cross-fades, in browsers that can.
+   Not with reduce motion: the new page is simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--motion-base);
+}
+
 /* Q203: photos fade in over their soft peach frame instead of popping in. */
 .js .photo {
   opacity: 0;

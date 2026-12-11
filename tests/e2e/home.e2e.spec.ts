@@ -152,3 +152,51 @@ test.describe('REQ-122: sections enter as the visitor reaches them (sampler 4 an
     await expect(page.locator('.enter-wait')).toHaveCount(0)
   })
 })
+
+test.describe('REQ-123: the menu closing, and page changes (sampler 7 and 10)', () => {
+  test('REQ-123: the phone menu slides up and fades as it closes', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'The menu button shows on phones only.')
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await open(page, '/')
+    const menu = page.locator('#mobile-menu')
+    await page.locator('.menu-toggle').click()
+    await expect(menu).toBeVisible()
+    await expect(menu).toHaveCSS('opacity', '1')
+    await page.locator('.menu-toggle').click()
+    // Once marked closed it is still drawn for a moment, on its way out; then it is gone.
+    await expect(menu).toHaveAttribute('hidden', '')
+    const closing = await menu.evaluate(
+      (el) =>
+        new Promise<{ display: string; opacity: number; transform: string }>((done) =>
+          setTimeout(() => {
+            const s = getComputedStyle(el)
+            done({ display: s.display, opacity: Number(s.opacity), transform: s.transform })
+          }, 60),
+        ),
+    )
+    expect(closing.display).not.toBe('none')
+    expect(closing.opacity).toBeLessThan(1)
+    expect(closing.transform).not.toBe('none')
+    await expect(menu).toBeHidden()
+  })
+
+  test('REQ-123: moving to another page cross-fades; not with reduce motion', async ({ page }) => {
+    const crossFaded = async () => {
+      await page.addInitScript(() =>
+        addEventListener('pagereveal', (e) => {
+          ;(window as unknown as { crossFaded: boolean }).crossFaded = Boolean(
+            (e as Event & { viewTransition?: unknown }).viewTransition,
+          )
+        }),
+      )
+      await open(page, '/')
+      await page.locator('footer').getByRole('link', { name: 'Privacy' }).click()
+      await expect(page).toHaveURL(/\/privacy$/)
+      return page.evaluate(() => (window as unknown as { crossFaded?: boolean }).crossFaded)
+    }
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    expect(await crossFaded()).toBe(true)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    expect(await crossFaded()).toBe(false)
+  })
+})
