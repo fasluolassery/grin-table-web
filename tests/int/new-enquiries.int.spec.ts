@@ -8,6 +8,9 @@ import { getPayload, type Payload, type RequiredDataFromCollectionSlug } from 'p
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
+import { V14_HOME_PAGE } from '@/seed/homePage'
+
+import { emptyHomePage } from './home-page.helper'
 import { type ListIds, resetLists } from './lists.helper'
 
 let payload: Payload
@@ -34,6 +37,13 @@ beforeAll(async () => {
 beforeEach(async () => {
   await payload.db.deleteMany({ collection: 'enquiries', where: {} })
   lists = await resetLists(payload)
+  // Enquiries are taken only while the page has an enquiry form (REQ-093), so set one up
+  // here rather than rely on what an earlier test file left.
+  await emptyHomePage(payload)
+  await payload.updateGlobal({
+    slug: 'home-page',
+    data: { ...structuredClone(V14_HOME_PAGE), _status: 'published' } as never,
+  })
 })
 
 describe('REQ-074: the admin home page shows how many enquiries are New', () => {

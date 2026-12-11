@@ -363,16 +363,8 @@ describe('REQ-097: sections are blocks', () => {
     expect(await fieldError(save(editor, twoForms))).toBe('The page can have one enquiry form.')
   })
 
-  it('REQ-097: a photo category or kitchen video used by any section cannot be deleted', async () => {
-    await payload.db.deleteMany({
-      collection: 'gallery-categories',
-      where: { name: { equals: 'Outdoors' } },
-    })
-    const category = await payload.create({
-      collection: 'gallery-categories',
-      data: { name: 'Outdoors' },
-      overrideAccess: true,
-    })
+  it('REQ-097: a kitchen video or photo used by any section cannot be deleted', async () => {
+    const photo = await image()
     const clip = await video()
     const still = await image()
     await save(
@@ -382,14 +374,14 @@ describe('REQ-097: sections are blocks', () => {
         {
           ...of(V14_HOME_PAGE, 'restaurant'),
           anchor: 'outdoors',
-          galleryCategory: category.id,
+          photos: [photo.id],
           video: clip.id,
           still: still.id,
         },
       ]),
     )
     for (const [collection, id] of [
-      ['gallery-categories', category.id],
+      ['media', photo.id],
       ['media', clip.id],
       ['media', still.id],
     ] as const) {

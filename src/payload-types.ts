@@ -69,10 +69,7 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
-    'event-videos': EventVideo;
     enquiries: Enquiry;
-    'gallery-photos': GalleryPhoto;
-    'gallery-categories': GalleryCategory;
     'branch-link-platforms': BranchLinkPlatform;
     'social-platforms': SocialPlatform;
     'guest-ranges': GuestRange;
@@ -88,10 +85,7 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
-    'event-videos': EventVideosSelect<false> | EventVideosSelect<true>;
     enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
-    'gallery-photos': GalleryPhotosSelect<false> | GalleryPhotosSelect<true>;
-    'gallery-categories': GalleryCategoriesSelect<false> | GalleryCategoriesSelect<true>;
     'branch-link-platforms': BranchLinkPlatformsSelect<false> | BranchLinkPlatformsSelect<true>;
     'social-platforms': SocialPlatformsSelect<false> | SocialPlatformsSelect<true>;
     'guest-ranges': GuestRangesSelect<false> | GuestRangesSelect<true>;
@@ -225,26 +219,6 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "event-videos".
- */
-export interface EventVideo {
-  id: string;
-  _order?: string | null;
-  /**
-   * For example: Business Conference
-   */
-  title: string;
-  video: string | Media;
-  /**
-   * Shown before the video plays.
-   */
-  poster: string | Media;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "enquiries".
  */
 export interface Enquiry {
@@ -307,41 +281,6 @@ export interface CateringOccasion {
 export interface BanquetOccasion {
   id: string;
   _order?: string | null;
-  name: string;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "gallery-photos".
- */
-export interface GalleryPhoto {
-  id: string;
-  _order?: string | null;
-  photo: string | Media;
-  category: string | GalleryCategory;
-  /**
-   * Optional. For example: Pack-up celebration for Chadangu
-   */
-  caption?: string | null;
-  /**
-   * Include in the home page gallery section.
-   */
-  showOnHome?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "gallery-categories".
- */
-export interface GalleryCategory {
-  id: string;
-  _order?: string | null;
-  /**
-   * For example: Interior
-   */
   name: string;
   updatedAt: string;
   createdAt: string;
@@ -426,20 +365,8 @@ export interface PayloadLockedDocument {
         value: string | Media;
       } | null)
     | ({
-        relationTo: 'event-videos';
-        value: string | EventVideo;
-      } | null)
-    | ({
         relationTo: 'enquiries';
         value: string | Enquiry;
-      } | null)
-    | ({
-        relationTo: 'gallery-photos';
-        value: string | GalleryPhoto;
-      } | null)
-    | ({
-        relationTo: 'gallery-categories';
-        value: string | GalleryCategory;
       } | null)
     | ({
         relationTo: 'branch-link-platforms';
@@ -586,19 +513,6 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "event-videos_select".
- */
-export interface EventVideosSelect<T extends boolean = true> {
-  _order?: T;
-  title?: T;
-  video?: T;
-  poster?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "enquiries_select".
  */
 export interface EnquiriesSelect<T extends boolean = true> {
@@ -619,30 +533,6 @@ export interface EnquiriesSelect<T extends boolean = true> {
         id?: T;
       };
   source?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "gallery-photos_select".
- */
-export interface GalleryPhotosSelect<T extends boolean = true> {
-  _order?: T;
-  photo?: T;
-  category?: T;
-  caption?: T;
-  showOnHome?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "gallery-categories_select".
- */
-export interface GalleryCategoriesSelect<T extends boolean = true> {
-  _order?: T;
-  name?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1068,9 +958,9 @@ export interface RestaurantBlock {
    */
   still?: (string | null) | Media;
   /**
-   * Its published photos ticked "Show on home page" fill this section’s carousel. Empty: no photos.
+   * In the order the carousel shows them; drag to reorder. Each photo’s description in the Media library is read aloud. Optional.
    */
-  galleryCategory?: (string | null) | GalleryCategory;
+  photos?: (string | Media)[] | null;
   words: {
     item: string;
     photosName: string;
@@ -1130,9 +1020,26 @@ export interface EventsBlock {
   };
   photosHeading: string;
   /**
-   * Its published photos ticked "Show on home page" fill this section’s carousel. Empty: no photos.
+   * In the order the page shows them; drag to reorder. Optional.
    */
-  galleryCategory?: (string | null) | GalleryCategory;
+  videos?:
+    | {
+        /**
+         * For example: Business Conference
+         */
+        title: string;
+        video: string | Media;
+        /**
+         * Shown before the video plays.
+         */
+        poster: string | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * In the order the carousel shows them; drag to reorder. Each photo’s description in the Media library is read aloud. Optional.
+   */
+  photos?: (string | Media)[] | null;
   words: {
     videoItem: string;
     videosName: string;
@@ -1549,7 +1456,7 @@ export interface RestaurantBlockSelect<T extends boolean = true> {
   intro?: T;
   video?: T;
   still?: T;
-  galleryCategory?: T;
+  photos?: T;
   words?:
     | T
     | {
@@ -1598,7 +1505,15 @@ export interface EventsBlockSelect<T extends boolean = true> {
             };
       };
   photosHeading?: T;
-  galleryCategory?: T;
+  videos?:
+    | T
+    | {
+        title?: T;
+        video?: T;
+        poster?: T;
+        id?: T;
+      };
+  photos?: T;
   words?:
     | T
     | {

@@ -1,8 +1,8 @@
 import { Carousel } from '../components/Carousel'
 import { EventVideo } from '../components/EventVideo'
-import type { EventsBlock } from '@/payload-types'
+import type { EventsBlock, Media } from '@/payload-types'
 
-import { getGalleryPhotos, getPublished, media, type Site } from '../data'
+import { media, type Site } from '../data'
 import { CardPhoto } from './Dishes'
 
 /** A column's short facts, like "Menus: Set and custom menus" (REQ-096 U3: both columns). */
@@ -28,17 +28,15 @@ function Facts({
  * Catering & Banquets (REQ-062, REQ-090): the two columns, the event videos, then the
  * event photos. The enquiry form is its own block (Q173a).
  */
-export async function Events({ site, block }: { site: Site; block: EventsBlock }) {
+export function Events({ site, block }: { site: Site; block: EventsBlock }) {
   const section = block
   const id = block.anchor
   if (!section?.heading) return null
   const words = section.words
   const shared = site.page.shared!
-  const [videos, photos] = await Promise.all([
-    getPublished('event-videos'),
-    getGalleryPhotos(section.galleryCategory),
-  ])
-  const playable = videos.flatMap((v) => {
+  // REQ-114: the section's own videos and photos
+  const photos = (section.photos ?? []).map((p) => media(p)).filter((p): p is Media => Boolean(p))
+  const playable = (section.videos ?? []).flatMap((v) => {
     const file = media(v.video)
     return file ? [{ id: `${id}-${v.id}`, title: v.title, file, poster: media(v.poster) }] : []
   })

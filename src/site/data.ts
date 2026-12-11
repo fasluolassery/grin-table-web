@@ -1,5 +1,5 @@
 import config from '@payload-config'
-import { getPayload, type Where } from 'payload'
+import { getPayload } from 'payload'
 import { cache } from 'react'
 
 import { hiddenAnchors, leadsToHidden } from '@/lib/blocks'
@@ -45,46 +45,6 @@ export const getPrivacy = cache(async () => {
 
 export const media = (value: unknown): Media | null =>
   value && typeof value === 'object' && 'url' in value ? (value as Media) : null
-
-/** REQ-098 (Q217a): published items only, except in preview, where drafts show too. */
-const publishedUnlessPreview = async (): Promise<Where> =>
-  (await isPreview()) ? {} : { _status: { equals: 'published' } }
-
-/** Published items of a collection, in the order editors set (drag to order). */
-export const getPublished = cache(
-  async <T extends 'gallery-photos' | 'event-videos'>(collection: T) => {
-    const payload = await getPayload({ config })
-    const { docs } = await payload.find({
-      collection,
-      draft: await isPreview(),
-      where: await publishedUnlessPreview(),
-      sort: '_order',
-      limit: 200,
-      depth: 1,
-    })
-    return docs
-  },
-)
-
-/** REQ-090: a section's photos: published, ticked "Show on home page", in the editors' order. */
-export const getGalleryPhotos = cache(async (category: unknown) => {
-  const id = typeof category === 'object' && category ? (category as { id: string }).id : category
-  if (!id) return []
-  const payload = await getPayload({ config })
-  const { docs } = await payload.find({
-    collection: 'gallery-photos',
-    draft: await isPreview(),
-    where: {
-      ...(await publishedUnlessPreview()),
-      showOnHome: { equals: true },
-      category: { equals: id },
-    },
-    sort: '_order',
-    limit: 200,
-    depth: 1,
-  })
-  return docs.map((d) => media(d.photo)).filter((m): m is Media => Boolean(m))
-})
 
 /** REQ-087: an enquiry choice list, in the editors' order. */
 export const getList = cache(

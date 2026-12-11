@@ -20,6 +20,21 @@ export type MoveResult = {
 }
 
 /**
+ * Why a move must wait: the Home page has unpublished changes, which publishing the move would
+ * publish too. Null when it can go ahead.
+ */
+export async function homePageWaiting(payload: Payload) {
+  const { docs } = await payload.db.findGlobalVersions({
+    global: 'home-page',
+    where: { latest: { equals: true } },
+    limit: 1,
+  })
+  return docs[0]?.version?._status === 'draft'
+    ? 'The Home page has unpublished changes. Publish or discard them first, then run this again.'
+    : null
+}
+
+/**
  * ADR-0062 (Q257a): moves the published items of a removed list, in their order, into a
  * Home page section's own field, while that field is empty, and publishes the Home page.
  * Then, once the field holds something (or if the old list is empty), saves the old records
@@ -47,17 +62,8 @@ export async function moveIntoSection<B extends Section['blockType']>(
   const old = await oldRecords(payload, move.old)
   if (!old) return result
 
-  const { docs: latest } = await payload.db.findGlobalVersions({
-    global: 'home-page',
-    where: { latest: { equals: true } },
-    limit: 1,
-  })
-  if (latest[0]?.version?._status === 'draft')
-    return {
-      ...result,
-      waiting:
-        'The Home page has unpublished changes. Publish or discard them first, then run this again.',
-    }
+  const waiting = await homePageWaiting(payload)
+  if (waiting) return { ...result, waiting }
 
   const read = async () =>
     (await payload.findGlobal({ slug: 'home-page', depth: 0, draft: false })).sections ?? []

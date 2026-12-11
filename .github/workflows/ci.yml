@@ -71,7 +71,7 @@ jobs:
       - run: pnpm build
       - name: Starting content
         run: |
-          for seed in lists gallery-categories site-details header home-page; do
+          for seed in lists site-details header home-page; do
             pnpm payload run "src/seed/$seed.run.ts"
           done
       - name: Phone
@@ -111,7 +111,7 @@ jobs:
       - run: pnpm build
       - name: Starting content, plus four test dishes for the carousel
         run: |
-          for seed in lists gallery-categories site-details header home-page; do
+          for seed in lists site-details header home-page; do
             pnpm payload run "src/seed/$seed.run.ts"
           done
           pnpm payload run tests/e2e/test-content.run.ts

@@ -54,17 +54,6 @@ const paragraph = (name: string, title: string): Field => ({
 })
 
 /** REQ-090 (ADR-0060 Q151a): which gallery category feeds a section's photo carousel. */
-const galleryCategory: Field = {
-  name: 'galleryCategory',
-  label: 'Gallery category',
-  type: 'relationship',
-  relationTo: 'gallery-categories',
-  admin: {
-    description:
-      'Its published photos ticked "Show on home page" fill this section’s carousel. Empty: no photos.',
-  },
-}
-
 const idOf = (ref: unknown) =>
   typeof ref === 'object' && ref !== null && 'id' in ref ? (ref as { id: unknown }).id : ref
 
@@ -308,20 +297,66 @@ const dishesList: Field = {
 }
 
 /**
- * REQ-113 (ADR-0062 Q257a): the Team section's own photos, in order (REQ-017, Q157a, Q158a),
- * drafted and published with the Home page. None: the section is left out.
+ * REQ-113, REQ-114 (ADR-0062 Q257a): a section's own photos, in order, drafted and published
+ * with the Home page. Each photo's description in Media is read aloud.
  */
-const teamPhotos: Field = {
+const photosField = (label: string, whenNone: string): Field => ({
   name: 'photos',
-  label: 'Team photos',
+  label,
   type: 'upload',
   relationTo: 'media',
   hasMany: true,
   filterOptions: { mimeType: { contains: 'image/' } },
   admin: {
-    description:
-      'In the order the carousel shows them; drag to reorder. Each photo’s description in the Media library is read aloud. With none, the section is left out.',
+    description: `In the order the carousel shows them; drag to reorder. Each photo’s description in the Media library is read aloud. ${whenNone}`,
   },
+})
+
+/** REQ-113 (REQ-017, Q157a, Q158a): the Team section's photos. */
+const teamPhotos = photosField('Team photos', 'With none, the section is left out.')
+
+/**
+ * REQ-114 (ADR-0062 Q257a; REQ-066, REQ-067, Q115a): the Catering & Banquets section's own
+ * videos, each a title, a video and its still image, in order. The length is read from the file.
+ */
+const eventVideos: Field = {
+  name: 'videos',
+  type: 'array',
+  labels: { singular: 'Video', plural: 'Videos' },
+  admin: {
+    description: 'In the order the page shows them; drag to reorder. Optional.',
+    ...closedRows('video', 'Video'),
+  },
+  fields: [
+    {
+      name: 'title',
+      type: 'text',
+      required: true,
+      maxLength: 60,
+      admin: { description: 'For example: Business Conference' },
+    },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'video',
+          type: 'upload',
+          relationTo: 'media',
+          required: true,
+          filterOptions: { mimeType: { in: [...VIDEO_TYPES] } },
+        },
+        {
+          name: 'poster',
+          label: 'Still image',
+          type: 'upload',
+          relationTo: 'media',
+          required: true, // Q112a
+          filterOptions: { mimeType: { contains: 'image/' } },
+          admin: { description: 'Shown before the video plays.' },
+        },
+      ],
+    },
+  ],
 }
 
 /** REQ-097: v15's sections (Q172a), each a block that can be added, removed and moved. */
@@ -350,7 +385,7 @@ const v15Blocks: Block[] = [
         admin: { description: 'Optional. Plays muted on a loop.' },
       },
       stillImage('video', 'Needed when there is a kitchen video.'),
-      galleryCategory,
+      photosField('Photos', 'Optional.'),
       wordsGroup('restaurant'),
     ],
   },
@@ -383,7 +418,8 @@ const v15Blocks: Block[] = [
         ],
       }),
       heading('photosHeading', 'Heading above the event photos'),
-      galleryCategory,
+      eventVideos,
+      photosField('Photos', 'Optional.'),
       wordsGroup('events'),
     ],
   },

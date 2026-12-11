@@ -4,19 +4,12 @@
  */
 import config from '@/payload.config'
 import * as access from '@/access'
-import {
-  GalleryCategories,
-  galleryCategoriesAccess,
-  galleryCategoryFields,
-} from '@/collections/GalleryCategories'
-import { GalleryPhotos, galleryPhotoFields, galleryPhotosAccess } from '@/collections/GalleryPhotos'
 import { LISTS, listAccess, listFields } from '@/collections/Lists'
 import { Media, mediaAccess, mediaFields } from '@/collections/Media'
 import { Header, headerAccess, headerFields } from '@/globals/Header'
 import { HomePage, homePageAccess, homePageFields } from '@/globals/HomePage'
 import { SiteDetails, siteDetailsAccess, siteDetailsFields } from '@/globals/SiteDetails'
 import { Enquiries, enquiriesAccess, enquiryFields } from '@/collections/Enquiries'
-import { EventVideos, eventVideoFields, eventVideosAccess } from '@/collections/EventVideos'
 import { Users, userFields, usersAccess } from '@/collections/Users'
 import type { User } from '@/payload-types'
 import sharp from 'sharp'
@@ -312,10 +305,7 @@ describe('REQ-004: all access rules come from src/access', () => {
     for (const [collection, rules, fields] of [
       [Users, usersAccess, userFields],
       [Media, mediaAccess, mediaFields],
-      [EventVideos, eventVideosAccess, eventVideoFields],
       [Enquiries, enquiriesAccess, enquiryFields],
-      [GalleryPhotos, galleryPhotosAccess, galleryPhotoFields],
-      [GalleryCategories, galleryCategoriesAccess, galleryCategoryFields],
       ...LISTS.map((list) => [list, listAccess, listFields(true)] as const),
       [SiteDetails, siteDetailsAccess, siteDetailsFields],
       [Header, headerAccess, headerFields],
