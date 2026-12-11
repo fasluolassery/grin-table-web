@@ -1,0 +1,43 @@
+/*
+ * REQ-122 (ADR-0063, sampler 4 and 2): as the visitor reaches a section, its label, heading and
+ * intro rise in one after another ([data-lines]), and its photo cards come in one after another
+ * ([data-cards]). PageMotion.tsx marks only what starts below the first screen as waiting, so
+ * nothing in the first screen waits; with reduce motion nothing is marked.
+ */
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-rise));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter-wait > * {
+    opacity: 0;
+  }
+  .enter-wait.is-shown > * {
+    opacity: 1;
+    animation: enter-rise var(--motion-enter) var(--motion-curve-enter) both;
+  }
+  [data-lines].is-shown > :nth-child(2) {
+    animation-delay: var(--motion-lines-step);
+  }
+  [data-lines].is-shown > :nth-child(3) {
+    animation-delay: calc(var(--motion-lines-step) * 2);
+  }
+  [data-lines].is-shown > :nth-child(n + 4) {
+    animation-delay: calc(var(--motion-lines-step) * 3);
+  }
+  [data-cards].is-shown > :nth-child(2) {
+    animation-delay: var(--motion-cards-step);
+  }
+  [data-cards].is-shown > :nth-child(3) {
+    animation-delay: calc(var(--motion-cards-step) * 2);
+  }
+  [data-cards].is-shown > :nth-child(4) {
+    animation-delay: calc(var(--motion-cards-step) * 3);
+  }
+  [data-cards].is-shown > :nth-child(n + 5) {
+    animation-delay: calc(var(--motion-cards-step) * 4);
+  }
+}

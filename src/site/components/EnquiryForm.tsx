@@ -322,7 +322,7 @@ export function EnquiryForm({
       noValidate
       onSubmit={onSubmit}
     >
-      <div className="enq-head">
+      <div className="enq-head" data-lines>
         <h3 className="enq-title" id="enq-title">
           {heading}
         </h3>

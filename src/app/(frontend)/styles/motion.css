@@ -51,6 +51,10 @@
   --motion-veil-title-delay: 530ms;
   --motion-veil-lead-delay: 570ms;
   --motion-veil-actions-delay: 600ms;
+
+  /* Sections entering as the visitor reaches them (REQ-122, sampler 4 and 2) */
+  --motion-lines-step: 120ms; /* label, heading, intro: one after another */
+  --motion-cards-step: 90ms; /* photo cards: one after another */
 }
 
 /* With reduce motion: no movement, nothing waits (REQ-119). */

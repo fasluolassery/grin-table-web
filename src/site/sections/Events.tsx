@@ -44,13 +44,13 @@ export function Events({ site, block }: { site: Site; block: EventsBlock }) {
   return (
     <section className="events ev" id={id} aria-labelledby={`${id}-title`}>
       <div className="wrap">
-        <header className="ev-head">
+        <header className="ev-head" data-lines>
           <p className="label">{section.label}</p>
           <h2 id={`${id}-title`} className="h2">
             {section.heading}
           </h2>
         </header>
-        <div className="ev-cols">
+        <div className="ev-cols" data-lines>
           <div className="ev-col">
             <h3 className="ev-h">{section.catering.heading}</h3>
             <p className="lead">{section.catering.text}</p>

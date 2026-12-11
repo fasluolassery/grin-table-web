@@ -30,7 +30,7 @@ export function Restaurant({ site, block }: { site: Site; block: RestaurantBlock
     <section className="gallery rs" id={id} aria-labelledby={`${id}-title`}>
       <div className="wrap">
         <div className="rs-intro rs-intro--v10">
-          <div className="rs-intro-main">
+          <div className="rs-intro-main" data-lines>
             <p className="label">{section.label}</p>
             <h2 id={`${id}-title`} className="h2">
               {section.heading}
@@ -57,7 +57,7 @@ export function Restaurant({ site, block }: { site: Site; block: RestaurantBlock
           )}
         </div>
         {(video || photos.length > 0) && (
-          <div className="rs-grid">
+          <div className="rs-grid" data-cards>
             {video && (
               <LoopVideo
                 className="rs-vid"
