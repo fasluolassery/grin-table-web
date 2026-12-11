@@ -78,10 +78,10 @@ beforeAll(async () => {
 })
 
 beforeEach(async () => {
-  for (const collection of ['team-members', 'locations', 'media', 'users'] as const) {
+  for (const collection of ['team-members', 'media', 'users'] as const) {
     await payload.db.deleteMany({ collection, where: {} })
   }
-  await payload.updateGlobal({ slug: 'site-details', data: { socialLinks: [] } })
+  await payload.updateGlobal({ slug: 'site-details', data: { socialLinks: [], links: [] } })
   editor = await newUser({ role: 'editor' })
   lists = await resetLists(payload)
   const png = await sharp({ create: { width: 2, height: 2, channels: 3, background: '#004547' } })
@@ -158,13 +158,9 @@ describe('REQ-042: every data dropdown is an editable list', () => {
 
   it('REQ-042: a renamed item shows its new name wherever it is used', async () => {
     const zomato = lists['branch-link-platforms'].Zomato
-    const location = await payload.create({
-      collection: 'locations',
-      data: {
-        name: 'Kochi',
-        status: 'coming-soon',
-        links: [{ platform: zomato, url: 'https://zomato.com/x' }],
-      },
+    await payload.updateGlobal({
+      slug: 'site-details',
+      data: { links: [{ platform: zomato, url: 'https://zomato.com/x' }] },
     })
     await payload.update({
       collection: 'branch-link-platforms',
@@ -173,45 +169,34 @@ describe('REQ-042: every data dropdown is an editable list', () => {
       overrideAccess: false,
       user: editor,
     })
-    const again = await payload.findByID({ collection: 'locations', id: location.id })
+    const again = await payload.findGlobal({ slug: 'site-details' })
     expect((again.links?.[0]?.platform as { name: string }).name).toBe('Zomato Gold')
   })
 
   it('REQ-042: a field only accepts an item from its own list', async () => {
-    // A Social platforms item is not a Branch link platform.
+    // A Social platforms item is not a Listing platform.
     await expect(
-      payload.create({
-        collection: 'locations',
-        data: {
-          name: 'Kochi',
-          status: 'open',
-          address: { street: 'Main Road', town: 'Kochi', state: 'Kerala', pinCode: '682001' },
-          mapUrl: 'https://maps.app.goo.gl/x',
-          latitude: 10,
-          longitude: 76,
-          phones: ['+91 95264 48899'],
-          links: [{ platform: lists['social-platforms'].Instagram, url: 'https://x.com' }],
-        },
+      payload.updateGlobal({
+        slug: 'site-details',
+        data: { links: [{ platform: lists['social-platforms'].Instagram, url: 'https://x.com' }] },
         overrideAccess: false,
         user: editor,
       }),
-    ).rejects.toThrow('Branch links 1 > Platform')
+    ).rejects.toThrow('Listing links 1 > Platform')
   })
 })
 
 describe('REQ-043: a list item in use cannot be deleted', () => {
-  it('REQ-043: Branch link platforms: blocked while a location links to it', async () => {
-    await payload.create({
-      collection: 'locations',
+  it('REQ-043: Listing platforms: blocked while Site details links to it (REQ-111)', async () => {
+    await payload.updateGlobal({
+      slug: 'site-details',
       data: {
-        name: 'Kochi',
-        status: 'coming-soon',
         links: [{ platform: lists['branch-link-platforms'].Zomato, url: 'https://zomato.com/x' }],
       },
     })
     await expect(
       remove(editor, 'branch-link-platforms', lists['branch-link-platforms'].Zomato),
-    ).rejects.toThrow('1 location uses this platform.')
+    ).rejects.toThrow('Site details use this platform.')
   })
 
   it('REQ-043: Social platforms: blocked while Site details links to it', async () => {

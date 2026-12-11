@@ -4,11 +4,11 @@
  * so the access rules in src/access are exercised.
  */
 import config from '@/payload.config'
-import type { HomePage, Media, User, Location } from '@/payload-types'
+import type { HomePage, Media, User } from '@/payload-types'
 import { seedHomePage, V14_HOME_PAGE } from '@/seed/homePage'
 import { blockOf, heroLook, hiddenAnchors, leadsToHidden, shown } from '@/lib/blocks'
 import sharp from 'sharp'
-import { DAYS } from '@/collections/Locations'
+import { DAYS } from '@/lib/days'
 import { AUTOSAVE_MS } from '@/lib/preview'
 import { hoursLines } from '@/site/format'
 import { getPayload, type Field, type Payload, type RequiredDataFromCollectionSlug } from 'payload'
@@ -514,14 +514,14 @@ describe('REQ-096: UI review changes the CMS feeds', () => {
   })
 
   it('REQ-096: hours read "midnight" wherever the page passes the word (U2)', () => {
-    const location = {
+    const restaurant = {
       hours: [{ days: DAYS.map((d) => d.value), opens: '11:30', closes: '00:00' }],
-    } as unknown as Location
+    } as Parameters<typeof hoursLines>[0]
     const words = { everyDay: 'Every day', until: 'to' }
-    expect(hoursLines(location, words, 'midnight')).toEqual([
+    expect(hoursLines(restaurant, words, 'midnight')).toEqual([
       { days: 'Every day', times: '11:30 am to midnight' },
     ])
-    expect(hoursLines(location, words)[0].times).toBe('11:30 am to 12:00 am')
+    expect(hoursLines(restaurant, words)[0].times).toBe('11:30 am to 12:00 am')
   })
 })
 

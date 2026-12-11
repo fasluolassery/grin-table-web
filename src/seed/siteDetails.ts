@@ -7,9 +7,7 @@ import { findListItem, seedLists } from './lists'
  * (checked 23 Nov 2026). Opening hours: see HOURS below.
  */
 export const PERINTHALMANNA = {
-  name: 'Perinthalmanna',
-  status: 'open',
-  // REQ-109: in parts
+  // REQ-109: in parts; REQ-111: the one restaurant, in Site details
   address: {
     street: 'Central Plaza, Bypass Road\nNear Nesto Hypermarket',
     town: 'Perinthalmanna',
@@ -22,7 +20,7 @@ export const PERINTHALMANNA = {
   phones: ['+91 95264 48899', '+91 95624 48877'],
   links: [
     {
-      platform: 'Zomato', // a name in the Branch link platforms list (ADR-0042)
+      platform: 'Zomato', // a name in the Listing platforms list (ADR-0042)
       url: 'https://www.zomato.com/perinthalmanna/grin-table-perintalmanna-locality-perintalmanna/order',
     },
   ],
@@ -48,7 +46,7 @@ export const COMPANY_NAME = 'Castle Restaurants'
 export const RESTAURANT_NAME = 'Grin Table'
 
 type Result = {
-  location: 'added' | 'skipped'
+  restaurant: 'added' | 'skipped'
   socialLinks: 'added' | 'skipped'
   companyName: 'added' | 'skipped'
   restaurantName: 'added' | 'skipped'
@@ -61,7 +59,7 @@ type Result = {
  */
 export const seedSiteDetails = async (payload: Payload): Promise<Result> => {
   const result: Result = {
-    location: 'skipped',
+    restaurant: 'skipped',
     socialLinks: 'skipped',
     companyName: 'skipped',
     restaurantName: 'skipped',
@@ -71,30 +69,30 @@ export const seedSiteDetails = async (payload: Payload): Promise<Result> => {
   // The links point at list items, so the lists must exist first (ADR-0042).
   await seedLists(payload)
 
-  const { totalDocs } = await payload.count({ collection: 'locations' })
-  if (totalDocs === 0) {
+  // REQ-111: the restaurant's details, while Site details has no address yet.
+  const before = await payload.findGlobal({ slug: 'site-details' })
+  if (!before.address?.street?.trim()) {
     const links = []
     for (const link of PERINTHALMANNA.links) {
       const platform = await findListItem(payload, 'branch-link-platforms', link.platform)
       if (platform) links.push({ platform, url: link.url })
     }
-    await payload.create({
-      collection: 'locations',
-      data: { ...PERINTHALMANNA, phones: [...PERINTHALMANNA.phones], links },
+    await payload.updateGlobal({
+      slug: 'site-details',
+      data: {
+        ...PERINTHALMANNA,
+        address: { ...PERINTHALMANNA.address },
+        phones: [...PERINTHALMANNA.phones],
+        links,
+      },
     })
-    result.location = 'added'
+    result.restaurant = 'added'
   }
 
-  // Q98a: fill Perinthalmanna's hours if they are still empty (also on an existing location).
-  const { docs: found } = await payload.find({
-    collection: 'locations',
-    where: { name: { equals: PERINTHALMANNA.name } },
-    limit: 1,
-  })
-  if (found[0] && !found[0].hours?.length) {
-    await payload.update({
-      collection: 'locations',
-      id: found[0].id,
+  // Q98a: the hours, if they are still empty.
+  if (!(await payload.findGlobal({ slug: 'site-details' })).hours?.length) {
+    await payload.updateGlobal({
+      slug: 'site-details',
       data: { hours: HOURS.map((h) => ({ ...h, days: [...h.days] })) },
     })
     result.hours = 'added'

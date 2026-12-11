@@ -12,7 +12,6 @@ import { SignatureDishes } from './collections/SignatureDishes'
 import { TeamMembers } from './collections/TeamMembers'
 import { GalleryPhotos } from './collections/GalleryPhotos'
 import { GalleryCategories } from './collections/GalleryCategories'
-import { Locations } from './collections/Locations'
 import { LISTS } from './collections/Lists'
 import { MAX_VIDEO_BYTES } from './fields/uploads'
 import { Header } from './globals/Header'
@@ -56,7 +55,6 @@ export default buildConfig({
     Enquiries,
     GalleryPhotos,
     GalleryCategories,
-    Locations,
     ...LISTS,
   ].map(refreshSiteOnChange),
   globals: [SiteDetails, Header, HomePage, PrivacyPage].map(refreshSiteOnSave),

@@ -8,12 +8,12 @@ import { addressLines } from '@/lib/address'
 import { CardPhoto } from './Dishes'
 
 /**
- * 3. The Restaurant (REQ-062, REQ-090): intro, Open and Find us facts (from the location),
+ * 3. The Restaurant (REQ-062, REQ-090): intro, Open and Find us facts (from Site details),
  * the kitchen video, the restaurant photos, and a link to the first social account.
  * The Google rating is left out with reviews (Q144a).
  */
 export async function Restaurant({ site, block }: { site: Site; block: RestaurantBlock }) {
-  const { page, location, details } = site
+  const { page, details } = site
   const section = block
   const id = block.anchor
   if (!section?.heading) return null
@@ -21,8 +21,8 @@ export async function Restaurant({ site, block }: { site: Site; block: Restauran
   const photos = await getGalleryPhotos(section.galleryCategory)
   const video = media(section.video)
   const still = media(section.still)
-  const hours = hoursLines(location, page.shared!, page.shared!.midnight)
-  const address = addressLines(location?.address).join(', ') || undefined
+  const hours = hoursLines(details, page.shared!, page.shared!.midnight)
+  const address = addressLines(details.address).join(', ') || undefined
   const social = details.socialLinks?.[0]
 
   return (

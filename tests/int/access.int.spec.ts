@@ -11,7 +11,6 @@ import {
 } from '@/collections/GalleryCategories'
 import { GalleryPhotos, galleryPhotoFields, galleryPhotosAccess } from '@/collections/GalleryPhotos'
 import { LISTS, listAccess, listFields } from '@/collections/Lists'
-import { Locations, locationFields, locationsAccess } from '@/collections/Locations'
 import { Media, mediaAccess, mediaFields } from '@/collections/Media'
 import { Header, headerAccess, headerFields } from '@/globals/Header'
 import { HomePage, homePageAccess, homePageFields } from '@/globals/HomePage'
@@ -325,7 +324,6 @@ describe('REQ-004: all access rules come from src/access', () => {
       [Enquiries, enquiriesAccess, enquiryFields],
       [GalleryPhotos, galleryPhotosAccess, galleryPhotoFields],
       [GalleryCategories, galleryCategoriesAccess, galleryCategoryFields],
-      [Locations, locationsAccess, locationFields],
       ...LISTS.map((list) => [list, listAccess, listFields(true)] as const),
       [SiteDetails, siteDetailsAccess, siteDetailsFields],
       [Header, headerAccess, headerFields],

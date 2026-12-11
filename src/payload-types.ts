@@ -75,7 +75,6 @@ export interface Config {
     enquiries: Enquiry;
     'gallery-photos': GalleryPhoto;
     'gallery-categories': GalleryCategory;
-    locations: Location;
     'branch-link-platforms': BranchLinkPlatform;
     'social-platforms': SocialPlatform;
     'guest-ranges': GuestRange;
@@ -97,7 +96,6 @@ export interface Config {
     enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
     'gallery-photos': GalleryPhotosSelect<false> | GalleryPhotosSelect<true>;
     'gallery-categories': GalleryCategoriesSelect<false> | GalleryCategoriesSelect<true>;
-    locations: LocationsSelect<false> | LocationsSelect<true>;
     'branch-link-platforms': BranchLinkPlatformsSelect<false> | BranchLinkPlatformsSelect<true>;
     'social-platforms': SocialPlatformsSelect<false> | SocialPlatformsSelect<true>;
     'guest-ranges': GuestRangesSelect<false> | GuestRangesSelect<true>;
@@ -384,73 +382,7 @@ export interface GalleryCategory {
   createdAt: string;
 }
 /**
- * The first location in the list is the main branch.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "locations".
- */
-export interface Location {
-  id: string;
-  _order?: string | null;
-  /**
-   * Usually the town or city, for example Perinthalmanna.
-   */
-  name: string;
-  /**
-   * Coming soon needs only the name.
-   */
-  status: 'open' | 'coming-soon';
-  address?: {
-    /**
-     * One or two lines, for example Central Plaza, Bypass Road
-     */
-    street?: string | null;
-    town?: string | null;
-    state?: string | null;
-    pinCode?: string | null;
-  };
-  mapUrl?: string | null;
-  latitude?: number | null;
-  longitude?: number | null;
-  /**
-   * At least one. For example +91 95264 48899
-   */
-  phones?: string[] | null;
-  email?: string | null;
-  whatsapp?: string | null;
-  /**
-   * Optional until confirmed. For example: every day, 07:00 to 00:00.
-   */
-  hours?:
-    | {
-        days: ('mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun')[];
-        opens: string;
-        /**
-         * 00:00 means midnight.
-         */
-        closes: string;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Optional. For example: Hours may vary on holidays.
-   */
-  hoursNote?: string | null;
-  /**
-   * Optional. This branch’s Zomato, Swiggy or Google page.
-   */
-  links?:
-    | {
-        platform: string | BranchLinkPlatform;
-        url: string;
-        id?: string | null;
-      }[]
-    | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * For each location’s own pages, for example Zomato.
+ * For the restaurant’s listing links on Site details, for example Zomato.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "branch-link-platforms".
@@ -551,10 +483,6 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'gallery-categories';
         value: string | GalleryCategory;
-      } | null)
-    | ({
-        relationTo: 'locations';
-        value: string | Location;
       } | null)
     | ({
         relationTo: 'branch-link-platforms';
@@ -786,47 +714,6 @@ export interface GalleryCategoriesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "locations_select".
- */
-export interface LocationsSelect<T extends boolean = true> {
-  _order?: T;
-  name?: T;
-  status?: T;
-  address?:
-    | T
-    | {
-        street?: T;
-        town?: T;
-        state?: T;
-        pinCode?: T;
-      };
-  mapUrl?: T;
-  latitude?: T;
-  longitude?: T;
-  phones?: T;
-  email?: T;
-  whatsapp?: T;
-  hours?:
-    | T
-    | {
-        days?: T;
-        opens?: T;
-        closes?: T;
-        id?: T;
-      };
-  hoursNote?: T;
-  links?:
-    | T
-    | {
-        platform?: T;
-        url?: T;
-        id?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "branch-link-platforms_select".
  */
 export interface BranchLinkPlatformsSelect<T extends boolean = true> {
@@ -933,22 +820,59 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  */
 export interface SiteDetail {
   id: string;
+  address?: {
+    /**
+     * One or two lines, for example Central Plaza, Bypass Road
+     */
+    street?: string | null;
+    town?: string | null;
+    state?: string | null;
+    pinCode?: string | null;
+  };
+  /**
+   * The Get directions buttons open this.
+   */
+  mapUrl?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+  /**
+   * The first one is the Call button. For example +91 95264 48899
+   */
+  phones?: string[] | null;
+  email?: string | null;
+  whatsapp?: string | null;
+  /**
+   * For example: every day, 11:30 to 00:00.
+   */
+  hours?:
+    | {
+        days: ('mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun')[];
+        opens: string;
+        /**
+         * 00:00 means midnight.
+         */
+        closes: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Optional. For example: Hours may vary on holidays.
+   */
+  hoursNote?: string | null;
+  /**
+   * Optional. The restaurant’s Zomato, Swiggy or Google page.
+   */
+  links?:
+    | {
+        platform: string | BranchLinkPlatform;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
   /**
    * Shown in the footer, for example "© 2026 Grin Table by Castle Restaurants". The year is added automatically.
    */
   companyName?: string | null;
-  /**
-   * The name Google shows for the restaurant, spelled as on the Google Business Profile. Empty: no restaurant details are sent to search engines.
-   */
-  restaurantName?: string | null;
-  /**
-   * Optional. For Google. Edit the choices under Lists › Cuisines.
-   */
-  cuisines?: (string | Cuisine)[] | null;
-  /**
-   * Optional. For Google, for example ₹₹ or ₹500–₹1,000 per person.
-   */
-  priceRange?: string | null;
   logo?: {
     /**
      * Usually the dark-coloured logo.
@@ -972,7 +896,7 @@ export interface SiteDetail {
     compactOnLight?: (string | null) | Media;
   };
   /**
-   * Brand-wide. Each branch’s Zomato, Swiggy or Google page goes on its location.
+   * For example Instagram. Zomato, Swiggy or Google pages go under Restaurant › Listing links.
    */
   socialLinks?:
     | {
@@ -981,6 +905,18 @@ export interface SiteDetail {
         id?: string | null;
       }[]
     | null;
+  /**
+   * The name Google shows for the restaurant, spelled as on the Google Business Profile. Empty: no restaurant details are sent to search engines.
+   */
+  restaurantName?: string | null;
+  /**
+   * Optional. For Google. Edit the choices under Lists › Cuisines.
+   */
+  cuisines?: (string | Cuisine)[] | null;
+  /**
+   * Optional. For Google, for example ₹₹ or ₹500–₹1,000 per person.
+   */
+  priceRange?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1460,10 +1396,37 @@ export interface PrivacyPage {
  * via the `definition` "site-details_select".
  */
 export interface SiteDetailsSelect<T extends boolean = true> {
+  address?:
+    | T
+    | {
+        street?: T;
+        town?: T;
+        state?: T;
+        pinCode?: T;
+      };
+  mapUrl?: T;
+  latitude?: T;
+  longitude?: T;
+  phones?: T;
+  email?: T;
+  whatsapp?: T;
+  hours?:
+    | T
+    | {
+        days?: T;
+        opens?: T;
+        closes?: T;
+        id?: T;
+      };
+  hoursNote?: T;
+  links?:
+    | T
+    | {
+        platform?: T;
+        url?: T;
+        id?: T;
+      };
   companyName?: T;
-  restaurantName?: T;
-  cuisines?: T;
-  priceRange?: T;
   logo?:
     | T
     | {
@@ -1480,6 +1443,9 @@ export interface SiteDetailsSelect<T extends boolean = true> {
         url?: T;
         id?: T;
       };
+  restaurantName?: T;
+  cuisines?: T;
+  priceRange?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

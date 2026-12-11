@@ -17,7 +17,7 @@ export async function Enquiry({ site, block }: { site: Site; block: EnquiryBlock
     getList('catering-occasions'),
     getList('banquet-occasions'),
   ])
-  const phone = site.location?.phones?.[0]
+  const phone = site.details.phones?.[0]
   return (
     <section className="events ev ev-form" aria-labelledby="enq-title">
       <div className="wrap">

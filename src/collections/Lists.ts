@@ -58,14 +58,15 @@ const list = ({
 
 export const BranchLinkPlatforms = list({
   slug: 'branch-link-platforms',
-  singular: 'Branch link platform',
-  plural: 'Branch link platforms',
-  description: 'For each location’s own pages, for example Zomato.',
+  // REQ-111: one restaurant, so these are its listing sites. The slug stays, so data doesn't move.
+  singular: 'Listing platform',
+  plural: 'Listing platforms',
+  description: 'For the restaurant’s listing links on Site details, for example Zomato.',
   withIcon: true,
   guard: {
     thing: 'platform',
-    usedBy: [
-      { collection: 'locations', field: 'links.platform', one: 'location', many: 'locations' },
+    usedByGlobals: [
+      { global: 'site-details', array: 'links', field: 'platform', label: 'Site details' },
     ],
   },
 })

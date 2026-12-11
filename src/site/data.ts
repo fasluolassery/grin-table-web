@@ -4,24 +4,17 @@ import { cache } from 'react'
 
 import { hiddenAnchors, leadsToHidden } from '@/lib/blocks'
 import { isPreview } from '@/site/preview'
-import type { Location, Media } from '@/payload-types'
+import type { Media } from '@/payload-types'
 
 /** ADR-0060: everything the page frame shows, read from the CMS in one go. */
 export const getSite = cache(async () => {
   const payload = await getPayload({ config })
   // REQ-098: in preview, the latest drafts of the header and home page.
   const draft = await isPreview()
-  const [header, details, page, locations] = await Promise.all([
+  const [header, details, page] = await Promise.all([
     payload.findGlobal({ slug: 'header', depth: 1, draft }),
     payload.findGlobal({ slug: 'site-details', depth: 1 }),
     payload.findGlobal({ slug: 'home-page', depth: 1, draft }),
-    payload.find({
-      collection: 'locations',
-      where: { status: { equals: 'open' } },
-      sort: '_order',
-      limit: 1,
-      depth: 1,
-    }),
   ])
   // REQ-093 (Q175a): links to a section switched off are left out wherever they are.
   const hidden = hiddenAnchors(page)
@@ -31,7 +24,7 @@ export const getSite = cache(async () => {
   if (page.hero) page.hero.buttons = page.hero.buttons?.filter(keep)
   for (const block of page.sections ?? [])
     if (block.blockType === 'careers') block.buttons = block.buttons?.filter(keep)
-  return { header, details, page, location: locations.docs[0] as Location | undefined }
+  return { header, details, page }
 })
 
 export type Site = Awaited<ReturnType<typeof getSite>>
@@ -50,20 +43,6 @@ export const getPrivacy = cache(async () => {
   return page.title && page.parts?.length ? page : null
 })
 
-/** REQ-105 (Q225a): every open location, for search engines. */
-export const getOpenLocations = cache(async () => {
-  const payload = await getPayload({ config })
-  const { docs } = await payload.find({
-    collection: 'locations',
-    where: { status: { equals: 'open' } },
-    sort: '_order',
-    limit: 50,
-    depth: 0,
-  })
-  return docs
-})
-
-/** An uploaded file, or nothing when the slot is empty or not loaded. */
 export const media = (value: unknown): Media | null =>
   value && typeof value === 'object' && 'url' in value ? (value as Media) : null
 
