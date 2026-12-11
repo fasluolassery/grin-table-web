@@ -84,3 +84,8 @@ One step per pull request, the usual way:
 - Good: the owner chooses motion by seeing it, not from a description.
 - Cost: CI's Lighthouse job runs 3 times per device, about a minute longer (still free).
 - Cost: the 3 s on-screen limit may force a shorter opening veil than today's 2.4 s plus loading.
+
+## Done (11 Dec)
+
+All five steps are built: the speed limits (#190), the tap and first-screen tests (#191), the motion rules (#192), the sampler (#193) and the owner's picks (#201), and the seven groups of picks (#202–#208). CI checks the speed limits on every pull request. REQ-116 to REQ-126 are Done.
+

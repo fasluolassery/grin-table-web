@@ -123,16 +123,16 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-113 | 0062 | #172 | #178 | `team.int.spec.ts` › REQ-113; `link-checks.int.spec.ts` › REQ-113; Manual: the move on the local database, and the page before and after, in the PR | Done |
 | REQ-114 | 0062 | #173 | #179 | `photos-videos.int.spec.ts` › REQ-114; Manual: the move on the local database, and the page before and after, in the PR | Done |
 | REQ-115 | 0062 | #174 | #180 | `menu.int.spec.ts` › REQ-115; Manual: screenshots of the menu, Settings folded and open, in the PR | Done |
-| REQ-116 | 0063 | #185 | | `speed-limits.int.spec.ts` › REQ-116; `home.e2e.spec.ts` › REQ-116; Manual: the Lighthouse job in CI, and a tighter limit failing it locally, in the PR | Planned |
-| REQ-117 | 0063 | #186 | | `speed.e2e.spec.ts` › REQ-117; Manual: a slowed menu button failing it, in the PR | Planned |
-| REQ-118 | 0063 | #186 | | `speed.e2e.spec.ts` › REQ-118; `media-sizes.int.spec.ts` › REQ-118; Manual: a long veil, eager photos and the full-size hero failing it, in the PR | Planned |
-| REQ-119 | 0063 | #187 | | `motion-rules.int.spec.ts` › REQ-119; `home.e2e.spec.ts` › REQ-119; Manual: every element's timing before and after, identical, in the PR | Planned |
-| REQ-120 | 0063 | #194 | | `veil.int.spec.ts` › REQ-120; `speed.e2e.spec.ts` › REQ-118; Manual: the first screen before and after, in the PR | Planned |
-| REQ-121 | 0063 | #195 | | `home.e2e.spec.ts` › REQ-121; Manual: scroll a phone and a laptop | Planned |
-| REQ-122 | 0063 | #196 | | `home.e2e.spec.ts` › REQ-122; `speed.e2e.spec.ts` › REQ-118; Manual: scroll a phone and a laptop | Planned |
-| REQ-123 | 0063 | #197 | | `home.e2e.spec.ts` › REQ-123; Manual: close the menu on a phone; open the privacy page | Planned |
-| REQ-124 | 0063 | #198 | | `home.e2e.spec.ts` › REQ-124; `motion-rules.int.spec.ts` › REQ-119; Manual: hover and press on a laptop, press on a phone | Planned |
-| REQ-125 | 0063 | #199 | | `home.e2e.spec.ts` › REQ-125; Manual: swipe a carousel on a phone | Planned |
-| REQ-126 | 0063 | #200 | | `enquiry.e2e.spec.ts` › REQ-126; Manual: send the form empty, then filled in | Planned |
+| REQ-116 | 0063 | #185 | #190 | `speed-limits.int.spec.ts` › REQ-116; `home.e2e.spec.ts` › REQ-116; Manual: the Lighthouse job in CI, and a tighter limit failing it locally, in the PR | Done |
+| REQ-117 | 0063 | #186 | #191 | `speed.e2e.spec.ts` › REQ-117; Manual: a slowed menu button failing it, in the PR | Done |
+| REQ-118 | 0063 | #186 | #191 | `speed.e2e.spec.ts` › REQ-118; `media-sizes.int.spec.ts` › REQ-118; Manual: a long veil, eager photos and the full-size hero failing it, in the PR | Done |
+| REQ-119 | 0063 | #187 | #192 | `motion-rules.int.spec.ts` › REQ-119; `home.e2e.spec.ts` › REQ-119; Manual: every element's timing before and after, identical, in the PR | Done |
+| REQ-120 | 0063 | #194 | #202 | `veil.int.spec.ts` › REQ-120; `speed.e2e.spec.ts` › REQ-118; Manual: the first screen before and after, in the PR | Done |
+| REQ-121 | 0063 | #195 | #203 | `home.e2e.spec.ts` › REQ-121; Manual: scroll a phone and a laptop | Done |
+| REQ-122 | 0063 | #196 | #204 | `home.e2e.spec.ts` › REQ-122; `speed.e2e.spec.ts` › REQ-118; Manual: scroll a phone and a laptop | Done |
+| REQ-123 | 0063 | #197 | #205 | `home.e2e.spec.ts` › REQ-123; Manual: close the menu on a phone; open the privacy page | Done |
+| REQ-124 | 0063 | #198 | #206 | `home.e2e.spec.ts` › REQ-124; `motion-rules.int.spec.ts` › REQ-119; Manual: hover and press on a laptop, press on a phone | Done |
+| REQ-125 | 0063 | #199 | #207 | `home.e2e.spec.ts` › REQ-125; Manual: swipe a carousel on a phone | Done |
+| REQ-126 | 0063 | #200 | #208 | `enquiry.e2e.spec.ts` › REQ-126; Manual: send the form empty, then filled in | Done |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.
