@@ -17,6 +17,7 @@ import { getPayload, type Payload, type RequiredDataFromCollectionSlug } from 'p
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
 import { TINY_MP4 } from './fixtures'
+import { emptyHomePage } from './home-page.helper'
 
 let payload: Payload
 let n = 0
@@ -91,7 +92,7 @@ beforeAll(async () => {
 beforeEach(async () => {
   for (const t of ['team-members', '_team-members_versions'])
     if ((await tables()).includes(t)) await mongo().collection(t).drop()
-  await payload.db.deleteVersions({ globalSlug: 'home-page', where: {} })
+  await emptyHomePage(payload)
   await payload.updateGlobal({
     slug: 'home-page',
     data: { ...withPhotos([]), _status: 'published' },

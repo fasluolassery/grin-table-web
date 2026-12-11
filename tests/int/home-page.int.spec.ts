@@ -15,6 +15,7 @@ import { getPayload, type Field, type Payload, type RequiredDataFromCollectionSl
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
 import { TINY_MP4 } from './fixtures'
+import { emptyHomePage } from './home-page.helper'
 
 /** REQ-097: a section block of one kind, from a page or from v15's words. */
 const of = <B extends { blockType: string }, T extends B['blockType']>(
@@ -81,13 +82,7 @@ const kitchen = (videoFile: Media | null, still: Media | null) =>
   )
 
 /** Start each test with no home page at all, as on a fresh database. */
-const emptyPage = async () => {
-  await payload.db.deleteVersions({ globalSlug: 'home-page', where: {} })
-  const { globals } = payload.db as unknown as {
-    globals: { deleteMany: (q: object) => Promise<unknown> }
-  }
-  await globals.deleteMany({ globalType: 'home-page' })
-}
+const emptyPage = () => emptyHomePage(payload)
 
 beforeAll(async () => {
   payload = await getPayload({ config: await config })

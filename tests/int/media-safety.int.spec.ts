@@ -14,6 +14,7 @@ import { getPayload, type Payload, type RequiredDataFromCollectionSlug } from 'p
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
 import { TINY_MP4 } from './fixtures'
+import { emptyHomePage } from './home-page.helper'
 import { type ListIds, resetLists } from './lists.helper'
 
 let payload: Payload
@@ -87,7 +88,7 @@ beforeEach(async () => {
     await payload.db.deleteMany({ collection, where: {} })
   }
   await payload.db.deleteVersions({ collection: 'gallery-photos', where: {} })
-  await payload.db.deleteVersions({ globalSlug: 'home-page', where: {} })
+  await emptyHomePage(payload)
   await teamPhotos([])
   await payload.updateGlobal({
     slug: 'site-details',
