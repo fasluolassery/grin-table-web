@@ -119,3 +119,36 @@ test.describe('REQ-121: the header hides going down, returns going up (sampler 2
     }
   })
 })
+
+test.describe('REQ-122: sections enter as the visitor reaches them (sampler 4 and 2)', () => {
+  test('REQ-122: below the first screen they wait, then rise in; the first screen never waits', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await open(page, '/')
+    const parts = page.locator('[data-lines], [data-cards]')
+    await expect(parts.first()).toBeAttached()
+    const waiting = page.locator('.enter-wait')
+    await expect(waiting.first()).toBeAttached()
+
+    // Nothing that starts in the first screen is held back.
+    const heldInView = await page.evaluate(() =>
+      [...document.querySelectorAll('.enter-wait')].some(
+        (el) => el.getBoundingClientRect().top <= innerHeight,
+      ),
+    )
+    expect(heldInView).toBe(false)
+
+    const part = waiting.first()
+    await expect(part.locator('> *').first()).toHaveCSS('opacity', '0')
+    await part.scrollIntoViewIfNeeded()
+    await expect(part).toHaveClass(/is-shown/)
+    await expect(part.locator('> *').last()).toHaveCSS('opacity', '1', { timeout: 3000 })
+  })
+
+  test('REQ-122: with reduce motion, nothing waits', async ({ page }) => {
+    await open(page, '/')
+    await expect(page.locator('[data-lines]').first()).toBeAttached()
+    await expect(page.locator('.enter-wait')).toHaveCount(0)
+  })
+})

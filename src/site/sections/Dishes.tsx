@@ -39,7 +39,7 @@ export function Dishes({ site, block }: { site: Site; block: DishesBlock }) {
   return (
     <section className="dishes dx" id={id} aria-labelledby={`${id}-title`}>
       <div className="wrap">
-        <header className="section-head section-head--center">
+        <header className="section-head section-head--center" data-lines>
           <p className="label">{section.label}</p>
           <h2 id={`${id}-title`} className="h2">
             {section.heading}

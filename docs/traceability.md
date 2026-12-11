@@ -129,7 +129,7 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-119 | 0063 | #187 | | `motion-rules.int.spec.ts` › REQ-119; `home.e2e.spec.ts` › REQ-119; Manual: every element's timing before and after, identical, in the PR | Planned |
 | REQ-120 | 0063 | #194 | | `veil.int.spec.ts` › REQ-120; `speed.e2e.spec.ts` › REQ-118; Manual: the first screen before and after, in the PR | Planned |
 | REQ-121 | 0063 | #195 | | `home.e2e.spec.ts` › REQ-121; Manual: scroll a phone and a laptop | Planned |
-| REQ-122 | 0063 | #196 | | | Planned |
+| REQ-122 | 0063 | #196 | | `home.e2e.spec.ts` › REQ-122; `speed.e2e.spec.ts` › REQ-118; Manual: scroll a phone and a laptop | Planned |
 | REQ-123 | 0063 | #197 | | | Planned |
 | REQ-124 | 0063 | #198 | | | Planned |
 | REQ-125 | 0063 | #199 | | | Planned |

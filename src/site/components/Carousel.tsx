@@ -152,6 +152,7 @@ export function Carousel({
         ref={track}
         className={`rv-track ${trackClass ?? ''}`.trim()}
         id={trackId}
+        data-cards
         tabIndex={trackFocusable ? 0 : undefined}
         aria-label={`${name}, ${words.swipeHint}`}
         onKeyDown={onKey}

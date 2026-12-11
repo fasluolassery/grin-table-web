@@ -19,7 +19,7 @@ export function Team({ site, block }: { site: Site; block: TeamBlock }) {
   return (
     <section className="team tm" id={id} aria-labelledby={`${id}-title`}>
       <div className="wrap">
-        <header className="section-head section-head--center">
+        <header className="section-head section-head--center" data-lines>
           <p className="label">{section.label}</p>
           <h2 id={`${id}-title`} className="h2">
             {section.heading}
@@ -54,7 +54,7 @@ export function Careers({ block }: { block: CareersBlock }) {
   return (
     <section className="careers cr" id={id} aria-labelledby={`${id}-title`}>
       <div className="wrap cr-v10">
-        <div>
+        <div data-lines>
           <p className="label">{section.label}</p>
           <h2 id={`${id}-title`} className="h3 careers-title">
             {section.heading}

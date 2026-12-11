@@ -39,6 +39,7 @@ import './styles/action-bar.css'
 import './styles/status.css'
 import './styles/privacy.css'
 import './styles/polish.css'
+import './styles/enter.css' // REQ-122
 
 // REQ-086 (Q141a): the exact files v15 gets from Google (see fonts/README.md), served by the site.
 const text = localFont({
