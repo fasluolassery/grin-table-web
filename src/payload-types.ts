@@ -67,9 +67,9 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    enquiries: Enquiry;
     users: User;
     media: Media;
-    enquiries: Enquiry;
     'branch-link-platforms': BranchLinkPlatform;
     'social-platforms': SocialPlatform;
     'guest-ranges': GuestRange;
@@ -83,9 +83,9 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
+    enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
-    enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
     'branch-link-platforms': BranchLinkPlatformsSelect<false> | BranchLinkPlatformsSelect<true>;
     'social-platforms': SocialPlatformsSelect<false> | SocialPlatformsSelect<true>;
     'guest-ranges': GuestRangesSelect<false> | GuestRangesSelect<true>;
@@ -102,16 +102,16 @@ export interface Config {
   };
   fallbackLocale: null;
   globals: {
-    'site-details': SiteDetail;
-    header: Header;
     'home-page': HomePage;
+    header: Header;
     'privacy-page': PrivacyPage;
+    'site-details': SiteDetail;
   };
   globalsSelect: {
-    'site-details': SiteDetailsSelect<false> | SiteDetailsSelect<true>;
-    header: HeaderSelect<false> | HeaderSelect<true>;
     'home-page': HomePageSelect<false> | HomePageSelect<true>;
+    header: HeaderSelect<false> | HeaderSelect<true>;
     'privacy-page': PrivacyPageSelect<false> | PrivacyPageSelect<true>;
+    'site-details': SiteDetailsSelect<false> | SiteDetailsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -140,6 +140,74 @@ export interface UserAuthOperations {
     email: string;
     password: string;
   };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiries".
+ */
+export interface Enquiry {
+  id: string;
+  status: 'new' | 'called' | 'done';
+  type: 'catering' | 'banquet';
+  name: string;
+  mobile: string;
+  eventDate?: string | null;
+  guests?: (string | null) | GuestRange;
+  cateringOccasion?: (string | null) | CateringOccasion;
+  venue?: string | null;
+  banquetOccasion?: (string | null) | BanquetOccasion;
+  /**
+   * Answers to the form’s extra questions, each with the question as it was worded when sent.
+   */
+  answers?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  source?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * A choice in the enquiry form.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "guest-ranges".
+ */
+export interface GuestRange {
+  id: string;
+  _order?: string | null;
+  name: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * A choice in the enquiry form.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "catering-occasions".
+ */
+export interface CateringOccasion {
+  id: string;
+  _order?: string | null;
+  name: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * A choice in the enquiry form.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "banquet-occasions".
+ */
+export interface BanquetOccasion {
+  id: string;
+  _order?: string | null;
+  name: string;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -218,74 +286,6 @@ export interface Media {
   };
 }
 /**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "enquiries".
- */
-export interface Enquiry {
-  id: string;
-  status: 'new' | 'called' | 'done';
-  type: 'catering' | 'banquet';
-  name: string;
-  mobile: string;
-  eventDate?: string | null;
-  guests?: (string | null) | GuestRange;
-  cateringOccasion?: (string | null) | CateringOccasion;
-  venue?: string | null;
-  banquetOccasion?: (string | null) | BanquetOccasion;
-  /**
-   * Answers to the form’s extra questions, each with the question as it was worded when sent.
-   */
-  answers?:
-    | {
-        question: string;
-        answer: string;
-        id?: string | null;
-      }[]
-    | null;
-  source?: string | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * A choice in the enquiry form.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "guest-ranges".
- */
-export interface GuestRange {
-  id: string;
-  _order?: string | null;
-  name: string;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * A choice in the enquiry form.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "catering-occasions".
- */
-export interface CateringOccasion {
-  id: string;
-  _order?: string | null;
-  name: string;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * A choice in the enquiry form.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "banquet-occasions".
- */
-export interface BanquetOccasion {
-  id: string;
-  _order?: string | null;
-  name: string;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
  * For the restaurant’s listing links on Site details, for example Zomato.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -357,16 +357,16 @@ export interface PayloadLockedDocument {
   id: string;
   document?:
     | ({
+        relationTo: 'enquiries';
+        value: string | Enquiry;
+      } | null)
+    | ({
         relationTo: 'users';
         value: string | User;
       } | null)
     | ({
         relationTo: 'media';
         value: string | Media;
-      } | null)
-    | ({
-        relationTo: 'enquiries';
-        value: string | Enquiry;
       } | null)
     | ({
         relationTo: 'branch-link-platforms';
@@ -433,6 +433,31 @@ export interface PayloadMigration {
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiries_select".
+ */
+export interface EnquiriesSelect<T extends boolean = true> {
+  status?: T;
+  type?: T;
+  name?: T;
+  mobile?: T;
+  eventDate?: T;
+  guests?: T;
+  cateringOccasion?: T;
+  venue?: T;
+  banquetOccasion?: T;
+  answers?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  source?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -510,31 +535,6 @@ export interface MediaSelect<T extends boolean = true> {
               filename?: T;
             };
       };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "enquiries_select".
- */
-export interface EnquiriesSelect<T extends boolean = true> {
-  status?: T;
-  type?: T;
-  name?: T;
-  mobile?: T;
-  eventDate?: T;
-  guests?: T;
-  cateringOccasion?: T;
-  venue?: T;
-  banquetOccasion?: T;
-  answers?:
-    | T
-    | {
-        question?: T;
-        answer?: T;
-        id?: T;
-      };
-  source?: T;
-  updatedAt?: T;
-  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -637,149 +637,6 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "site-details".
- */
-export interface SiteDetail {
-  id: string;
-  address?: {
-    /**
-     * One or two lines, for example Central Plaza, Bypass Road
-     */
-    street?: string | null;
-    town?: string | null;
-    state?: string | null;
-    pinCode?: string | null;
-  };
-  /**
-   * The Get directions buttons open this.
-   */
-  mapUrl?: string | null;
-  latitude?: number | null;
-  longitude?: number | null;
-  /**
-   * The first one is the Call button. For example +91 95264 48899
-   */
-  phones?: string[] | null;
-  email?: string | null;
-  whatsapp?: string | null;
-  /**
-   * For example: every day, 11:30 to 00:00.
-   */
-  hours?:
-    | {
-        days: ('mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun')[];
-        opens: string;
-        /**
-         * 00:00 means midnight.
-         */
-        closes: string;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Optional. For example: Hours may vary on holidays.
-   */
-  hoursNote?: string | null;
-  /**
-   * Optional. The restaurant’s Zomato, Swiggy or Google page.
-   */
-  links?:
-    | {
-        platform: string | BranchLinkPlatform;
-        url: string;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Shown in the footer, for example "© 2026 Grin Table by Castle Restaurants". The year is added automatically.
-   */
-  companyName?: string | null;
-  logo?: {
-    /**
-     * Usually the dark-coloured logo.
-     */
-    onLight?: (string | null) | Media;
-    /**
-     * Usually the light-coloured logo, for use over photos.
-     */
-    onDark?: (string | null) | Media;
-    /**
-     * The small mark on its own. Used for the browser tab icon and the opening animation; without it there is no animation and the tab shows the logo.
-     */
-    emblem?: (string | null) | Media;
-    /**
-     * The logo without the tagline, shown in the header once the page is scrolled.
-     */
-    compactOnDark?: (string | null) | Media;
-    /**
-     * Without these, the header keeps the full logo when scrolled.
-     */
-    compactOnLight?: (string | null) | Media;
-  };
-  /**
-   * For example Instagram. Zomato, Swiggy or Google pages go under Restaurant › Listing links.
-   */
-  socialLinks?:
-    | {
-        platform: string | SocialPlatform;
-        url: string;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * The name Google shows for the restaurant, spelled as on the Google Business Profile. Empty: no restaurant details are sent to search engines.
-   */
-  restaurantName?: string | null;
-  /**
-   * Optional. For Google. Edit the choices under Lists › Cuisines.
-   */
-  cuisines?: (string | Cuisine)[] | null;
-  /**
-   * Optional. For Google, for example ₹₹ or ₹500–₹1,000 per person.
-   */
-  priceRange?: string | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "header".
- */
-export interface Header {
-  id: string;
-  /**
-   * Shown in this order, in the header and in the footer’s Explore list. Drag to reorder.
-   */
-  links?:
-    | {
-        label: string;
-        /**
-         * A page on this site, like /#careers or /#catering, or https://…
-         */
-        link: string;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * At the end of the header, for example "Enquire". On phones it shows in the menu, full width. No row: no button.
-   */
-  buttons?:
-    | {
-        label: string;
-        /**
-         * A page on this site, like /#events, https://…, or tel:…
-         */
-        link: string;
-        style: 'filled' | 'outline' | 'text';
-        id?: string | null;
-      }[]
-    | null;
-  _status?: ('draft' | 'published') | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1225,6 +1082,43 @@ export interface CareersBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "header".
+ */
+export interface Header {
+  id: string;
+  /**
+   * Shown in this order, in the header and in the footer’s Explore list. Drag to reorder.
+   */
+  links?:
+    | {
+        label: string;
+        /**
+         * A page on this site, like /#careers or /#catering, or https://…
+         */
+        link: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * At the end of the header, for example "Enquire". On phones it shows in the menu, full width. No row: no button.
+   */
+  buttons?:
+    | {
+        label: string;
+        /**
+         * A page on this site, like /#events, https://…, or tel:…
+         */
+        link: string;
+        style: 'filled' | 'outline' | 'text';
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "privacy-page".
  */
 export interface PrivacyPage {
@@ -1254,87 +1148,109 @@ export interface PrivacyPage {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "site-details_select".
+ * via the `definition` "site-details".
  */
-export interface SiteDetailsSelect<T extends boolean = true> {
-  address?:
-    | T
-    | {
-        street?: T;
-        town?: T;
-        state?: T;
-        pinCode?: T;
-      };
-  mapUrl?: T;
-  latitude?: T;
-  longitude?: T;
-  phones?: T;
-  email?: T;
-  whatsapp?: T;
+export interface SiteDetail {
+  id: string;
+  address?: {
+    /**
+     * One or two lines, for example Central Plaza, Bypass Road
+     */
+    street?: string | null;
+    town?: string | null;
+    state?: string | null;
+    pinCode?: string | null;
+  };
+  /**
+   * The Get directions buttons open this.
+   */
+  mapUrl?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+  /**
+   * The first one is the Call button. For example +91 95264 48899
+   */
+  phones?: string[] | null;
+  email?: string | null;
+  whatsapp?: string | null;
+  /**
+   * For example: every day, 11:30 to 00:00.
+   */
   hours?:
-    | T
     | {
-        days?: T;
-        opens?: T;
-        closes?: T;
-        id?: T;
-      };
-  hoursNote?: T;
+        days: ('mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun')[];
+        opens: string;
+        /**
+         * 00:00 means midnight.
+         */
+        closes: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Optional. For example: Hours may vary on holidays.
+   */
+  hoursNote?: string | null;
+  /**
+   * Optional. The restaurant’s Zomato, Swiggy or Google page.
+   */
   links?:
-    | T
     | {
-        platform?: T;
-        url?: T;
-        id?: T;
-      };
-  companyName?: T;
-  logo?:
-    | T
-    | {
-        onLight?: T;
-        onDark?: T;
-        emblem?: T;
-        compactOnDark?: T;
-        compactOnLight?: T;
-      };
+        platform: string | BranchLinkPlatform;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Shown in the footer, for example "© 2026 Grin Table by Castle Restaurants". The year is added automatically.
+   */
+  companyName?: string | null;
+  logo?: {
+    /**
+     * Usually the dark-coloured logo.
+     */
+    onLight?: (string | null) | Media;
+    /**
+     * Usually the light-coloured logo, for use over photos.
+     */
+    onDark?: (string | null) | Media;
+    /**
+     * The small mark on its own. Used for the browser tab icon and the opening animation; without it there is no animation and the tab shows the logo.
+     */
+    emblem?: (string | null) | Media;
+    /**
+     * The logo without the tagline, shown in the header once the page is scrolled.
+     */
+    compactOnDark?: (string | null) | Media;
+    /**
+     * Without these, the header keeps the full logo when scrolled.
+     */
+    compactOnLight?: (string | null) | Media;
+  };
+  /**
+   * For example Instagram. Zomato, Swiggy or Google pages go under Restaurant › Listing links.
+   */
   socialLinks?:
-    | T
     | {
-        platform?: T;
-        url?: T;
-        id?: T;
-      };
-  restaurantName?: T;
-  cuisines?: T;
-  priceRange?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "header_select".
- */
-export interface HeaderSelect<T extends boolean = true> {
-  links?:
-    | T
-    | {
-        label?: T;
-        link?: T;
-        id?: T;
-      };
-  buttons?:
-    | T
-    | {
-        label?: T;
-        link?: T;
-        style?: T;
-        id?: T;
-      };
-  _status?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
+        platform: string | SocialPlatform;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * The name Google shows for the restaurant, spelled as on the Google Business Profile. Empty: no restaurant details are sent to search engines.
+   */
+  restaurantName?: string | null;
+  /**
+   * Optional. For Google. Edit the choices under Lists › Cuisines.
+   */
+  cuisines?: (string | Cuisine)[] | null;
+  /**
+   * Optional. For Google, for example ₹₹ or ₹500–₹1,000 per person.
+   */
+  priceRange?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1657,6 +1573,31 @@ export interface CareersBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "header_select".
+ */
+export interface HeaderSelect<T extends boolean = true> {
+  links?:
+    | T
+    | {
+        label?: T;
+        link?: T;
+        id?: T;
+      };
+  buttons?:
+    | T
+    | {
+        label?: T;
+        link?: T;
+        style?: T;
+        id?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "privacy-page_select".
  */
 export interface PrivacyPageSelect<T extends boolean = true> {
@@ -1670,6 +1611,65 @@ export interface PrivacyPageSelect<T extends boolean = true> {
         id?: T;
       };
   _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-details_select".
+ */
+export interface SiteDetailsSelect<T extends boolean = true> {
+  address?:
+    | T
+    | {
+        street?: T;
+        town?: T;
+        state?: T;
+        pinCode?: T;
+      };
+  mapUrl?: T;
+  latitude?: T;
+  longitude?: T;
+  phones?: T;
+  email?: T;
+  whatsapp?: T;
+  hours?:
+    | T
+    | {
+        days?: T;
+        opens?: T;
+        closes?: T;
+        id?: T;
+      };
+  hoursNote?: T;
+  links?:
+    | T
+    | {
+        platform?: T;
+        url?: T;
+        id?: T;
+      };
+  companyName?: T;
+  logo?:
+    | T
+    | {
+        onLight?: T;
+        onDark?: T;
+        emblem?: T;
+        compactOnDark?: T;
+        compactOnLight?: T;
+      };
+  socialLinks?:
+    | T
+    | {
+        platform?: T;
+        url?: T;
+        id?: T;
+      };
+  restaurantName?: T;
+  cuisines?: T;
+  priceRange?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

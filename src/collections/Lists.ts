@@ -49,7 +49,7 @@ const list = ({
 }): CollectionConfig => ({
   slug,
   labels: { singular, plural },
-  admin: { useAsTitle: 'name', group: 'Lists', description },
+  admin: { useAsTitle: 'name', group: false, description }, // REQ-115: Settings › Dropdown choices
   access: { ...listAccess },
   orderable: true, // REQ-042
   hooks: { beforeDelete: [blockDeleteWhenUsed(guard)] }, // REQ-043

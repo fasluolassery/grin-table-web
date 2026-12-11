@@ -71,6 +71,8 @@ describe('REQ-074: the admin home page shows how many enquiries are New', () => 
     await enquiry('new')
     const html = renderToStaticMarkup(await NewEnquiries({ payload }))
     expect(html).toContain('href="/admin/collections/enquiries?where[status][equals]=new"')
+    // Q260a, Q261a: and the whole list, as the home page has no Enquiries card
+    expect(html).toContain('href="/admin/collections/enquiries">All enquiries</a>')
     expect(html).toContain('1 new enquiry')
     expect(html).toContain('new-enquiries--waiting')
     await payload.db.deleteMany({ collection: 'enquiries', where: {} })

@@ -18,6 +18,7 @@ import { withPreview } from '@/lib/preview'
 import { SHARE_CARD_PATH } from '@/lib/seo'
 
 import { wordFields, wordsGroup } from './pageWords'
+import { MENU } from '@/lib/menu'
 
 /** ADR-0050. Exported for the REQ-004 test. */
 export const homePageAccess = {
@@ -665,7 +666,7 @@ export const homePageFields: Field[] = [{ type: 'tabs', tabs }]
 export const HomePage: GlobalConfig = {
   slug: 'home-page',
   label: 'Home page',
-  admin: { group: 'Site', ...withPreview.admin },
+  admin: { group: MENU.website, ...withPreview.admin },
   access: { ...homePageAccess },
   versions: { ...withPreview.versions },
   fields: [...homePageFields],

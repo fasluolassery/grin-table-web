@@ -87,6 +87,8 @@ export const IMAGE_SIZES = [
 
 export const Media: CollectionConfig = {
   slug: 'media',
+  labels: { singular: 'Media file', plural: 'Media library' }, // REQ-115
+  admin: { group: false }, // REQ-115: under Settings, drawn by MenuNav
   access: { ...mediaAccess },
   fields: [...mediaFields],
   upload: {

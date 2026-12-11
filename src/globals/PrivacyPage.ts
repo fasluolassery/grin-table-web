@@ -4,6 +4,7 @@ import { publishedOrSignedIn, signedIn } from '@/access'
 import { closedRows } from '@/fields/closed'
 import { withPreviewAt } from '@/lib/preview'
 import { PRIVACY_PATH } from '@/lib/seo'
+import { MENU } from '@/lib/menu'
 
 /** REQ-102. Exported for the REQ-004 test. */
 export const privacyPageAccess = {
@@ -57,7 +58,7 @@ export const privacyPageFields: Field[] = [
 export const PrivacyPage: GlobalConfig = {
   slug: 'privacy-page',
   label: 'Privacy page',
-  admin: { ...withPreviewAt(PRIVACY_PATH).admin },
+  admin: { group: MENU.website, ...withPreviewAt(PRIVACY_PATH).admin }, // REQ-115
   access: { ...privacyPageAccess },
   versions: { ...withPreviewAt(PRIVACY_PATH).versions },
   fields: privacyPageFields,

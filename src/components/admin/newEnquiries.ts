@@ -14,5 +14,8 @@ export const countNewEnquiries = async (payload: Payload) =>
 export const newEnquiriesLink = (adminRoute: string) =>
   `${adminRoute}/collections/enquiries?where[status][equals]=new`
 
+/** Q260a, Q261a: the whole list, from the same card (the menu's top link has no card). */
+export const allEnquiriesLink = (adminRoute: string) => `${adminRoute}/collections/enquiries`
+
 export const newEnquiriesText = (count: number) =>
   count === 0 ? 'No new enquiries' : `${count} new ${count === 1 ? 'enquiry' : 'enquiries'}`

@@ -34,6 +34,23 @@ html[data-theme='dark'] .brand-logo__dark {
 }
 
 /* ADR-0056 Q124: the count of New enquiries at the top of the admin home page. */
+.new-enquiries-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--base);
+  margin-bottom: var(--base);
+
+  .new-enquiries {
+    margin-bottom: 0;
+  }
+}
+
+/* Q260a, Q261a: the whole enquiries list, beside the count. */
+.new-enquiries__all {
+  color: var(--theme-elevation-800);
+}
+
 .new-enquiries {
   display: inline-flex;
   align-items: baseline;
@@ -63,4 +80,44 @@ html[data-theme='light'] .new-enquiries--waiting {
 html[data-theme='dark'] .new-enquiries--waiting {
   border-color: #ffd18b;
   color: #ffd18b;
+}
+
+/* REQ-115 (ADR-0062 Q258a): Settings › Dropdown choices, folded away until opened. */
+.settings-nav__summary {
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    margin-left: auto;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 0.15s ease;
+  }
+}
+
+.settings-nav__dropdowns[open] > .settings-nav__summary::after {
+  transform: rotate(45deg);
+}
+
+.settings-nav__lists {
+  padding-left: calc(var(--base) * 0.75);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-nav__summary::after {
+    transition: none;
+  }
+}
+
+/* REQ-115 (Q261a): Enquiries at the very top of the menu, with no heading. */
+.menu-nav__top {
+  margin-bottom: calc(var(--base) * 1.25);
 }

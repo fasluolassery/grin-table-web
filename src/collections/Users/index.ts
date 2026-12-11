@@ -43,7 +43,9 @@ export const userFields: Field[] = [
 /** ADR-0019. Rules come from src/access (ADR-0006). */
 export const Users: CollectionConfig = {
   slug: 'users',
+  labels: { singular: 'Staff account', plural: 'Staff accounts' }, // REQ-115
   admin: {
+    group: false, // REQ-115: under Settings, drawn by MenuNav
     useAsTitle: 'email',
     defaultColumns: ['email', 'name', 'role'],
   },

@@ -36,6 +36,10 @@ The owner's choices on 11 Dec:
 
   About 8 entries instead of 20.
 
+  Settled while building step 5 (11 Dec):
+  - **Q260 (a):** the CMS home page shows only the daily things: the New enquiries count (with a link to all enquiries) and the Website pages. Settings is in the menu only.
+  - **Q261 (a):** Enquiries is the first link in the menu, with no heading above it; a heading "Enquiries" over one item "Enquiries" said the same thing twice.
+
 ## Order
 
 One step per pull request, the usual way:

@@ -352,6 +352,7 @@ export const Enquiries: CollectionConfig = {
   slug: 'enquiries',
   labels: { singular: 'Enquiry', plural: 'Enquiries' },
   admin: {
+    group: false, // REQ-115 (Q261a): the menu's top link, drawn by MenuNav
     useAsTitle: 'name',
     defaultColumns: ['name', 'type', 'eventDate', 'status', 'createdAt'],
     listSearchableFields: ['name', 'mobile'],
