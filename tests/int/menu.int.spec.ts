@@ -3,7 +3,7 @@
  */
 import config from '@/payload.config'
 import { LISTS } from '@/collections/Lists'
-import { MENU, SETTINGS_FIRST } from '@/lib/menu'
+import { MENU, MENU_TOP, SETTINGS_FIRST } from '@/lib/menu'
 import { EntityType, groupNavItems } from '@payloadcms/ui/shared'
 import { getPayload, type Payload } from 'payload'
 import { beforeAll, describe, expect, it } from 'vitest'
@@ -37,18 +37,26 @@ const menuGroups = () => {
   }))
 }
 
-/** The Settings group, drawn after the others by SettingsNav. */
-const settingsNav = () => {
-  type Entry = { path?: string; clientProps?: { first: string[]; dropdowns: string[] } }
-  const after = (payload.config.admin.components.afterNavLinks ?? []) as unknown as Entry[]
-  const entry = after.find((c) => c.path === '@/components/admin/SettingsNav#SettingsNav')
-  return entry?.clientProps
-}
+type Entry = { path?: string; clientProps?: Record<string, string[]> }
+const drawn = (where: 'beforeNavLinks' | 'afterNavLinks', path: string) =>
+  ((payload.config.admin.components[where] ?? []) as unknown as Entry[]).find(
+    (c) => c.path === path,
+  )?.clientProps
+
+/** The top link, drawn before the groups, and the Settings group, drawn after them. */
+const topNav = () => drawn('beforeNavLinks', '@/components/admin/MenuNav#TopNav')
+const settingsNav = () =>
+  drawn('afterNavLinks', '@/components/admin/MenuNav#SettingsNav') as
+    { first: string[]; dropdowns: string[] } | undefined
 
 describe('REQ-115: the menu has three groups (Q258a)', () => {
-  it('REQ-115: Enquiries at the top, then Website: Home page, Header, Privacy page, Site details', () => {
+  it('REQ-115: Enquiries at the very top, with no heading (Q261a)', () => {
+    expect(topNav()).toEqual({ slugs: [...MENU_TOP] })
+    expect(MENU_TOP).toEqual(['enquiries'])
+  })
+
+  it('REQ-115: then the one headed group, Website: Home page, Header, Privacy page, Site details', () => {
     expect(menuGroups()).toEqual([
-      { label: MENU.enquiries, items: ['enquiries'] },
       { label: MENU.website, items: ['home-page', 'header', 'privacy-page', 'site-details'] },
     ])
   })
@@ -61,6 +69,7 @@ describe('REQ-115: the menu has three groups (Q258a)', () => {
 
   it('REQ-115: everything in the CMS is in exactly one place in the menu', () => {
     const placed = [
+      ...topNav()!.slugs,
       ...menuGroups().flatMap((g) => g.items),
       ...settingsNav()!.first,
       ...settingsNav()!.dropdowns,

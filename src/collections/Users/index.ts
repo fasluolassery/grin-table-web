@@ -45,7 +45,7 @@ export const Users: CollectionConfig = {
   slug: 'users',
   labels: { singular: 'Staff account', plural: 'Staff accounts' }, // REQ-115
   admin: {
-    group: false, // REQ-115: under Settings, drawn by SettingsNav
+    group: false, // REQ-115: under Settings, drawn by MenuNav
     useAsTitle: 'email',
     defaultColumns: ['email', 'name', 'role'],
   },

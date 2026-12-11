@@ -34,6 +34,23 @@ html[data-theme='dark'] .brand-logo__dark {
 }
 
 /* ADR-0056 Q124: the count of New enquiries at the top of the admin home page. */
+.new-enquiries-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--base);
+  margin-bottom: var(--base);
+
+  .new-enquiries {
+    margin-bottom: 0;
+  }
+}
+
+/* Q260a, Q261a: the whole enquiries list, beside the count. */
+.new-enquiries__all {
+  color: var(--theme-elevation-800);
+}
+
 .new-enquiries {
   display: inline-flex;
   align-items: baseline;
@@ -98,4 +115,9 @@ html[data-theme='dark'] .new-enquiries--waiting {
   .settings-nav__summary::after {
     transition: none;
   }
+}
+
+/* REQ-115 (Q261a): Enquiries at the very top of the menu, with no heading. */
+.menu-nav__top {
+  margin-bottom: calc(var(--base) * 1.25);
 }
