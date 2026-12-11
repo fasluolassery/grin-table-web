@@ -21,6 +21,8 @@
   --motion-slide: 260ms; /* the phone's action bar sliding up */
   --motion-photo: 480ms; /* REQ-096 Q203: a photo fading in as it loads */
   --motion-enter: 700ms; /* content entering, without the veil */
+  --motion-shake: 360ms; /* a form field to fix, shaking once (REQ-126) */
+  --motion-tick: 420ms; /* the sent tick popping in (REQ-126) */
 
   /* Distances */
   --motion-rise: 14px; /* content entering rises this far */
@@ -28,6 +30,7 @@
   --motion-card-lift: 4px; /* a photo card under the pointer (REQ-124) */
   --motion-press-scale: 0.97; /* a button while pressed (REQ-124) */
   --motion-behind-scale: 0.94; /* a carousel photo not in front, on a phone (REQ-125) */
+  --motion-shake-distance: 6px; /* a form field to fix (REQ-126) */
 
   /* The opening veil (REQ-120, sampler 30), and what enters as it lifts. Everything below is
      timed against the veil's end, two thirds of the way through Q272a's 1.2 s. */

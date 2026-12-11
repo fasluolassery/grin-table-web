@@ -190,6 +190,8 @@ export function EnquiryForm({
   const [date, setDate] = useState('')
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [status, setStatus] = useState('')
+  /** REQ-126 (sampler 23): the enquiry went through, so a tick pops in by the thank-you. */
+  const [sent, setSent] = useState(false)
   const [sending, setSending] = useState(false)
   /** REQ-095 (Q180a): the extra questions on this type's form. */
   const mine = questions.filter((q) => q.forms.includes(type))
@@ -216,6 +218,17 @@ export function EnquiryForm({
     setStatus(count === 1 ? words.checkOne : words.checkMany.replace('{count}', String(count)))
     const first = form.current?.querySelector<HTMLElement>(`#${Object.keys(found)[0]}`)
     first?.focus()
+    // REQ-126 (sampler 22): each field to fix shakes gently, once per try (enquiry.css).
+    requestAnimationFrame(() =>
+      form.current?.querySelectorAll<HTMLElement>('[aria-invalid="true"]').forEach((el) => {
+        el.classList.remove('is-shaking')
+        void el.offsetWidth // restart the shake when the same field is wrong again
+        el.classList.add('is-shaking')
+        el.addEventListener('animationend', () => el.classList.remove('is-shaking'), {
+          once: true,
+        })
+      }),
+    )
   }
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -260,6 +273,7 @@ export function EnquiryForm({
 
     setSending(true)
     setStatus('')
+    setSent(false)
     try {
       const res = await fetch('/api/enquiries', {
         method: 'POST',
@@ -271,6 +285,7 @@ export function EnquiryForm({
         setDate('')
         setErrors({})
         setStatus(words.thanks)
+        setSent(true)
         return
       }
       if (res.status === 429) return setStatus(words.tooMany)
@@ -508,6 +523,7 @@ export function EnquiryForm({
         )}
       </div>
       <p className="booking-status" role="status">
+        {sent && <span className="sent-tick" aria-hidden="true" />}
         {status}
       </p>
     </form>
