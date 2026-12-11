@@ -241,3 +241,32 @@ test.describe('REQ-124: hover and press (sampler 12, 16, 18)', () => {
     await page.mouse.up()
   })
 })
+
+test.describe("REQ-125: the carousel's front card (sampler 26)", () => {
+  test.skip(({ isMobile }) => !isMobile, 'Phones only: laptops show three photos side by side.')
+
+  test('REQ-125: the photo in front is full size, the others smaller; swiping moves it', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await open(page, '/')
+    const track = page.locator('#dishes .rv-track')
+    await track.scrollIntoViewIfNeeded()
+    const slides = track.locator('> .cx-slide')
+    await expect(slides.nth(0)).toHaveAttribute('data-front', '')
+    await expect(slides.nth(0)).toHaveCSS('scale', 'none')
+    await expect(slides.nth(1)).toHaveCSS('scale', '0.94')
+
+    await track.evaluate((t) => t.scrollBy({ left: t.clientWidth * 0.8 }))
+    await expect(slides.nth(1)).toHaveAttribute('data-front', '')
+    await expect(slides.nth(1)).toHaveCSS('scale', 'none')
+    await expect(slides.nth(0)).toHaveCSS('scale', '0.94')
+  })
+
+  test('REQ-125: with reduce motion, every photo stays full size', async ({ page }) => {
+    await open(page, '/')
+    const track = page.locator('#dishes .rv-track')
+    await expect(track).toHaveAttribute('data-fronted', '')
+    await expect(track.locator('> .cx-slide').nth(1)).toHaveCSS('scale', 'none')
+  })
+})

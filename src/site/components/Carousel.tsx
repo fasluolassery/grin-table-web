@@ -61,7 +61,11 @@ export function Carousel({
     const el = track.current
     if (!el) return
     const max = maxScroll()
-    setIndex(el.scrollLeft >= max - 2 ? total - 1 : current())
+    const front = el.scrollLeft >= max - 2 ? total - 1 : current()
+    setIndex(front)
+    // REQ-125 (sampler 26): the slide in front is marked, so it can stand out (carousel.css).
+    slides().forEach((slide, i) => slide.toggleAttribute('data-front', i === front))
+    el.setAttribute('data-fronted', '')
     setAtStart(el.scrollLeft <= 2)
     setAtEnd(el.scrollLeft >= max - 2)
   }, [current, total])
