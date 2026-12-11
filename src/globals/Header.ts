@@ -5,6 +5,7 @@ import { BUTTON_LABEL_MAX, buttonsField } from '@/fields/button'
 import { LINK_CHECK, siteLink } from '@/fields/validators'
 import { closedRows } from '@/fields/closed'
 import { withPreview } from '@/lib/preview'
+import { MENU } from '@/lib/menu'
 
 /** ADR-0044. Exported for the REQ-004 test. */
 export const headerAccess = {
@@ -64,7 +65,7 @@ export const headerFields: Field[] = [
 export const Header: GlobalConfig = {
   slug: 'header',
   label: 'Header',
-  admin: { group: 'Site', ...withPreview.admin },
+  admin: { group: MENU.website, ...withPreview.admin },
   access: { ...headerAccess },
   versions: { ...withPreview.versions },
   fields: [...headerFields],

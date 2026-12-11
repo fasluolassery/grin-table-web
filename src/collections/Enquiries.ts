@@ -27,6 +27,7 @@ import {
   TRAP_FIELD,
 } from '@/lib/enquiryForm'
 import type { EnquiryBlock } from '@/payload-types'
+import { MENU } from '@/lib/menu'
 
 /** ADR-0054 Q113a. Fixed in code: the admin filters by these. */
 export const ENQUIRY_STATUSES = [
@@ -352,6 +353,7 @@ export const Enquiries: CollectionConfig = {
   slug: 'enquiries',
   labels: { singular: 'Enquiry', plural: 'Enquiries' },
   admin: {
+    group: MENU.enquiries, // REQ-115
     useAsTitle: 'name',
     defaultColumns: ['name', 'type', 'eventDate', 'status', 'createdAt'],
     listSearchableFields: ['name', 'mobile'],

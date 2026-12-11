@@ -64,3 +64,38 @@ html[data-theme='dark'] .new-enquiries--waiting {
   border-color: #ffd18b;
   color: #ffd18b;
 }
+
+/* REQ-115 (ADR-0062 Q258a): Settings › Dropdown choices, folded away until opened. */
+.settings-nav__summary {
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    margin-left: auto;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 0.15s ease;
+  }
+}
+
+.settings-nav__dropdowns[open] > .settings-nav__summary::after {
+  transform: rotate(45deg);
+}
+
+.settings-nav__lists {
+  padding-left: calc(var(--base) * 0.75);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-nav__summary::after {
+    transition: none;
+  }
+}

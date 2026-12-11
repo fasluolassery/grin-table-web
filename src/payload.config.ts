@@ -8,6 +8,7 @@ import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Enquiries } from './collections/Enquiries'
 import { LISTS } from './collections/Lists'
+import { SETTINGS_FIRST } from './lib/menu'
 import { MAX_VIDEO_BYTES } from './fields/uploads'
 import { Header } from './globals/Header'
 import { HomePage } from './globals/HomePage'
@@ -31,6 +32,13 @@ export default buildConfig({
         Icon: '@/components/admin/BrandGraphics#BrandIcon',
       },
       beforeDashboard: ['@/components/admin/NewEnquiries#NewEnquiries'], // ADR-0056 Q124
+      // REQ-115 (ADR-0062 Q258a): the menu's Settings group, drawn after Enquiries and Website.
+      afterNavLinks: [
+        {
+          path: '@/components/admin/SettingsNav#SettingsNav',
+          clientProps: { first: [...SETTINGS_FIRST], dropdowns: LISTS.map((l) => l.slug) },
+        },
+      ],
     },
     meta: {
       titleSuffix: ' - GrinTable', // ADR-0049 Q97a
@@ -41,8 +49,9 @@ export default buildConfig({
     },
   },
   // REQ-084: saving anything the page shows rebuilds it.
-  collections: [Users, Media, Enquiries, ...LISTS].map(refreshSiteOnChange),
-  globals: [SiteDetails, Header, HomePage, PrivacyPage].map(refreshSiteOnSave),
+  // REQ-115: in the menu: Enquiries, then Website in this order, then Settings (SettingsNav).
+  collections: [Enquiries, Users, Media, ...LISTS].map(refreshSiteOnChange),
+  globals: [HomePage, Header, PrivacyPage, SiteDetails].map(refreshSiteOnSave),
   // ADR-0047 Q93a: refuse anything over the largest allowed file (videos) before it's read.
   upload: { limits: { fileSize: MAX_VIDEO_BYTES } },
   graphQL: { disable: true }, // REQ-078 (ADR-0058 Q127a): the frontend reads the regular API

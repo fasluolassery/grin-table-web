@@ -5,6 +5,7 @@ import { anyone, signedIn } from '@/access'
 import { ICON_MIME_TYPES } from '@/fields/icon'
 import { DAYS } from '@/lib/days'
 import { existsIn, phone, phones, pinCode, time, webAddress } from '@/fields/validators'
+import { MENU } from '@/lib/menu'
 
 /** ADR-0040 Q62, Q67.2. Exported for the REQ-004 test. */
 export const siteDetailsAccess = {
@@ -299,7 +300,7 @@ export const siteDetailsFields: Field[] = [
 export const SiteDetails: GlobalConfig = {
   slug: 'site-details',
   label: 'Site details',
-  admin: { group: 'Site' },
+  admin: { group: MENU.website },
   access: { ...siteDetailsAccess },
   versions: true, // REQ-032
   fields: [...siteDetailsFields],

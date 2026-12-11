@@ -122,6 +122,6 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-112 | 0062 | #171 | | `dishes.int.spec.ts` › REQ-112; `link-checks.int.spec.ts` › REQ-112; Manual: the move on the local database, and the page before and after, in the PR | Planned |
 | REQ-113 | 0062 | #172 | | `team.int.spec.ts` › REQ-113; `link-checks.int.spec.ts` › REQ-113; Manual: the move on the local database, and the page before and after, in the PR | Planned |
 | REQ-114 | 0062 | #173 | | `photos-videos.int.spec.ts` › REQ-114; Manual: the move on the local database, and the page before and after, in the PR | Planned |
-| REQ-115 | 0062 | #174 | | | Planned |
+| REQ-115 | 0062 | #174 | | `menu.int.spec.ts` › REQ-115; Manual: screenshots of the menu, Settings folded and open, in the PR | Planned |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.
