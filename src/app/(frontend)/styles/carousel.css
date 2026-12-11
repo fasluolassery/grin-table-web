@@ -156,6 +156,18 @@
     box-shadow: var(--shadow-card);
   }
 }
+/* REQ-125 (sampler 26): on a phone, the photo in front is full size and the others sit a little
+   smaller, growing as they come to the front. Only once the script has marked the front, so
+   nothing shrinks before it runs; with reduce motion all stay full size. */
+@media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+  .rv-track[data-fronted] > .cx-slide {
+    transition: scale var(--motion-base) var(--motion-curve-out);
+  }
+  .rv-track[data-fronted] > .cx-slide:not([data-front]) {
+    scale: var(--motion-behind-scale);
+  }
+}
+
 /* REQ-096 (Q188): phones swipe, so the arrows hide there; laptops keep them. */
 @media (max-width: 720px) {
   .rv-bar {
