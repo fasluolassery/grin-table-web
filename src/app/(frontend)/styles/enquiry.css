@@ -298,6 +298,53 @@ main .phone-link {
 .field [aria-invalid='true'] {
   border-color: #b3261e;
 }
+/* REQ-126 (sampler 22): a field to fix shakes gently, once per try. EnquiryForm.tsx adds the
+   class; with reduce motion it stays still (motion.css). */
+@keyframes field-shake {
+  20%,
+  60% {
+    transform: translateX(calc(-1 * var(--motion-shake-distance)));
+  }
+  40%,
+  80% {
+    transform: translateX(var(--motion-shake-distance));
+  }
+}
+.is-shaking {
+  animation: field-shake var(--motion-shake) var(--motion-curve-out);
+}
+/* REQ-126 (sampler 23): a tick pops in beside the thank-you once an enquiry is sent. */
+@keyframes tick-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  70% {
+    transform: scale(1.15);
+  }
+}
+.sent-tick {
+  display: inline-block;
+  vertical-align: -0.35em;
+  width: 1.5em;
+  height: 1.5em;
+  margin-right: 0.5em;
+  border-radius: 50%;
+  background: var(--gt-jungle-600);
+  position: relative;
+  animation: tick-pop var(--motion-tick) var(--motion-curve-enter) both;
+}
+.sent-tick::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 0.3em;
+  height: 0.6em;
+  border: solid var(--gt-ivory-50);
+  border-width: 0 2px 2px 0;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
 .enq-foot {
   display: flex;
   flex-wrap: wrap;

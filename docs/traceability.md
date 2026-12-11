@@ -133,6 +133,6 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-123 | 0063 | #197 | | `home.e2e.spec.ts` › REQ-123; Manual: close the menu on a phone; open the privacy page | Planned |
 | REQ-124 | 0063 | #198 | | `home.e2e.spec.ts` › REQ-124; `motion-rules.int.spec.ts` › REQ-119; Manual: hover and press on a laptop, press on a phone | Planned |
 | REQ-125 | 0063 | #199 | | `home.e2e.spec.ts` › REQ-125; Manual: swipe a carousel on a phone | Planned |
-| REQ-126 | 0063 | #200 | | | Planned |
+| REQ-126 | 0063 | #200 | | `enquiry.e2e.spec.ts` › REQ-126; Manual: send the form empty, then filled in | Planned |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.
