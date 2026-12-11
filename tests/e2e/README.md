@@ -5,7 +5,8 @@ reduced motion. Each page also gets an axe accessibility scan; any serious or cr
 fails (ADR-0061, Q240a–Q244a). CI runs them in the "Browser checks" job.
 
 To run them locally, use a scratch database, never the real one. The enquiry test sends an
-enquiry, and `test-content.run.ts` refuses any database whose name lacks "e2e".
+enquiry, and `test-content.run.ts` (test dishes, a hero photo and the emblem) refuses any database
+whose name lacks "e2e".
 
 ```sh
 export DATABASE_URL=mongodb://127.0.0.1:27018/grin-table-e2e SITE_URL=http://localhost:3200

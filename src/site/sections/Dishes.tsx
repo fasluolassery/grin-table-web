@@ -5,7 +5,8 @@ import { media, type Site } from '../data'
 import { focusOf, srcSet } from '../images'
 
 /** A 4:5 card photo, cropped around the focus point set on it (REQ-065). */
-export function CardPhoto({ file, sizes, eager }: { file: Media; sizes: string; eager?: boolean }) {
+/** Q271a: always below the first screen, so it loads as the visitor nears it. */
+export function CardPhoto({ file, sizes }: { file: Media; sizes: string }) {
   return (
     <img
       className="photo"
@@ -17,7 +18,7 @@ export function CardPhoto({ file, sizes, eager }: { file: Media; sizes: string; 
       width={file.width ?? undefined}
       height={file.height ?? undefined}
       alt={file.alt}
-      loading={eager ? undefined : 'lazy'}
+      loading="lazy"
       decoding="async"
       style={{ objectPosition: focusOf(file) }}
     />
@@ -52,9 +53,9 @@ export function Dishes({ site, block }: { site: Site; block: DishesBlock }) {
           trackClass="rv-track--media r45"
           trackId={`${id}-track`}
         >
-          {dishes.map((photo, i) => (
+          {dishes.map((photo) => (
             <li key={photo.id} className="rv-card cx-slide">
-              <CardPhoto file={photo} sizes="(max-width: 720px) 82vw, 440px" eager={i < 2} />
+              <CardPhoto file={photo} sizes="(max-width: 720px) 82vw, 440px" />
             </li>
           ))}
         </Carousel>

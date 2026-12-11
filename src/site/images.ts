@@ -1,14 +1,17 @@
 import { IMAGE_SIZES } from '@/collections/Media'
 import type { Media } from '@/payload-types'
 
-/** REQ-085 (Q140a), REQ-107 (Q234a): every smaller copy plus the original, for the browser to pick. */
-export const srcSet = (file: Media) =>
+/**
+ * REQ-085 (Q140a), REQ-107 (Q234a): every smaller copy plus the original, for the browser to
+ * pick; none wider than `maxWidth` (Q273a: the hero on phones).
+ */
+export const srcSet = (file: Media, maxWidth = Infinity) =>
   [
     ...IMAGE_SIZES.map(({ name, width }) => {
       const copy = file.sizes?.[name]
-      return copy?.url && `${copy.url} ${copy.width ?? width}w`
+      return copy?.url && (copy.width ?? width) <= maxWidth && `${copy.url} ${copy.width ?? width}w`
     }),
-    file.width && `${file.url} ${file.width}w`,
+    file.width && file.width <= maxWidth && `${file.url} ${file.width}w`,
   ]
     .filter(Boolean)
     .join(', ') || undefined

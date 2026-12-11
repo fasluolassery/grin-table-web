@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react'
 
+import { useNear } from './useNear'
+
 /** Every event video on the page: only one plays at a time, since they carry sound. */
 const all = new Set<HTMLVideoElement>()
 
@@ -31,6 +33,8 @@ export function EventVideo({ id, title, src, poster, label, hint, playLabel }: P
   const [seconds, setSeconds] = useState<number | null>(null)
   // REQ-096 (U1): the still and a branded play button first; the browser's controls once it plays.
   const [started, setStarted] = useState(false)
+  // Q271a: the still image and the length (read from the file) load only near view.
+  const near = useNear(video)
   useEffect(() => {
     const v = video.current
     if (!v) return
@@ -65,8 +69,8 @@ export function EventVideo({ id, title, src, poster, label, hint, playLabel }: P
           ref={video}
           controls={started}
           playsInline
-          preload="metadata"
-          poster={poster}
+          preload={near ? 'metadata' : 'none'}
+          poster={near ? poster : undefined}
           aria-label={label}
         >
           <source src={src} type="video/mp4" />

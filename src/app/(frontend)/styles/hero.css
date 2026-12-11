@@ -67,10 +67,10 @@ h1 {
   }
 }
 .js.has-veil.is-loaded .hero-lead {
-  transition-delay: 1780ms;
+  transition-delay: 890ms;
 }
 .js.has-veil.is-loaded .hero-actions {
-  transition-delay: 1860ms;
+  transition-delay: 930ms;
 }
 .hero {
   padding: 0;
@@ -190,16 +190,17 @@ h1 {
   color: var(--gt-jungle-900);
 }
 .has-veil .hero-photo :is(img, video) {
-  animation: hero-settle 2800ms var(--ease-curtain) 1300ms both;
+  animation: hero-settle 2800ms var(--ease-curtain) 650ms both;
 }
+/* Q272a: as the shorter veil lifts (half v15's delays). */
 .js.has-veil.is-loaded .hero-title {
-  transition-delay: 1600ms;
+  transition-delay: 800ms;
 }
 .js.has-veil.is-loaded .hero-lead {
-  transition-delay: 1700ms;
+  transition-delay: 850ms;
 }
 .js.has-veil.is-loaded .hero-actions {
-  transition-delay: 1800ms;
+  transition-delay: 900ms;
 }
 @media (max-width: 720px) {
   .hero-photo {

@@ -184,7 +184,7 @@
 }
 .has-veil .site-header {
   opacity: 0;
-  animation: header-reveal 640ms var(--ease-enter) 2380ms forwards;
+  animation: header-reveal 480ms var(--ease-enter) 1180ms forwards; /* as the veil ends (Q272a) */
 }
 .has-veil.veil-skip .site-header {
   animation-delay: 400ms;
