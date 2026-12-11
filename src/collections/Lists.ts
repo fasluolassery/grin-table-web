@@ -66,7 +66,13 @@ export const BranchLinkPlatforms = list({
   guard: {
     thing: 'platform',
     usedByGlobals: [
-      { global: 'site-details', array: 'links', field: 'platform', label: 'Site details' },
+      {
+        global: 'site-details',
+        array: 'links',
+        field: 'platform',
+        label: 'Site details',
+        plural: true,
+      },
     ],
   },
 })
@@ -80,7 +86,13 @@ export const SocialPlatforms = list({
   guard: {
     thing: 'platform',
     usedByGlobals: [
-      { global: 'site-details', array: 'socialLinks', field: 'platform', label: 'Site details' },
+      {
+        global: 'site-details',
+        array: 'socialLinks',
+        field: 'platform',
+        label: 'Site details',
+        plural: true,
+      },
     ],
   },
 })
@@ -120,7 +132,9 @@ export const Cuisines = list({
   description: 'What the restaurant serves, for Google. Picked on Site details.',
   guard: {
     thing: 'cuisine',
-    usedByGlobals: [{ global: 'site-details', field: 'cuisines', label: 'Site details' }],
+    usedByGlobals: [
+      { global: 'site-details', field: 'cuisines', label: 'Site details', plural: true },
+    ],
   },
 })
 

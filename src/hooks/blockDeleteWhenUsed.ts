@@ -26,6 +26,8 @@ type GlobalUse = {
   field: string | string[]
   /** For the message, e.g. "Site details". */
   label: string
+  /** Q262a: the label reads as plural ("Site details use…"); otherwise "Home page uses…". */
+  plural?: boolean
 }
 
 const idOf = (ref: unknown) =>
@@ -100,16 +102,20 @@ export const blockDeleteWhenUsed =
     thing: string
     usedBy?: CollectionUse[]
     usedByGlobals?: GlobalUse[]
-    /** The last sentence of the message. Default: "Move them to another <thing> first." */
-    advice?: string
+    /**
+     * The last sentence of the message; `one` is true when a single item or page uses it (Q263a).
+     * Default: "Move them to another <thing> first."
+     */
+    advice?: string | ((one: boolean) => string)
   }): CollectionBeforeDeleteHook =>
   async ({ id, req }) => {
     const parts: string[] = []
-    let total = 0
+    let severalItems = false // e.g. "2 social platforms"
+    let pluralLabel = false // e.g. "Site details"
     for (const use of usedBy) {
       const count = await usersIn(use, id, req)
       if (count > 0) {
-        total += count
+        if (count > 1) severalItems = true
         parts.push(`${count} ${count === 1 ? use.one : use.many}`)
       }
     }
@@ -126,16 +132,17 @@ export const blockDeleteWhenUsed =
         use.array ? ((at(doc, use.array) ?? []) as unknown[]) : [doc],
       )
       if (rows.some((row) => fields.some((f) => same(at(row, f), id)))) {
-        total += 2 // reads as plural: "Site details use…"
+        if (use.plural) pluralLabel = true
         if (!parts.includes(use.label)) parts.push(use.label) // one global, named once
       }
     }
     if (parts.length === 0) return
     const who = parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : parts[0]
-    throw new APIError(
-      `${who} ${total === 1 ? 'uses' : 'use'} this ${thing}. ${advice ?? `Move them to another ${thing} first.`}`,
-      409,
-      null,
-      true,
-    )
+    const one = parts.length === 1 && !severalItems // Q263a: one item or page uses it
+    const single = one && !pluralLabel // Q262a: "Home page uses", "Site details use"
+    const last =
+      typeof advice === 'function'
+        ? advice(one)
+        : (advice ?? `Move them to another ${thing} first.`)
+    throw new APIError(`${who} ${single ? 'uses' : 'use'} this ${thing}. ${last}`, 409, null, true)
   }

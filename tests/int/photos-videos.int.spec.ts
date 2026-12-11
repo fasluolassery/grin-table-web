@@ -182,7 +182,7 @@ describe('REQ-066: event videos, each a title, a video and a still image', () =>
       await expect(
         payload.delete({ collection: 'media', id: file.id, overrideAccess: false, user: editor }),
         file.alt,
-      ).rejects.toThrow(/^Home page use this file/)
+      ).rejects.toThrow(/^Home page uses this file/)
   })
 
   it('REQ-066: no length field: the site reads it from the file (Q115a)', async () => {

@@ -137,7 +137,7 @@ describe('REQ-064: signature dishes, each a name and a photo', () => {
     await save(editor, [dish()], true)
     await expect(
       payload.delete({ collection: 'media', id: image.id, overrideAccess: false, user: editor }),
-    ).rejects.toThrow(/^Home page use this file/)
+    ).rejects.toThrow(/^Home page uses this file/)
   })
 })
 

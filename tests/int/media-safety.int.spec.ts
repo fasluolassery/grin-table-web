@@ -91,9 +91,37 @@ describe('REQ-054: a file in use cannot be deleted', () => {
     const photo = await image()
     await teamPhotos([photo])
     await expect(remove(photo)).rejects.toThrow(
-      'Home page use this file. Remove it from them first.',
+      'Home page uses this file. Remove it from there first.',
     )
     expect(await stillThere(photo)).toBe(1)
+  })
+
+  it('REQ-054: the message reads right for one or several users (Q262a, Q263a)', async () => {
+    const file = await image()
+    await payload.updateGlobal({ slug: 'site-details', data: { logo: { onDark: file.id } } })
+    await expect(remove(file)).rejects.toThrow(
+      'Site details use this file. Remove it from there first.',
+    )
+    await payload.updateGlobal({ slug: 'site-details', data: { logo: { onDark: null } } })
+    for (const name of ['Instagram', 'Facebook'] as const) {
+      await payload.update({
+        collection: 'social-platforms',
+        id: lists['social-platforms'][name],
+        data: { icon: file.id },
+      })
+      await expect(remove(file)).rejects.toThrow(
+        name === 'Instagram'
+          ? '1 social platform uses this file. Remove it from there first.'
+          : '2 social platforms use this file. Remove it from them first.',
+      )
+    }
+    const listing = Object.values(lists['branch-link-platforms'])[0]
+    await payload.update({
+      collection: 'branch-link-platforms',
+      id: listing,
+      data: { icon: file.id },
+    })
+    await expect(remove(file)).rejects.toThrow('1 listing platform and 2 social platforms use')
   })
 
   it('REQ-054: counts every kind of use, including platform icons and Site details', async () => {
@@ -115,7 +143,7 @@ describe('REQ-054: a file in use cannot be deleted', () => {
     const other = await image()
     await teamPhotos([other])
     await teamPhotos([photo], true)
-    await expect(remove(photo)).rejects.toThrow('Home page use this file.')
+    await expect(remove(photo)).rejects.toThrow('Home page uses this file.')
   })
 
   it('REQ-054: a file nothing uses can be deleted, and so can one after it is removed', async () => {

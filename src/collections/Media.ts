@@ -24,13 +24,13 @@ export const mediaAccess = {
 /** REQ-054 (ADR-0047 Q91a): every place that can use a file. */
 const blockDeleteWhenFileUsed = blockDeleteWhenUsed({
   thing: 'file',
-  advice: 'Remove it from them first.',
+  advice: (one) => `Remove it from ${one ? 'there' : 'them'} first.`, // Q263a
   usedBy: [
     {
       collection: 'branch-link-platforms',
       field: 'icon',
-      one: 'branch link platform',
-      many: 'branch link platforms',
+      one: 'listing platform', // Q263a: as the menu calls the list
+      many: 'listing platforms',
     },
     {
       collection: 'social-platforms',
@@ -50,6 +50,7 @@ const blockDeleteWhenFileUsed = blockDeleteWhenUsed({
         'logo.compactOnLight',
       ],
       label: 'Site details',
+      plural: true, // Q262a: "Site details use…"
     },
     {
       global: 'home-page',
