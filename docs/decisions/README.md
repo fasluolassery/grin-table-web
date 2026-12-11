@@ -66,3 +66,4 @@ One file per decision, in [MADR](https://adr.github.io/madr/) format. See ADR-00
 | [0060](0060-public-site.md) | The public site, in Next.js | Accepted |
 | [0061](0061-polish-and-dynamic-cms.md) | UI polish and a fully dynamic CMS and page | Accepted |
 | [0062](0062-one-restaurant-simpler-cms.md) | One restaurant, and a CMS shaped like the page | Accepted |
+| [0063](0063-motion-within-speed-limits.md) | Polished motion, within hard speed limits | Accepted |
