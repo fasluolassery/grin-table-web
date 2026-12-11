@@ -17,7 +17,6 @@ import { HomePage, homePageAccess, homePageFields } from '@/globals/HomePage'
 import { SiteDetails, siteDetailsAccess, siteDetailsFields } from '@/globals/SiteDetails'
 import { Enquiries, enquiriesAccess, enquiryFields } from '@/collections/Enquiries'
 import { EventVideos, eventVideoFields, eventVideosAccess } from '@/collections/EventVideos'
-import { TeamMembers, teamMemberFields, teamMembersAccess } from '@/collections/TeamMembers'
 import { Users, userFields, usersAccess } from '@/collections/Users'
 import type { User } from '@/payload-types'
 import sharp from 'sharp'
@@ -313,7 +312,6 @@ describe('REQ-004: all access rules come from src/access', () => {
     for (const [collection, rules, fields] of [
       [Users, usersAccess, userFields],
       [Media, mediaAccess, mediaFields],
-      [TeamMembers, teamMembersAccess, teamMemberFields],
       [EventVideos, eventVideosAccess, eventVideoFields],
       [Enquiries, enquiriesAccess, enquiryFields],
       [GalleryPhotos, galleryPhotosAccess, galleryPhotoFields],

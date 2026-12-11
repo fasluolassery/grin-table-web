@@ -54,7 +54,6 @@ const empty = async () => {
   for (const collection of [
     'gallery-photos',
     'gallery-categories',
-    'team-members',
     'event-videos',
     'media',
   ] as const) {
@@ -144,7 +143,7 @@ describe("REQ-073: importing v14's photos and videos", () => {
       'The Restaurant',
       'Events',
     ])
-    expect((await payload.count({ collection: 'team-members' })).totalDocs).toBe(1)
+    expect(of(await payload.findGlobal({ slug: 'home-page' }), 'team').photos).toHaveLength(1)
 
     const [video] = (await payload.find({ collection: 'event-videos' })).docs
     expect(video.title).toBe('Team Outing')
@@ -197,6 +196,7 @@ describe("REQ-073: importing v14's photos and videos", () => {
     expect(result.hero).toBe('no home page text')
     expect(result.kitchen).toBe('no home page text')
     expect(result.dishes).toBe('no home page text')
+    expect(result.team).toBe('no home page text')
     expect((await payload.count({ collection: 'gallery-photos' })).totalDocs).toBe(0)
   })
 })

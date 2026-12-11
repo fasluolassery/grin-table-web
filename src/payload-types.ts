@@ -69,7 +69,6 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
-    'team-members': TeamMember;
     'event-videos': EventVideo;
     enquiries: Enquiry;
     'gallery-photos': GalleryPhoto;
@@ -89,7 +88,6 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
-    'team-members': TeamMembersSelect<false> | TeamMembersSelect<true>;
     'event-videos': EventVideosSelect<false> | EventVideosSelect<true>;
     enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
     'gallery-photos': GalleryPhotosSelect<false> | GalleryPhotosSelect<true>;
@@ -224,18 +222,6 @@ export interface Media {
       filename?: string | null;
     };
   };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "team-members".
- */
-export interface TeamMember {
-  id: string;
-  _order?: string | null;
-  photo: string | Media;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -440,10 +426,6 @@ export interface PayloadLockedDocument {
         value: string | Media;
       } | null)
     | ({
-        relationTo: 'team-members';
-        value: string | TeamMember;
-      } | null)
-    | ({
         relationTo: 'event-videos';
         value: string | EventVideo;
       } | null)
@@ -601,17 +583,6 @@ export interface MediaSelect<T extends boolean = true> {
               filename?: T;
             };
       };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "team-members_select".
- */
-export interface TeamMembersSelect<T extends boolean = true> {
-  _order?: T;
-  photo?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1275,6 +1246,10 @@ export interface TeamBlock {
   label: string;
   heading: string;
   intro: string;
+  /**
+   * In the order the carousel shows them; drag to reorder. Each photo’s description in the Media library is read aloud. With none, the section is left out.
+   */
+  photos?: (string | Media)[] | null;
   words: {
     item: string;
     photosName: string;
@@ -1723,6 +1698,7 @@ export interface TeamBlockSelect<T extends boolean = true> {
   label?: T;
   heading?: T;
   intro?: T;
+  photos?: T;
   words?:
     | T
     | {

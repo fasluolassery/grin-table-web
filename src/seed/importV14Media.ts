@@ -30,7 +30,7 @@ export const importV14Media = async (
         filePath: path.join(dir, file),
       })
     ).id
-  const isEmpty = async (collection: 'gallery-photos' | 'team-members' | 'event-videos') =>
+  const isEmpty = async (collection: 'gallery-photos' | 'event-videos') =>
     (await payload.count({ collection })).totalDocs === 0
   const published = { _status: 'published' } as const
 
@@ -71,17 +71,6 @@ export const importV14Media = async (
     }
   }
 
-  result.team = 'skipped'
-  if (await isEmpty('team-members')) {
-    for (const file of media.team) {
-      await payload.create({
-        collection: 'team-members',
-        data: { photo: await upload(file), ...published },
-      })
-    }
-    result.team = 'added'
-  }
-
   result.eventVideos = 'skipped'
   if (await isEmpty('event-videos')) {
     for (const v of media.eventVideos) {
@@ -105,7 +94,7 @@ export const importV14Media = async (
   const events = sections.find((b) => b.blockType === 'events')
   const dishes = sections.find((b) => b.blockType === 'dishes')
   if (!page.hero?.headline || !sections.length) {
-    result.hero = result.kitchen = result.dishes = 'no home page text'
+    result.hero = result.kitchen = result.dishes = result.team = 'no home page text'
     return result
   }
   let changed = false
@@ -134,6 +123,15 @@ export const importV14Media = async (
     for (const dish of media.dishes)
       dishes.dishes.push({ name: dish.name, photo: await upload(dish) })
     result.dishes = 'added'
+    changed = true
+  }
+  // REQ-113: the Team section holds its own photos.
+  const team = sections.find((b) => b.blockType === 'team')
+  result.team = 'skipped'
+  if (team && !team.photos?.length) {
+    team.photos = []
+    for (const file of media.team) team.photos.push(await upload(file))
+    result.team = 'added'
     changed = true
   }
   const data: Partial<Pick<HomePage, 'hero' | 'sections'>> = {}

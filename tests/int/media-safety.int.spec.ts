@@ -4,7 +4,9 @@
  */
 import { MAX_IMAGE_BYTES, MAX_VIDEO_BYTES } from '@/fields/uploads'
 import config from '@/payload.config'
-import type { Media, User } from '@/payload-types'
+import type { HomePage, Media, User } from '@/payload-types'
+import { blockOf } from '@/lib/blocks'
+import { V14_HOME_PAGE } from '@/seed/homePage'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import sharp from 'sharp'
@@ -12,6 +14,7 @@ import { getPayload, type Payload, type RequiredDataFromCollectionSlug } from 'p
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
 import { TINY_MP4 } from './fixtures'
+import { emptyHomePage } from './home-page.helper'
 import { type ListIds, resetLists } from './lists.helper'
 
 let payload: Payload
@@ -62,11 +65,16 @@ const galleryPhoto = async (photo: Media) => {
   })
 }
 
-const member = (photo: Media) =>
-  payload.create({
-    collection: 'team-members',
-    data: { photo: photo.id },
+/** REQ-113: the Team section's photos, published, or saved as an unpublished draft. */
+const teamPhotos = (photos: Media[], draft = false) => {
+  const page = structuredClone(V14_HOME_PAGE) as unknown as HomePage
+  blockOf(page, 'team')!.photos = photos.map((p) => p.id)
+  return payload.updateGlobal({
+    slug: 'home-page',
+    data: { ...page, _status: draft ? 'draft' : 'published' },
+    draft,
   })
+}
 
 beforeAll(async () => {
   payload = await getPayload({ config: await config })
@@ -76,18 +84,12 @@ beforeAll(async () => {
 })
 
 beforeEach(async () => {
-  for (const collection of [
-    'gallery-photos',
-    'gallery-categories',
-    'team-members',
-    'media',
-    'users',
-  ] as const) {
+  for (const collection of ['gallery-photos', 'gallery-categories', 'media', 'users'] as const) {
     await payload.db.deleteMany({ collection, where: {} })
   }
-  for (const collection of ['gallery-photos', 'team-members'] as const) {
-    await payload.db.deleteVersions({ collection, where: {} })
-  }
+  await payload.db.deleteVersions({ collection: 'gallery-photos', where: {} })
+  await emptyHomePage(payload)
+  await teamPhotos([])
   await payload.updateGlobal({
     slug: 'site-details',
     data: { logo: { onLight: null, onDark: null } },
@@ -97,18 +99,18 @@ beforeEach(async () => {
 })
 
 describe('REQ-054: a file in use cannot be deleted', () => {
-  it('REQ-054: blocked while a team member uses it; the message says who', async () => {
+  it('REQ-054: blocked while the Team section uses it; the message says who', async () => {
     const photo = await image()
-    await member(photo)
+    await teamPhotos([photo])
     await expect(remove(photo)).rejects.toThrow(
-      '1 team member uses this file. Remove it from them first.',
+      'Home page use this file. Remove it from them first.',
     )
     expect(await stillThere(photo)).toBe(1)
   })
 
   it('REQ-054: counts every kind of use, including platform icons and Site details', async () => {
     const file = await image()
-    await member(file)
+    await teamPhotos([file])
     await galleryPhoto(file)
     await galleryPhoto(file)
     await payload.update({
@@ -118,21 +120,16 @@ describe('REQ-054: a file in use cannot be deleted', () => {
     })
     await payload.updateGlobal({ slug: 'site-details', data: { logo: { onDark: file.id } } })
     await expect(remove(file)).rejects.toThrow(
-      '1 team member, 2 gallery photos, 1 social platform and Site details use this file. Remove it from them first.',
+      '2 gallery photos, 1 social platform, Site details and Home page use this file. Remove it from them first.',
     )
   })
 
   it('REQ-054: an unpublished edit that uses the file also blocks the delete', async () => {
     const photo = await image()
     const other = await image()
-    const m = await member(other)
-    await payload.update({
-      collection: 'team-members',
-      id: m.id,
-      data: { photo: photo.id, _status: 'draft' },
-      draft: true,
-    })
-    await expect(remove(photo)).rejects.toThrow('1 team member uses this file.')
+    await teamPhotos([other])
+    await teamPhotos([photo], true)
+    await expect(remove(photo)).rejects.toThrow('Home page use this file.')
   })
 
   it('REQ-054: a file nothing uses can be deleted, and so can one after it is removed', async () => {
@@ -142,8 +139,8 @@ describe('REQ-054: a file in use cannot be deleted', () => {
 
     const photo = await image()
     const other = await image()
-    const m = await member(photo)
-    await payload.update({ collection: 'team-members', id: m.id, data: { photo: other.id } })
+    await teamPhotos([photo])
+    await teamPhotos([other])
     await remove(photo)
     expect(await stillThere(photo)).toBe(0)
   })
