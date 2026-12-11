@@ -14,6 +14,17 @@ test.describe('REQ-101: the home page in a browser', () => {
     expect(errors).toEqual([])
   })
 
+  test('REQ-116: the hero heading is visible from the first paint, so it never delays LCP', async ({
+    page,
+  }) => {
+    // The checks run with reduce motion, which shows everything at once; this needs the entrance.
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await open(page, '/')
+    // As before the page's script runs: the entrance has not started.
+    await page.evaluate(() => document.documentElement.classList.remove('is-loaded'))
+    await expect(page.locator('#hero-title')).toHaveCSS('opacity', '1')
+  })
+
   test('REQ-101: the carousel moves: buttons on a laptop, a swipe on a phone', async ({
     page,
     isMobile,

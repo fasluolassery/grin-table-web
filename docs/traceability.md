@@ -123,7 +123,7 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-113 | 0062 | #172 | #178 | `team.int.spec.ts` › REQ-113; `link-checks.int.spec.ts` › REQ-113; Manual: the move on the local database, and the page before and after, in the PR | Done |
 | REQ-114 | 0062 | #173 | #179 | `photos-videos.int.spec.ts` › REQ-114; Manual: the move on the local database, and the page before and after, in the PR | Done |
 | REQ-115 | 0062 | #174 | #180 | `menu.int.spec.ts` › REQ-115; Manual: screenshots of the menu, Settings folded and open, in the PR | Done |
-| REQ-116 | 0063 | #185 | | | Planned |
+| REQ-116 | 0063 | #185 | | `speed-limits.int.spec.ts` › REQ-116; `home.e2e.spec.ts` › REQ-116; Manual: the Lighthouse job in CI, and a tighter limit failing it locally, in the PR | Planned |
 | REQ-117 | 0063 | #186 | | | Planned |
 | REQ-118 | 0063 | #186 | | | Planned |
 | REQ-119 | 0063 | #187 | | | Planned |

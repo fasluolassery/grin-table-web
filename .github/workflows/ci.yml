@@ -74,6 +74,13 @@ jobs:
           for seed in lists site-details header home-page; do
             pnpm payload run "src/seed/$seed.run.ts"
           done
+      # Q269a (ADR-0063): the site is started and loaded once before measuring, so no run starts
+      # cold; the Lighthouse configs then measure it 5 times and the middle run decides.
+      - name: Start the site, and load it once
+        run: |
+          pnpm start -p 3100 > site.log 2>&1 &
+          for i in $(seq 60); do curl -sf -o /dev/null http://localhost:3100/ && break; sleep 1; done
+          curl -sf -o /dev/null http://localhost:3100/
       - name: Phone
         run: pnpm exec lhci autorun --config=lighthouserc.mobile.json
       - name: Laptop
