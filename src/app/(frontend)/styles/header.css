@@ -27,7 +27,14 @@
   z-index: 50;
   background: var(--color-bg);
   color: var(--color-fg);
-  transition: box-shadow var(--motion-base) var(--motion-curve-out);
+  transition:
+    box-shadow var(--motion-base) var(--motion-curve-out),
+    transform var(--motion-base) var(--motion-curve-out);
+}
+/* REQ-121 (sampler 24): slides up out of view while the visitor reads down the page. Only
+   while the phone menu is closed: a moved header would carry the menu with it. */
+.site-header.is-hidden {
+  transform: translateY(-100%);
 }
 .header-inner {
   display: flex;
