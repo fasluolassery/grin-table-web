@@ -438,6 +438,232 @@
   animation: ms-mark-in 300ms var(--motion-curve-enter) both;
 }
 
+/* Q287: full-screen opening candidates. Each kind sets its timings once, below; the sampler is
+   local only, so its timings are written here (motion.css gets the one picked). */
+.ms-full {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--gt-ivory-50);
+}
+.ms-full-controls {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px;
+  background: var(--gt-ivory-50);
+  box-shadow: var(--shadow-lift);
+}
+.ms-open {
+  --wait: 300ms;
+  --lift: 500ms;
+  --em: 360ms;
+  --em-from: translateY(6px) scale(0.96);
+  --rule-at: 100ms;
+  --rule: 300ms;
+  --mark-out: 0ms;
+  --photo-at: 430ms;
+  --photo: 2800ms;
+  --photo-from: 1.06;
+  --title-at: 530ms;
+  --lead-at: 570ms;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.ms-open--build,
+.ms-open--split,
+.ms-open--light {
+  --wait: 1000ms;
+  --lift: 700ms;
+  --em: 600ms;
+  --em-from: translateY(18px) scale(0.9);
+  --rule-at: 350ms;
+  --rule: 600ms;
+  --photo-at: 1000ms;
+  --photo: 2400ms;
+  --photo-from: 1.12;
+  --title-at: 1200ms;
+  --lead-at: 1320ms;
+}
+.ms-open--split {
+  --mark-out: 250ms;
+}
+.ms-open--longer {
+  --wait: 600ms;
+  --lift: 1000ms;
+  --photo-at: 900ms;
+  --title-at: 1200ms;
+  --lead-at: 1260ms;
+}
+
+/* The page under the veil: the hero photo with its fade, then the words. */
+.ms-open-page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--gt-ivory-50);
+}
+.ms-open-photo {
+  position: relative;
+  margin: 0;
+  height: min(62svh, 46vw + 200px);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 66%, transparent);
+  mask-image: linear-gradient(#000 66%, transparent);
+}
+.ms-open-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform-origin: 50% 60%;
+  animation: ms-photo-settle var(--photo) var(--motion-curve-curtain) var(--photo-at) both;
+}
+.ms-open-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--gt-jungle-900);
+  opacity: 0.75;
+  animation: ms-veil-fadeout 1400ms var(--motion-curve-out) var(--photo-at) forwards;
+}
+.ms-open-text {
+  position: relative;
+  padding: 0 24px;
+  text-align: center;
+  margin-top: -40px;
+}
+/* REQ-104: no photo, so the hero is plain: the words centred on green (or cream), and the
+   whole page settles back as the veil lifts, as a photo would. */
+.ms-open-page--plain {
+  justify-content: center;
+}
+.ms-open-page--plain .ms-open-text {
+  margin-top: 0;
+  transform-origin: 50% 50%;
+  animation: ms-photo-settle var(--photo) var(--motion-curve-curtain) var(--photo-at) both;
+}
+.ms-open-page--green {
+  background: var(--gt-jungle-800);
+}
+.ms-open-page--green .ms-open-title {
+  color: var(--gt-peach-300);
+}
+.ms-open-page--green .ms-open-lead {
+  color: var(--gt-cream-100);
+}
+.ms-open-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 5rem);
+  line-height: 1.05;
+  color: var(--gt-jungle-600);
+  text-wrap: balance;
+  animation: ms-open-rise 700ms var(--motion-curve-enter) var(--title-at) both;
+}
+.ms-open-lead {
+  margin: 16px auto 0;
+  max-width: 38ch;
+  font-size: var(--fs-lead);
+  color: var(--color-fg);
+  animation: ms-open-rise 700ms var(--motion-curve-enter) var(--lead-at) both;
+}
+
+/* The veil: two halves that move together (lift) or apart (split), with the mark on top. */
+.ms-open-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  animation: ms-lift var(--lift) var(--motion-curve-curtain) var(--wait) forwards;
+}
+.ms-open-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: var(--gt-ivory-100);
+}
+.ms-open-half--top {
+  top: 0;
+}
+.ms-open-half--bottom {
+  bottom: 0;
+  border-bottom: 1px solid var(--v7-rule-strong);
+}
+.ms-open-mark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+.ms-open-emblem {
+  width: clamp(132px, 13vw, 196px);
+  height: auto;
+  animation: ms-emblem-in var(--em) var(--motion-curve-enter) 0ms both;
+}
+.ms-open-rule {
+  display: block;
+  width: clamp(180px, 22vw, 320px);
+  height: 1px;
+  background: var(--gt-jungle-600);
+  transform: scaleX(0);
+  animation: ms-rule-draw var(--rule) var(--motion-curve-curtain) var(--rule-at) forwards;
+}
+.ms-open--split .ms-open-veil {
+  animation: none;
+}
+.ms-open--split .ms-open-half--top {
+  animation: ms-lift var(--lift) var(--motion-curve-curtain) var(--wait) forwards;
+}
+.ms-open--split .ms-open-half--bottom {
+  animation: ms-fall var(--lift) var(--motion-curve-curtain) var(--wait) forwards;
+}
+.ms-open--split .ms-open-mark {
+  animation: ms-mark-out var(--mark-out) var(--motion-curve-out) calc(var(--wait) - var(--mark-out))
+    forwards;
+}
+@keyframes ms-emblem-in {
+  from {
+    transform: var(--em-from);
+  }
+}
+@keyframes ms-rule-draw {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes ms-fall {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes ms-mark-out {
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes ms-photo-settle {
+  from {
+    transform: scale(var(--photo-from));
+  }
+}
+@keyframes ms-open-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ms-v-breathe,
   .ms-field--error-shake.is-bad input {
