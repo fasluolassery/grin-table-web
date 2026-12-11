@@ -20,3 +20,8 @@ pnpm build && pnpm test:e2e
 Playwright starts the server on port 3200 (or reuses one already there). To use a Chromium
 already on the machine, set `PW_CHROMIUM` to its path; otherwise run
 `pnpm exec playwright install chromium` once.
+
+## Motion sampler (ADR-0063 step 4)
+
+Start a local server with `MOTION_SAMPLER=1` and open `/motion-sampler`. Without the switch the
+address answers 404, which `status-pages.e2e.spec.ts` checks.
