@@ -78,7 +78,7 @@ beforeAll(async () => {
 })
 
 beforeEach(async () => {
-  for (const collection of ['team-members', 'media', 'users'] as const) {
+  for (const collection of ['media', 'users'] as const) {
     await payload.db.deleteMany({ collection, where: {} })
   }
   await payload.updateGlobal({ slug: 'site-details', data: { socialLinks: [], links: [] } })

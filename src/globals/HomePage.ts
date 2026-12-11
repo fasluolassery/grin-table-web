@@ -307,6 +307,23 @@ const dishesList: Field = {
   ],
 }
 
+/**
+ * REQ-113 (ADR-0062 Q257a): the Team section's own photos, in order (REQ-017, Q157a, Q158a),
+ * drafted and published with the Home page. None: the section is left out.
+ */
+const teamPhotos: Field = {
+  name: 'photos',
+  label: 'Team photos',
+  type: 'upload',
+  relationTo: 'media',
+  hasMany: true,
+  filterOptions: { mimeType: { contains: 'image/' } },
+  admin: {
+    description:
+      'In the order the carousel shows them; drag to reorder. Each photo’s description in the Media library is read aloud. With none, the section is left out.',
+  },
+}
+
 /** REQ-097: v15's sections (Q172a), each a block that can be added, removed and moved. */
 const v15Blocks: Block[] = [
   {
@@ -388,7 +405,14 @@ const v15Blocks: Block[] = [
     slug: 'team',
     interfaceName: 'TeamBlock',
     labels: { singular: 'Team', plural: 'Team' },
-    fields: [anchor('team'), label(), heading(), paragraph('intro', 'Intro'), wordsGroup('team')],
+    fields: [
+      anchor('team'),
+      label(),
+      heading(),
+      paragraph('intro', 'Intro'),
+      teamPhotos,
+      wordsGroup('team'),
+    ],
   },
   {
     // REQ-104 (ADR-0061 Q210a, Q213a): one big photo across the page, like the facade

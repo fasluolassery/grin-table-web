@@ -26,7 +26,6 @@ const blockDeleteWhenFileUsed = blockDeleteWhenUsed({
   thing: 'file',
   advice: 'Remove it from them first.',
   usedBy: [
-    { collection: 'team-members', field: 'photo', one: 'team member', many: 'team members' },
     { collection: 'gallery-photos', field: 'photo', one: 'gallery photo', many: 'gallery photos' },
     {
       collection: 'event-videos',
@@ -74,7 +73,8 @@ const blockDeleteWhenFileUsed = blockDeleteWhenUsed({
     {
       global: 'home-page',
       array: 'sections',
-      field: ['video', 'still', 'photo', 'dishes.photo'], // REQ-104: a big photo; REQ-112
+      // REQ-104: a big photo; REQ-112: dishes; REQ-113: team photos
+      field: ['video', 'still', 'photo', 'dishes.photo', 'photos'],
       label: 'Home page',
     },
   ],

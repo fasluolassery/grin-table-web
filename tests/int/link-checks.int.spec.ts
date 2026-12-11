@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import config from '@/payload.config'
 import { LINK_CHECK } from '@/fields/validators'
-import { FILLED_FROM, linkProblem, linkTargets } from '@/lib/linkCheck'
+import { HOLDS_ITS_OWN, linkProblem, linkTargets } from '@/lib/linkCheck'
 import type { Field } from 'payload'
 
 const targets = linkTargets(
@@ -111,14 +111,6 @@ describe('REQ-103: a section with nothing to show (Q252a)', () => {
     ],
   }
 
-  it('REQ-103: team with nothing published: the link goes nowhere, and says where to publish', () => {
-    const t = linkTargets(home, {}, { team: 0 })
-    expect(linkProblem('/#team', t)).toMatch(
-      /no published team members.*Publish one in Team Members\./,
-    )
-    expect(linkProblem('/#careers', t)).toBeNull()
-  })
-
   it('REQ-112: the dishes section with no dishes of its own: the link goes nowhere', () => {
     expect(linkProblem('/#dishes', linkTargets(home, {}))).toMatch(
       /no dishes yet.*this section’s Dishes list/,
@@ -130,17 +122,24 @@ describe('REQ-103: a section with nothing to show (Q252a)', () => {
     expect(linkProblem('/#dishes', linkTargets(filled, {}))).toBeNull()
   })
 
-  it('REQ-103: with one published, or counts unknown, no warning', () => {
-    expect(linkProblem('/#team', linkTargets(home, {}, { team: 3 }))).toBeNull()
-    expect(linkProblem('/#team', linkTargets(home, {}))).toBeNull()
+  it('REQ-113: the team section with no photos of its own: the link goes nowhere', () => {
+    expect(linkProblem('/#team', linkTargets(home, {}))).toMatch(
+      /no team photos yet.*this section’s Team photos/,
+    )
+    const filled = {
+      ...home,
+      sections: [{ anchor: 'team', show: true, blockType: 'team', photos: ['p1'] }],
+    }
+    expect(linkProblem('/#team', linkTargets(filled, {}))).toBeNull()
+    expect(linkProblem('/#careers', linkTargets(home, {}))).toBeNull()
   })
 
-  it('REQ-103: the lists named are the ones the sections draw from', async () => {
+  it('REQ-103: the sections named are the ones that read their own list', async () => {
     const { readFileSync } = await import('node:fs')
-    for (const [block, { collection }] of Object.entries(FILLED_FROM)) {
-      const file = { team: 'Team' }[block]
+    for (const [block, { list }] of Object.entries(HOLDS_ITS_OWN)) {
+      const file = { dishes: 'Dishes', team: 'Team' }[block]
       const source = readFileSync(`src/site/sections/${file}.tsx`, 'utf8')
-      expect(source, block).toContain(`getPublished('${collection}')`)
+      expect(source, block).toContain(`block.${list}`)
     }
   })
 })

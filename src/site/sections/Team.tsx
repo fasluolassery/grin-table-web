@@ -1,19 +1,19 @@
 import type { CareersBlock, Media, TeamBlock } from '@/payload-types'
 
 import { Carousel } from '../components/Carousel'
-import { getPublished, media, type Site } from '../data'
+import { media, type Site } from '../data'
 import { SiteButton } from '../components/SiteButton'
 import { CardPhoto } from './Dishes'
 
 /**
- * 5. The team (REQ-017, Q157a, Q158a): every published member's photo, in the editors'
+ * 5. The team (REQ-017, Q157a, Q158a): the section's own photos (REQ-113), in the editors'
  * order; each photo's description is read aloud.
  */
-export async function Team({ site, block }: { site: Site; block: TeamBlock }) {
+export function Team({ site, block }: { site: Site; block: TeamBlock }) {
   const section = block
   const id = block.anchor
-  const photos = (await getPublished('team-members'))
-    .map((m) => media(m.photo))
+  const photos = (block.photos ?? [])
+    .map((photo) => media(photo))
     .filter((photo): photo is Media => Boolean(photo))
   if (!section?.heading || photos.length === 0) return null
   return (

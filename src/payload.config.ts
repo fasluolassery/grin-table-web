@@ -8,7 +8,6 @@ import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Enquiries } from './collections/Enquiries'
 import { EventVideos } from './collections/EventVideos'
-import { TeamMembers } from './collections/TeamMembers'
 import { GalleryPhotos } from './collections/GalleryPhotos'
 import { GalleryCategories } from './collections/GalleryCategories'
 import { LISTS } from './collections/Lists'
@@ -48,7 +47,6 @@ export default buildConfig({
   collections: [
     Users,
     Media,
-    TeamMembers,
     EventVideos,
     Enquiries,
     GalleryPhotos,

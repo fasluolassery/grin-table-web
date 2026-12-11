@@ -21,10 +21,10 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-011 | 0019 | #5 | #6 | `access.int.spec.ts` › REQ-011 | Done |
 | REQ-012 | 0019 | #5 | #6 | `access.int.spec.ts` › REQ-012 | Done |
 | REQ-013 | 0019 | #5 | #6 | `access.int.spec.ts` › REQ-013 | Done |
-| REQ-014 | 0032, 0033 | #26, #28 | #29 | `team-members.int.spec.ts` › REQ-014 | Done |
-| REQ-015 | 0032, 0033 | #26, #28 | #29 | `team-members.int.spec.ts` › REQ-015 | Done |
-| REQ-016 | 0032, 0033 | #26, #28 | #29 | `team-members.int.spec.ts` › REQ-016 | Done |
-| REQ-017 | 0033, 0042 | #28 | #29 | `team-members.int.spec.ts` › REQ-017 | Done |
+| REQ-014 | 0032, 0033 | #26, #28 | #29 | `gallery.int.spec.ts` › REQ-014 | Done |
+| REQ-015 | 0032, 0033 | #26, #28 | #29 | `gallery.int.spec.ts` › REQ-015 | Done |
+| REQ-016 | 0032, 0033 | #26, #28 | #29 | `gallery.int.spec.ts` › REQ-016 | Done |
+| REQ-017 | 0033, 0042 | #28 | #29 | `team.int.spec.ts` › REQ-017 | Done |
 | REQ-018 | 0035, 0042 | #34 | #35 | Removed (ADR-0049) | Dropped |
 | REQ-019 | 0035 | #34 | #35 | Removed (ADR-0049) | Dropped |
 | REQ-020 | 0035 | #34 | #35 | Removed (ADR-0049) | Dropped |
@@ -120,7 +120,7 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-110 | 0061 | #155 | #156 | Manual: the Lighthouse job in CI, and a raised bar failing it locally, in the PR | Done |
 | REQ-111 | 0062 | #170 | | `restaurant.int.spec.ts` › REQ-111; `structured-data.int.spec.ts` › REQ-111; Manual: the move on the local database, and the page before and after, in the PR | Planned |
 | REQ-112 | 0062 | #171 | | `dishes.int.spec.ts` › REQ-112; `link-checks.int.spec.ts` › REQ-112; Manual: the move on the local database, and the page before and after, in the PR | Planned |
-| REQ-113 | 0062 | #172 | | | Planned |
+| REQ-113 | 0062 | #172 | | `team.int.spec.ts` › REQ-113; `link-checks.int.spec.ts` › REQ-113; Manual: the move on the local database, and the page before and after, in the PR | Planned |
 | REQ-114 | 0062 | #173 | | | Planned |
 | REQ-115 | 0062 | #174 | | | Planned |
 
