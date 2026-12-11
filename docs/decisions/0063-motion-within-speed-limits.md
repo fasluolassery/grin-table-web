@@ -54,6 +54,8 @@ Settled while building step 3 (11 Dec):
 
 - **Q275 (a):** besides moving and fading, hover and focus may change colour, shadow or an underline (cheap, and small); nothing may animate the layout. The skip link, which slid in by changing its position, now slides in by moving.
 
+Step 4 (11 Dec): the sampler is at `/motion-sampler`, only when the server runs with `MOTION_SAMPLER=1`; anywhere else the address answers 404 (a browser check guards it). It shows 32 numbered options in 9 groups, on the site's real buttons, links, fields and dish photos. The owner's picks are recorded here once made.
+
 ## Order
 
 One step per pull request, the usual way:

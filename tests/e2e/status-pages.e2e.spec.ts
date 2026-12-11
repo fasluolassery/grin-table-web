@@ -23,3 +23,10 @@ test.describe('REQ-101: "page not found" in a browser (REQ-100)', () => {
     expect(new URL(page.url()).pathname).toBe('/')
   })
 })
+
+test.describe('ADR-0063 step 4: the motion sampler is local only', () => {
+  test('ADR-0063: without its switch, the sampler page does not exist', async ({ page }) => {
+    const response = await page.goto('/motion-sampler')
+    expect(response?.status()).toBe(404)
+  })
+})
