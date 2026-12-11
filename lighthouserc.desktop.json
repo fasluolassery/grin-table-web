@@ -2,9 +2,7 @@
   "ci": {
     "collect": {
       "url": ["http://localhost:3100/"],
-      "startServerCommand": "pnpm start -p 3100",
-      "startServerReadyPattern": "Ready",
-      "numberOfRuns": 3,
+      "numberOfRuns": 5,
       "settings": {
         "preset": "desktop",
         "chromeFlags": "--headless=new --no-sandbox"

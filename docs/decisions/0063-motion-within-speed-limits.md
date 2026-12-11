@@ -40,6 +40,7 @@ The owner's choices on 11 Dec:
 Settled while building step 1 (11 Dec):
 
 - **Q268 (a):** CI's first run with the limits failed on LCP (2.66 s): with no hero photo, the hero heading is the largest thing on screen, and it started invisible, fading in after the page's script ran. The heading is now visible from the first paint and keeps only its slide in.
+- **Q269 (a):** the next run failed on main-thread busy time, which swung from 94 to 928 ms between runs of the same page: shared CI machines vary, and the site's own script work stays near 250 ms. CI now loads the site once before measuring and takes the middle of 5 runs; the limits are unchanged.
 
 ## Order
 

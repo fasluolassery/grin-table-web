@@ -35,10 +35,10 @@ describe('REQ-116: hard speed limits on a phone (Q266a)', () => {
     ])
   })
 
-  it('REQ-116: the middle of 3 runs decides, on phone and laptop', () => {
+  it('REQ-116: the middle of 5 runs decides, on phone and laptop (Q269a)', () => {
     for (const device of ['mobile', 'desktop'] as const) {
       const c = config(device)
-      expect(c.ci.collect.numberOfRuns).toBe(3)
+      expect(c.ci.collect.numberOfRuns).toBe(5)
       for (const [, options] of Object.values(c.ci.assert.assertions)) {
         expect(options.aggregationMethod).toBe('median-run')
       }
