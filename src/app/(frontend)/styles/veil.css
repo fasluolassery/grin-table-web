@@ -1,5 +1,5 @@
 /* Opening animation (needs the emblem). From Jafer's v15 (9 Dec 2026), rules v15 uses only (ADR-0060 Q136a).
-   REQ-120 (sampler 30): 0.3 s, then a 0.5 s lift; its timings are in motion.css. */
+   REQ-127 (Q287, sampler 33): build, hold, then a slow lift; its timings are in motion.css. */
 .veil {
   display: none;
 }
@@ -50,7 +50,7 @@
    main content when it loads; it settles in by scale alone. A fade from 0 hid it from them. */
 @keyframes veil-emblem {
   from {
-    transform: translateY(6px) scale(0.96);
+    transform: translateY(var(--motion-veil-emblem-rise)) scale(var(--motion-veil-emblem-from));
   }
   to {
     transform: none;

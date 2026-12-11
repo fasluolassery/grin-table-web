@@ -89,3 +89,6 @@ One step per pull request, the usual way:
 
 All five steps are built: the speed limits (#190), the tap and first-screen tests (#191), the motion rules (#192), the sampler (#193) and the owner's picks (#201), and the seven groups of picks (#202–#208). CI checks the speed limits on every pull request. REQ-116 to REQ-126 are Done.
 
+## A more dramatic opening (Q287, 11 Dec)
+
+The quicker veil (sampler 30, REQ-120) felt quick, not dramatic. The owner asked for a sampler first (#210, #211): five full-screen candidates on the real emblem and hero. Between 33 (build and hold) and 35 (just longer) the owner left the choice to Claude, and **33** was picked: it has a build, a beat of stillness and a release, where 35 only stretches the same motion. REQ-127 replaces REQ-120: 1.7 s in all, within the 3 s first-screen limit (REQ-118). Tap or scroll still skips it.
