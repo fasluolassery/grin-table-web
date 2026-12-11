@@ -39,6 +39,8 @@ The owner's choices on 11 Dec:
   Settled while building step 5 (11 Dec):
   - **Q260 (a):** the CMS home page shows only the daily things: the New enquiries count (with a link to all enquiries) and the Website pages. Settings is in the menu only.
   - **Q261 (a):** Enquiries is the first link in the menu, with no heading above it; a heading "Enquiries" over one item "Enquiries" said the same thing twice.
+  - **Q262 (a):** the "in use" message gives each user its own verb: "Home page uses this file", "Site details use this file"; several users take "use".
+  - **Q263 (a):** a file's "in use" message ends "Remove it from there first" when one page or list uses it, "…from them first" when several do; it calls the icon list "listing platforms", as the menu does.
 
 ## Order
 
