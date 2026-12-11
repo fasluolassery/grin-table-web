@@ -55,7 +55,7 @@ a:not(.btn):active {
 /* Q203: photos fade in over their soft peach frame instead of popping in. */
 .js .photo {
   opacity: 0;
-  transition: opacity var(--dur-photo) var(--ease-out);
+  transition: opacity var(--motion-photo) var(--motion-curve-out);
 }
 .js .photo.is-in {
   opacity: 1;
@@ -90,10 +90,10 @@ a:not(.btn):active {
       opacity: 0;
       translate: 0 -4px;
       transition:
-        opacity var(--dur-fast) var(--ease-out),
-        translate var(--dur-fast) var(--ease-out),
-        overlay var(--dur-fast) allow-discrete,
-        display var(--dur-fast) allow-discrete;
+        opacity var(--motion-fast) var(--motion-curve-out),
+        translate var(--motion-fast) var(--motion-curve-out),
+        overlay var(--motion-fast) allow-discrete,
+        display var(--motion-fast) allow-discrete;
     }
     .field select:open::picker(select) {
       opacity: 1;

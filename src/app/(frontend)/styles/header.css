@@ -27,7 +27,7 @@
   z-index: 50;
   background: var(--color-bg);
   color: var(--color-fg);
-  transition: box-shadow var(--dur-base) var(--ease-out);
+  transition: box-shadow var(--motion-base) var(--motion-curve-out);
 }
 .header-inner {
   display: flex;
@@ -67,7 +67,7 @@
   text-decoration: none;
   padding: 12px 0;
   background: linear-gradient(currentColor, currentColor) 0 calc(100% - 7px) / 0 1px no-repeat;
-  transition: background-size var(--dur-base) var(--ease-out);
+  transition: background-size var(--motion-base) var(--motion-curve-out);
 }
 .primary-nav a:hover {
   background-size: 100% 1px;
@@ -91,8 +91,8 @@
   background: currentColor;
   content: '';
   transition:
-    transform var(--dur-base) var(--ease-out),
-    opacity var(--dur-fast);
+    transform var(--motion-base) var(--motion-curve-out),
+    opacity var(--motion-fast);
 }
 .menu-bars {
   top: 23px;
@@ -184,11 +184,12 @@
 }
 .has-veil .site-header {
   opacity: 0;
-  animation: header-reveal 480ms var(--ease-enter) 1180ms forwards; /* as the veil ends (Q272a) */
+  animation: header-reveal var(--motion-veil-header) var(--motion-curve-enter)
+    var(--motion-veil-header-delay) forwards;
 }
 .has-veil.veil-skip .site-header {
-  animation-delay: 400ms;
-  animation-duration: 360ms;
+  animation-delay: var(--motion-veil-header-skip-delay);
+  animation-duration: var(--motion-veil-header-skip);
 }
 .site-header {
   background: var(--gt-ivory-50);
@@ -296,9 +297,9 @@
   overflow: visible;
   padding-top: env(safe-area-inset-top, 0px);
   transition:
-    background-color var(--nav-fade-ms) var(--nav-fade-ease),
-    box-shadow var(--nav-fade-ms) var(--nav-fade-ease),
-    color var(--nav-fade-ms) var(--nav-fade-ease);
+    background-color var(--motion-base) var(--motion-curve-out),
+    box-shadow var(--motion-base) var(--motion-curve-out),
+    color var(--motion-base) var(--motion-curve-out);
 }
 .site-header::before {
   content: '';
@@ -316,7 +317,7 @@
     var(--nav-scrim-to) 100%
   );
   opacity: 1;
-  transition: opacity var(--nav-fade-ms) var(--nav-fade-ease);
+  transition: opacity var(--motion-base) var(--motion-curve-out);
 }
 .site-header::after {
   content: '';
@@ -327,7 +328,7 @@
   z-index: -1;
   background: var(--nav-bg-solid);
   opacity: 0;
-  transition: opacity var(--nav-fade-ms) var(--nav-fade-ease);
+  transition: opacity var(--motion-base) var(--motion-curve-out);
 }
 .site-header.is-scrolled {
   background: none;
@@ -350,15 +351,15 @@
   border-color: var(--nav-fg);
   background: transparent;
   transition:
-    color var(--nav-fade-ms) var(--nav-fade-ease),
-    background-color var(--nav-fade-ms) var(--nav-fade-ease),
-    border-color var(--nav-fade-ms) var(--nav-fade-ease);
+    color var(--motion-base) var(--motion-curve-out),
+    background-color var(--motion-base) var(--motion-curve-out),
+    border-color var(--motion-base) var(--motion-curve-out);
 }
 .site-header .primary-nav a,
 .site-header .menu-toggle {
   transition:
-    color var(--nav-fade-ms) var(--nav-fade-ease),
-    border-color var(--nav-fade-ms) var(--nav-fade-ease);
+    color var(--motion-base) var(--motion-curve-out),
+    border-color var(--motion-base) var(--motion-curve-out);
 }
 .site-header .header-cta:hover {
   background: var(--nav-fg);
@@ -411,7 +412,7 @@
   opacity: 1;
 }
 .site-header .brand-compact {
-  transition: opacity var(--nav-fade-ms) var(--nav-fade-ease);
+  transition: opacity var(--motion-base) var(--motion-curve-out);
 }
 @media (max-width: 1100px) {
   .brand-marks .brand-compact {

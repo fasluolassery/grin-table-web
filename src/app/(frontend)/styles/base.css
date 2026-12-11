@@ -57,17 +57,19 @@ button {
 .skip-link {
   position: fixed;
   left: 16px;
-  top: -80px;
+  top: 16px;
   z-index: 100;
   background: var(--gt-ivory-50);
   color: var(--color-fg);
   padding: 12px 18px;
   font-weight: 600;
   border: 1px solid var(--color-fg);
-  transition: top var(--dur-fast) var(--ease-out);
+  /* Q275a: it slides in by moving, not by changing its position, which redoes the layout. */
+  transform: translateY(calc(-100% - 48px));
+  transition: transform var(--motion-fast) var(--motion-curve-out);
 }
 .skip-link:focus {
-  top: 16px;
+  transform: none;
 }
 :focus-visible {
   /* REQ-096 Q198: one focus ring everywhere; places set only its colour and offset. */
@@ -115,13 +117,13 @@ button {
   text-decoration: none;
   background: linear-gradient(currentColor, currentColor) 0 100%/0 1px no-repeat;
   padding-bottom: 2px;
-  transition: background-size var(--dur-base) var(--ease-out);
+  transition: background-size var(--motion-base) var(--motion-curve-out);
 }
 .text-link:hover {
   background-size: 100% 1px;
 }
 .text-link span {
-  transition: transform var(--dur-fast) var(--ease-out);
+  transition: transform var(--motion-fast) var(--motion-curve-out);
 }
 .text-link:hover span {
   transform: translateX(3px);
@@ -141,10 +143,10 @@ button {
   border: 1.5px solid transparent;
   cursor: pointer;
   transition:
-    background-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out),
-    transform 90ms var(--ease-out);
+    background-color var(--motion-fast) var(--motion-curve-out),
+    color var(--motion-fast) var(--motion-curve-out),
+    border-color var(--motion-fast) var(--motion-curve-out),
+    transform var(--motion-press) var(--motion-curve-out);
 }
 .btn:hover {
   transform: translateY(-1px);
@@ -161,7 +163,7 @@ button {
 }
 .js [data-enter] {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(var(--motion-rise));
 }
 /* Q268a (REQ-116): the hero heading is often the page's largest text, and browsers count it for
    LCP only once it is visible, so it is visible from the first paint and only slides in. */
@@ -172,8 +174,8 @@ button {
   opacity: 1;
   transform: none;
   transition:
-    opacity 700ms var(--ease-enter),
-    transform 700ms var(--ease-enter);
+    opacity var(--motion-enter) var(--motion-curve-enter),
+    transform var(--motion-enter) var(--motion-curve-enter);
 }
 .section-head {
   margin-bottom: var(--space-16);
@@ -208,13 +210,6 @@ button {
   padding-top: 0;
 }
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
   .js [data-enter] {
     opacity: 1;
     transform: none;
@@ -224,12 +219,12 @@ body {
   background: var(--gt-ivory-50);
 }
 .js.has-veil [data-enter] {
-  transform: translateY(22px);
+  transform: translateY(var(--motion-veil-rise));
 }
 .js.has-veil.is-loaded [data-enter] {
   transition:
-    opacity 900ms var(--ease-enter),
-    transform 1100ms var(--ease-enter);
+    opacity var(--motion-veil-enter-fade) var(--motion-curve-enter),
+    transform var(--motion-veil-enter-move) var(--motion-curve-enter);
 }
 .js.has-veil.veil-skip.is-loaded [data-enter] {
   transition-delay: 0ms !important;

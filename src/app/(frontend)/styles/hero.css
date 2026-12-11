@@ -41,10 +41,10 @@ h1 {
   margin-top: var(--space-8);
 }
 .js.is-loaded .hero-lead {
-  transition-delay: 300ms;
+  transition-delay: var(--motion-hero-lead-delay);
 }
 .js.is-loaded .hero-actions {
-  transition-delay: 380ms;
+  transition-delay: var(--motion-hero-actions-delay);
 }
 @media (max-width: 720px) {
   .hero {
@@ -65,12 +65,6 @@ h1 {
   .hero-actions .btn {
     width: 100%;
   }
-}
-.js.has-veil.is-loaded .hero-lead {
-  transition-delay: 890ms;
-}
-.js.has-veil.is-loaded .hero-actions {
-  transition-delay: 930ms;
 }
 .hero {
   padding: 0;
@@ -190,17 +184,18 @@ h1 {
   color: var(--gt-jungle-900);
 }
 .has-veil .hero-photo :is(img, video) {
-  animation: hero-settle 2800ms var(--ease-curtain) 650ms both;
+  animation: hero-settle var(--motion-hero-settle) var(--motion-curve-curtain)
+    var(--motion-hero-settle-delay) both;
 }
 /* Q272a: as the shorter veil lifts (half v15's delays). */
 .js.has-veil.is-loaded .hero-title {
-  transition-delay: 800ms;
+  transition-delay: var(--motion-veil-title-delay);
 }
 .js.has-veil.is-loaded .hero-lead {
-  transition-delay: 850ms;
+  transition-delay: var(--motion-veil-lead-delay);
 }
 .js.has-veil.is-loaded .hero-actions {
-  transition-delay: 900ms;
+  transition-delay: var(--motion-veil-actions-delay);
 }
 @media (max-width: 720px) {
   .hero-photo {

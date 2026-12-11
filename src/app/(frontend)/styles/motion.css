@@ -1,0 +1,64 @@
+/*
+ * REQ-119 (ADR-0063 Q264a, Q265a): every speed, curve and distance the site moves by, in one
+ * place. Styles use these and nothing else; tests/int/motion-rules.int.spec.ts checks it.
+ *
+ * The rules:
+ * - things move (transform, translate) or fade (opacity); nothing animates the page's layout;
+ * - nothing delays the first picture (REQ-116, REQ-118);
+ * - with reduce motion, everything is still or instant (the block at the end);
+ * - plain CSS and small scripts, no animation library.
+ */
+:root {
+  /* Curves */
+  --motion-curve-out: cubic-bezier(0.2, 0.8, 0.2, 1); /* settles quickly: hovers, small moves */
+  --motion-curve-enter: cubic-bezier(0.22, 1, 0.36, 1); /* long, soft landing: entrances */
+  --motion-curve-curtain: cubic-bezier(0.76, 0, 0.24, 1); /* slow-fast-slow: the veil */
+
+  /* Speeds */
+  --motion-press: 90ms; /* a button pressed */
+  --motion-fast: 150ms; /* hovers, focus */
+  --motion-base: 220ms; /* the header, menus, underlines */
+  --motion-slide: 260ms; /* the phone's action bar sliding up */
+  --motion-photo: 480ms; /* REQ-096 Q203: a photo fading in as it loads */
+  --motion-enter: 700ms; /* content entering, without the veil */
+
+  /* Distances */
+  --motion-rise: 14px; /* content entering rises this far */
+
+  /* The opening veil (Q272a), and what enters as it lifts */
+  --motion-veil-wait: 600ms;
+  --motion-veil-lift: 600ms;
+  --motion-veil-total: 1200ms; /* wait + lift; PageMotion.tsx reads it */
+  --motion-veil-skip: 420ms; /* the lift when a visitor taps or scrolls during it */
+  --motion-veil-emblem: 520ms;
+  --motion-veil-emblem-delay: 40ms;
+  --motion-veil-rule: 480ms;
+  --motion-veil-rule-delay: 180ms;
+  --motion-veil-enter-fade: 900ms;
+  --motion-veil-enter-move: 1100ms;
+  --motion-veil-rise: 22px;
+  --motion-veil-header: 480ms;
+  --motion-veil-header-delay: 1180ms; /* as the veil ends */
+  --motion-veil-header-skip: 360ms;
+  --motion-veil-header-skip-delay: 400ms;
+  --motion-hero-settle: 2800ms; /* the hero photo easing back as the veil lifts */
+  --motion-hero-settle-delay: 650ms;
+
+  /* The hero's text, one line after another */
+  --motion-hero-lead-delay: 300ms;
+  --motion-hero-actions-delay: 380ms;
+  --motion-veil-title-delay: 800ms;
+  --motion-veil-lead-delay: 850ms;
+  --motion-veil-actions-delay: 900ms;
+}
+
+/* With reduce motion: no movement, nothing waits (REQ-119). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

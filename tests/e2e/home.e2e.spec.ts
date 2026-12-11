@@ -25,6 +25,19 @@ test.describe('REQ-101: the home page in a browser', () => {
     await expect(page.locator('#hero-title')).toHaveCSS('opacity', '1')
   })
 
+  test('REQ-119: the skip link is hidden until focused, then slides into view (Q275a)', async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, 'a keyboard check')
+    await open(page, '/')
+    const skip = page.locator('.skip-link')
+    await expect(skip).not.toBeInViewport()
+    await page.keyboard.press('Tab')
+    await expect(skip).toBeFocused()
+    await expect(skip).toBeInViewport({ ratio: 1 })
+  })
+
   test('REQ-101: the carousel moves: buttons on a laptop, a swipe on a phone', async ({
     page,
     isMobile,

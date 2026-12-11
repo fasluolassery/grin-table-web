@@ -126,6 +126,6 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-116 | 0063 | #185 | | `speed-limits.int.spec.ts` › REQ-116; `home.e2e.spec.ts` › REQ-116; Manual: the Lighthouse job in CI, and a tighter limit failing it locally, in the PR | Planned |
 | REQ-117 | 0063 | #186 | | `speed.e2e.spec.ts` › REQ-117; Manual: a slowed menu button failing it, in the PR | Planned |
 | REQ-118 | 0063 | #186 | | `speed.e2e.spec.ts` › REQ-118; `media-sizes.int.spec.ts` › REQ-118; Manual: a long veil, eager photos and the full-size hero failing it, in the PR | Planned |
-| REQ-119 | 0063 | #187 | | | Planned |
+| REQ-119 | 0063 | #187 | | `motion-rules.int.spec.ts` › REQ-119; `home.e2e.spec.ts` › REQ-119; Manual: every element's timing before and after, identical, in the PR | Planned |
 
 Kept by hand: every PR updates it (ADR-0020). Automation is parked until the triggers in ADR-0020.

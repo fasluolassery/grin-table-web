@@ -52,11 +52,6 @@
   --radius-0: 0;
   --radius-pill: 999px;
   --shadow-lift: 0 18px 40px -24px rgb(0 34 36 / 0.45);
-  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 150ms;
-  --dur-base: 220ms;
-  --dur-photo: 480ms; /* REQ-096 Q203: photos fading in */
   --btn-h: 52px;
   --btn-pad-x: 28px;
   --btn-primary-bg: var(--color-accent);
@@ -83,7 +78,6 @@
   --v7-rule: rgb(0 69 71 / 0.22);
   --v7-rule-strong: rgb(0 69 71 / 0.42);
   --v7-section: clamp(80px, 8vw, 128px); /* REQ-096 Q192a: tighter, once counters and bars went */
-  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
 }
 :root {
   --header-h8: 88px;
@@ -98,8 +92,6 @@
   --nav-solid-fg: var(--gt-jungle-600);
   --nav-shadow: none;
   --nav-shadow-scrolled: 0 1px 0 rgb(0 69 71 / 0.14), 0 8px 24px -12px rgb(16 42 43 / 0.18);
-  --nav-fade-ms: 220ms;
-  --nav-fade-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 @media (max-width: 1100px) {
   :root {

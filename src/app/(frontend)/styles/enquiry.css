@@ -257,8 +257,8 @@ main .phone-link {
   color: var(--gt-jungle-800);
   white-space: nowrap;
   transition:
-    background var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out);
+    background var(--motion-fast) var(--motion-curve-out),
+    color var(--motion-fast) var(--motion-curve-out);
 }
 .seg-opt input:checked + span {
   background: var(--gt-jungle-600);

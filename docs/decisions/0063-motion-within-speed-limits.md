@@ -50,6 +50,10 @@ Settled while building step 2 (11 Dec):
 - **Q273 (a):** a phone picked the hero photo's full-size original (about 620 KB for a 2400-pixel photo); phones now get at most the 1600 copy. This narrows Q234a for the hero on phones.
 - **Q274 (a):** on Lighthouse's slow 4G the page, stylesheet, fonts and veil alone take about 2.9 s, so the test uses a typical 4G connection (9 Mbps, 150 ms); Lighthouse's check (REQ-116) still covers slow 4G. Measured: about 1.7 s with a hero photo, and taps answered within 88 ms.
 
+Settled while building step 3 (11 Dec):
+
+- **Q275 (a):** besides moving and fading, hover and focus may change colour, shadow or an underline (cheap, and small); nothing may animate the layout. The skip link, which slid in by changing its position, now slides in by moving.
+
 ## Order
 
 One step per pull request, the usual way:

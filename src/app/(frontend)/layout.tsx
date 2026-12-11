@@ -21,6 +21,7 @@ import { BAR_COLOUR } from '@/site/theme'
 
 // ADR-0060 Q136a: Jafer's v15 styles, one file per section, in this order.
 import './styles/tokens.css'
+import './styles/motion.css' // REQ-119: every speed, curve and distance
 import './styles/base.css'
 import './styles/veil.css'
 import './styles/header.css'
