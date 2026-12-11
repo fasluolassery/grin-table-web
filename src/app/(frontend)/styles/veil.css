@@ -1,5 +1,5 @@
 /* Opening animation (needs the emblem). From Jafer's v15 (9 Dec 2026), rules v15 uses only (ADR-0060 Q136a).
-   Q272a (ADR-0063): about half v15's length, so a phone's first screen is ready within 3 s (REQ-118). */
+   REQ-120 (sampler 30): 0.3 s, then a 0.5 s lift; its timings are in motion.css. */
 .veil {
   display: none;
 }
