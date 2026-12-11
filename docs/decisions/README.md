@@ -65,3 +65,4 @@ One file per decision, in [MADR](https://adr.github.io/madr/) format. See ADR-00
 | [0059](0059-public-repo.md) | The repo is public, for free CI | Accepted |
 | [0060](0060-public-site.md) | The public site, in Next.js | Accepted |
 | [0061](0061-polish-and-dynamic-cms.md) | UI polish and a fully dynamic CMS and page | Accepted |
+| [0062](0062-one-restaurant-simpler-cms.md) | One restaurant, and a CMS shaped like the page | Accepted |
