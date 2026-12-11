@@ -8,10 +8,10 @@ import { PRIVACY_PATH } from '@/lib/seo'
 
 /** v15's footer: logo, Visit, Hours, Explore (the header's links), Contact, copyright. */
 export function Footer({ site, privacy }: { site: Site; privacy: boolean }) {
-  const { header, details, page, location } = site
+  const { header, details, page } = site
   const words = page.shared!
   const logo = media(details.logo?.onDark)
-  const phone = location?.phones?.[0]
+  const phone = details.phones?.[0]
   const lines = (text: string) =>
     text.split('\n').map((line, i, all) => (
       <Fragment key={i}>
@@ -26,23 +26,23 @@ export function Footer({ site, privacy }: { site: Site; privacy: boolean }) {
         <div className="footer-brand">
           {logo && <img src={logo.url!} alt={logo.alt} loading="lazy" />}
         </div>
-        {addressLines(location?.address).length > 0 && (
+        {addressLines(details.address).length > 0 && (
           <div className="footer-col footer-col--wide">
             <h2 className="footer-h">{words.footerVisit}</h2>
-            <p>{lines(addressLines(location!.address).join('\n'))}</p>
-            {location!.mapUrl && (
+            <p>{lines(addressLines(details.address).join('\n'))}</p>
+            {details.mapUrl && (
               <p>
-                <a href={location!.mapUrl} rel="noopener noreferrer">
+                <a href={details.mapUrl} rel="noopener noreferrer">
                   {words.getDirections} <span aria-hidden="true">↗</span>
                 </a>
               </p>
             )}
           </div>
         )}
-        {location?.hours?.length ? (
+        {details.hours?.length ? (
           <div className="footer-col footer-col--wide">
             <h2 className="footer-h">{words.footerHours}</h2>
-            {hoursLines(location, words, words.midnight).map((row, i) => (
+            {hoursLines(details, words, words.midnight).map((row, i) => (
               <p key={i}>
                 {row.days}
                 <br />

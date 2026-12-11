@@ -10,7 +10,7 @@ import { Header } from '@/site/components/Header'
 import { PageMotion } from '@/site/components/PageMotion'
 import { PreviewRefresh } from '@/site/components/PreviewRefresh'
 import { Veil } from '@/site/components/Veil'
-import { getOpenLocations, getPrivacy, getSite, media } from '@/site/data'
+import { getPrivacy, getSite, media } from '@/site/data'
 import { heroLook, shown } from '@/lib/blocks'
 import { earlyScript } from '@/site/earlyScript'
 import { hoursLines, telLink } from '@/site/format'
@@ -92,14 +92,14 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function SiteLayout({ children }: { children: ReactNode }) {
   const site = await getSite()
   const preview = await isPreview() // REQ-098
-  const { header, details, page, location } = site
+  const { header, details, page } = site
   const words = page.shared!
   const emblem = media(details.logo?.emblem)
   const image = (value: unknown) => {
     const m = media(value)
     return m ? { url: m.url!, alt: m.alt } : null
   }
-  const phone = location?.phones?.[0]
+  const phone = details.phones?.[0]
   // REQ-105: what search engines read about the restaurant, from the CMS only.
   const base = baseFor(requestHost(await headers()))
   const absolute = (value: unknown) => {
@@ -109,7 +109,6 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
   const seo = page.seo
   const graph = structuredData({
     details,
-    locations: await getOpenLocations(),
     base,
     logo: absolute(details.logo?.onLight),
     image: absolute(seo?.shareImage) ?? absolute(page.hero?.still) ?? absolute(page.hero?.media),
@@ -138,10 +137,10 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
           words={words}
           contact={{
             hoursTitle: words.footerHours,
-            hours: hoursLines(location, words, words.midnight),
+            hours: hoursLines(details, words, words.midnight),
             call: phone ? { label: words.call, href: telLink(phone), text: phone } : null,
-            directions: location?.mapUrl
-              ? { label: words.getDirections, href: location.mapUrl }
+            directions: details.mapUrl
+              ? { label: words.getDirections, href: details.mapUrl }
               : null,
           }}
           overHero={heroLook(page.hero).headerOver}
@@ -170,7 +169,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
         <Footer site={site} privacy={Boolean(await getPrivacy())} />
         <ActionBar
           label={words.quickActions}
-          directions={location?.mapUrl ? { label: words.directions, href: location.mapUrl } : null}
+          directions={details.mapUrl ? { label: words.directions, href: details.mapUrl } : null}
           call={phone ? { label: words.call, href: telLink(phone) } : null}
         />
         <PageMotion />

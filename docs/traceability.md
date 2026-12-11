@@ -37,11 +37,11 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-027 | 0038 | #40 | #41 | Removed (ADR-0049) | Dropped |
 | REQ-028 | 0039 | #42 | #43 | Removed (ADR-0049) | Dropped |
 | REQ-029 | 0039 | #42 | #43 | Removed (ADR-0049) | Dropped |
-| REQ-030 | 0040, 0042 | #44 | #45 | `locations.int.spec.ts` › REQ-030 | Done |
-| REQ-031 | 0040 | #44 | #45 | `locations.int.spec.ts` › REQ-031 | Done |
-| REQ-032 | 0040 | #44 | #45 | `locations.int.spec.ts` › REQ-032 | Done |
-| REQ-033 | 0040, 0042 | #44 | #45 | `locations.int.spec.ts` › REQ-033 | Done |
-| REQ-034 | 0040 | #44 | #45 | `locations.int.spec.ts` › REQ-034 | Done |
+| REQ-030 | 0040, 0042, 0062 | #44 | #45 | Removed (ADR-0062) | Dropped |
+| REQ-031 | 0040 | #44 | #45 | `restaurant.int.spec.ts` › REQ-031 | Done |
+| REQ-032 | 0040 | #44 | #45 | `restaurant.int.spec.ts` › REQ-032 | Done |
+| REQ-033 | 0040, 0042 | #44 | #45 | `restaurant.int.spec.ts` › REQ-033 | Done |
+| REQ-034 | 0040 | #44 | #45 | `restaurant.int.spec.ts` › REQ-034 | Done |
 | REQ-035 | 0041 | #46, #50 | #47, #51 | Removed (ADR-0049) | Dropped |
 | REQ-036 | 0041 | #46 | #47 | Removed (ADR-0049) | Dropped |
 | REQ-037 | 0041 | #46 | #47 | Removed (ADR-0049) | Dropped |
@@ -57,7 +57,7 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-047 | 0044 | #54 | #55 | `header.int.spec.ts` › REQ-047 | Done |
 | REQ-048 | 0044 | #54 | #55 | `header.int.spec.ts` › REQ-048 | Done |
 | REQ-049 | 0044 | #54 | #55 | `header.int.spec.ts` › REQ-049 | Done |
-| REQ-050 | 0045 | #56 | #57 | `locations.int.spec.ts` › REQ-050 | Done |
+| REQ-050 | 0045 | #56 | #57 | `restaurant.int.spec.ts` › REQ-050 | Done |
 | REQ-051 | 0046 | #58 | #59 | `admin-branding.int.spec.ts` › REQ-051 | Done |
 | REQ-052 | 0046 | #58 | #59 | `admin-branding.int.spec.ts` › REQ-052 | Done |
 | REQ-053 | 0046 | #58 | #59 | Manual: the owner viewed it in light and dark mode (9 Dec 2026) | Done |
@@ -116,9 +116,9 @@ How it links: **REQ** (why it's needed) → **ADR** (how we decided) → **Issue
 | REQ-106 | 0061 | #143 | #152 | `search-tools.int.spec.ts` › REQ-106; Manual: the preview in the CMS and the card, screenshots in the PR | Done |
 | REQ-107 | 0061 | #144 | #154, #157 | `onpage.int.spec.ts` › REQ-107; Manual: Lighthouse on a production build, scores in the PR | Done |
 | REQ-108 | 0061 | #145 | #159 | Manual: `docs/seo-off-page.md` against the CMS details, in the PR | Done |
-| REQ-109 | 0061 | #149 | #150 | `address.int.spec.ts` › REQ-109; Manual: the footer and the Restaurant section after the split, checked in the PR | Done |
+| REQ-109 | 0061 | #149 | #150 | `address.int.spec.ts` › REQ-109; `restaurant.int.spec.ts` › REQ-111 | Done |
 | REQ-110 | 0061 | #155 | #156 | Manual: the Lighthouse job in CI, and a raised bar failing it locally, in the PR | Done |
-| REQ-111 | 0062 | #170 | | | Planned |
+| REQ-111 | 0062 | #170 | | `restaurant.int.spec.ts` › REQ-111; `structured-data.int.spec.ts` › REQ-111; Manual: the move on the local database, and the page before and after, in the PR | Planned |
 | REQ-112 | 0062 | #171 | | | Planned |
 | REQ-113 | 0062 | #172 | | | Planned |
 | REQ-114 | 0062 | #173 | | | Planned |

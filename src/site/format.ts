@@ -1,5 +1,5 @@
-import { DAYS } from '@/collections/Locations'
-import type { Location } from '@/payload-types'
+import { DAYS } from '@/lib/days'
+import type { SiteDetail } from '@/payload-types'
 
 /** "11:30" -> "11:30 am", "00:00" -> "12:00 am", as v15 writes times. */
 export const clock = (time: string) => {
@@ -12,11 +12,11 @@ export const clock = (time: string) => {
  * midnight (Q154a; REQ-096 U2: everywhere hours show), a 00:00 closing reads "11:30 am to midnight".
  */
 export const hoursLines = (
-  location: Location | undefined,
+  restaurant: Pick<SiteDetail, 'hours'> | undefined,
   words: { everyDay: string; until: string },
   midnight?: string,
 ) =>
-  (location?.hours ?? []).map((row) => ({
+  (restaurant?.hours ?? []).map((row) => ({
     days:
       row.days.length === DAYS.length
         ? words.everyDay
